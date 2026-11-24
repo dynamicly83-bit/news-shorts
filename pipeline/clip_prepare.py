@@ -43,7 +43,10 @@ def main(vid, work):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-ac", "1", "-ar", "16000", str(wav)], check=True)
     from faster_whisper import WhisperModel
     model = WhisperModel("small", device="cpu", compute_type="int8")
-    segs, _ = model.transcribe(str(wav), language="ko", vad_filter=True, word_timestamps=True)
+    import wave, numpy as np
+    with wave.open(str(wav)) as w:   # 파일 대신 소리 배열을 넘긴다 (av 라이브러리 버전 문제 회피)
+        audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+    segs, _ = model.transcribe(audio, language="ko", vad_filter=True, word_timestamps=True, beam_size=1)
     rows = []
     for s in segs:
         rows.append({"start": round(s.start, 2), "end": round(s.end, 2), "text": s.text.strip(),
