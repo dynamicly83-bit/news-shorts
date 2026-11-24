@@ -352,7 +352,7 @@ def render_preview(bundle, doc, head, total, out):
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome" if Path("/usr/bin/google-chrome").exists() else None)
         page = b.new_page(viewport={"width": 1080, "height": 1920})
-        page.goto((bundle / "preview.html").as_uri(), wait_until="load")
+        page.goto((bundle / "preview.html").resolve().as_uri(), wait_until="load")
         page.wait_for_timeout(300)
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-",
                                "-i", str(bundle / "narration.mp3"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast",

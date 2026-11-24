@@ -81,7 +81,7 @@ def pixabay(query, folder, used):
 
 
 def make(job_dir, out_dir):
-    job_dir, out_dir = Path(job_dir), Path(out_dir)
+    job_dir, out_dir = Path(job_dir).resolve(), Path(out_dir).resolve()
     ep = json.loads((job_dir / "episode.json").read_text(encoding="utf-8"))
     work = out_dir / ep["name"]
     src = work / "src"
