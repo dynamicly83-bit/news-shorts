@@ -1,0 +1,23 @@
+name: CC 영상 후보 찾기
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 후보 찾기
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 pipeline/cc_scan.py
+      - name: 결과 올리기
+        run: |
+          git config user.name "news-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add scans/
+          git diff --cached --quiet || (git commit -m "CC 영상 후보 기록" && git pull --rebase && git push)
