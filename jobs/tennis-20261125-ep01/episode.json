@@ -60,8 +60,8 @@
   {
    "kind": "photo",
    "title": "타이밍이 어긋나면<br><mark>실패 약 10배</mark>",
-   "video_query": "tennis footwork training",
-   "say": "착지 타이밍이 어긋나면 목표를 놓친 비율이 0.8%에서 7.8%로 늘었어요."
+   "say": "착지 타이밍이 어긋나면 목표를 놓친 비율이 0.8%에서 7.8%로 늘었어요. 같은 점프도 타이밍이 생명이에요.",
+   "image_query": "tennis player"
   },
   {
    "kind": "list",
@@ -80,13 +80,13 @@
      "d": "앞꿈치로, 무릎은 살짝"
     }
    ],
-   "say": "상대 임팩트에 맞춰 낮게 뛰고, 어깨보다 넓게 앞꿈치로 착지하세요.",
+   "say": "상대 임팩트에 맞춰 낮게 뛰고, 어깨보다 넓게 앞꿈치로 착지하세요. 공이 튄 뒤에 뛰면 이미 늦어요.",
    "min": 3.4
   },
   {
    "kind": "outro",
    "title": "상대가 칠 때마다<br><mark>콩, 착지</mark>",
-   "video_query": "tennis rally",
+   "video_query": "tennis ball racket",
    "say": "오늘 랠리부터 상대 라켓 소리에 착지를 맞춰 보세요. 내일은 서브 리턴에 주어진 시간이에요."
   }
  ]
