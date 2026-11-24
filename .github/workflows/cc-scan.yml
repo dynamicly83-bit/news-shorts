@@ -2,6 +2,19 @@ name: CC 영상 후보 찾기
 
 on:
   workflow_dispatch:
+    inputs:
+      topics:
+        description: '분야별 검색어 JSON (비우면 기본: 경제·생활·IT)'
+        required: false
+        default: ''
+      days:
+        description: '최근 며칠'
+        required: false
+        default: '7'
+      suffix:
+        description: '결과 파일 이름 꼬리'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -14,6 +27,9 @@ jobs:
       - name: 후보 찾기
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          CC_TOPICS: ${{ inputs.topics }}
+          CC_DAYS: ${{ inputs.days }}
+          CC_SUFFIX: ${{ inputs.suffix }}
         run: python3 pipeline/cc_scan.py
       - name: 결과 올리기
         run: |
