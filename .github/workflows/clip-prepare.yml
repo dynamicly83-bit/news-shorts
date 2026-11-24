@@ -27,20 +27,14 @@ jobs:
           id="${{ inputs.video_id }}"
           safe=$(printf '%s' "$id" | tr -c 'A-Za-z0-9_-' '_')
           mkdir -p work
-          gh release download "clip-$safe" -p "src_$safe.mp4" -D work && mv "work/src_$safe.mp4" "work/$id.mp4" || echo "올려 둔 원본 없음"
+          if [ -f "clips/$id/audio.mp4" ]; then cp "clips/$id/audio.mp4" "work/$id.mp4"; echo "저장소에 올린 소리 파일 사용"; \
+          else gh release download "clip-$safe" -p "src_$safe.mp4" -D work && mv "work/src_$safe.mp4" "work/$id.mp4" || echo "올려 둔 원본 없음"; fi
       - name: 받기 + 받아쓰기
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python3 pipeline/clip_prepare.py "${{ inputs.video_id }}" work
-      - name: 영상은 Release 에, 기록은 저장소에
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: 기록 올리기
         run: |
-          id="${{ inputs.video_id }}"
-          safe=$(printf '%s' "$id" | tr -c 'A-Za-z0-9_-' '_')
-          cp "work/$id.mp4" "work/src_$safe.mp4"
-          gh release create "clip-$safe" "work/src_$safe.mp4" --title "원본 $id (CC BY)" --notes "크리에이티브 커먼즈 원본, 라이선스 기록은 clips/$id/info.json" || \
-            gh release upload "clip-$safe" "work/src_$safe.mp4" --clobber
           git config user.name "news-shorts-bot"
           git config user.email "actions@users.noreply.github.com"
           git add clips/
