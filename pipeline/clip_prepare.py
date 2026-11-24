@@ -35,6 +35,9 @@ def main(vid, work):
     out = Path("clips") / vid
     out.mkdir(parents=True, exist_ok=True)
     (out / "info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
+    if os.environ.get("CHECK_ONLY") == "1":   # 받기 직전 라이선스만 다시 확인 (cc-check.yml)
+        print(json.dumps({"id": vid, "license": info["license"], "checked_at": info["checked_at"]}, ensure_ascii=False))
+        return
     src = work / f"{vid}.mp4"
     if not src.exists():   # 보통은 맥에서 받아 Release 로 올린 파일을 쓴다 (서버에서는 유튜브가 자주 막음)
       subprocess.run(["yt-dlp", "-f", "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b", "--merge-output-format", "mp4",

@@ -1,0 +1,42 @@
+name: CC 라이선스 다시 확인
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_ids:
+        description: '유튜브 영상 ID (여러 개면 쉼표로)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 라이선스 확인
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          CHECK_ONLY: "1"
+          IDS: ${{ inputs.video_ids }}
+        run: |
+          mkdir -p work checks
+          for id in $(echo "$IDS" | tr ',' ' '); do
+            id=$(printf '%s' "$id" | tr -cd 'A-Za-z0-9_-')
+            [ -n "$id" ] || continue
+            if python3 pipeline/clip_prepare.py "$id" work > "checks/$id.out" 2>&1; then
+              echo "{\"id\":\"$id\",\"ok\":true}" > "checks/$id.json"
+            else
+              python3 -c "import json,sys;print(json.dumps({'id':sys.argv[1],'ok':False,'error':open(sys.argv[2],encoding='utf-8',errors='ignore').read()[-300:]},ensure_ascii=False))" "$id" "checks/$id.out" > "checks/$id.json"
+            fi
+            cat "checks/$id.json"
+            mkdir -p "clips/$id"; cp "checks/$id.json" "clips/$id/check.json"
+          done
+      - name: 기록 올리기
+        run: |
+          git config user.name "news-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add clips/
+          git diff --cached --quiet || (git commit -m "CC 라이선스 재확인" && git pull --rebase && git push)
