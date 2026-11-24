@@ -1,0 +1,140 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#16283F}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>
+// 3D 분석 더미: 둥근 원뿔(SDF)을 부드럽게 이어 붙여 레이마칭으로 그린다. dummy3d.py 가 프레임마다 setFrame() 호출.
+const N = 24;  // 몸 원뿔 개수(빈 칸은 멀리 둔다)
+const VS = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+const FS = `precision highp float;
+uniform vec2 uRes; uniform vec3 uPos,uF,uR,uU; uniform float uFoc;
+uniform vec4 uA[${N}], uB[${N}];
+uniform vec4 uRk0, uRk1, uRk2, uRk3; // 라켓: 손잡이 끝(xyz,_), 목(xyz,_), 헤드 중심(xyz, on), 헤드 축 rd(xyz) / rs 는 uRk3 와 별도
+uniform vec3 uRs; uniform vec4 uBall; uniform vec3 uBmin, uBmax;
+const vec3 BG=vec3(0.086,0.157,0.247);
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*0.25;}
+float rcone(vec3 p,vec3 a,vec3 b,float r1,float r2){
+  vec3 ba=b-a; float l2=dot(ba,ba); if(l2<1e-8) return length(p-a)-r1;
+  float rr=r1-r2, a2=l2-rr*rr, il2=1./l2; vec3 pa=p-a;
+  float y=dot(pa,ba), z=y-l2; vec3 q=pa*l2-ba*y; float x2=dot(q,q);
+  float y2=y*y*l2, z2=z*z*l2; float k=sign(rr)*rr*rr*x2;
+  if(sign(z)*a2*z2>k) return sqrt(x2+z2)*il2-r2;
+  if(sign(y)*a2*y2<k) return sqrt(x2+y2)*il2-r1;
+  return (sqrt(x2*a2*il2)+y*rr)*il2-r1;
+}
+float body(vec3 p){
+  float d=1e9;
+  for(int i=0;i<${N};i++){ d=smin(d, rcone(p,uA[i].xyz,uB[i].xyz,uA[i].w,uB[i].w), 0.045); }
+  return d;
+}
+float capsule(vec3 p,vec3 a,vec3 b,float r){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-r;}
+float racketFrame(vec3 p){
+  if(uRk2.w<0.5) return 1e9;
+  float d=capsule(p,uRk0.xyz,uRk1.xyz,0.016);
+  vec3 q=p-uRk2.xyz; vec3 rd=uRk3.xyz, rs=uRs, rn=normalize(cross(rd,rs));
+  vec3 l=vec3(dot(q,rd)/0.17, dot(q,rs)/0.13, dot(q,rn));
+  float rad=length(l.xy); float e=(rad-1.)*0.15;
+  d=min(d, length(vec2(e,l.z))-0.011);
+  // 목에서 헤드로 이어지는 두 갈래
+  d=min(d, capsule(p,uRk1.xyz,uRk2.xyz-rd*0.17+rs*0.05,0.011));
+  d=min(d, capsule(p,uRk1.xyz,uRk2.xyz-rd*0.17-rs*0.05,0.011));
+  return d;
+}
+float strings(vec3 p){
+  if(uRk2.w<0.5) return 1e9;
+  vec3 q=p-uRk2.xyz; vec3 rd=uRk3.xyz, rs=uRs, rn=normalize(cross(rd,rs));
+  vec2 e=vec2(dot(q,rd)/0.165, dot(q,rs)/0.125);
+  float inside=length(e)-1.;
+  return max(abs(dot(q,rn))-0.002, inside*0.12);
+}
+float ball(vec3 p){ return uBall.w>0.5 ? length(p-uBall.xyz)-0.033 : 1e9; }
+// mat: 1 몸, 2 라켓틀, 3 줄, 4 공
+vec2 scene(vec3 p){
+  vec2 r=vec2(body(p),1.);
+  float d=racketFrame(p); if(d<r.x) r=vec2(d,2.);
+  d=strings(p); if(d<r.x) r=vec2(d,3.);
+  d=ball(p); if(d<r.x) r=vec2(d,4.);
+  return r;
+}
+vec3 nrm(vec3 p){vec2 e=vec2(0.0015,0.);return normalize(vec3(scene(p+e.xyy).x-scene(p-e.xyy).x,scene(p+e.yxy).x-scene(p-e.yxy).x,scene(p+e.yyx).x-scene(p-e.yyx).x));}
+bool box(vec3 ro,vec3 rd,out float t0,out float t1){
+  vec3 inv=1./rd; vec3 a=(uBmin-ro)*inv, b=(uBmax-ro)*inv;
+  vec3 lo=min(a,b), hi=max(a,b); t0=max(max(lo.x,lo.y),lo.z); t1=min(min(hi.x,hi.y),hi.z);
+  return t1>max(t0,0.);
+}
+float march(vec3 ro,vec3 rd,out float mat){
+  float t0,t1; mat=0.; if(!box(ro,rd,t0,t1)) return -1.;
+  float t=max(t0,0.);
+  for(int i=0;i<96;i++){ vec2 h=scene(ro+rd*t); if(h.x<0.0008){mat=h.y;return t;} t+=h.x*0.9; if(t>t1) break; }
+  return -1.;
+}
+float shadow(vec3 ro,vec3 rd){
+  float t0,t1; if(!box(ro,rd,t0,t1)) return 1.;
+  float res=1., t=max(t0,0.02);
+  for(int i=0;i<40;i++){ float h=scene(ro+rd*t).x; res=min(res,10.*h/t); if(res<0.02) break; t+=clamp(h,0.01,0.2); if(t>t1) break; }
+  return clamp(res,0.,1.);
+}
+float ao(vec3 p,vec3 n){float o=0.,s=1.;for(int i=1;i<=4;i++){float h=0.025*float(i);o+=(h-scene(p+n*h).x)*s;s*=0.6;}return clamp(1.-3.*o,0.,1.);}
+float line(float v,float c,float w){return 1.-smoothstep(w*0.5,w*0.5+0.012,abs(v-c));}
+void main(){
+  vec2 px=gl_FragCoord.xy;
+  vec3 rd=normalize(uF*uFoc+uR*(px.x-uRes.x*0.5)+uU*(px.y-uRes.y*0.5));
+  vec3 ro=uPos;
+  vec3 L=normalize(vec3(-0.35,1.1,0.45));
+  vec3 col=BG*(0.85+0.3*gl_FragCoord.y/uRes.y);
+  float tf=-1.; if(rd.y<-1e-4) tf=-ro.y/rd.y;
+  float mat; float t=march(ro,rd,mat);
+  if(t>0. && (tf<0. || t<tf)){
+    vec3 p=ro+rd*t, n=nrm(p);
+    vec3 base = mat<1.5 ? vec3(0.86,0.88,0.92) : mat<2.5 ? vec3(0.84,0.95,0.29) : mat<3.5 ? vec3(0.55,0.62,0.45) : vec3(0.84,0.95,0.29);
+    float dif=clamp(dot(n,L),0.,1.)*shadow(p+n*0.004,L);
+    float sky=0.5+0.5*n.y; float occ=ao(p,n);
+    float rim=pow(1.-clamp(dot(n,-rd),0.,1.),3.);
+    float spec=pow(clamp(dot(reflect(rd,n),L),0.,1.),24.)*0.25;
+    col = base*(0.22*occ + 0.78*dif) + base*vec3(0.35,0.42,0.55)*sky*0.55*occ + vec3(0.55,0.75,1.0)*rim*0.35*occ + spec;
+    col = mix(col, BG, clamp((t-4.)*0.08,0.,0.5));
+  } else if(tf>0.){
+    vec3 p=ro+rd*tf;
+    vec3 fl=vec3(0.106,0.212,0.329);
+    float g = max(line(fract(p.x/1.25+0.5),0.5,0.008), line(fract(p.z/0.75+0.5),0.5,0.013));
+    fl=mix(fl, vec3(0.16,0.27,0.40), g*0.7);
+    float bl=line(p.z,-0.6,0.05)*step(abs(p.x),3.0);
+    fl=mix(fl, vec3(0.86,0.9,0.95), bl);
+    float sh=shadow(p+vec3(0.,0.002,0.),L);
+    float occ=1.; float d=body(p); occ=clamp(0.55+0.45*smoothstep(0.,0.35,d),0.,1.);
+    fl*= (0.45+0.55*sh)*occ;
+    col = mix(fl, BG, clamp((tf-3.5)*0.12,0.,0.85));
+  }
+  col=pow(col,vec3(0.95));
+  gl_FragColor=vec4(col,1.);
+}`;
+const cv=document.getElementById('c');
+let gl, prog, U={};
+function init(w,h){
+  cv.width=w; cv.height=h;
+  gl=cv.getContext('webgl',{preserveDrawingBuffer:true,antialias:false});
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o;};
+  prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)) throw gl.getProgramInfoLog(prog);
+  gl.useProgram(prog);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  for(const n of ['uRes','uPos','uF','uR','uU','uFoc','uA','uB','uRk0','uRk1','uRk2','uRk3','uRs','uBall','uBmin','uBmax']) U[n]=gl.getUniformLocation(prog,n);
+  return true;
+}
+function setFrame(f){
+  gl.viewport(0,0,cv.width,cv.height);
+  gl.uniform2f(U.uRes,cv.width,cv.height);
+  gl.uniform3fv(U.uPos,f.cam.pos);gl.uniform3fv(U.uF,f.cam.f);gl.uniform3fv(U.uR,f.cam.r);gl.uniform3fv(U.uU,f.cam.u);gl.uniform1f(U.uFoc,f.cam.foc);
+  const A=new Float32Array(N*4),B=new Float32Array(N*4);
+  for(let i=0;i<N;i++){const c=f.cones[i]||[[50,50,50],[50,50,50.01],0.001,0.001];A.set([...c[0],c[2]],i*4);B.set([...c[1],c[3]],i*4);}
+  gl.uniform4fv(U.uA,A);gl.uniform4fv(U.uB,B);
+  const r=f.racket;
+  gl.uniform4f(U.uRk0,...r.grip,0);gl.uniform4f(U.uRk1,...r.throat,0);gl.uniform4f(U.uRk2,...r.head,r.on?1:0);gl.uniform4f(U.uRk3,...r.rd,0);gl.uniform3fv(U.uRs,r.rs);
+  gl.uniform4f(U.uBall,...(f.ball||[0,0,0]),f.ball?1:0);
+  gl.uniform3fv(U.uBmin,f.bmin);gl.uniform3fv(U.uBmax,f.bmax);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  gl.finish();
+  return true;
+}
+</script></body></html>

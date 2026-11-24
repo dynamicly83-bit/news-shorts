@@ -100,24 +100,35 @@ def smooth(t):
     return t * t * (3 - 2 * t)
 
 
+def _cr(p0, p1, p2, p3, u):
+    if isinstance(p1, (int, float)):
+        return 0.5 * (2 * p1 + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (-p0 + 3 * p1 - 3 * p2 + p3) * u ** 3)
+    return tuple(_cr(a, b, c, d, u) for a, b, c, d in zip(p0, p1, p2, p3))
+
+
 def pose_at(keys, t):
+    """키프레임 사이를 캣멀-롬 곡선으로 이어 멈칫거림 없이 움직인다."""
     if t <= keys[0]["t"]:
         return keys[0]
-    for a, b in zip(keys, keys[1:]):
+    for i in range(len(keys) - 1):
+        a, b = keys[i], keys[i + 1]
         if a["t"] <= t <= b["t"]:
-            u = smooth((t - a["t"]) / max(1e-6, b["t"] - a["t"]))
+            k0, k3 = keys[max(0, i - 1)], keys[min(len(keys) - 1, i + 2)]
+            u = (t - a["t"]) / max(1e-6, b["t"] - a["t"])
             out = {"t": t}
             for k in a:
                 if k == "t" or k not in b:
                     continue
                 va, vb = a[k], b[k]
+                v0 = k0.get(k, va) if k0.get(k) is not None else va
+                v3 = k3.get(k, vb) if k3.get(k) is not None else vb
                 if isinstance(va, dict):
-                    out[k] = {s: lerp(va[s], vb[s], u) for s in va}
+                    out[k] = {s: _cr((v0 or va)[s], va[s], vb[s], (v3 or vb)[s], u) for s in va}
                 elif va is None or vb is None or isinstance(va, str):
                     out[k] = va if u < 0.5 else vb
                 else:
-                    out[k] = lerp(va, vb, u)
-            for k in a:   # 한쪽에만 있는 값
+                    out[k] = _cr(v0, va, vb, v3, u)
+            for k in a:
                 if k not in out and k != "t":
                     out[k] = a[k] if u < 0.5 else b.get(k, a[k])
             return out
@@ -273,7 +284,12 @@ def draw_frame(motion, t, w, h):
     if J.get("ball"):
         sphere(d, cam, tuple(J["ball"]), 0.035, LIME, 1)
 
-    # ---------- 주석 ----------
+    annotate(img, d, J, cam, motion, t)
+    return img.resize((w, h), Image.LANCZOS)
+
+
+def annotate(img, d, J, cam, motion, t, SS=SS):
+    W, H = img.size
     f_big = ImageFont.truetype(FONT, 44 * SS, index=1)
     f_mid = ImageFont.truetype(FONT, 36 * SS, index=1)
     for an in motion.get("annot", []):
@@ -332,7 +348,68 @@ def draw_frame(motion, t, w, h):
         d.text((64 * SS, H - 124 * SS), lab, font=f_big, fill=(255, 255, 255))
     if motion.get("slow"):
         d.text((40 * SS, 40 * SS), motion["slow"], font=f_mid, fill=(150, 165, 185))
-    return img.resize((w, h), Image.LANCZOS)
+
+
+# ---------- 부드러운 3D (WebGL 레이마칭) ----------
+def gl_data(J, cam):
+    def mid(a, b, k=0.5):
+        return lerp(J[a], J[b], k)
+    cones = []
+    for s in "LR":
+        cones += [(J["hip" + s], J["knee" + s], 0.085, 0.058), (J["knee" + s], J["ank" + s], 0.055, 0.038),
+                  (J["ank" + s], J["toe" + s], 0.042, 0.03), (J["sh" + s], J["elb" + s], 0.05, 0.038),
+                  (J["elb" + s], J["hand" + s], 0.038, 0.03)]
+        fa = norm(sub(J["hand" + s], J["elb" + s]))
+        cones.append((J["hand" + s], add(J["hand" + s], mul(fa, 0.06)), 0.036, 0.03))
+    up = norm(sub(J["chest"], J["pelvis"]))
+    cones += [(J["hipL"], J["hipR"], 0.1, 0.1),
+              (J["pelvis"], mid("pelvis", "chest", 0.55), 0.125, 0.115),
+              (mid("pelvis", "chest", 0.5), sub(J["chest"], mul(up, 0.04)), 0.12, 0.14),
+              (J["shL"], J["shR"], 0.07, 0.07),
+              (J["chest"], J["neck"], 0.05, 0.045),
+              (sub(J["head"], mul(up, 0.03)), add(J["head"], mul(up, 0.035)), 0.093, 0.098)]
+    rd, rn = J["rk_dir"], J["rk_n"]
+    rs = norm(cross(rn, rd))
+    hand = J["handR"]
+    head = add(hand, mul(rd, 0.50))
+    racket = {"grip": add(hand, mul(rd, -0.12)), "throat": add(hand, mul(rd, 0.30)), "head": head, "rd": rd, "rs": rs, "on": True}
+    pts = [c[0] for c in cones] + [c[1] for c in cones] + [head, racket["grip"]]
+    if J.get("ball"):
+        pts.append(tuple(J["ball"]))
+    bmin = [min(p[i] for p in pts) - 0.25 for i in range(3)]
+    bmax = [max(p[i] for p in pts) + 0.25 for i in range(3)]
+    bmin[1] = max(bmin[1], -0.01)
+    return {"cones": [[list(a), list(b), ra, rb] for a, b, ra, rb in cones], "racket": {k: (list(v) if isinstance(v, tuple) else v) for k, v in racket.items()},
+            "ball": list(J["ball"]) if J.get("ball") else None, "bmin": bmin, "bmax": bmax,
+            "cam": {"pos": list(cam.pos), "f": list(cam.f), "r": list(cam.r), "u": list(cam.u), "foc": cam.foc}}
+
+
+class GLRenderer:
+    def __init__(self, w, h):
+        from playwright.sync_api import sync_playwright
+        self.w, self.h = w, h
+        self._p = sync_playwright().start()
+        exe = "/usr/bin/google-chrome" if Path("/usr/bin/google-chrome").exists() else None
+        self.b = self._p.chromium.launch(executable_path=exe, args=["--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+        self.page = self.b.new_page(viewport={"width": w, "height": h})
+        self.page.goto((Path(__file__).resolve().parent / "dummy_gl.html").as_uri())
+        self.page.evaluate(f"init({w},{h})")
+
+    def frame(self, motion, t):
+        import io
+        cv = motion["cam"]
+        ct = smooth(min(1, t / max(1e-6, motion["dur"])))
+        cam = Cam(self.w, self.h, lerp(cv["yaw"][0], cv["yaw"][1], ct), cv.get("pitch", 12), cv.get("dist", 4.3),
+                  cv.get("target", (0, 0.85, 0)), cv.get("fov", 32))
+        J = build(pose_at(motion["keys"], t))
+        self.page.evaluate("f => setFrame(f)", gl_data(J, cam))
+        img = Image.open(io.BytesIO(self.page.locator("#c").screenshot(type="png"))).convert("RGB")
+        annotate(img, ImageDraw.Draw(img), J, cam, motion, t, SS=1)
+        return img
+
+    def close(self):
+        self.b.close()
+        self._p.stop()
 
 
 # ---------- 동작 라이브러리 ----------
@@ -408,20 +485,31 @@ MOTIONS = {
 }
 
 
-def render(name, out, w=900, h=1000, frames_dir=None, speed=1.0):
+def render(name, out, w=900, h=1000, frames_dir=None, speed=1.0, style="smooth"):
     m = MOTIONS[name]
     n = int(round(m["dur"] / speed * FPS))
+    gl = None
+    if style == "smooth":
+        try:
+            gl = GLRenderer(w, h)
+        except Exception as e:   # WebGL 이 안 되면 예전 평면 스타일로
+            print("WebGL 실패, 평면 더미로 대체:", e, file=sys.stderr)
+    draw = (lambda mm, tt: gl.frame(mm, tt)) if gl else (lambda mm, tt: draw_frame(mm, tt, w, h))
     if frames_dir:
         os.makedirs(frames_dir, exist_ok=True)
         for k, t in enumerate([m["dur"] * f for f in (0.05, 0.27, 0.4, 0.5, 0.75)]):
-            draw_frame(m, t, w, h).save(f"{frames_dir}/{name}_{k}.png")
+            draw(m, t).save(f"{frames_dir}/{name}_{k}.png")
+        if gl:
+            gl.close()
         return
     tmp = str(out)[:-4] + ".tmp.mp4"
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(FPS),
                           "-i", "-", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
     for i in range(n):
-        p.stdin.write(draw_frame(m, i / FPS * speed, w, h).tobytes())
+        p.stdin.write(draw(m, i / FPS * speed).tobytes())
     p.stdin.close()
+    if gl:
+        gl.close()
     if p.wait() != 0:
         raise RuntimeError("더미 렌더 실패")
     os.replace(tmp, out)
