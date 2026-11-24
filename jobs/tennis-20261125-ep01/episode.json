@@ -1,0 +1,93 @@
+{
+ "name": "tennis-20261125-ep01",
+ "theme": "tennis",
+ "voice_env": "TENNIS_VOICE_ID",
+ "category": "EP.01 생체역학",
+ "brand": "테니스 과학 노트",
+ "source": "Uzu 외 2009, J Sports Sci · Mecheri 외 2019, J Sports Sci",
+ "scenes": [
+  {
+   "kind": "title",
+   "title": "점프하면<br><b>더 빨라진다?</b>",
+   "chip": "스플릿 스텝의 과학",
+   "video_query": "tennis player court",
+   "say": "리턴 전에 제자리에서 한 번 뛰는 스플릿 스텝, 정말 더 빨라질까요?",
+   "min": 2.6
+  },
+  {
+   "kind": "number",
+   "value": "104",
+   "unit": "ms",
+   "delta": "약 12% 단축",
+   "bars": [
+    {
+     "label": "점프 없이",
+     "text": "868ms",
+     "pct": 100
+    },
+    {
+     "label": "스플릿 스텝",
+     "text": "764ms",
+     "pct": 88,
+     "on": true
+    }
+   ],
+   "note": "대학 남자 선수 10명·모의 과제 (Uzu 외 2009)",
+   "say": "대학 선수 실험에서 스플릿 스텝을 하면 목표에 닿는 시간이 약 0.1초 빨랐어요."
+  },
+  {
+   "kind": "dummy",
+   "title": "치기 직전 점프<br><mark>치는 순간 착지</mark>",
+   "motion": "split_step",
+   "say": "상대가 치기 직전에 살짝 뛰었다가 넓게 착지하고, 그 반동으로 첫발을 내디뎌요."
+  },
+  {
+   "kind": "title",
+   "title": "다리 근육은<br><b>용수철처럼</b>",
+   "chip": "신장-단축 주기",
+   "say": "착지 순간 근육과 힘줄이 늘어났다 줄어들어요. 신장-단축 주기라고 하는데, 용수철을 눌렀다 놓는 원리예요.",
+   "image_query": "tennis shoes court"
+  },
+  {
+   "kind": "highlight",
+   "icon": "shoe",
+   "title": "세계 정상급 리터너 착지",
+   "value": "152",
+   "unit": "ms",
+   "desc": "서버 임팩트 후 첫 발이 닿기까지<br>(Mecheri 외 2019)",
+   "say": "세계 정상급 선수들은 서버가 공을 친 뒤 약 0.15초에 착지했어요."
+  },
+  {
+   "kind": "photo",
+   "title": "타이밍이 어긋나면<br><mark>실패 약 10배</mark>",
+   "video_query": "tennis footwork training",
+   "say": "착지 타이밍이 어긋나면 목표를 놓친 비율이 0.8%에서 7.8%로 늘었어요."
+  },
+  {
+   "kind": "list",
+   "title": "코트에서 이렇게 적용",
+   "items": [
+    {
+     "t": "상대 임팩트에 맞춰 점프",
+     "d": "공이 튄 뒤엔 늦어요"
+    },
+    {
+     "t": "높이는 몇 센티면 충분",
+     "d": "높으면 공중에 오래 떠요"
+    },
+    {
+     "t": "어깨보다 넓게 착지",
+     "d": "앞꿈치로, 무릎은 살짝"
+    }
+   ],
+   "say": "상대 임팩트에 맞춰 낮게 뛰고, 어깨보다 넓게 앞꿈치로 착지하세요.",
+   "min": 3.4
+  },
+  {
+   "kind": "outro",
+   "title": "상대가 칠 때마다<br><mark>콩, 착지</mark>",
+   "video_query": "tennis rally",
+   "say": "오늘 랠리부터 상대 라켓 소리에 착지를 맞춰 보세요. 내일은 서브 리턴에 주어진 시간이에요."
+  }
+ ]
+}
