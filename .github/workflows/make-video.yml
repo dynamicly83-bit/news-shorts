@@ -43,10 +43,14 @@ jobs:
             name=$(basename "$d")
             echo "::group::$name"
             if python3 pipeline/make_video.py "$d" output > "output/$name.log.json" 2> "output/$name.err"; then
-              tag="video-$name"
-              gh release create "$tag" "output/$name.mp4" --title "$name" --notes "자동 제작 뉴스 쇼츠" || \
-                gh release upload "$tag" "output/$name.mp4" --clobber
-              url="https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$name.mp4"
+              # GitHub 는 첨부 파일 이름에서 한글을 지우므로 영문·숫자 이름으로 올린다
+              safe=$(printf '%s' "$name" | LC_ALL=C tr -c 'A-Za-z0-9._-' '-' | sed 's/--*/-/g; s/^-//; s/-$//')
+              [ -n "$safe" ] || safe="job"
+              safe="${safe}-${GITHUB_RUN_ID}"
+              cp "output/$name.mp4" "output/$safe.mp4"
+              tag="video-$safe"
+              gh release create "$tag" "output/$safe.mp4" --title "$name" --notes "자동 제작 뉴스 쇼츠"
+              url="https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$safe.mp4"
               python3 - "$d" "$url" "output/$name.log.json" <<'PY'
           import json, sys, datetime
           d, url, log = sys.argv[1], sys.argv[2], sys.argv[3]
