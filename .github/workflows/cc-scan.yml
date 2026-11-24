@@ -1,6 +1,8 @@
 name: CC 영상 후보 찾기
 
 on:
+  schedule:
+    - cron: "30 0 * * *"   # 매일 09:30 (한국 시간) 엔터·아이돌 후보
   workflow_dispatch:
     inputs:
       topics:
@@ -27,9 +29,9 @@ jobs:
       - name: 후보 찾기
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-          CC_TOPICS: ${{ inputs.topics }}
-          CC_DAYS: ${{ inputs.days }}
-          CC_SUFFIX: ${{ inputs.suffix }}
+          CC_TOPICS: ${{ github.event_name == 'schedule' && '{"엔터":["웹예능","연예 토크","라디오 보이는 라디오","예능 비하인드","연예인 인터뷰"],"아이돌":["GOING SEVENTEEN","아이돌 자체 콘텐츠","아이돌 비하인드","아이돌 브이로그"]}' || inputs.topics }}
+          CC_DAYS: ${{ github.event_name == 'schedule' && '7' || inputs.days }}
+          CC_SUFFIX: ${{ github.event_name == 'schedule' && '-daily' || inputs.suffix }}
         run: python3 pipeline/cc_scan.py
       - name: 결과 올리기
         run: |
