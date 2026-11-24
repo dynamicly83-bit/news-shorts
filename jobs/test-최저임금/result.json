@@ -1,0 +1,4 @@
+{
+ "status": "실패",
+ "error": "\", line 104, in make\n    res = hf2.build(work / \"episode.json\", src, work, preview=True)\n  File \"/home/runner/work/news-shorts/news-shorts/render/hf2.py\", line 342, in build\n    result[\"preview\"] = str(render_preview(bundle, doc, head, total, outdir / f'{ep[\"name\"]}_미리보기.mp4'))\n                            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/news-shorts/news-shorts/render/hf2.py\", line 355, in render_preview\n    page.goto((bundle / \"preview.html\").as_uri(), wait_until=\"load\")\n              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 1268, in as_uri\n    raise ValueError(\"relative paths can't be expressed as file URIs\")\nValueError: relative paths can't be expressed as file URIs\n"
+}
