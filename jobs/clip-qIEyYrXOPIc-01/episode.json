@@ -1,0 +1,35 @@
+{
+ "name": "clip-qIEyYrXOPIc-01",
+ "category": "엔터 · 라디오",
+ "brand": "오늘의 엔터",
+ "source": "SBS Radio 에라오 「김영철의 파워FM」 (CC BY)",
+ "article": "https://www.youtube.com/watch?v=qIEyYrXOPIc",
+ "license_record": "clips/qIEyYrXOPIc/info.json",
+ "scenes": [
+  {"kind": "title", "title": "'까탈스러워'<br><b>영국식</b>으로는?", "chip": "김영철의 파워FM", "image_path": "clips/qIEyYrXOPIc/still.jpg",
+   "credit": "SBS Radio 에라오 · CC BY", "say": "까탈스럽다를 영국식 영어로는 뭐라고 할까요?", "min": 2.6},
+  {"kind": "clip", "clip_path": "clips/qIEyYrXOPIc/segA.mp4", "start": 0.9, "end": 14.6, "badge": "화제의 장면",
+   "title": "억양만 바꿨는데<br><b>완전 다른 느낌</b>", "credit": "원본: SBS Radio 에라오 · CC BY · youtu.be/qIEyYrXOPIc",
+   "captions": [
+     {"s": 1.1, "e": 2.4, "text": "You're so fussy. (넌 너무 까탈스러워)"},
+     {"s": 2.5, "e": 5.3, "text": "좀 다른 느낌으로 하면? 약간 로드맨?"},
+     {"s": 6.8, "e": 9.7, "text": "You're so fussy… fussy."},
+     {"s": 10.5, "e": 11.4, "text": "그 느낌 진짜"},
+     {"s": 11.6, "e": 14.4, "text": "저는 그냥 You're so fussy."}
+   ]},
+  {"kind": "list", "title": "'까탈스러워' 3가지", "items": [
+     {"t": "Fussy", "d": "(영국에서 가장 많이 써요)"},
+     {"t": "Picky", "d": "(미국식 느낌이 강해요)"},
+     {"t": "Little miss fussy", "d": "(아이에게 귀엽게)"}],
+   "say": "영국에선 퍼시, 미국에선 피키를 더 많이 써요.", "min": 3.2},
+  {"kind": "clip", "clip_path": "clips/qIEyYrXOPIc/segB.mp4", "start": 0.3, "end": 6.4, "badge": "진짜 영국 표현",
+   "title": "원어민 피터의<br><b>리틀 미스 퍼시</b>", "credit": "원본: SBS Radio 에라오 · CC BY · youtu.be/qIEyYrXOPIc",
+   "captions": [
+     {"s": 0.5, "e": 2.9, "text": "You're a little miss fussy."},
+     {"s": 5.0, "e": 6.2, "text": "아니, 진짜 다르다"}
+   ]},
+  {"kind": "icons", "title": "영국 아이들이 다 아는<br><mark><b>동화 캐릭터</b></mark> 표현", "icons": ["home", "people", "calendar", "chart"],
+   "say": "영국 아이들이 다 읽는 동화 캐릭터 이름에서 나온 표현이에요.", "min": 3.2},
+  {"kind": "outro", "title": "풀영상은<br><mark>SBS 파워FM</mark>에서", "say": "아이에게는 리틀 미스 퍼시, 귀엽게 써 보세요.", "min": 2.6}
+ ]
+}

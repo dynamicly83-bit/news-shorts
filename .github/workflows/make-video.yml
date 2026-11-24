@@ -24,7 +24,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-cjk-extra
-          pip install -q playwright fonttools
+          pip install -q playwright fonttools pillow
           ls /usr/share/fonts/opentype/noto/ | grep -i "NotoSansCJK" || true
 
       - name: 아직 안 만든 작업 찾아서 영상 만들기

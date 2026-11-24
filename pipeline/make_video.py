@@ -87,12 +87,23 @@ def make(job_dir, out_dir):
     src = work / "src"
     src.mkdir(parents=True, exist_ok=True)
     used, credits = set(), []
+    import shutil
     for n, sc in enumerate(ep["scenes"], 1):
+        if sc["kind"] == "clip":   # 원본 클립 장면: 저장소의 구간 파일을 쓰고 목소리는 만들지 않는다
+            name = f"clip_{n:02d}.mp4"
+            shutil.copy(ROOT / sc["clip_path"], src / name)
+            sc["clip"], sc["sub"] = name, ""
+            print(f"장면 {n} 준비 완료 (원본 클립)", flush=True)
+            continue
         fn = f"voice_{n:02d}.wav"
         tts(sc["say"], src / fn)
         sc["voice"] = fn
         sc["sub"] = sc.get("sub") or sc["say"]
-        if sc.get("image_query"):
+        if sc.get("image_path"):   # 저장소에 있는 사진(예: CC 원본의 한 장면)
+            name = f"img_{n:02d}.jpg"
+            shutil.copy(ROOT / sc["image_path"], src / name)
+            sc["image"], sc["credit"] = name, sc.get("credit", "")
+        elif sc.get("image_query"):
             img, credit = pixabay(sc["image_query"], src, used)
             if img:
                 sc["image"], sc["credit"] = img, credit

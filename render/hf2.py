@@ -16,6 +16,7 @@ from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTCollection
 
 HERE = Path(__file__).resolve().parent
+PLAN_FOR_PREVIEW = []
 FPS = 30
 PAD_IN, PAD_OUT = 0.08, 0.16
 FONT_DIR = Path("/usr/share/fonts/opentype/noto")
@@ -123,6 +124,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 .card .n{flex:none;width:110px;height:110px;border-radius:50%;background:var(--accent);color:#fff;font-size:56px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .card .ct{font-size:56px;font-weight:900;letter-spacing:-1.5px;line-height:1.25}
 .card .ct span{display:block;font-size:36px;font-weight:500;color:var(--muted);margin-top:10px;letter-spacing:0}
+.clipwrap{position:absolute;left:0;right:0;top:300px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.clipwin{margin-top:50px;width:1000px;height:760px;border-radius:28px;background:#111827;box-shadow:0 30px 60px rgba(17,24,39,.22)}
+.clipcredit{margin-top:22px;font-size:26px;color:var(--muted);font-weight:500}
+.badge{display:inline-block;background:var(--warm);color:#fff;font-size:30px;font-weight:900;padding:8px 22px;border-radius:12px;margin-bottom:26px}
 .cap{position:absolute;left:0;right:0;bottom:150px;display:flex;justify-content:center;z-index:8;pointer-events:none}
 .cap div{position:absolute;bottom:0;background:#fff;border:5px solid var(--ink);box-shadow:12px 12px 0 var(--accent);color:var(--ink);
   font-size:54px;font-weight:900;line-height:1.3;letter-spacing:-1px;padding:16px 40px;text-align:center;max-width:900px;white-space:nowrap}
@@ -202,6 +207,10 @@ def scene(ep, sc, i, s, d, img, style):
             for j, it in enumerate(sc["items"]))
         body = (f'<div class="stack top"><div class="lhead">{title_lines(sc["title"], sid, "t3")}<div class="uline" id="{sid}-ul"></div></div>'
                 f'<div class="cards">{cards}</div></div>')
+    elif k == "clip":
+        body = (f'<div class="clipwrap">' + (f'<div><span class="badge" id="{sid}-badge">{esc(sc["badge"])}</span></div>' if sc.get("badge") else "")
+                + title_lines(sc["title"], sid, "t3")
+                + f'<div class="clipwin" id="{sid}-win"></div><div class="clipcredit" id="{sid}-cr">{esc(sc["credit"])}</div></div>')
     elif k == "outro":
         body = (f'<div class="stack">' + (photo.replace('class="photo"', 'class="photo" style="margin:0 0 80px"') if photo else "")
                 + title_lines(sc["title"], sid, "t2")
@@ -225,8 +234,16 @@ def scene_js(sc, i, s, d, voice_len):
     # 자막: 말 길이에 맞춰 덩어리별로 교체 (팝)
     chunks = sc["_chunks"]
     total_c = sum(len(c) for c in chunks) or 1
-    t = PAD_IN
+    times = sc.get("_cap_times")
+    t = PAD_IN if not times else times[0][0]
     for n, c in enumerate(chunks):
+        if times:
+            t, t_end = times[n]
+            dur_c = t_end - t
+            j.append(f'tl.set("#{sid}-cap{n}",{{autoAlpha:1}},{a(t)});')
+            j.append(f'tl.from("#{sid}-cap{n}",{{scale:0.85,duration:0.22,ease:"back.out(2)"}},{a(t)});')
+            j.append(f'tl.set("#{sid}-cap{n}",{{autoAlpha:0}},{a(t_end)});')
+            continue
         dur_c = voice_len * len(c) / total_c
         j.append(f'tl.set("#{sid}-cap{n}",{{autoAlpha:1}},{a(t)});')
         j.append(f'tl.from("#{sid}-cap{n}",{{scale:0.85,duration:0.22,ease:"back.out(2)"}},{a(t)});')
@@ -260,6 +277,10 @@ def scene_js(sc, i, s, d, voice_len):
         j.append(f'tl.from("#{sid}-ul",{{scaleX:0,duration:0.5,ease:"power3.out"}},{a(0.35)});')
         j.append(f'tl.from(".{sid}-c",{{x:120,autoAlpha:0,duration:0.5,ease:"expo.out",stagger:0.15}},{a(0.3)});')
         j.append(f'tl.from(".{sid}-n",{{scale:0,duration:0.45,ease:"back.out(2.2)",stagger:0.15}},{a(0.45)});')
+    if k == "clip":
+        j.append(f'tl.from("#{sid}-win",{{scale:0.85,autoAlpha:0,duration:0.4,ease:"back.out(1.6)"}},{a(0.0)});')
+        j.append(f'tl.from("#{sid}-badge",{{scale:0.4,autoAlpha:0,duration:0.4,ease:"back.out(2)"}},{a(0.15)});')
+        j.append(f'tl.from("#{sid}-cr",{{autoAlpha:0,duration:0.4}},{a(0.5)});')
     if k == "outro":
         j.append(f'tl.from("#{sid}-pill",{{scale:0.5,autoAlpha:0,duration:0.45,ease:"back.out(1.8)"}},{a(0.6)});')
     return "\n".join(j)
@@ -272,6 +293,21 @@ def build(ep_path, src_dir, outdir, preview=False):
     bundle.mkdir(parents=True, exist_ok=True)
     parts, plan, t = [], [], 0.0
     for n, sc in enumerate(ep["scenes"], 1):
+        if sc["kind"] == "clip":
+            d = round((sc["end"] - sc["start"] + 0.3) * FPS) / FPS
+            padded = outdir / f"p{n:02d}.wav"
+            raw = outdir / f"c{n:02d}.wav"
+            run(["-ss", f'{sc["start"]:.3f}', "-t", f'{sc["end"] - sc["start"]:.3f}', "-i", str(src_dir / sc["clip"]),
+                 "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "1", str(raw)])
+            run(["-i", str(raw), "-af", f"adelay=150:all=1,apad,atrim=0:{d:.4f}", "-ar", "44100", "-ac", "1", str(padded)])
+            parts.append(padded)
+            caps = sc.get("captions") or []
+            sc["_chunks"] = [c["text"] for c in caps]
+            sc["_cap_times"] = [(round(c["s"] - sc["start"] + 0.15, 3), round(c["e"] - sc["start"] + 0.15, 3)) for c in caps]
+            sc["_clip_src"] = str(src_dir / sc["clip"])
+            plan.append((sc, t, d, d))
+            t += d
+            continue
         v = outdir / f"v{n:02d}.wav"
         run(["-i", str(src_dir / sc["voice"]), "-af",
              "silenceremove=start_periods=1:start_threshold=-40dB,areverse,"
@@ -338,6 +374,8 @@ window.__timelines["main"] = tl;
             if f.is_file() and f.name != "preview.html":
                 z.write(f, f.relative_to(bundle).as_posix())
     result = {"zip": str(zpath), "duration": total}
+    global PLAN_FOR_PREVIEW
+    PLAN_FOR_PREVIEW = plan
     if preview:
         result["preview"] = str(render_preview(bundle, doc, head, total, outdir / f'{ep["name"]}_미리보기.mp4'))
     return result
@@ -354,9 +392,14 @@ def render_preview(bundle, doc, head, total, out):
         page = b.new_page(viewport={"width": 1080, "height": 1920})
         page.goto((bundle / "preview.html").resolve().as_uri(), wait_until="load")
         page.wait_for_timeout(300)
+        for sc, s0, d, _ in PLAN_FOR_PREVIEW:
+            if sc["kind"] == "clip":
+                i = [p_[0] for p_ in PLAN_FOR_PREVIEW].index(sc) + 1
+                page.evaluate(f"window.__timelines.main.seek({s0 + d * 0.6})")
+                sc["_win_y"] = int(page.evaluate(f"document.getElementById('s{i}-win').getBoundingClientRect().top"))
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-",
                                "-i", str(bundle / "narration.mp3"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast",
-                               "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", str(tmp)], stdin=subprocess.PIPE)
+                               "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-af", "apad", "-t", f"{frames / FPS:.3f}", str(tmp)], stdin=subprocess.PIPE)
         for f in range(frames):
             page.evaluate(f'window.__timelines.main.seek({f / FPS})')
             ff.stdin.write(page.screenshot(type="jpeg", quality=92))
@@ -364,8 +407,35 @@ def render_preview(bundle, doc, head, total, out):
         if ff.wait() != 0:
             raise RuntimeError("미리보기 렌더 실패")
         b.close()
-    tmp.rename(out)
+    clips = [(sc, s0, d) for sc, s0, d, _ in PLAN_FOR_PREVIEW if sc["kind"] == "clip"]
+    if clips:
+        composite_clips(tmp, out, clips)
+        tmp.unlink()
+    else:
+        tmp.rename(out)
     return out
+
+
+WIN = (40, 0, 1000, 760)  # x, y(실제는 측정), w, h
+
+
+def composite_clips(base, out, clips):
+    """원본 클립을 창 자리에 얹는다 (둥근 모서리)."""
+    from PIL import Image, ImageDraw
+    mask = Path(base).with_name("winmask.png")
+    im = Image.new("L", (WIN[2], WIN[3]), 0)
+    ImageDraw.Draw(im).rounded_rectangle([0, 0, WIN[2] - 1, WIN[3] - 1], radius=28, fill=255)
+    im.save(mask)
+    inputs, chain, last = ["-i", str(base)], [], "0:v"
+    for n, (sc, s0, d) in enumerate(clips, 1):
+        inputs += ["-ss", f'{sc["start"]:.3f}', "-t", f'{d:.3f}', "-i", sc["_clip_src"], "-loop", "1", "-i", str(mask)]
+        ci, mi = 2 * n - 1, 2 * n
+        chain.append(f"[{ci}:v]fps={FPS},scale={WIN[2]}:{WIN[3]}:force_original_aspect_ratio=increase,crop={WIN[2]}:{WIN[3]},"
+                     f"format=rgba,setpts=PTS-STARTPTS+{s0 + 0.15:.3f}/TB[c{n}];[{mi}:v]format=gray,scale={WIN[2]}:{WIN[3]}[m{n}];"
+                     f"[c{n}][m{n}]alphamerge[cm{n}];[{last}][cm{n}]overlay={WIN[0]}:{sc['_win_y']}:enable='between(t,{s0 + 0.15:.3f},{s0 + d:.3f})':eof_action=pass[o{n}]")
+        last = f"o{n}"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(chain), "-map", f"[{last}]", "-map", "0:a",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "copy", "-shortest", str(out)], check=True)
 
 
 if __name__ == "__main__":
