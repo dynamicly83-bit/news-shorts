@@ -1,0 +1,26 @@
+{
+ "name": "20261124-ent-17",
+ "category": "연예 · 음악",
+ "brand": "오늘의 인포",
+ "source": "뉴스핌 (2026.11.23), 빌보드 차트 예고",
+ "article": "https://www.newspim.com/news/view/20261123000735",
+ "scenes": [
+  {"kind": "title", "title": "빌보드200<br><b>4번째</b> 1위", "chip": "에이티즈 미니 15집", "image_query": "concert stage lights", "min": 2.2,
+   "say": "에이티즈가 빌보드 200 정상에 또 올랐어요."},
+  {"kind": "highlight", "icon": "chart", "title": "빌보드 200 1위", "value": "4", "unit": "번째", "desc": "미니 15집 '골든 아워 : 파트 6'", "min": 3.0,
+   "say": "미니 15집으로 통산 네 번째 1위를 차지했어요."},
+  {"kind": "number", "value": "205", "unit": "만 장", "delta": "▲ 17만 장",
+   "bars": [{"label": "전작 188만 장", "text": "188만 장", "pct": 91.7}, {"label": "이번 205만 장", "text": "205만 장", "pct": 100, "on": true}],
+   "note": "한터차트 초동 기준, 데뷔 첫 더블 밀리언", "min": 3.0,
+   "say": "국내 첫 주 판매량도 205만 장으로 자체 최고예요."},
+  {"kind": "photo", "title": "2027 월드투어<br>인천에서 출발", "image_query": "concert crowd stage lights",
+   "say": "내년 1월 22일부터 인천에서 월드투어를 시작해요."},
+  {"kind": "list", "title": "꼭 알아둘 3가지", "items": [
+    {"t": "타이틀곡 '업(UP)'", "d": "브라스와 베이스가 강렬한 곡"},
+    {"t": "이전 1위 앨범 3장", "d": "정규 2집·미니 11집·14집"},
+    {"t": "2027 월드투어", "d": "인천 뒤 일본·유럽·미주 순회"}], "min": 2.8,
+   "say": "타이틀곡은 '업'이고, 이전에도 앨범 세 장이 1위였어요."},
+  {"kind": "outro", "title": "투어 예매 소식은<br><mark>공식 채널</mark>에서", "image_query": "concert hall lights", "min": 2.6,
+   "say": "투어 예매 일정은 공식 채널에서 꼭 확인하세요."}
+ ]
+}
