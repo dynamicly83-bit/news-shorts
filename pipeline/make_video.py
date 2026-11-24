@@ -17,6 +17,8 @@ episode.json 형식 (Claude 예약 작업이 작성):
     {"kind": "outro", "title": "...<br><mark>...</mark>", "image_query": "...", "say": "..."}
   ]
 }
+선택 항목: "theme": "tennis"(남색+라임 테마), "voice_env": "TENNIS_VOICE_ID"(시리즈 전용 목소리 비밀값 이름, 없으면 NEWS_VOICE_ID),
+장면의 "video_query": Pixabay 스톡 영상을 사진 자리에 소리 없이 넣음(못 찾으면 사진으로). title/photo/outro 장면에서 사용.
 """
 import json
 import os
@@ -50,11 +52,12 @@ def heygen(method, path, body=None):
             raise RuntimeError(f"HeyGen {e.code}: {e.read().decode(errors='ignore')[:300]}")
 
 
-def tts(text, path):
+def tts(text, path, voice_env="NEWS_VOICE_ID"):
+    voice = os.environ.get(voice_env) or os.environ["NEWS_VOICE_ID"]   # 시리즈 목소리가 없으면 뉴스 목소리
     last = None
     for model in ("heygen-voice-1-turbo", "heygen-voice-1", "heygen-voice-1-turbo-free"):
         try:
-            d = heygen("POST", "/v3/models/audio/tts", {"voice_id": os.environ["NEWS_VOICE_ID"], "text": text,
+            d = heygen("POST", "/v3/models/audio/tts", {"voice_id": voice, "text": text,
                                                          "language": "ko", "model": model, "speed": 1.05})["data"]
             urllib.request.urlretrieve(d["audio_url"], path)
             return
@@ -80,6 +83,28 @@ def pixabay(query, folder, used):
     return None, None
 
 
+def pixabay_video(query, folder, used):
+    """Pixabay 스톡 영상(소리 없이 사용). 가로 영상 중 1080p 이하 파일을 받는다."""
+    params = {"key": os.environ["PIXABAY_API_KEY"], "q": query, "video_type": "film", "safesearch": "true",
+              "per_page": 10, "order": "popular"}
+    with urllib.request.urlopen(urllib.request.Request("https://pixabay.com/api/videos/?" + urllib.parse.urlencode(params), headers=UA),
+                                timeout=30) as r:
+        hits = json.loads(r.read().decode()).get("hits", [])
+    for h in hits:
+        if ("v" + str(h["id"])) in used or h.get("duration", 0) < 3:
+            continue
+        v = h.get("videos", {})
+        f = next((v[k] for k in ("medium", "large", "small") if v.get(k, {}).get("url") and v[k].get("width", 0) <= 1920), None)
+        if not f:
+            continue
+        used.add("v" + str(h["id"]))
+        fn = f"pxv_{h['id']}.mp4"
+        with urllib.request.urlopen(urllib.request.Request(f["url"], headers=UA), timeout=120) as r:
+            (folder / fn).write_bytes(r.read())
+        return fn, f"{h.get('user', '')} / Pixabay"
+    return None, None
+
+
 def make(job_dir, out_dir):
     job_dir, out_dir = Path(job_dir).resolve(), Path(out_dir).resolve()
     ep = json.loads((job_dir / "episode.json").read_text(encoding="utf-8"))
@@ -96,15 +121,22 @@ def make(job_dir, out_dir):
             print(f"장면 {n} 준비 완료 (원본 클립)", flush=True)
             continue
         fn = f"voice_{n:02d}.wav"
-        tts(sc["say"], src / fn)
+        tts(sc["say"], src / fn, ep.get("voice_env", "NEWS_VOICE_ID"))
         sc["voice"] = fn
         sc["sub"] = sc.get("sub") or sc["say"]
-        if sc.get("image_path"):   # 저장소에 있는 사진(예: CC 원본의 한 장면)
+        if sc.get("video_query"):   # 스톡 영상(Pixabay). 못 찾으면 아래 사진으로
+            vid, credit = pixabay_video(sc["video_query"], src, used)
+            if vid:
+                sc["bvideo"], sc["credit"] = vid, credit
+                credits.append(credit)
+        if sc.get("bvideo"):
+            pass
+        elif sc.get("image_path"):   # 저장소에 있는 사진(예: CC 원본의 한 장면)
             name = f"img_{n:02d}.jpg"
             shutil.copy(ROOT / sc["image_path"], src / name)
             sc["image"], sc["credit"] = name, sc.get("credit", "")
-        elif sc.get("image_query"):
-            img, credit = pixabay(sc["image_query"], src, used)
+        elif sc.get("image_query") or sc.get("video_query"):
+            img, credit = pixabay(sc.get("image_query") or sc["video_query"], src, used)
             if img:
                 sc["image"], sc["credit"] = img, credit
                 credits.append(credit)

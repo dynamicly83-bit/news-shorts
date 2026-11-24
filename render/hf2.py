@@ -35,6 +35,32 @@ ICONS = {
     "phone": f'<svg viewBox="0 0 100 100"><rect x="26" y="6" width="48" height="88" rx="10" {SW}/><path d="M44 80h12" {SW}/></svg>',
     "home": f'<svg viewBox="0 0 100 100"><path d="M10 48L50 12l40 36M20 40v50h60V40M42 90V64h16v26" {SW}/></svg>',
     "people": f'<svg viewBox="0 0 100 100"><circle cx="36" cy="32" r="14" {SW}/><circle cx="70" cy="38" r="11" {SW}/><path d="M10 88c0-16 12-28 26-28s26 12 26 28M60 64c14 0 28 8 30 24" {SW}/></svg>',
+    # 테니스 아이콘
+    "racket": f'<svg viewBox="0 0 100 100"><ellipse cx="40" cy="36" rx="26" ry="30" transform="rotate(-35 40 36)" {SW}/><path d="M58 60l30 30M26 22l28 28M20 38l26 26M36 14l22 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M58 60l30 30" {SW}/></svg>',
+    "ball": f'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" {SW}/><path d="M22 22c14 14 14 42 0 56M78 22c-14 14-14 42 0 56" {SW}/></svg>',
+    "court": f'<svg viewBox="0 0 100 100"><rect x="18" y="6" width="64" height="88" {SW}/><path d="M28 6v88M72 6v88M28 28h44M28 72h44M50 28v44M10 50h80" {SW}/></svg>',
+    "shoe": f'<svg viewBox="0 0 100 100"><path d="M8 70V40h18l8 10 20 6 26 6c8 2 12 6 12 12v4H8z" {SW}/><path d="M8 82h84M36 52l-4 8M46 55l-4 8" {SW}/></svg>',
+    "target": f'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" {SW}/><circle cx="50" cy="50" r="24" {SW}/><circle cx="50" cy="50" r="8" {SW}/></svg>',
+    "timer": f'<svg viewBox="0 0 100 100"><circle cx="50" cy="56" r="36" {SW}/><path d="M40 8h20M50 8v12M50 56V34M78 26l6-6" {SW}/></svg>',
+    "check": f'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" {SW}/><path d="M32 52l12 12 24-28" {SW}/></svg>',
+    "warn": f'<svg viewBox="0 0 100 100"><path d="M50 10l42 78H8z" {SW}/><path d="M50 40v22M50 74v2" {SW}/></svg>',
+}
+
+# 시리즈별 색 테마 (episode.json 의 "theme")
+THEMES = {
+    "tennis": """
+:root{--bg:#0E1A2B;--ink:#F5F7FA;--accent:#D7F24A;--warm:#FF6B5B;--muted:#9AAAC0;--line:#1F3350}
+.tag{background:var(--accent);color:#0E1A2B}
+.brand i{background:var(--accent)}
+.mark{color:var(--accent);background:linear-gradient(rgba(215,242,74,.2),rgba(215,242,74,.2)) no-repeat 0 88%/0% 34%}
+.chip{background:transparent}
+.pill,.card .n{color:#0E1A2B}
+.card{background:#16283F;box-shadow:none}
+.col .b{background:#2C4260}.col.on .b{background:var(--accent)}
+.photo,.clipwin{background:#16283F;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.cap div{background:#fff;color:#0E1A2B;border-color:#0E1A2B;box-shadow:12px 12px 0 var(--accent)}
+.scene{background:var(--bg) radial-gradient(1200px 900px at 50% 38%,#16304D,transparent)}
+""",
 }
 
 
@@ -172,7 +198,10 @@ def scene(ep, sc, i, s, d, img, style):
     hdr = (f'<div class="hdr"><span class="tag {sid}-h">{esc(ep["category"])}</span>'
            f'<span class="brand {sid}-h"><i></i>{esc(ep["brand"])}</span></div>')
     photo = ""
-    if img:
+    if sc.get("_bvid"):   # 스톡 영상 자리 (렌더 후 영상을 이 자리에 얹음)
+        photo = (f'<div class="photo" id="{sid}-ph"><div id="{sid}-img"></div></div>'
+                 f'<div class="clipcredit">영상: {esc(sc.get("credit",""))}</div>')
+    elif img:
         photo = (f'<div class="photo" id="{sid}-ph"><img id="{sid}-img" src="{img}" alt="">'
                  f'<span class="credit">사진: {esc(sc.get("credit",""))}</span></div>')
     if k == "title":
@@ -250,7 +279,9 @@ def scene_js(sc, i, s, d, voice_len):
         if n < len(chunks) - 1:
             j.append(f'tl.set("#{sid}-cap{n}",{{autoAlpha:0}},{a(t + dur_c)});')
         t += dur_c
-    if sc.get("_img"):
+    if sc.get("_bvid"):
+        j.append(f'tl.from("#{sid}-ph",{{scale:0.9,autoAlpha:0,duration:0.4,ease:"back.out(1.6)"}},{a(0.1)});')
+    elif sc.get("_img"):
         j.append(f'tl.from("#{sid}-ph",{{clipPath:"inset(100% 0% 0% 0% round 36px)",duration:0.7,ease:"expo.out"}},{a(0.25)});')
         j.append(f'tl.fromTo("#{sid}-img",{{scale:1.15}},{{scale:1.0,duration:{d - 0.25:.3f},ease:"power1.out"}},{a(0.25)});')
     if k == "title" and sc.get("chip"):
@@ -331,6 +362,9 @@ def build(ep_path, src_dir, outdir, preview=False):
                 run(["-i", str(src_dir / sc["image"]), "-vf", "scale='min(1400,iw)':-2", "-q:v", "3", str(bundle / name)])
                 imgs[sc["image"]] = name
             sc["_img"] = imgs[sc["image"]]
+        if sc.get("bvideo"):
+            sc["_bvid"] = True
+            sc["_bvideo_src"] = str(src_dir / sc["bvideo"])
     faces = subset_fonts(plain(json.dumps(ep, ensure_ascii=False)), bundle / "fonts")
     html_scenes, js = [], []
     for i, (sc, s, d, vl) in enumerate(plan, 1):
@@ -351,6 +385,7 @@ def build(ep_path, src_dir, outdir, preview=False):
 <style>
 {faces}
 {CSS}
+{THEMES.get(ep.get("theme"), "")}
 </style>
 </head>
 <body>
@@ -397,6 +432,11 @@ def render_preview(bundle, doc, head, total, out):
                 i = [p_[0] for p_ in PLAN_FOR_PREVIEW].index(sc) + 1
                 page.evaluate(f"window.__timelines.main.seek({s0 + d * 0.6})")
                 sc["_win_y"] = int(page.evaluate(f"document.getElementById('s{i}-win').getBoundingClientRect().top"))
+            if sc.get("_bvid"):
+                i = [p_[0] for p_ in PLAN_FOR_PREVIEW].index(sc) + 1
+                page.evaluate(f"window.__timelines.main.seek({s0 + d * 0.6})")
+                r = page.evaluate(f"(()=>{{const r=document.getElementById('s{i}-ph').getBoundingClientRect();return [r.left,r.top,r.width,r.height]}})()")
+                sc["_box"] = [int(round(v)) for v in r]
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-",
                                "-i", str(bundle / "narration.mp3"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast",
                                "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-af", "apad", "-t", f"{frames / FPS:.3f}", str(tmp)], stdin=subprocess.PIPE)
@@ -408,12 +448,40 @@ def render_preview(bundle, doc, head, total, out):
             raise RuntimeError("미리보기 렌더 실패")
         b.close()
     clips = [(sc, s0, d) for sc, s0, d, _ in PLAN_FOR_PREVIEW if sc["kind"] == "clip"]
+    brolls = [(sc, s0, d) for sc, s0, d, _ in PLAN_FOR_PREVIEW if sc.get("_bvid")]
     if clips:
-        composite_clips(tmp, out, clips)
+        mid = tmp.with_name(tmp.stem + "_c.mp4")
+        composite_clips(tmp, mid, clips)
+        tmp.unlink()
+        tmp = mid
+    if brolls:
+        composite_broll(tmp, out, brolls)
         tmp.unlink()
     else:
         tmp.rename(out)
     return out
+
+
+def composite_broll(base, out, items):
+    """스톡 영상(소리 없이)을 장면의 사진 자리에 얹는다 (둥근 모서리)."""
+    from PIL import Image, ImageDraw
+    inputs, chain, last = ["-i", str(base)], [], "0:v"
+    for n, (sc, s0, d) in enumerate(items, 1):
+        x, y, w, h = sc["_box"]
+        w, h = w // 2 * 2, h // 2 * 2
+        mask = Path(base).with_name(f"bmask{n}.png")
+        im = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(im).rounded_rectangle([0, 0, w - 1, h - 1], radius=36, fill=255)
+        im.save(mask)
+        t0 = s0 + 0.5
+        inputs += ["-stream_loop", "-1", "-t", f"{d:.3f}", "-i", sc["_bvideo_src"], "-loop", "1", "-i", str(mask)]
+        ci, mi = 2 * n - 1, 2 * n
+        chain.append(f"[{ci}:v]fps={FPS},scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},"
+                     f"format=rgba,fade=in:st=0:d=0.25:alpha=1,setpts=PTS-STARTPTS+{t0:.3f}/TB[c{n}];[{mi}:v]format=gray,scale={w}:{h}[m{n}];"
+                     f"[c{n}][m{n}]alphamerge[cm{n}];[{last}][cm{n}]overlay={x}:{y}:enable='between(t,{t0:.3f},{s0 + d:.3f})':eof_action=pass[o{n}]")
+        last = f"o{n}"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(chain), "-map", f"[{last}]", "-map", "0:a",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "copy", "-shortest", str(out)], check=True)
 
 
 WIN = (40, 0, 1000, 760)  # x, y(실제는 측정), w, h

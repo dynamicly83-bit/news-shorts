@@ -32,6 +32,7 @@ jobs:
           HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           NEWS_VOICE_ID: ${{ secrets.NEWS_VOICE_ID }}
+          TENNIS_VOICE_ID: ${{ secrets.TENNIS_VOICE_ID }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
