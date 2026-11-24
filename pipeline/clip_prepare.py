@@ -36,7 +36,8 @@ def main(vid, work):
     out.mkdir(parents=True, exist_ok=True)
     (out / "info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
     src = work / f"{vid}.mp4"
-    subprocess.run(["yt-dlp", "-f", "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b", "--merge-output-format", "mp4",
+    if not src.exists():   # 보통은 맥에서 받아 Release 로 올린 파일을 쓴다 (서버에서는 유튜브가 자주 막음)
+      subprocess.run(["yt-dlp", "-f", "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b", "--merge-output-format", "mp4",
                     "-o", str(src), info["url"]], check=True)
     wav = work / f"{vid}.wav"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-ac", "1", "-ar", "16000", str(wav)], check=True)

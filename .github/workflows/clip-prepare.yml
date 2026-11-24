@@ -20,6 +20,14 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q -U yt-dlp faster-whisper
+      - name: 올려 둔 원본 가져오기 (있으면)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id="${{ inputs.video_id }}"
+          safe=$(printf '%s' "$id" | tr -c 'A-Za-z0-9_-' '_')
+          mkdir -p work
+          gh release download "clip-$safe" -p "src_$safe.mp4" -D work && mv "work/src_$safe.mp4" "work/$id.mp4" || echo "올려 둔 원본 없음"
       - name: 받기 + 받아쓰기
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
