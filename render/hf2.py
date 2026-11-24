@@ -1,0 +1,372 @@
+#!/usr/bin/env python3
+"""하이퍼프레임 디자인(원본 영상 기준) + 우리 목소리 + Pixabay 사진
+1) HeyGen 하이퍼프레임 클라우드 렌더용 번들 zip (진짜 GSAP)
+2) 로컬 미리보기 영상 (mini_gsap.js 로 같은 HTML을 프레임별로 찍음)
+사용: python3 hf2.py episode.json 소스폴더 출력폴더 [--preview]
+"""
+import html as H
+import json
+import re
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+from fontTools.subset import Options, Subsetter
+from fontTools.ttLib import TTCollection
+
+HERE = Path(__file__).resolve().parent
+FPS = 30
+PAD_IN, PAD_OUT = 0.08, 0.16
+FONT_DIR = Path("/usr/share/fonts/opentype/noto")
+WEIGHTS = {900: "NotoSansCJK-Black.ttc", 700: "NotoSansCJK-Bold.ttc", 500: "NotoSansCJK-Medium.ttc"}
+
+# 굵은 선 아이콘 (원본 영상의 아이콘 스타일)
+SW = 'fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"'
+ICONS = {
+    "money": f'<svg viewBox="0 0 120 80"><rect x="6" y="8" width="108" height="64" rx="8" {SW}/><path d="M6 24a16 16 0 0 0 16-16M98 8a16 16 0 0 0 16 16M114 56a16 16 0 0 0-16 16M22 72A16 16 0 0 0 6 56" {SW}/><circle cx="60" cy="40" r="18" {SW}/><path d="M50 32l4 16 6-12 6 12 4-16M48 38h24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "coffee": f'<svg viewBox="0 0 100 100"><path d="M18 44h52v18a22 22 0 0 1-22 22h-8a22 22 0 0 1-22-22z" {SW}/><path d="M70 50h6a10 10 0 0 1 0 20h-8" {SW}/><path d="M10 92h68" {SW}/><path d="M32 12c-4 6 4 10 0 18M46 12c-4 6 4 10 0 18M60 12c-4 6 4 10 0 18" {SW}/></svg>',
+    "store": f'<svg viewBox="0 0 100 100"><path d="M10 40l8-26h64l8 26" {SW}/><path d="M10 40c0 8 7 12 13 12s13-4 13-12c0 8 7 12 14 12s14-4 14-12c0 8 7 12 13 12s13-4 13-12z" {SW}/><path d="M16 52v38h68V52M40 90V68h20v22" {SW}/></svg>',
+    "factory": f'<svg viewBox="0 0 100 100"><path d="M8 90V50l22 12V50l22 12V36h10V20h8v16h8V20h8v70z" {SW}/><path d="M6 90h88M60 74h4M72 74h4M84 74h4M20 74h10" {SW}/><path d="M64 12c4-4 8 2 12-2M78 12c4-4 8 2 12-2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>',
+    "office": f'<svg viewBox="0 0 100 100"><path d="M14 92V10h44v82M58 34h28v58M8 92h86" {SW}/><path d="M26 24h6M40 24h6M26 40h6M40 40h6M26 56h6M40 56h6M68 50h8M68 64h8M68 78h8M30 92V74h12v18" {SW}/></svg>',
+    "calendar": f'<svg viewBox="0 0 100 100"><rect x="10" y="18" width="80" height="72" rx="10" {SW}/><path d="M10 40h80M32 8v18M68 8v18M30 58h8M48 58h8M66 58h8M30 74h8M48 74h8" {SW}/></svg>',
+    "chart": f'<svg viewBox="0 0 100 100"><path d="M10 90h82M22 90V56M44 90V36M66 90V48M88 90V18" {SW}/></svg>',
+    "phone": f'<svg viewBox="0 0 100 100"><rect x="26" y="6" width="48" height="88" rx="10" {SW}/><path d="M44 80h12" {SW}/></svg>',
+    "home": f'<svg viewBox="0 0 100 100"><path d="M10 48L50 12l40 36M20 40v50h60V40M42 90V64h16v26" {SW}/></svg>',
+    "people": f'<svg viewBox="0 0 100 100"><circle cx="36" cy="32" r="14" {SW}/><circle cx="70" cy="38" r="11" {SW}/><path d="M10 88c0-16 12-28 26-28s26 12 26 28M60 64c14 0 28 8 30 24" {SW}/></svg>',
+}
+
+
+def run(args):
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args], check=True)
+
+
+def probe(p):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)],
+                                capture_output=True, text=True).stdout.strip())
+
+
+def esc(s):
+    return H.escape(str(s), quote=False)
+
+
+def plain(s):
+    return re.sub(r"<[^>]+>", "", str(s))
+
+
+def subset_fonts(text, out_dir):
+    out_dir.mkdir(parents=True, exist_ok=True)
+    chars = set(text) | set("0123456789,.%▲▼()·:/-+원년월일 ●")
+    faces = []
+    for w, fn in WEIGHTS.items():
+        col = TTCollection(str(FONT_DIR / fn))
+        font = next(f for f in col.fonts if "KR" in f["name"].getDebugName(1))
+        opt = Options()
+        opt.flavor = "woff"
+        opt.layout_features = ["*"]
+        sub = Subsetter(options=opt)
+        sub.populate(text="".join(chars))
+        sub.subset(font)
+        font.flavor = "woff"
+        font.save(str(out_dir / f"kr-{w}.woff"))
+        faces.append(f'@font-face{{font-family:"KR";font-weight:{w};font-style:normal;font-display:block;src:url("fonts/kr-{w}.woff") format("woff");}}')
+    return "\n".join(faces)
+
+
+CSS = """
+:root{--bg:#F4F6FB;--ink:#111827;--accent:#2F6BFF;--warm:#F2552C;--muted:#6B7280;--line:#E5E7EB}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"KR",sans-serif;-webkit-font-smoothing:antialiased}
+.scene{position:absolute;top:0;left:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+.scene-content{position:absolute;inset:0}
+.hdr{position:absolute;left:60px;right:60px;top:70px;display:flex;justify-content:space-between;align-items:center;z-index:6}
+.tag{background:var(--ink);color:#fff;font-size:30px;font-weight:700;padding:12px 28px;border-radius:999px}
+.brand{font-size:32px;font-weight:900;color:var(--accent)}.brand i{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--ink);margin-right:10px;vertical-align:-1px}
+.src{position:absolute;left:60px;bottom:60px;font-size:26px;color:var(--muted);font-weight:500;z-index:6}
+.stack{position:absolute;left:70px;right:70px;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:180px}
+.stack.top{justify-content:flex-start;padding-top:330px}
+.m{display:block;overflow:hidden;padding:0 .05em .1em}.m>span{display:inline-block}
+.t1{font-size:120px;line-height:1.15;font-weight:900;letter-spacing:-3px;word-break:keep-all}
+.t2{font-size:88px;line-height:1.2;font-weight:900;letter-spacing:-2px;word-break:keep-all}
+.t3{font-size:74px;line-height:1.22;font-weight:900;letter-spacing:-2px;word-break:keep-all}
+.blue{color:var(--accent)}
+.mark{background:linear-gradient(rgba(47,107,255,.28),rgba(47,107,255,.28)) no-repeat 0 88%/0% 34%;padding:0 .08em}
+.chip{display:inline-block;margin-top:56px;border:4px solid var(--accent);color:var(--accent);font-size:42px;font-weight:700;padding:16px 44px;border-radius:999px;background:#fff}
+.pill{display:inline-block;margin-top:64px;background:var(--accent);color:#fff;font-size:42px;font-weight:700;padding:18px 48px;border-radius:999px}
+.photo{margin-top:70px;width:900px;height:560px;border-radius:36px;overflow:hidden;box-shadow:0 30px 60px rgba(17,24,39,.16);position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 50%}
+.credit{position:absolute;right:16px;bottom:12px;font-size:20px;color:rgba(255,255,255,.9);text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.big{font-size:250px;line-height:1;font-weight:900;letter-spacing:-6px;font-variant-numeric:tabular-nums;white-space:nowrap;display:flex;align-items:baseline;justify-content:center}
+.big small{font-size:64px;font-weight:700;letter-spacing:-1px;margin-left:14px}
+.big.mid{font-size:150px;letter-spacing:-4px}.big.mid small{font-size:150px;color:var(--accent);margin-left:0;font-weight:900}
+.delta{display:inline-block;margin-top:44px;background:var(--warm);color:#fff;font-size:50px;font-weight:900;padding:14px 40px;border-radius:999px}
+.bars{margin-top:90px;display:flex;gap:90px;align-items:flex-end;height:560px}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.col .v{font-size:56px;font-weight:900;color:#6B7280;margin-bottom:6px;letter-spacing:-1px}
+.col.on .v{color:var(--accent)}
+.col .b{width:230px;border-radius:14px 14px 0 0;background:#C9CDD8;transform-origin:50% 100%}
+.col.on .b{background:var(--accent)}
+.col .l{margin-top:26px;font-size:40px;font-weight:900}
+.note{margin-top:56px;font-size:38px;color:var(--muted);font-weight:500}
+.label{font-size:84px;font-weight:900;letter-spacing:-2px;margin-top:70px}
+.icon{color:var(--ink)}
+.icon svg{width:100%;height:100%}
+.ico-hero{width:300px;height:200px}
+.grid4{margin-top:110px;display:grid;grid-template-columns:300px 300px;gap:110px 170px}
+.grid4 .icon{width:300px;height:300px}
+.desc{margin-top:56px;font-size:40px;color:var(--muted);font-weight:500;line-height:1.5}
+.lhead{align-self:flex-start;text-align:left}
+.lhead .t3{font-size:96px}
+.uline{width:180px;height:14px;border-radius:7px;background:var(--accent);margin-top:22px;transform-origin:left center}
+.cards{align-self:stretch;margin-top:90px;text-align:left}
+.card{display:flex;align-items:center;gap:44px;background:#fff;border-radius:26px;padding:52px 50px;margin-top:40px;box-shadow:0 14px 34px rgba(17,24,39,.08)}
+.card .n{flex:none;width:110px;height:110px;border-radius:50%;background:var(--accent);color:#fff;font-size:56px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.card .ct{font-size:56px;font-weight:900;letter-spacing:-1.5px;line-height:1.25}
+.card .ct span{display:block;font-size:36px;font-weight:500;color:var(--muted);margin-top:10px;letter-spacing:0}
+.cap{position:absolute;left:0;right:0;bottom:150px;display:flex;justify-content:center;z-index:8;pointer-events:none}
+.cap div{position:absolute;bottom:0;background:#fff;border:5px solid var(--ink);box-shadow:12px 12px 0 var(--accent);color:var(--ink);
+  font-size:54px;font-weight:900;line-height:1.3;letter-spacing:-1px;padding:16px 40px;text-align:center;max-width:900px;white-space:nowrap}
+"""
+
+
+def caption_chunks(text, limit=11):
+    words, chunks, cur = plain(text).split(), [], ""
+    for w in words:
+        if cur and len(cur) + 1 + len(w) > limit:
+            chunks.append(cur)
+            cur = w
+        else:
+            cur = f"{cur} {w}".strip()
+    if cur:
+        chunks.append(cur)
+    return chunks
+
+
+def fmt_num(v):
+    dec = len(v.split(".")[1]) if "." in v else 0
+    return f"{float(v):,.{dec}f}", dec
+
+
+def big_px(v, unit, base, extra=0.45):
+    n = len(fmt_num(v)[0]) + len(unit) * extra
+    return int(base * min(1, 6.2 / n)) if n > 6.2 else base
+
+
+def title_lines(text, sid, cls):
+    """'A<br><mark>B</mark>' -> 줄 마스크. <mark>는 형광 밑줄, <b>는 파란 글씨."""
+    out = []
+    for ln in str(text).split("<br>"):
+        ln = ln.replace("<mark>", '<span class="mark">').replace("</mark>", "</span>")
+        ln = ln.replace("<b>", '<span class="blue">').replace("</b>", "</span>")
+        out.append(f'<span class="m"><span class="{sid}-ln">{ln}</span></span>')
+    return f'<div class="{cls}">' + "".join(out) + "</div>"
+
+
+def scene(ep, sc, i, s, d, img, style):
+    sid, k = f"s{i}", sc["kind"]
+    hdr = (f'<div class="hdr"><span class="tag {sid}-h">{esc(ep["category"])}</span>'
+           f'<span class="brand {sid}-h"><i></i>{esc(ep["brand"])}</span></div>')
+    photo = ""
+    if img:
+        photo = (f'<div class="photo" id="{sid}-ph"><img id="{sid}-img" src="{img}" alt="">'
+                 f'<span class="credit">사진: {esc(sc.get("credit",""))}</span></div>')
+    if k == "title":
+        inner = (title_lines(sc["title"], sid, "t1")
+                 + (f'<div><span class="chip" id="{sid}-chip">{esc(sc["chip"])}</span></div>' if sc.get("chip") else "") + photo)
+        body = f'<div class="stack">{inner}</div>'
+    elif k == "number":
+        val, _ = fmt_num(sc["value"])
+        cols = "".join(
+            f'<div class="col{" on" if b.get("on") else ""}"><div class="v {sid}-v">{esc(b["text"])}</div>'
+            f'<div class="b {sid}-b" style="height:{int(4.4 * b["pct"])}px"></div><div class="l">{esc(b["label"])}</div></div>'
+            for b in sc.get("bars", []))
+        body = (f'<div class="stack top">'
+                f'<div class="big" id="{sid}-big" style="font-size:{big_px(sc["value"], "", 250)}px"><span id="{sid}-n">{val}</span><small>{esc(sc.get("unit",""))}</small></div>'
+                + (f'<div><span class="delta" id="{sid}-delta">{esc(sc["delta"])}</span></div>' if sc.get("delta") else "")
+                + (f'<div class="bars">{cols}</div>' if cols else "")
+                + (f'<p class="note" id="{sid}-note">{esc(sc["note"])}</p>' if sc.get("note") else "") + "</div>")
+    elif k == "highlight":
+        val, _ = fmt_num(sc["value"])
+        body = (f'<div class="stack"><div class="icon ico-hero" id="{sid}-icon">{ICONS.get(sc.get("icon","money"))}</div>'
+                + f'<div class="label"><span class="m"><span class="{sid}-ln">{esc(sc["title"])}</span></span></div>'
+                + f'<div class="big mid" id="{sid}-big" style="font-size:{big_px(sc["value"], sc.get("unit",""), 150, 1)}px"><span id="{sid}-n">{val}</span><small style="font-size:inherit">{esc(sc.get("unit",""))}</small></div>'
+                + (f'<p class="desc" id="{sid}-desc">{sc["desc"]}</p>' if sc.get("desc") else "") + "</div>")
+    elif k == "icons":
+        grid = "".join(f'<div class="icon {sid}-ic">{ICONS[n]}</div>' for n in sc["icons"][:4])
+        body = f'<div class="stack">{title_lines(sc["title"], sid, "t3")}<div class="grid4">{grid}</div></div>'
+    elif k == "photo":
+        body = f'<div class="stack">{title_lines(sc["title"], sid, "t2")}{photo}</div>'
+    elif k == "list":
+        cards = "".join(
+            f'<div class="card {sid}-c"><div class="n {sid}-n">{j + 1}</div><div class="ct">{esc(it["t"])}<span>{esc(it.get("d",""))}</span></div></div>'
+            for j, it in enumerate(sc["items"]))
+        body = (f'<div class="stack top"><div class="lhead">{title_lines(sc["title"], sid, "t3")}<div class="uline" id="{sid}-ul"></div></div>'
+                f'<div class="cards">{cards}</div></div>')
+    elif k == "outro":
+        body = (f'<div class="stack">' + (photo.replace('class="photo"', 'class="photo" style="margin:0 0 80px"') if photo else "")
+                + title_lines(sc["title"], sid, "t2")
+                + f'<div><span class="pill" id="{sid}-pill">{esc(ep["category"])}</span></div></div>')
+    else:
+        raise ValueError(k)
+    caps = "".join(f'<div class="{sid}-cap" id="{sid}-cap{j}" style="visibility:hidden">{esc(c)}</div>'
+                   for j, c in enumerate(sc["_chunks"]))
+    return (f'<div class="scene clip" id="{sid}" data-start="{s:.3f}" data-duration="{d:.3f}" data-track-index="0"{style}>'
+            f'<div class="scene-content">{hdr}{body}<div class="cap">{caps}</div>'
+            f'<div class="src">출처: {esc(ep["source"])}</div></div></div>')
+
+
+def scene_js(sc, i, s, d, voice_len):
+    sid, k = f"s{i}", sc["kind"]
+    a = lambda x: f"{s + x:.3f}"
+    j = [f"// --- {sid} {k} {s:.2f}~{s + d:.2f}"]
+    j.append(f'tl.from(".{sid}-h",{{autoAlpha:0,y:-16,duration:0.35,ease:"power2.out",stagger:0.05}},{a(0.05)});')
+    j.append(f'tl.from(".{sid}-ln",{{yPercent:105,duration:0.55,ease:"expo.out",stagger:0.1}},{a(0.1)});')
+    j.append(f'tl.to("#{sid} .mark",{{backgroundSize:"100% 34%",duration:0.5,ease:"power2.out"}},{a(0.6)});')
+    # 자막: 말 길이에 맞춰 덩어리별로 교체 (팝)
+    chunks = sc["_chunks"]
+    total_c = sum(len(c) for c in chunks) or 1
+    t = PAD_IN
+    for n, c in enumerate(chunks):
+        dur_c = voice_len * len(c) / total_c
+        j.append(f'tl.set("#{sid}-cap{n}",{{autoAlpha:1}},{a(t)});')
+        j.append(f'tl.from("#{sid}-cap{n}",{{scale:0.85,duration:0.22,ease:"back.out(2)"}},{a(t)});')
+        if n < len(chunks) - 1:
+            j.append(f'tl.set("#{sid}-cap{n}",{{autoAlpha:0}},{a(t + dur_c)});')
+        t += dur_c
+    if sc.get("_img"):
+        j.append(f'tl.from("#{sid}-ph",{{clipPath:"inset(100% 0% 0% 0% round 36px)",duration:0.7,ease:"expo.out"}},{a(0.25)});')
+        j.append(f'tl.fromTo("#{sid}-img",{{scale:1.15}},{{scale:1.0,duration:{d - 0.25:.3f},ease:"power1.out"}},{a(0.25)});')
+    if k == "title" and sc.get("chip"):
+        j.append(f'tl.from("#{sid}-chip",{{scale:0.6,autoAlpha:0,duration:0.45,ease:"back.out(1.8)"}},{a(0.45)});')
+    if k in ("number", "highlight"):
+        val, dec = fmt_num(sc["value"])
+        at = 0.15 if k == "number" else 0.45
+        j.append(f'tl.from("#{sid}-big",{{yPercent:30,autoAlpha:0,duration:0.45,ease:"power4.out"}},{a(at)});')
+        j.append(f'(function(){{var c={{v:0}};tl.to(c,{{v:{float(sc["value"])},duration:0.9,ease:"power2.out",onUpdate:function(){{'
+                 f'document.getElementById("{sid}-n").textContent=c.v.toLocaleString("en-US",{{minimumFractionDigits:{dec},maximumFractionDigits:{dec}}});}}}},{a(at)});}})();')
+    if k == "number":
+        j.append(f'tl.from("#{sid}-delta",{{scale:0.4,autoAlpha:0,duration:0.45,ease:"back.out(2)"}},{a(0.7)});')
+        j.append(f'tl.from(".{sid}-b",{{scaleY:0,duration:0.8,ease:"expo.out",stagger:0.18}},{a(0.5)});')
+        j.append(f'tl.from(".{sid}-v",{{autoAlpha:0,y:20,duration:0.35,ease:"power2.out",stagger:0.18}},{a(0.9)});')
+        j.append(f'tl.from("#{sid}-note",{{autoAlpha:0,duration:0.4,ease:"power2.out"}},{a(1.2)});')
+    if k == "highlight":
+        j.append(f'tl.from("#{sid}-icon",{{scale:0.3,autoAlpha:0,rotation:-12,duration:0.55,ease:"back.out(1.8)"}},{a(0.1)});')
+        j.append(f'tl.to("#{sid}-icon",{{y:-12,duration:{max(0.3, (d - 1.0) / 2):.3f},ease:"sine.inOut",yoyo:true,repeat:1}},{a(0.7)});')
+        j.append(f'tl.from("#{sid}-desc",{{autoAlpha:0,y:16,duration:0.4,ease:"power2.out"}},{a(0.9)});')
+    if k == "icons":
+        j.append(f'tl.from(".{sid}-ic",{{scale:0,autoAlpha:0,duration:0.5,ease:"back.out(1.7)",stagger:0.15}},{a(0.4)});')
+        j.append(f'tl.to(".{sid}-ic",{{y:-10,duration:{max(0.3, (d - 1.3) / 2):.3f},ease:"sine.inOut",yoyo:true,repeat:1,stagger:0.08}},{a(1.1)});')
+    if k == "list":
+        j.append(f'tl.from("#{sid}-ul",{{scaleX:0,duration:0.5,ease:"power3.out"}},{a(0.35)});')
+        j.append(f'tl.from(".{sid}-c",{{x:120,autoAlpha:0,duration:0.5,ease:"expo.out",stagger:0.15}},{a(0.3)});')
+        j.append(f'tl.from(".{sid}-n",{{scale:0,duration:0.45,ease:"back.out(2.2)",stagger:0.15}},{a(0.45)});')
+    if k == "outro":
+        j.append(f'tl.from("#{sid}-pill",{{scale:0.5,autoAlpha:0,duration:0.45,ease:"back.out(1.8)"}},{a(0.6)});')
+    return "\n".join(j)
+
+
+def build(ep_path, src_dir, outdir, preview=False):
+    ep = json.loads(Path(ep_path).read_text(encoding="utf-8"))
+    src_dir, outdir = Path(src_dir), Path(outdir)
+    bundle = outdir / "bundle"
+    bundle.mkdir(parents=True, exist_ok=True)
+    parts, plan, t = [], [], 0.0
+    for n, sc in enumerate(ep["scenes"], 1):
+        v = outdir / f"v{n:02d}.wav"
+        run(["-i", str(src_dir / sc["voice"]), "-af",
+             "silenceremove=start_periods=1:start_threshold=-40dB,areverse,"
+             "silenceremove=start_periods=1:start_threshold=-40dB,areverse", str(v)])
+        vl = probe(v)
+        d = round(max(sc.get("min", 1.6), PAD_IN + vl + PAD_OUT) * FPS) / FPS
+        padded = outdir / f"p{n:02d}.wav"
+        run(["-i", str(v), "-af", f"adelay={int(PAD_IN * 1000)}:all=1,apad,atrim=0:{d:.4f}", "-ar", "44100", "-ac", "1", str(padded)])
+        parts.append(padded)
+        sc["_chunks"] = caption_chunks(sc["sub"])
+        plan.append((sc, t, d, vl))
+        t += d
+    total = round(t, 3)
+    (outdir / "alist.txt").write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
+    run(["-f", "concat", "-safe", "0", "-i", str(outdir / "alist.txt"), "-c:a", "libmp3lame", "-b:a", "160k", str(bundle / "narration.mp3")])
+    imgs = {}
+    for sc in ep["scenes"]:
+        if sc.get("image"):
+            if sc["image"] not in imgs:
+                name = f"img{len(imgs) + 1}.jpg"
+                run(["-i", str(src_dir / sc["image"]), "-vf", "scale='min(1400,iw)':-2", "-q:v", "3", str(bundle / name)])
+                imgs[sc["image"]] = name
+            sc["_img"] = imgs[sc["image"]]
+    faces = subset_fonts(plain(json.dumps(ep, ensure_ascii=False)), bundle / "fonts")
+    html_scenes, js = [], []
+    for i, (sc, s, d, vl) in enumerate(plan, 1):
+        style = "" if i == 1 else ' style="visibility:hidden;"'
+        html_scenes.append(scene(ep, sc, i, s, d, sc.get("_img"), style))
+        if i > 1:
+            js.append(f'tl.set("#s{i}",{{autoAlpha:1}},{s:.3f});')
+        if i < len(plan):
+            js.append(f'tl.set("#s{i}",{{autoAlpha:0}},{s + d:.3f});')
+        js.append(scene_js(sc, i, s, d, vl))
+    head = ('<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>\n'
+            '<script src="https://cdn.jsdelivr.net/npm/@hyperframes/core/dist/hyperframe.runtime.iife.js"></script>')
+    doc = f"""<!doctype html>
+<html lang="ko" style="overflow:hidden;margin:0">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+{head}
+<style>
+{faces}
+{CSS}
+</style>
+</head>
+<body>
+<div id="main" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="{total:.3f}">
+{chr(10).join(html_scenes)}
+<audio id="vo" data-start="0" data-duration="{total:.3f}" data-track-index="2" data-volume="1" src="narration.mp3"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {{}};
+var tl = gsap.timeline({{ paused: true }});
+{chr(10).join(js)}
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
+"""
+    (bundle / "index.html").write_text(doc, encoding="utf-8")
+    zpath = outdir / f'{ep["name"]}_hyperframes.zip'
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(bundle.rglob("*")):
+            if f.is_file() and f.name != "preview.html":
+                z.write(f, f.relative_to(bundle).as_posix())
+    result = {"zip": str(zpath), "duration": total}
+    if preview:
+        result["preview"] = str(render_preview(bundle, doc, head, total, outdir / f'{ep["name"]}_미리보기.mp4'))
+    return result
+
+
+def render_preview(bundle, doc, head, total, out):
+    from playwright.sync_api import sync_playwright
+    shim = (HERE / "mini_gsap.js").read_text(encoding="utf-8")
+    (bundle / "preview.html").write_text(doc.replace(head, f"<script>{shim}</script>"), encoding="utf-8")
+    frames = round(total * FPS)
+    tmp = out.with_suffix(".tmp.mp4")
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path="/usr/bin/google-chrome" if Path("/usr/bin/google-chrome").exists() else None)
+        page = b.new_page(viewport={"width": 1080, "height": 1920})
+        page.goto((bundle / "preview.html").as_uri(), wait_until="load")
+        page.wait_for_timeout(300)
+        ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-",
+                               "-i", str(bundle / "narration.mp3"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast",
+                               "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", str(tmp)], stdin=subprocess.PIPE)
+        for f in range(frames):
+            page.evaluate(f'window.__timelines.main.seek({f / FPS})')
+            ff.stdin.write(page.screenshot(type="jpeg", quality=92))
+        ff.stdin.close()
+        if ff.wait() != 0:
+            raise RuntimeError("미리보기 렌더 실패")
+        b.close()
+    tmp.rename(out)
+    return out
+
+
+if __name__ == "__main__":
+    print(build(sys.argv[1], sys.argv[2], sys.argv[3], preview="--preview" in sys.argv))

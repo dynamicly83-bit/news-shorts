@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""jobs/<작업>/episode.json -> 목소리(HeyGen) + 사진(Pixabay) + 렌더 -> output/<작업>.mp4
+GitHub Actions 에서 실행. 필요한 환경변수: HEYGEN_API_KEY, PIXABAY_API_KEY, NEWS_VOICE_ID
+
+episode.json 형식 (Claude 예약 작업이 작성):
+{
+  "name": "20261125-경제-1", "category": "경제", "brand": "오늘의 인포",
+  "source": "고용노동부 발표 (2026.11.25)", "article": "원문 링크",
+  "scenes": [
+    {"kind": "title", "title": "내년 최저시급<br><b>10,700원</b>", "chip": "...",
+     "say": "내레이션 문장", "image_query": "korean won money", "min": 2.2},
+    {"kind": "number", "value": "10700", "unit": "원/시간", "delta": "...", "bars": [...], "note": "...", "say": "..."},
+    {"kind": "highlight", "icon": "money", "title": "...", "value": "2236300", "unit": "원", "desc": "...", "say": "..."},
+    {"kind": "icons", "title": "...<br><mark><b>...</b></mark>", "icons": ["coffee","store","factory","office"], "say": "..."},
+    {"kind": "photo", "title": "...", "image_query": "...", "say": "..."},
+    {"kind": "list", "title": "...", "items": [{"t": "...", "d": "..."}], "say": "..."},
+    {"kind": "outro", "title": "...<br><mark>...</mark>", "image_query": "...", "say": "..."}
+  ]
+}
+"""
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "render"))
+import hf2  # noqa: E402
+
+UA = {"User-Agent": "news-shorts/1.0"}
+
+
+def heygen(method, path, body=None):
+    req = urllib.request.Request("https://api.heygen.com" + path, method=method,
+                                 data=json.dumps(body).encode() if body is not None else None,
+                                 headers={"x-api-key": os.environ["HEYGEN_API_KEY"], "Content-Type": "application/json",
+                                          "Accept": "application/json", **UA})
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 502, 503, 504) and attempt < 3:
+                time.sleep(int(e.headers.get("Retry-After", "5")))
+                continue
+            raise RuntimeError(f"HeyGen {e.code}: {e.read().decode(errors='ignore')[:300]}")
+
+
+def tts(text, path):
+    last = None
+    for model in ("heygen-voice-1-turbo", "heygen-voice-1", "heygen-voice-1-turbo-free"):
+        try:
+            d = heygen("POST", "/v3/models/audio/tts", {"voice_id": os.environ["NEWS_VOICE_ID"], "text": text,
+                                                         "language": "ko", "model": model, "speed": 1.05})["data"]
+            urllib.request.urlretrieve(d["audio_url"], path)
+            return
+        except RuntimeError as e:
+            last = e
+    raise last
+
+
+def pixabay(query, folder, used):
+    params = {"key": os.environ["PIXABAY_API_KEY"], "q": query, "image_type": "photo", "safesearch": "true",
+              "orientation": "horizontal", "per_page": 10, "order": "popular"}
+    with urllib.request.urlopen(urllib.request.Request("https://pixabay.com/api/?" + urllib.parse.urlencode(params), headers=UA),
+                                timeout=30) as r:
+        hits = json.loads(r.read().decode()).get("hits", [])
+    for h in hits:
+        if h["id"] in used:
+            continue
+        used.add(h["id"])
+        fn = f"px_{h['id']}.jpg"
+        with urllib.request.urlopen(urllib.request.Request(h["largeImageURL"], headers=UA), timeout=60) as r:
+            (folder / fn).write_bytes(r.read())
+        return fn, f"{h.get('user', '')} / Pixabay"
+    return None, None
+
+
+def make(job_dir, out_dir):
+    job_dir, out_dir = Path(job_dir), Path(out_dir)
+    ep = json.loads((job_dir / "episode.json").read_text(encoding="utf-8"))
+    work = out_dir / ep["name"]
+    src = work / "src"
+    src.mkdir(parents=True, exist_ok=True)
+    used, credits = set(), []
+    for n, sc in enumerate(ep["scenes"], 1):
+        fn = f"voice_{n:02d}.wav"
+        tts(sc["say"], src / fn)
+        sc["voice"] = fn
+        sc["sub"] = sc.get("sub") or sc["say"]
+        if sc.get("image_query"):
+            img, credit = pixabay(sc["image_query"], src, used)
+            if img:
+                sc["image"], sc["credit"] = img, credit
+                credits.append(credit)
+            elif sc["kind"] == "photo":          # 사진을 못 찾으면 사진 장면은 글자 장면으로
+                sc["kind"] = "title"
+        print(f"장면 {n} 준비 완료", flush=True)
+    (work / "episode.json").write_text(json.dumps(ep, ensure_ascii=False, indent=1), encoding="utf-8")
+    res = hf2.build(work / "episode.json", src, work, preview=True)
+    final = out_dir / f'{ep["name"]}.mp4'
+    Path(res["preview"]).rename(final)
+    return {"name": ep["name"], "video": final.name, "duration": res["duration"], "photo_credits": credits}
+
+
+if __name__ == "__main__":
+    print(json.dumps(make(sys.argv[1], sys.argv[2]), ensure_ascii=False))

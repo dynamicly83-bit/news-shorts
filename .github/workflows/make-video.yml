@@ -1,0 +1,71 @@
+name: 뉴스 쇼츠 만들기
+
+on:
+  push:
+    paths:
+      - "jobs/**/episode.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: make-video
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 도구 설치 (ffmpeg, 한글 폰트, 파이썬 패키지)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-cjk-extra
+          pip install -q playwright fonttools
+          ls /usr/share/fonts/opentype/noto/ | grep -i "NotoSansCJK" || true
+
+      - name: 아직 안 만든 작업 찾아서 영상 만들기
+        env:
+          HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          NEWS_VOICE_ID: ${{ secrets.NEWS_VOICE_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          mkdir -p output
+          made=0
+          for d in jobs/*/; do
+            [ -f "$d/episode.json" ] || continue
+            [ -f "$d/result.json" ] && continue
+            name=$(basename "$d")
+            echo "::group::$name"
+            if python3 pipeline/make_video.py "$d" output > "output/$name.log.json" 2> "output/$name.err"; then
+              tag="video-$name"
+              gh release create "$tag" "output/$name.mp4" --title "$name" --notes "자동 제작 뉴스 쇼츠" || \
+                gh release upload "$tag" "output/$name.mp4" --clobber
+              url="https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$name.mp4"
+              python3 - "$d" "$url" "output/$name.log.json" <<'PY'
+          import json, sys, datetime
+          d, url, log = sys.argv[1], sys.argv[2], sys.argv[3]
+          info = json.loads(open(log, encoding="utf-8").read().strip().splitlines()[-1])
+          info.update(status="완료", video_url=url, made_at=datetime.datetime.utcnow().isoformat() + "Z")
+          open(d + "/result.json", "w", encoding="utf-8").write(json.dumps(info, ensure_ascii=False, indent=1))
+          PY
+            else
+              tail -n 30 "output/$name.err"
+              python3 -c "import json,sys;open(sys.argv[1]+'/result.json','w',encoding='utf-8').write(json.dumps({'status':'실패','error':open(sys.argv[2],encoding='utf-8',errors='ignore').read()[-800:]},ensure_ascii=False,indent=1))" "$d" "output/$name.err"
+            fi
+            made=$((made+1))
+            echo "::endgroup::"
+          done
+          echo "처리한 작업: $made"
+
+      - name: 결과 기록 올리기
+        run: |
+          git config user.name "news-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add jobs/*/result.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "영상 제작 결과 기록" && git pull --rebase && git push)
