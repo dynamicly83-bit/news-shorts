@@ -385,25 +385,30 @@ def gl_data(J, cam):
 
 
 class GLRenderer:
+    """WebGL 은 GL_SCALE 배율로 그리고(속도), 키운 뒤 주석은 원래 크기로 그린다."""
+    GL_SCALE = 0.8
+
     def __init__(self, w, h):
         from playwright.sync_api import sync_playwright
         self.w, self.h = w, h
+        self.gw, self.gh = int(w * self.GL_SCALE) // 2 * 2, int(h * self.GL_SCALE) // 2 * 2
         self._p = sync_playwright().start()
         exe = "/usr/bin/google-chrome" if Path("/usr/bin/google-chrome").exists() else None
         self.b = self._p.chromium.launch(executable_path=exe, args=["--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
-        self.page = self.b.new_page(viewport={"width": w, "height": h})
+        self.page = self.b.new_page(viewport={"width": self.gw, "height": self.gh})
         self.page.goto((Path(__file__).resolve().parent / "dummy_gl.html").as_uri())
-        self.page.evaluate(f"init({w},{h})")
+        self.page.evaluate(f"init({self.gw},{self.gh})")
 
     def frame(self, motion, t):
         import io
         cv = motion["cam"]
         ct = smooth(min(1, t / max(1e-6, motion["dur"])))
-        cam = Cam(self.w, self.h, lerp(cv["yaw"][0], cv["yaw"][1], ct), cv.get("pitch", 12), cv.get("dist", 4.3),
-                  cv.get("target", (0, 0.85, 0)), cv.get("fov", 32))
+        args = (lerp(cv["yaw"][0], cv["yaw"][1], ct), cv.get("pitch", 12), cv.get("dist", 4.3), cv.get("target", (0, 0.85, 0)), cv.get("fov", 32))
+        cam = Cam(self.w, self.h, *args)
         J = build(pose_at(motion["keys"], t))
-        self.page.evaluate("f => setFrame(f)", gl_data(J, cam))
-        img = Image.open(io.BytesIO(self.page.locator("#c").screenshot(type="png"))).convert("RGB")
+        self.page.evaluate("f => setFrame(f)", gl_data(J, Cam(self.gw, self.gh, *args)))
+        img = Image.open(io.BytesIO(self.page.locator("#c").screenshot(type="jpeg", quality=95))).convert("RGB")
+        img = img.resize((self.w, self.h), Image.LANCZOS)
         annotate(img, ImageDraw.Draw(img), J, cam, motion, t, SS=1)
         return img
 
@@ -513,6 +518,22 @@ def render(name, out, w=900, h=1000, frames_dir=None, speed=1.0, style="smooth")
     if p.wait() != 0:
         raise RuntimeError("더미 렌더 실패")
     os.replace(tmp, out)
+    return out
+
+
+def render_cached(name, out, cache_dir, w=900, h=1000, speed=1.0):
+    """같은 동작·같은 코드면 저장소 캐시(cache/dummy)의 영상을 다시 쓴다."""
+    import hashlib
+    import json
+    import shutil
+    here = Path(__file__).resolve().parent
+    key = hashlib.sha1((json.dumps(MOTIONS[name], sort_keys=True, default=str) + (here / "dummy3d.py").read_text(encoding="utf-8")
+                        + (here / "dummy_gl.html").read_text(encoding="utf-8") + f"{w}x{h}x{speed}").encode()).hexdigest()[:12]
+    cache = Path(cache_dir) / f"{name}-{key}.mp4"
+    if not cache.exists():
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        render(name, cache, w, h, speed=speed)
+    shutil.copy(cache, out)
     return out
 
 

@@ -65,16 +65,16 @@ bool box(vec3 ro,vec3 rd,out float t0,out float t1){
 float march(vec3 ro,vec3 rd,out float mat){
   float t0,t1; mat=0.; if(!box(ro,rd,t0,t1)) return -1.;
   float t=max(t0,0.);
-  for(int i=0;i<96;i++){ vec2 h=scene(ro+rd*t); if(h.x<0.0008){mat=h.y;return t;} t+=h.x*0.9; if(t>t1) break; }
+  for(int i=0;i<72;i++){ vec2 h=scene(ro+rd*t); if(h.x<0.0008){mat=h.y;return t;} t+=h.x*0.9; if(t>t1) break; }
   return -1.;
 }
 float shadow(vec3 ro,vec3 rd){
   float t0,t1; if(!box(ro,rd,t0,t1)) return 1.;
   float res=1., t=max(t0,0.02);
-  for(int i=0;i<40;i++){ float h=scene(ro+rd*t).x; res=min(res,10.*h/t); if(res<0.02) break; t+=clamp(h,0.01,0.2); if(t>t1) break; }
+  for(int i=0;i<28;i++){ float h=scene(ro+rd*t).x; res=min(res,10.*h/t); if(res<0.02) break; t+=clamp(h,0.01,0.2); if(t>t1) break; }
   return clamp(res,0.,1.);
 }
-float ao(vec3 p,vec3 n){float o=0.,s=1.;for(int i=1;i<=4;i++){float h=0.025*float(i);o+=(h-scene(p+n*h).x)*s;s*=0.6;}return clamp(1.-3.*o,0.,1.);}
+float ao(vec3 p,vec3 n){float o=0.,s=1.;for(int i=1;i<=3;i++){float h=0.025*float(i);o+=(h-scene(p+n*h).x)*s;s*=0.6;}return clamp(1.-3.*o,0.,1.);}
 float line(float v,float c,float w){return 1.-smoothstep(w*0.5,w*0.5+0.012,abs(v-c));}
 void main(){
   vec2 px=gl_FragCoord.xy;

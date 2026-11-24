@@ -129,7 +129,7 @@ def make(job_dir, out_dir):
         if sc["kind"] == "dummy":   # 3D 분석 더미 동작 (pipeline/dummy3d.py)
             import dummy3d
             name = f"dummy_{n:02d}.mp4"
-            dummy3d.render(sc["motion"], src / name, 900, 1000, speed=sc.get("speed", 1.0))
+            dummy3d.render_cached(sc["motion"], src / name, ROOT / "cache" / "dummy", 900, 1000, speed=sc.get("speed", 1.0))
             sc["bvideo"], sc["credit"] = name, "3D 재현 · 테니스 과학 노트"
         if sc.get("video_query") and not sc.get("bvideo"):   # 스톡 영상(Pixabay). 못 찾으면 아래 사진으로
             vid, credit = pixabay_video(sc["video_query"], src, used)
