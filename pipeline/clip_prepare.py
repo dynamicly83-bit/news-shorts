@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""CC 영상 준비: 라이선스 재확인 -> 내려받기(yt-dlp) -> 받아쓰기(faster-whisper)
+결과: clips/<id>/info.json (라이선스·채널 기록), clips/<id>/transcript.json (구간별 자막)
+영상 파일은 Release 'clip-<id>' 에 올린다 (워크플로가 처리).
+사용: python3 pipeline/clip_prepare.py <youtube_id> <작업폴더>
+"""
+import datetime as dt
+import json
+import os
+import subprocess
+import sys
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+
+def yt(path, **params):
+    params["key"] = os.environ["YOUTUBE_API_KEY"]
+    with urllib.request.urlopen("https://www.googleapis.com/youtube/v3/" + path + "?" + urllib.parse.urlencode(params), timeout=30) as r:
+        return json.loads(r.read().decode())
+
+
+def main(vid, work):
+    work = Path(work)
+    work.mkdir(parents=True, exist_ok=True)
+    v = yt("videos", part="snippet,status,statistics,contentDetails", id=vid)["items"][0]
+    ch = yt("channels", part="snippet,statistics", id=v["snippet"]["channelId"])["items"][0]
+    info = {"id": vid, "url": f"https://www.youtube.com/watch?v={vid}", "title": v["snippet"]["title"],
+            "channel": v["snippet"]["channelTitle"], "channel_id": v["snippet"]["channelId"],
+            "channel_handle": ch["snippet"].get("customUrl", ""), "channel_subs": int(ch["statistics"].get("subscriberCount", 0) or 0),
+            "license": v["status"].get("license"), "checked_at": dt.datetime.utcnow().isoformat() + "Z",
+            "views": int(v["statistics"].get("viewCount", 0)), "duration": v["contentDetails"]["duration"]}
+    if info["license"] != "creativeCommon":
+        raise SystemExit(f"CC 라이선스가 아님: {info['license']}")
+    out = Path("clips") / vid
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
+    src = work / f"{vid}.mp4"
+    subprocess.run(["yt-dlp", "-f", "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b", "--merge-output-format", "mp4",
+                    "-o", str(src), info["url"]], check=True)
+    wav = work / f"{vid}.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-ac", "1", "-ar", "16000", str(wav)], check=True)
+    from faster_whisper import WhisperModel
+    model = WhisperModel("small", device="cpu", compute_type="int8")
+    segs, _ = model.transcribe(str(wav), language="ko", vad_filter=True, word_timestamps=True)
+    rows = []
+    for s in segs:
+        rows.append({"start": round(s.start, 2), "end": round(s.end, 2), "text": s.text.strip(),
+                     "words": [{"s": round(w.start, 2), "e": round(w.end, 2), "w": w.word} for w in (s.words or [])]})
+    (out / "transcript.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "transcript.txt").write_text("\n".join(f'[{r["start"]:7.2f}-{r["end"]:7.2f}] {r["text"]}' for r in rows), encoding="utf-8")
+    print(json.dumps({"id": vid, "segments": len(rows), "file": str(src)}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

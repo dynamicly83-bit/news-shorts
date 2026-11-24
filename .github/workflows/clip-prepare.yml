@@ -1,0 +1,39 @@
+name: CC 영상 준비 (받기 + 받아쓰기)
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: '유튜브 영상 ID'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: 도구 설치
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -U yt-dlp faster-whisper
+      - name: 받기 + 받아쓰기
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 pipeline/clip_prepare.py "${{ inputs.video_id }}" work
+      - name: 영상은 Release 에, 기록은 저장소에
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id="${{ inputs.video_id }}"
+          safe=$(printf '%s' "$id" | tr -c 'A-Za-z0-9_-' '_')
+          cp "work/$id.mp4" "work/src_$safe.mp4"
+          gh release create "clip-$safe" "work/src_$safe.mp4" --title "원본 $id (CC BY)" --notes "크리에이티브 커먼즈 원본, 라이선스 기록은 clips/$id/info.json" || \
+            gh release upload "clip-$safe" "work/src_$safe.mp4" --clobber
+          git config user.name "news-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add clips/
+          git diff --cached --quiet || (git commit -m "CC 영상 준비: $id" && git pull --rebase && git push)
