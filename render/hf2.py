@@ -121,6 +121,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 .chip{display:inline-block;margin-top:56px;border:4px solid var(--accent);color:var(--accent);font-size:42px;font-weight:700;padding:16px 44px;border-radius:999px;background:#fff}
 .pill{display:inline-block;margin-top:64px;background:var(--accent);color:#fff;font-size:42px;font-weight:700;padding:18px 48px;border-radius:999px}
 .photo{margin-top:70px;width:900px;height:560px;border-radius:36px;overflow:hidden;box-shadow:0 30px 60px rgba(17,24,39,.16);position:relative}
+.photo.tall{width:900px;height:1000px;margin-top:50px}
 .photo img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 50%}
 .credit{position:absolute;right:16px;bottom:12px;font-size:20px;color:rgba(255,255,255,.9);text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .big{font-size:250px;line-height:1;font-weight:900;letter-spacing:-6px;font-variant-numeric:tabular-nums;white-space:nowrap;display:flex;align-items:baseline;justify-content:center}
@@ -228,6 +229,9 @@ def scene(ep, sc, i, s, d, img, style):
     elif k == "icons":
         grid = "".join(f'<div class="icon {sid}-ic">{ICONS[n]}</div>' for n in sc["icons"][:4])
         body = f'<div class="stack">{title_lines(sc["title"], sid, "t3")}<div class="grid4">{grid}</div></div>'
+    elif k == "dummy":   # 3D 분석 더미 (영상은 렌더 후 얹음)
+        tall = photo.replace('class="photo"', 'class="photo tall"')
+        body = f'<div class="stack">{title_lines(sc["title"], sid, "t2")}{tall}</div>'
     elif k == "photo":
         body = f'<div class="stack">{title_lines(sc["title"], sid, "t2")}{photo}</div>'
     elif k == "list":

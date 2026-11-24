@@ -19,6 +19,7 @@ episode.json 형식 (Claude 예약 작업이 작성):
 }
 선택 항목: "theme": "tennis"(남색+라임 테마), "voice_env": "TENNIS_VOICE_ID"(시리즈 전용 목소리 비밀값 이름, 없으면 NEWS_VOICE_ID),
 장면의 "video_query": Pixabay 스톡 영상을 사진 자리에 소리 없이 넣음(못 찾으면 사진으로). title/photo/outro 장면에서 사용.
+3D 더미 장면: {"kind": "dummy", "title": "두 줄 제목", "motion": "split_step"|"forehand"|"ready", "say": "..."} (pipeline/dummy3d.py 의 MOTIONS)
 """
 import json
 import os
@@ -31,6 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "render"))
+sys.path.insert(0, str(ROOT / "pipeline"))
 import hf2  # noqa: E402
 
 UA = {"User-Agent": "news-shorts/1.0"}
@@ -124,7 +126,12 @@ def make(job_dir, out_dir):
         tts(sc["say"], src / fn, ep.get("voice_env", "NEWS_VOICE_ID"))
         sc["voice"] = fn
         sc["sub"] = sc.get("sub") or sc["say"]
-        if sc.get("video_query"):   # 스톡 영상(Pixabay). 못 찾으면 아래 사진으로
+        if sc["kind"] == "dummy":   # 3D 분석 더미 동작 (pipeline/dummy3d.py)
+            import dummy3d
+            name = f"dummy_{n:02d}.mp4"
+            dummy3d.render(sc["motion"], src / name, 900, 1000, speed=sc.get("speed", 1.0))
+            sc["bvideo"], sc["credit"] = name, "3D 재현 · 테니스 과학 노트"
+        if sc.get("video_query") and not sc.get("bvideo"):   # 스톡 영상(Pixabay). 못 찾으면 아래 사진으로
             vid, credit = pixabay_video(sc["video_query"], src, used)
             if vid:
                 sc["bvideo"], sc["credit"] = vid, credit

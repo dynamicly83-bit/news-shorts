@@ -1,0 +1,13 @@
+{
+ "name": "test-tennis-dummy",
+ "theme": "tennis",
+ "voice_env": "TENNIS_VOICE_ID",
+ "category": "EP.00 시험",
+ "brand": "테니스 과학 노트",
+ "source": "3D 더미 시험 영상",
+ "scenes": [
+  {"kind": "title", "title": "점프하면<br><b>더 빨라진다?</b>", "chip": "스플릿 스텝의 과학", "video_query": "tennis player court", "say": "제자리에서 굳이 한 번 뛰는 이유, 과학으로 보면 분명해요.", "min": 2.6},
+  {"kind": "dummy", "title": "상대가 치기 직전<br><mark>콩, 하고 착지</mark>", "motion": "split_step", "say": "상대가 치기 직전에 뛰고, 치는 순간 넓게 착지해요. 이때 다리 근육이 용수철처럼 늘어나요."},
+  {"kind": "dummy", "title": "포핸드도<br><mark>아래부터 위로</mark>", "motion": "forehand", "say": "포핸드도 같아요. 어깨가 골반보다 더 돌았다가, 아래부터 차례로 풀리며 공을 쳐요."}
+ ]
+}
