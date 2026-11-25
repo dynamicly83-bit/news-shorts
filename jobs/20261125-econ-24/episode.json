@@ -1,0 +1,26 @@
+{
+ "name": "20261125-econ-24",
+ "category": "경제 · 가상자산",
+ "brand": "오늘의 인포",
+ "source": "금융위원회 가상자산위원회 발표 (2026.11.24)",
+ "article": "https://zdnet.co.kr/view/?no=20261124131610",
+ "scenes": [
+  {"kind": "title", "title": "코인 법 나왔다<br><b>ICO</b>도 허용", "chip": "디지털자산법 정부안", "image_query": "cryptocurrency coins smartphone", "min": 2.2,
+   "say": "코인 제도화 법안의 정부안이 드디어 나왔어요."},
+  {"kind": "highlight", "icon": "money", "title": "원화 스테이블코인 발행", "value": "50", "unit": "억 원 이상", "desc": "발행사 최소 자기자본, 금융위 인가 필요", "min": 3.0,
+   "say": "원화 스테이블코인은 자기자본 50억 원 이상이어야 발행할 수 있어요."},
+  {"kind": "number", "value": "100", "unit": "% 이상", "note": "발행잔액만큼 준비자산을 예치·신탁해야 해요", "min": 3.0,
+   "say": "발행한 만큼 준비자산을 100% 이상 쌓아 둬야 해요."},
+  {"kind": "number", "value": "20", "unit": "%", "bars": [{"label": "원칙 한도 20%", "text": "20%", "pct": 58.8, "on": true}, {"label": "금융위 승인 시 34%", "text": "34%", "pct": 100}], "note": "거래소 대주주 지분 한도, 최장 6년 유예", "min": 3.0,
+   "say": "거래소 대주주 지분은 원칙적으로 20%까지로 묶여요."},
+  {"kind": "icons", "title": "해킹·전산장애 땐<br><mark><b>사업자가 배상</b></mark>", "icons": ["phone", "money", "people", "office"], "min": 3.2,
+   "say": "해킹이나 전산장애 피해는 사업자가 과실이 없어도 배상해요."},
+  {"kind": "list", "title": "꼭 알아둘 3가지", "items": [
+    {"t": "ICO 허용", "d": "백서를 금융위에 신고 후"},
+    {"t": "은행 중심 발행", "d": "은행 과반 컨소시엄부터"},
+    {"t": "과징금 매출 10%", "d": "전산 안전 의무 위반 시"}], "min": 2.8,
+   "say": "국내 코인 발행도 백서 신고를 거치면 가능해져요."},
+  {"kind": "outro", "title": "국회 통과 전까지<br><mark>바뀔 수 있어요</mark>", "image_query": "office desk laptop finance", "min": 2.6,
+   "say": "아직 국회 통과 전이니 최종안을 꼭 확인하세요."}
+ ]
+}

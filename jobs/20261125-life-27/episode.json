@@ -1,0 +1,26 @@
+{
+ "name": "20261125-life-27",
+ "category": "생활 · 연금",
+ "brand": "오늘의 인포",
+ "source": "보건복지부 장관 SNS 해명 (2026.11.25)",
+ "article": "https://weekly.khan.co.kr/article/202611250802011/",
+ "scenes": [
+  {"kind": "title", "title": "연금 68세부터?<br><b>사실 아니에요</b>", "chip": "복지부 장관 직접 해명", "image_query": "senior couple walking park", "min": 2.2,
+   "say": "국민연금을 68세부터 받는다는 말은 사실이 아니에요."},
+  {"kind": "highlight", "icon": "people", "title": "온라인에 퍼진 수령 나이", "value": "68", "unit": "세", "desc": "정부는 조정을 검토하지 않는다고 밝혔어요", "min": 3.0,
+   "say": "정은경 복지부 장관이 검토한 적도 없다고 직접 밝혔어요."},
+  {"kind": "number", "value": "65", "unit": "세", "bars": [{"label": "1961~64년생 63세", "text": "63세", "pct": 96.9}, {"label": "1965~68년생 64세", "text": "64세", "pct": 98.5}, {"label": "1969년생 이후 65세", "text": "65세", "pct": 100, "on": true}], "note": "현행 출생연도별 수급 개시 나이", "min": 3.0,
+   "say": "지금 규정대로면 1969년생부터는 65세에 받아요."},
+  {"kind": "highlight", "icon": "calendar", "title": "65세 수령 본격 시작", "value": "2033", "unit": "년", "desc": "2028년 64세 → 2033년 65세로 단계 상향", "min": 3.0,
+   "say": "수령 나이는 2033년에 65세가 되는 게 이미 정해진 일정이에요."},
+  {"kind": "photo", "title": "68세안은 토론회<br>전문가 제안이었어요", "image_query": "conference room meeting discussion",
+   "say": "68세 이야기는 지난 9월 토론회의 전문가 제안이었어요."},
+  {"kind": "list", "title": "꼭 알아둘 3가지", "items": [
+    {"t": "68세 연장 검토 안 해", "d": "복지부 공식 입장"},
+    {"t": "가입 10년 이상", "d": "노령연금 받는 조건"},
+    {"t": "나이 바꾸려면 법 개정", "d": "국민연금법 고쳐야 가능"}], "min": 2.8,
+   "say": "수령 나이를 바꾸려면 국민연금법부터 고쳐야 해요."},
+  {"kind": "outro", "title": "출처 없는 표보다<br><mark>공식 발표 확인</mark>", "image_query": "person reading smartphone news", "min": 2.6,
+   "say": "출처 없는 표보다 공식 발표를 먼저 확인하세요."}
+ ]
+}
