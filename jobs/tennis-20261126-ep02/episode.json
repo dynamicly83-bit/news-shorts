@@ -1,0 +1,112 @@
+{
+ "name": "tennis-20261126-ep02",
+ "theme": "tennis",
+ "voice_env": "TENNIS_VOICE_ID",
+ "category": "EP.02 지각·심리",
+ "brand": "테니스 과학 노트",
+ "source": "Mecheri 외 2019, J Sports Sci · Carboch 외 2014, JSSM",
+ "scenes": [
+  {
+   "kind": "title",
+   "title": "0.6초 안에<br><b>받아낼 수 있나</b>",
+   "chip": "서브 리턴의 시간",
+   "video_query": "tennis serve",
+   "say": "시속 200킬로 서브, 리턴할 시간은 얼마나 될까요?",
+   "min": 2.6
+  },
+  {
+   "kind": "number",
+   "value": "0.6",
+   "unit": "초",
+   "delta": "시속 200km 서브 기준",
+   "bars": [
+    {
+     "label": "200km/h 서브",
+     "text": "0.6초 미만",
+     "pct": 55,
+     "on": true
+    },
+    {
+     "label": "약 113km/h 서브",
+     "text": "약 1.1초",
+     "pct": 100
+    }
+   ],
+   "note": "Abernethy·Wollstein 1989(Mecheri 외 2019 인용) · Carboch 외 2014",
+   "say": "시속 200킬로 서브는 리턴까지 0.6초도 안 걸려요. 시속 113킬로 정도면 약 1.1초예요."
+  },
+  {
+   "kind": "highlight",
+   "icon": "ball",
+   "title": "바닥에 닿을 때 공 속도",
+   "value": "75",
+   "unit": "%",
+   "desc": "공기 저항 때문에 처음 속도의<br>약 75%로 착지 (Cross)",
+   "say": "공기 저항으로 공은 처음 속도의 약 75%로 바닥에 닿아요. 그래도 여유는 거의 없어요."
+  },
+  {
+   "kind": "number",
+   "value": "187",
+   "unit": "ms",
+   "delta": "라켓이 움직이기 시작",
+   "bars": [
+    {
+     "label": "스플릿 착지",
+     "text": "152ms",
+     "pct": 25
+    },
+    {
+     "label": "라켓 시작",
+     "text": "187ms",
+     "pct": 31,
+     "on": true
+    },
+    {
+     "label": "발 출발(성인)",
+     "text": "266ms",
+     "pct": 44
+    }
+   ],
+   "note": "서버 임팩트 기준 · 프랑스 엘리트 선수 22명 (Mecheri 외 2019)",
+   "say": "정상급 선수도 서버가 친 뒤 약 0.19초가 지나서야 라켓이 움직였어요. 판단에만 시간의 약 3분의 1을 써요."
+  },
+  {
+   "kind": "dummy",
+   "title": "치는 순간 점프<br><mark>공중에서 읽기</mark>",
+   "motion": "split_step",
+   "say": "그래서 서버 임팩트에 맞춰 뛰고, 공중에 있는 동안 방향을 읽어 착지와 함께 출발해요."
+  },
+  {
+   "kind": "photo",
+   "title": "미리 찍기보다<br><mark>읽고 반응</mark>",
+   "image_query": "tennis serve toss",
+   "say": "정상급 선수가 첫 서브 방향을 미리 찍은 경우는 10% 미만이었어요. 끝까지 보고 반응해요."
+  },
+  {
+   "kind": "list",
+   "title": "코트에서 이렇게 적용",
+   "items": [
+    {
+     "t": "임팩트에 맞춰 스플릿",
+     "d": "공이 튄 뒤엔 늦어요"
+    },
+    {
+     "t": "백스윙은 짧게",
+     "d": "막듯이 밀어 줘도 충분해요"
+    },
+    {
+     "t": "토스와 몸 방향 보기",
+     "d": "방향 단서가 숨어 있어요"
+    }
+   ],
+   "say": "임팩트에 맞춰 스플릿 스텝, 백스윙은 짧게, 그리고 토스와 몸 방향을 끝까지 보세요.",
+   "min": 3.4
+  },
+  {
+   "kind": "outro",
+   "title": "0.6초 싸움<br><mark>준비가 반</mark>",
+   "video_query": "tennis player court",
+   "say": "다음 리턴에선 백스윙부터 줄여 보세요. 내일은 네트 위 높이와 안전 마진이에요."
+  }
+ ]
+}
