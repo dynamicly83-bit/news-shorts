@@ -1,0 +1,32 @@
+name: 인스타 토큰 연장
+
+# 인스타 장기 토큰은 60일이면 만료돼요. 매달 1일·15일에 연장해요.
+# 연장된 토큰을 비밀 값에 다시 저장하려면 GH_PAT(이 저장소 Secrets 쓰기 권한이 있는 토큰)가 필요해요.
+on:
+  schedule:
+    - cron: "17 1 1,15 * *"
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 토큰 연장
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          set -e
+          [ -n "$IG_ACCESS_TOKEN" ] || { echo "IG_ACCESS_TOKEN 이 없어요"; exit 1; }
+          r=$(curl -sf "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$IG_ACCESS_TOKEN") \
+            || { echo "::error::토큰 연장 실패 — 토큰이 만료됐을 수 있어요. 새 토큰을 발급해 IG_ACCESS_TOKEN 을 바꿔 주세요."; exit 1; }
+          new=$(echo "$r" | python3 -c "import json,sys;print(json.load(sys.stdin)['access_token'])")
+          days=$(echo "$r" | python3 -c "import json,sys;print(json.load(sys.stdin).get('expires_in',0)//86400)")
+          echo "::add-mask::$new"
+          echo "연장 완료: 앞으로 약 ${days}일"
+          if [ -n "$GH_TOKEN" ]; then
+            gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" --body "$new"
+            echo "비밀 값 IG_ACCESS_TOKEN 갱신"
+          else
+            echo "::warning::GH_PAT 이 없어 새 토큰을 저장하지 못했어요 (기존 토큰 만료일만 연장됨)"
+          fi

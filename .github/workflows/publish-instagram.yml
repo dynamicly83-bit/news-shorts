@@ -1,0 +1,44 @@
+name: 인스타 릴스 게시
+
+# jobs/<작업>/instagram.json(게시 요청)이 올라온 작업만 게시한다.
+# 게시 요청은 시트 L열이 "게시 승인"인 행에만 만들어진다.
+on:
+  push:
+    paths:
+      - "jobs/**/instagram.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-instagram
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 승인된 영상 게시
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          n=0
+          for d in jobs/*/; do
+            [ -f "$d/instagram.json" ] || continue
+            [ -f "$d/instagram-result.json" ] && continue
+            echo "::group::$(basename "$d")"
+            python3 pipeline/publish_instagram.py "$d"
+            echo "::endgroup::"
+            n=$((n+1))
+          done
+          echo "게시 시도: $n"
+      - name: 결과 기록 올리기
+        run: |
+          git config user.name "news-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add jobs/*/instagram-result.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "인스타 게시 결과 기록" && git pull --rebase && git push)
