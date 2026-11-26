@@ -1,0 +1,107 @@
+{
+ "name": "tennis-20261127-ep03",
+ "theme": "tennis",
+ "voice_env": "TENNIS_VOICE_ID",
+ "category": "EP.03 물리",
+ "brand": "테니스 과학 노트",
+ "source": "Knudson·Blackwell 2005, Sports Eng · Cross, Ball Trajectories · ITF 규칙",
+ "scenes": [
+  {
+   "kind": "title",
+   "title": "네트 아슬아슬<br><b>잘 친 공일까</b>",
+   "chip": "네트 위 안전 마진",
+   "video_query": "tennis court net",
+   "say": "네트를 아슬아슬하게 넘긴 공, 정말 잘 친 공일까요?",
+   "min": 2.6
+  },
+  {
+   "kind": "number",
+   "value": "15",
+   "unit": "cm",
+   "delta": "가운데가 더 낮아요",
+   "bars": [
+    {
+     "label": "양 끝 포스트",
+     "text": "1.07m",
+     "pct": 100
+    },
+    {
+     "label": "네트 가운데",
+     "text": "0.914m",
+     "pct": 85,
+     "on": true
+    }
+   ],
+   "note": "ITF 테니스 규칙 제1조",
+   "say": "네트는 가운데가 0.914미터, 양 끝은 1.07미터라 가운데가 약 15센티 낮아요."
+  },
+  {
+   "kind": "highlight",
+   "icon": "ball",
+   "title": "네트에 걸린 공의 출발 각도",
+   "value": "0.7",
+   "unit": "°",
+   "desc": "성공한 공은 평균 약 6.6°<br>상급자 7명 (Knudson·Blackwell 2005)",
+   "say": "상급자 연구에서 네트에 걸린 공은 겨우 0.7도 위로 떠났어요. 성공과 실수의 차이는 2~4도였어요."
+  },
+  {
+   "kind": "number",
+   "value": "6.4",
+   "unit": "°",
+   "delta": "톱스핀일 때 허용 각도 폭",
+   "bars": [
+    {
+     "label": "무회전",
+     "text": "4.1°",
+     "pct": 64
+    },
+    {
+     "label": "톱스핀 초당 20회전",
+     "text": "6.4°",
+     "pct": 100,
+     "on": true
+    }
+   ],
+   "note": "시속 108km·타점 1m 계산 (Cross)",
+   "say": "네트를 넘고 코트 안에 떨어지는 각도 폭은 무회전 4.1도, 톱스핀이면 6.4도예요."
+  },
+  {
+   "kind": "dummy",
+   "title": "아래에서 위로<br><mark>회전을 건다</mark>",
+   "motion": "forehand",
+   "say": "라켓을 공 아래로 떨어뜨렸다 위로 쓸어 올리면, 공 윗면이 앞으로 도는 톱스핀이 걸려요."
+  },
+  {
+   "kind": "photo",
+   "title": "타점이 높으면<br><mark>창이 넓어져요</mark>",
+   "image_query": "tennis forehand",
+   "say": "무릎 아래보다 가슴 높이에서 치면 안전 범위가 약 50% 넓어진다는 계산도 있어요."
+  },
+  {
+   "kind": "list",
+   "title": "코트에서 이렇게 적용",
+   "items": [
+    {
+     "t": "네트 위로 넉넉히",
+     "d": "아슬아슬은 TV 각도의 착시예요"
+    },
+    {
+     "t": "급할 땐 가운데로",
+     "d": "네트가 15cm 낮아요"
+    },
+    {
+     "t": "톱스핀과 높은 타점",
+     "d": "안전한 각도 창이 넓어져요"
+    }
+   ],
+   "say": "네트 위로 넉넉히, 급할 땐 낮은 가운데로, 톱스핀과 높은 타점으로 창을 넓히세요.",
+   "min": 3.4
+  },
+  {
+   "kind": "outro",
+   "title": "넘기는 높이가<br><mark>실력이에요</mark>",
+   "video_query": "tennis player forehand",
+   "say": "네트 실수가 잦다면 한 뼘 더 높이 넘겨 보세요. 내일은 톱스핀의 마그누스 효과예요."
+  }
+ ]
+}
