@@ -100,8 +100,8 @@
   {
    "kind": "outro",
    "title": "넘기는 높이가<br><mark>실력이에요</mark>",
-   "video_query": "tennis player forehand",
-   "say": "네트 실수가 잦다면 한 뼘 더 높이 넘겨 보세요. 내일은 톱스핀의 마그누스 효과예요."
+   "say": "네트 실수가 잦다면 한 뼘 더 높이 넘겨 보세요. 내일은 톱스핀의 마그누스 효과예요.",
+   "image_query": "tennis racket ball court"
   }
  ]
 }
