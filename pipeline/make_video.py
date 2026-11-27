@@ -19,6 +19,8 @@ episode.json 형식 (Claude 예약 작업이 작성):
 }
 선택 항목: "theme": "tennis"(남색+라임 테마), "voice_env": "TENNIS_VOICE_ID"(시리즈 전용 목소리 비밀값 이름, 없으면 NEWS_VOICE_ID),
 장면의 "video_query": Pixabay 스톡 영상을 사진 자리에 소리 없이 넣음(못 찾으면 사진으로). title/photo/outro 장면에서 사용.
+설명 도식 장면: {"kind": "diagram", "title": "두 줄 제목", "note": "그림 아래 한 줄", "diagram": {"type": "trajectory"|"angle"|"net"|"court"|"timeline", ...}, "say": "..."}
+  (항목은 render/diagrams.py 맨 위 설명. 궤적은 공기 저항·회전을 넣어 계산해서 그림)
 3D 더미 장면: {"kind": "dummy", "title": "두 줄 제목", "motion": "split_step"|"forehand"|"ready", "say": "..."} (pipeline/dummy3d.py 의 MOTIONS)
 """
 import json

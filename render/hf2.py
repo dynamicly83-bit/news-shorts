@@ -16,6 +16,8 @@ from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTCollection
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import diagrams  # noqa: E402
 PLAN_FOR_PREVIEW = []
 FPS = 30
 PAD_IN, PAD_OUT = 0.08, 0.16
@@ -155,6 +157,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 .clipwin{margin-top:50px;width:1000px;height:760px;border-radius:28px;background:#111827;box-shadow:0 30px 60px rgba(17,24,39,.22)}
 .clipcredit{margin-top:22px;font-size:26px;color:var(--muted);font-weight:500}
 .badge{display:inline-block;background:var(--warm);color:#fff;font-size:30px;font-weight:900;padding:8px 22px;border-radius:12px;margin-bottom:26px}
+.dgwrap{padding-top:300px}
+.dgbox{margin-top:40px;width:920px;height:939px}.dgbox svg{width:920px;height:939px}
+.dgnote{margin-top:10px;font-size:32px}
 .cap{position:absolute;left:0;right:0;bottom:150px;display:flex;justify-content:center;z-index:8;pointer-events:none}
 .cap div{position:absolute;bottom:0;background:#fff;border:5px solid var(--ink);box-shadow:12px 12px 0 var(--accent);color:var(--ink);
   font-size:54px;font-weight:900;line-height:1.3;letter-spacing:-1px;padding:16px 40px;text-align:center;max-width:900px;white-space:nowrap}
@@ -232,6 +237,10 @@ def scene(ep, sc, i, s, d, img, style):
     elif k == "dummy":   # 3D 분석 더미 (영상은 렌더 후 얹음)
         tall = photo.replace('class="photo"', 'class="photo tall"')
         body = f'<div class="stack">{title_lines(sc["title"], sid, "t2")}{tall}</div>'
+    elif k == "diagram":   # 설명 도식 (render/diagrams.py)
+        svg = sc["_svg"]
+        body = (f'<div class="stack top dgwrap">{title_lines(sc["title"], sid, "t3")}<div class="dgbox" id="{sid}-dg">{svg}</div>'
+                + (f'<p class="note dgnote" id="{sid}-note">{sc["note"]}</p>' if sc.get("note") else "") + "</div>")
     elif k == "photo":
         body = f'<div class="stack">{title_lines(sc["title"], sid, "t2")}{photo}</div>'
     elif k == "list":
@@ -316,6 +325,13 @@ def scene_js(sc, i, s, d, voice_len):
         j.append(f'tl.from("#{sid}-win",{{scale:0.85,autoAlpha:0,duration:0.4,ease:"back.out(1.6)"}},{a(0.0)});')
         j.append(f'tl.from("#{sid}-badge",{{scale:0.4,autoAlpha:0,duration:0.4,ease:"back.out(2)"}},{a(0.15)});')
         j.append(f'tl.from("#{sid}-cr",{{autoAlpha:0,duration:0.4}},{a(0.5)});')
+    if k == "diagram":
+        dur = max(1.8, d - 0.9)
+        j.append(f'tl.from("#{sid}-dg",{{autoAlpha:0,y:30,duration:0.4,ease:"power2.out"}},{a(0.15)});')
+        j.append(f'(function(){{var it={diagrams.items_json(sc["_items"])};DG(0,it);var c={{p:0}};'
+                 f'tl.to(c,{{p:1,duration:{dur:.3f},ease:"none",onUpdate:function(){{DG(c.p,it);}}}},{a(0.35)});}})();')
+        if sc.get("note"):
+            j.append(f'tl.from("#{sid}-note",{{autoAlpha:0,duration:0.4,ease:"power2.out"}},{a(0.8)});')
     if k == "outro":
         j.append(f'tl.from("#{sid}-pill",{{scale:0.5,autoAlpha:0,duration:0.45,ease:"back.out(1.8)"}},{a(0.6)});')
     return "\n".join(j)
@@ -369,7 +385,12 @@ def build(ep_path, src_dir, outdir, preview=False):
         if sc.get("bvideo"):
             sc["_bvid"] = True
             sc["_bvideo_src"] = str(src_dir / sc["bvideo"])
-    faces = subset_fonts(plain(json.dumps(ep, ensure_ascii=False)), bundle / "fonts")
+    extra = ""
+    for n, sc in enumerate(ep["scenes"], 1):
+        if sc["kind"] == "diagram":
+            sc["_svg"], sc["_items"], t_ = diagrams.build(sc, f"s{n}")
+            extra += " " + t_
+    faces = subset_fonts(plain(json.dumps(ep, ensure_ascii=False)) + extra + "°m", bundle / "fonts")
     html_scenes, js = [], []
     for i, (sc, s, d, vl) in enumerate(plan, 1):
         style = "" if i == 1 else ' style="visibility:hidden;"'
@@ -399,6 +420,7 @@ def build(ep_path, src_dir, outdir, preview=False):
 </div>
 <script>
 window.__timelines = window.__timelines || {{}};
+{diagrams.JS_RUNTIME}
 var tl = gsap.timeline({{ paused: true }});
 {chr(10).join(js)}
 window.__timelines["main"] = tl;
