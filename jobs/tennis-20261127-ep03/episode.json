@@ -30,12 +30,12 @@
    "diagram": {
     "type": "angle",
     "subject": "arrow",
-    "angle": 6.6,
+    "angle": 0.7,
     "exaggerate": 3,
-    "main_label": "성공한 공 평균",
+    "main_label": "네트에 걸린 공",
     "ghost": {
-     "angle": 0.7,
-     "label": "네트에 걸린 공"
+     "angle": 6.6,
+     "label": "성공한 공 평균"
     }
    },
    "say": "상급자 연구에서 네트에 걸린 공은 겨우 0.7도 위로 떠났어요. 성공과 실수의 차이는 2~4도였어요."
