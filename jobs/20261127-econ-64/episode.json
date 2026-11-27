@@ -1,0 +1,30 @@
+{
+ "name": "20261127-econ-64",
+ "category": "경제 · 부동산",
+ "brand": "오늘의 인포",
+ "source": "한국부동산원 주간 아파트가격 동향 (2026.11.26)",
+ "article": "https://biz.heraldcorp.com/article/10950304",
+ "scenes": [
+  {"kind": "title", "title": "서울 집값<br>상승 <b>0.01%</b>", "chip": "94주 상승 멈추나", "image_query": "seoul apartment buildings", "min": 2.2,
+   "say": "서울 아파트값 상승폭이 0.01%까지 줄었어요."},
+  {"kind": "number", "value": "0.01", "unit": "%", "delta": "▼ 0.02%p (지난주 0.03%)",
+   "bars": [{"label": "지난주 0.03%", "text": "0.03%", "pct": 100}, {"label": "이번 주 0.01%", "text": "0.01%", "pct": 33.3, "on": true}],
+   "note": "11월 넷째 주 · 23일 기준", "min": 3.0,
+   "say": "지난주 0.03%에서 이번 주 0.01%로 사실상 보합이에요."},
+  {"kind": "highlight", "icon": "calendar", "title": "연속 상승 기록", "value": "94", "unit": "주", "desc": "이번 주까지는 간신히 상승을 지켰어요", "min": 3.0,
+   "say": "94주째 이어진 상승세가 멈출 위기예요."},
+  {"kind": "number", "value": "-0.50", "unit": "%", "delta": "▼ 낙폭 확대 (지난주 -0.42%)",
+   "bars": [{"label": "송파 -0.50%", "text": "-0.50%", "pct": 100, "on": true}, {"label": "강남 -0.34%", "text": "-0.34%", "pct": 68}],
+   "note": "잠실·문정동 주요 단지 중심으로 내렸어요", "min": 3.0,
+   "say": "송파는 0.50%, 강남은 0.34% 내려 낙폭이 더 커졌어요."},
+  {"kind": "icons", "title": "강남 이어<br><mark><b>한강벨트도 하락</b></mark>", "icons": ["home", "office", "chart", "store"], "min": 3.2,
+   "say": "영등포와 광진도 이번 주 하락으로 돌아섰어요."},
+  {"kind": "list", "title": "꼭 알아둘 3가지", "items": [
+    {"t": "성북 0.33% 1위", "d": "(외곽 지역은 아직 올라요)"},
+    {"t": "전세 0.14% 상승", "d": "(지난주와 같은 폭)"},
+    {"t": "대출 규제·금리 변수", "d": "(관망세 길어질 수도)"}], "min": 2.8,
+   "say": "외곽은 아직 오르고, 전세도 0.14% 올랐어요."},
+  {"kind": "outro", "title": "서울 평균 말고<br><mark>우리 동네 시세</mark>", "image_query": "city street apartments evening", "min": 2.6,
+   "say": "서울 평균보다 우리 동네 시세 흐름을 따로 확인해 보세요."}
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "name": "20261127-econ-63",
+ "category": "경제 · 가계",
+ "brand": "오늘의 인포",
+ "source": "국가데이터처 3분기 가계동향 (2026.11.26)",
+ "article": "https://biz.heraldcorp.com/article/10950115",
+ "scenes": [
+  {"kind": "title", "title": "실질소득<br><b>2.1%</b> 감소", "chip": "3분기 가계동향", "image_query": "wallet money coins", "min": 2.2,
+   "say": "물가를 빼고 보면 3분기 가계 소득이 2.1% 줄었어요."},
+  {"kind": "number", "value": "548", "unit": "만원/월", "delta": "▲ 0.8% (명목)", "note": "물가를 빼면 실질소득은 2.1% 감소예요", "min": 3.0,
+   "say": "한 달 평균 소득은 548만 원으로 0.8% 늘어난 데 그쳤어요."},
+  {"kind": "number", "value": "420.4", "unit": "만원/월", "delta": "▲ 5.1%",
+   "bars": [{"label": "소득 증가율 0.8%", "text": "0.8%", "pct": 15.7}, {"label": "지출 증가율 5.1%", "text": "5.1%", "pct": 100, "on": true}],
+   "note": "세금·이자 같은 비소비지출은 11% 늘었어요", "min": 3.0,
+   "say": "반면 가계지출은 420만 원으로 5.1%나 늘었어요."},
+  {"kind": "highlight", "icon": "money", "title": "한 달 여윳돈(흑자액)", "value": "1276000", "unit": "원", "desc": "1년 전보다 16만 1천 원(11.2%) 줄었어요", "min": 3.0,
+   "say": "그래서 한 달 여윳돈은 127만 6천 원으로 11.2% 줄었어요."},
+  {"kind": "photo", "title": "세금 8%·이자 11%<br>더 나갔어요", "image_query": "calculator bills receipt",
+   "say": "세금은 8%, 이자 비용은 11% 늘어 부담이 커졌어요."},
+  {"kind": "list", "title": "꼭 알아둘 3가지", "items": [
+    {"t": "소비성향 70.4%", "d": "(1년 새 3.2%p 올랐어요)"},
+    {"t": "하위 20% 소득 2.7%↓", "d": "(상위 20%는 1.4% 늘었어요)"},
+    {"t": "교통비 9.6% 증가", "d": "(소비 항목 중 가장 커요)"}], "min": 2.8,
+   "say": "소득 하위 20% 가구는 소득이 2.7% 줄어 더 힘들어졌어요."},
+  {"kind": "outro", "title": "이번 달엔<br><mark>고정지출 점검</mark>", "image_query": "notebook budget planning", "min": 2.6,
+   "say": "이번 달엔 이자와 고정 지출부터 한번 점검해 보는 게 좋아요."}
+ ]
+}
