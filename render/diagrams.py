@@ -132,7 +132,7 @@ def d_trajectory(cfg, an):
     runs = []   # (pts_m, style)
     for s in cfg.get("shots", []):
         pts = fly(speed(s), s["angle"], s.get("spin", 0), s.get("height", 1.0), x0)
-        runs.append({"pts": pts, "on": s.get("on", False), "label": s.get("label", ""), "clear": s.get("clear", False), "dash": s.get("dash", False)})
+        runs.append({"pts": pts, "on": s.get("on", False), "label": s.get("label", ""), "clear": s.get("clear", False), "dash": s.get("dash", False), "at": s.get("at")})
     wins = []
     for wd in cfg.get("windows", []):
         v, sp, h = speed(wd), wd.get("spin", 0), wd.get("height", 1.0)

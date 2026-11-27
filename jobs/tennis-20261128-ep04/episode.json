@@ -1,0 +1,127 @@
+{
+ "name": "tennis-20261128-ep04",
+ "theme": "tennis",
+ "voice_env": "TENNIS_VOICE_ID",
+ "category": "EP.04 물리",
+ "brand": "테니스 과학 노트",
+ "source": "Cross·Lindsey 2014, Sports Eng · ATP/TDI 2024 포핸드 데이터",
+ "scenes": [
+  {
+   "kind": "title",
+   "title": "톱스핀은 왜<br><b>뚝 떨어질까</b>",
+   "chip": "마그누스 효과",
+   "video_query": "tennis forehand",
+   "min": 2.4,
+   "say": "톱스핀 공은 왜 길게 날아가다 뚝 떨어질까요?"
+  },
+  {
+   "kind": "diagram",
+   "title": "같은 8도인데<br><mark>착지가 달라요</mark>",
+   "note": "시속 117km·타점 1m·2,708rpm 가정 계산 · 개념도",
+   "diagram": {
+    "type": "trajectory",
+    "shots": [
+     {
+      "speed_kmh": 117,
+      "angle": 8,
+      "spin": 0,
+      "label": "무회전 · 아웃"
+     },
+     {
+      "speed_kmh": 117,
+      "angle": 8,
+      "spin": 45,
+      "label": "톱스핀 · 약 19m",
+      "on": true,
+      "at": "end"
+     }
+    ]
+   },
+   "say": "시속 117킬로미터, 같은 8도로 쳐도 무회전 공은 베이스라인을 넘고, 톱스핀 공은 약 19미터에 떨어져요."
+  },
+  {
+   "kind": "number",
+   "value": "2708",
+   "unit": "rpm",
+   "delta": "1초에 약 45바퀴",
+   "note": "ATP 투어 평균 포핸드 회전수 · 2024 시즌 (Tennis Data Innovations)",
+   "say": "투어 포핸드는 평균 1분에 2,708번 돌아요. 1초에 약 45바퀴예요."
+  },
+  {
+   "kind": "highlight",
+   "icon": "ball",
+   "title": "공을 아래로 누르는 힘",
+   "value": "70",
+   "unit": "%",
+   "desc": "중력 대비 · 시속 117km·2,708rpm 가정 계산<br>측정값은 조건 따라 달라요 (Cross·Lindsey 2014)",
+   "say": "공 윗면이 앞으로 돌면 공기 흐름이 위로 휘고, 그 반작용으로 공은 아래로 눌려요. 이게 마그누스 효과고, 이 조건에선 중력의 약 70%예요."
+  },
+  {
+   "kind": "diagram",
+   "title": "더 높이 띄워도<br><mark>코트 안으로</mark>",
+   "note": "시속 117km·타점 1m, 베이스라인 안 착지 최대 각도 계산 · 개념도",
+   "diagram": {
+    "type": "angle",
+    "subject": "arrow",
+    "angle": 6.6,
+    "exaggerate": 2,
+    "label": "초록 무회전 · 주황 톱스핀",
+    "ghost": {
+     "angle": 11.9,
+     "label": ""
+    }
+   },
+   "say": "그래서 더 높이 띄울 수 있어요. 코트 안에 넣는 최대 출발 각도가 무회전 6.6도, 톱스핀은 11.9도예요."
+  },
+  {
+   "kind": "diagram",
+   "title": "같은 깊이<br><mark>네트 여유 2배</mark>",
+   "note": "착지 약 22.8m로 맞춘 계산 · 출발 6°/11° · 개념도",
+   "diagram": {
+    "type": "trajectory",
+    "shots": [
+     {
+      "speed_kmh": 117,
+      "angle": 6,
+      "spin": 0,
+      "label": "무회전 · 0.55m"
+     },
+     {
+      "speed_kmh": 117,
+      "angle": 11,
+      "spin": 45,
+      "label": "톱스핀 · 여유 1.1m",
+      "on": true
+     }
+    ]
+   },
+   "say": "같은 깊이로 보내도 네트 위 여유가 0.55미터에서 약 1.1미터로, 두 배가 돼요."
+  },
+  {
+   "kind": "list",
+   "title": "코트에서 이렇게 적용",
+   "min": 3.4,
+   "items": [
+    {
+     "t": "길게 나가면 회전 더",
+     "d": "힘을 빼기보다 아래에서 위로"
+    },
+    {
+     "t": "네트 위로 높게",
+     "d": "톱스핀이 떨어뜨려 줘요"
+    },
+    {
+     "t": "깊이는 높이로 조절",
+     "d": "출발 각도를 올려 깊게"
+    }
+   ],
+   "say": "공이 길게 나가면 회전을 더하고, 네트 위로 높게 넘기고, 깊이는 출발 높이로 조절하세요."
+  },
+  {
+   "kind": "outro",
+   "title": "회전이<br><mark>안전장치예요</mark>",
+   "image_query": "tennis ball racket court",
+   "say": "톱스핀은 세게 치고도 코트에 넣는 안전장치예요. 내일은 슬라이스가 낮게 깔리는 이유예요."
+  }
+ ]
+}
