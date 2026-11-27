@@ -50,13 +50,22 @@ jobs:
               safe="${safe}-${GITHUB_RUN_ID}"
               cp "output/$name.mp4" "output/$safe.mp4"
               tag="video-$safe"
-              gh release create "$tag" "output/$safe.mp4" --title "$name" --notes "자동 제작 뉴스 쇼츠"
+              files="output/$safe.mp4"
+              turl=""
+              if [ -f "output/${name}_thumb.jpg" ]; then
+                cp "output/${name}_thumb.jpg" "output/$safe-thumb.jpg"
+                files="$files output/$safe-thumb.jpg"
+                turl="https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$safe-thumb.jpg"
+              fi
+              gh release create "$tag" $files --title "$name" --notes "자동 제작 뉴스 쇼츠"
               url="https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$safe.mp4"
-              python3 - "$d" "$url" "output/$name.log.json" <<'PY'
+              python3 - "$d" "$url" "output/$name.log.json" "$turl" <<'PY'
           import json, sys, datetime
-          d, url, log = sys.argv[1], sys.argv[2], sys.argv[3]
+          d, url, log, turl = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
           info = json.loads(open(log, encoding="utf-8").read().strip().splitlines()[-1])
           info.update(status="완료", video_url=url, made_at=datetime.datetime.utcnow().isoformat() + "Z")
+          if turl:
+              info["thumbnail_url"] = turl
           open(d + "/result.json", "w", encoding="utf-8").write(json.dumps(info, ensure_ascii=False, indent=1))
           PY
             else

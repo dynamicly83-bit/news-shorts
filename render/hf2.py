@@ -47,6 +47,12 @@ ICONS = {
     "timer": f'<svg viewBox="0 0 100 100"><circle cx="50" cy="56" r="36" {SW}/><path d="M40 8h20M50 8v12M50 56V34M78 26l6-6" {SW}/></svg>',
     "check": f'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" {SW}/><path d="M32 52l12 12 24-28" {SW}/></svg>',
     "warn": f'<svg viewBox="0 0 100 100"><path d="M50 10l42 78H8z" {SW}/><path d="M50 40v22M50 74v2" {SW}/></svg>',
+    # 참여 유도 아이콘
+    "like": f'<svg viewBox="0 0 100 100"><path d="M50 86S12 62 12 36a20 20 0 0 1 38-9 20 20 0 0 1 38 9c0 26-38 50-38 50z" {SW}/></svg>',
+    "comment": f'<svg viewBox="0 0 100 100"><path d="M14 20h72v48H44L26 84V68H14z" {SW}/><path d="M30 38h40M30 52h26" {SW}/></svg>',
+    "save": f'<svg viewBox="0 0 100 100"><path d="M24 10h52v80L50 72 24 90z" {SW}/></svg>',
+    "follow": f'<svg viewBox="0 0 100 100"><circle cx="40" cy="34" r="16" {SW}/><path d="M10 88c0-18 13-30 30-30s30 12 30 30M78 30v28M64 44h28" {SW}/></svg>',
+    "share": f'<svg viewBox="0 0 100 100"><path d="M86 14L44 56M86 14L60 88 44 56 12 40z" {SW}/></svg>',
 }
 
 # 시리즈별 색 테마 (episode.json 의 "theme")
@@ -167,6 +173,31 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 """
 
 
+def fit_px(text, base, width=940):
+    """가장 긴 줄이 화면 폭에 들어가도록 글자 크기를 줄인다 (한글 1자 ≈ 1em, 공백·숫자 ≈ 0.55em)"""
+    n = max(sum(1.0 if ord(ch) > 0x2E80 else 0.58 for ch in plain(ln)) for ln in str(text).split("<br>"))
+    return int(min(base, width / max(n, 1) * 1.04))
+
+
+ACT_LABEL = {"like": "좋아요", "comment": "댓글", "save": "저장", "follow": "팔로우", "share": "공유"}
+
+CSS_HOOK = """
+.hkbg{position:absolute;inset:0;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--accent) 9%,transparent) 0 46px,transparent 46px 92px)}
+.hk{font-size:128px;line-height:1.18;font-weight:900;letter-spacing:-4px;word-break:keep-all}
+.hk .blue{color:#fff;background:var(--accent);padding:0 .14em;border-radius:.14em}
+.hk .mark{background-size:100% 34%}
+.hk-tag{display:inline-block;margin-bottom:50px;background:var(--ink);color:var(--bg);font-size:44px;font-weight:900;padding:12px 34px;border-radius:14px}
+.cta{margin-top:60px;display:flex;flex-direction:column;align-items:center}
+.cta-q{display:flex;align-items:center;gap:20px;background:var(--card,#fff);border:4px solid var(--accent);border-radius:30px;padding:24px 40px;font-size:50px;font-weight:900;letter-spacing:-1px;color:var(--ink);white-space:nowrap}
+.cq-ico{width:64px;height:64px;color:var(--accent);flex:none}.cq-ico svg{width:100%;height:100%}
+.acts{margin-top:44px;display:flex;gap:56px}
+.act{display:flex;flex-direction:column;align-items:center;color:var(--ink)}
+.act span{width:104px;height:104px;display:block}.act span svg{width:100%;height:100%}
+.act em{font-style:normal;margin-top:12px;font-size:34px;font-weight:700;color:var(--muted)}
+.act.hot{color:var(--accent)}.act.hot em{color:var(--accent)}
+"""
+
+
 def caption_chunks(text, limit=11):
     words, chunks, cur = plain(text).split(), [], ""
     for w in words:
@@ -263,10 +294,21 @@ def scene(ep, sc, i, s, d, img, style):
         body = (f'<div class="clipwrap">' + (f'<div><span class="badge" id="{sid}-badge">{esc(sc["badge"])}</span></div>' if sc.get("badge") else "")
                 + title_lines(sc["title"], sid, "t3")
                 + f'<div class="clipwin" id="{sid}-win"></div><div class="clipcredit" id="{sid}-cr">{esc(sc["credit"])}</div></div>')
+    elif k == "hook":   # 첫 1~2초 후킹 문구 (화면 가득 큰 글씨)
+        body = (f'<div class="hkbg" id="{sid}-bg"></div><div class="stack"><div id="{sid}-hk">'
+                + (f'<div><span class="hk-tag" id="{sid}-tag">{esc(sc["tag"])}</span></div>' if sc.get("tag") else "")
+                + title_lines(sc["title"], sid, "hk").replace('class="hk"', f'class="hk" style="font-size:{fit_px(sc["title"], 128)}px"', 1) + "</div></div>")
     elif k == "outro":
-        body = (f'<div class="stack">' + (photo.replace('class="photo"', 'class="photo" style="margin:0 0 80px"') if photo else "")
-                + title_lines(sc["title"], sid, "t2")
-                + f'<div><span class="pill" id="{sid}-pill">{esc(ep["category"])}</span></div></div>')
+        cta = sc.get("cta")
+        ph = photo.replace('class="photo"', 'class="photo" style="margin:0 0 70px' + (';height:420px' if cta else '') + '"') if photo else ""
+        ctah = ""
+        if cta:
+            acts = "".join(f'<div class="act {sid}-act{" hot" if n == 0 else ""}"><span>{ICONS[a_]}</span><em>{ACT_LABEL[a_]}</em></div>'
+                           for n, a_ in enumerate(cta.get("actions", ["comment", "like", "save", "follow"])[:4]))
+            ctah = (f'<div class="cta" id="{sid}-cta"><div class="cta-q"><span class="cq-ico">{ICONS["comment"]}</span>{esc(cta["text"])}</div>'
+                    f'<div class="acts">{acts}</div></div>')
+        body = (f'<div class="stack">{ph}' + title_lines(sc["title"], sid, "t2")
+                + (ctah if cta else f'<div><span class="pill" id="{sid}-pill">{esc(ep["category"])}</span></div>') + "</div>")
     else:
         raise ValueError(k)
     caps = "".join(f'<div class="{sid}-cap" id="{sid}-cap{j}" style="visibility:hidden">{esc(c)}</div>'
@@ -294,7 +336,14 @@ def scene_js(sc, i, s, d, voice_len, theme=None):
     if sc.get("badge"):
         j.append(f'tl.from("#{sid}-badge",{{scale:0.5,autoAlpha:0,duration:0.4,ease:"back.out(2)"}},{a(0.05)});')
     j.append(f'tl.from(".{sid}-h",{{autoAlpha:0,y:-16,duration:0.35,ease:"power2.out",stagger:0.05}},{a(0.05)});')
-    j.append(f'tl.from(".{sid}-ln",{{yPercent:105,duration:0.55,ease:"expo.out",stagger:0.1}},{a(0.1)});')
+    if k == "hook":
+        j.append(f'tl.fromTo(".{sid}-ln",{{scale:1.9,autoAlpha:0}},{{scale:1,autoAlpha:1,duration:0.3,ease:"back.out(1.3)",stagger:0.16}},{a(0.02)});')
+        j.append(f'tl.from("#{sid}-tag",{{y:-30,autoAlpha:0,duration:0.3,ease:"back.out(2)"}},{a(0.0)});')
+        j.append(f'tl.to("#{sid}-hk",{{x:-12,duration:0.05,yoyo:true,repeat:5}},{a(0.45)});')
+        j.append(f'tl.fromTo("#{sid}-hk",{{scale:1}},{{scale:1.07,duration:{max(0.5, d - 0.4):.3f},ease:"none"}},{a(0.4)});')
+        j.append(f'tl.fromTo("#{sid}-bg",{{backgroundPosition:"0px 0px"}},{{backgroundPosition:"260px 0px",duration:{d:.3f},ease:"none"}},{a(0)});')
+    else:
+        j.append(f'tl.from(".{sid}-ln",{{yPercent:105,duration:0.55,ease:"expo.out",stagger:0.1}},{a(0.1)});')
     j.append(f'tl.to("#{sid} .mark",{{backgroundSize:"100% 34%",duration:0.5,ease:"power2.out"}},{a(0.6)});')
     # 자막: 말 길이에 맞춰 덩어리별로 교체 (팝)
     chunks = sc["_chunks"]
@@ -355,8 +404,12 @@ def scene_js(sc, i, s, d, voice_len, theme=None):
                  f'tl.to(c,{{p:1,duration:{dur:.3f},ease:"none",onUpdate:function(){{DG(c.p,it);}}}},{a(0.35)});}})();')
         if sc.get("note"):
             j.append(f'tl.from("#{sid}-note",{{autoAlpha:0,duration:0.4,ease:"power2.out"}},{a(0.8)});')
-    if k == "outro":
+    if k == "outro" and not sc.get("cta"):
         j.append(f'tl.from("#{sid}-pill",{{scale:0.5,autoAlpha:0,duration:0.45,ease:"back.out(1.8)"}},{a(0.6)});')
+    if k == "outro" and sc.get("cta"):
+        j.append(f'tl.from("#{sid}-cta",{{y:50,autoAlpha:0,duration:0.45,ease:"back.out(1.6)"}},{a(0.55)});')
+        j.append(f'tl.from(".{sid}-act",{{scale:0,autoAlpha:0,duration:0.4,ease:"back.out(2.2)",stagger:0.12}},{a(0.85)});')
+        j.append(f'tl.to("#{sid} .act.hot span",{{scale:1.25,duration:0.22,ease:"power2.out",yoyo:true,repeat:5}},{a(1.5)});')
     return "\n".join(j)
 
 
@@ -413,7 +466,7 @@ def build(ep_path, src_dir, outdir, preview=False):
         if sc["kind"] == "diagram":
             sc["_svg"], sc["_items"], t_ = diagrams.build(sc, f"s{n}")
             extra += " " + t_
-    faces = subset_fonts(plain(json.dumps(ep, ensure_ascii=False)) + extra + "°m", bundle / "fonts")
+    faces = subset_fonts(plain(json.dumps(ep, ensure_ascii=False)) + extra + "°m" + "".join(ACT_LABEL.values()), bundle / "fonts")
     html_scenes, js = [], []
     for i, (sc, s, d, vl) in enumerate(plan, 1):
         style = "" if i == 1 else ' style="visibility:hidden;"'
@@ -434,6 +487,7 @@ def build(ep_path, src_dir, outdir, preview=False):
 {faces}
 {CSS}
 {looks.CSS}
+{CSS_HOOK}
 {THEMES.get(ep.get("theme")) or looks.THEMES.get(ep.get("theme") or "basic", "")}
 </style>
 </head>
@@ -464,6 +518,68 @@ window.__timelines["main"] = tl;
     if preview:
         result["preview"] = str(render_preview(bundle, doc, head, total, outdir / f'{ep["name"]}_미리보기.mp4'))
     return result
+
+
+THUMB_CSS = """
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"KR",sans-serif;-webkit-font-smoothing:antialiased}
+.tb{position:absolute;inset:0;background:var(--bg);overflow:hidden}
+.tbimg{position:absolute;left:0;top:0;width:1080px;height:1060px;object-fit:cover;-webkit-mask-image:linear-gradient(#000 62%,transparent)}
+.tbstripe{position:absolute;inset:0;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--accent) 10%,transparent) 0 46px,transparent 46px 92px)}
+.tbtag{position:absolute;left:70px;top:290px;background:var(--ink);color:var(--bg);font-size:46px;font-weight:900;padding:14px 34px;border-radius:16px}
+.tbnum{position:absolute;left:0;right:0;top:700px;display:flex;justify-content:center}
+.tbnum span{background:var(--accent);color:#fff;font-size:180px;font-weight:900;letter-spacing:-6px;line-height:1;padding:26px 56px 34px;border-radius:40px;
+  transform:rotate(-4deg);box-shadow:0 24px 50px rgba(0,0,0,.35);border:8px solid #fff;white-space:nowrap}
+.tbtxt{position:absolute;left:60px;right:60px;top:1010px;text-align:center;font-size:124px;line-height:1.2;font-weight:900;letter-spacing:-4px;word-break:keep-all}
+.tbtxt.noimg{top:560px}
+.tbtxt .blue{color:#fff;background:var(--accent);padding:0 .14em;border-radius:.14em}
+.tbtxt .mark{background:linear-gradient(color-mix(in srgb,var(--accent) 40%,transparent),color-mix(in srgb,var(--accent) 40%,transparent)) no-repeat 0 88%/100% 34%}
+.tbfoot{position:absolute;left:0;right:0;top:1560px;display:flex;justify-content:center;gap:24px;align-items:center;font-size:44px;font-weight:900;color:var(--accent)}
+.tbfoot i{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--accent)}
+.tbfoot b{color:var(--muted);font-weight:700}
+"""
+
+
+def thumbnail(ep, src_dir, out_path):
+    """후킹 썸네일 (1080x1920, 인스타 격자 3:4 안쪽에 핵심 글자를 둔다)"""
+    th = dict(ep.get("thumb") or {})
+    if not th.get("text"):
+        first = next((sc for sc in ep["scenes"] if sc["kind"] in ("hook", "title")), ep["scenes"][0])
+        th["text"] = first.get("title", "")
+    src_dir, out_path = Path(src_dir), Path(out_path)
+    work = out_path.parent / "thumb_build"
+    work.mkdir(parents=True, exist_ok=True)
+    img = th.get("image") or next((sc.get("image") for sc in ep["scenes"] if sc.get("image")), None)
+    img_html = ""
+    if img and (src_dir / img).exists():
+        run(["-i", str(src_dir / img), "-vf", "scale=1400:-2", "-q:v", "3", str(work / "bg.jpg")])
+        img_html = '<img class="tbimg" src="bg.jpg">'
+    def deco(ln):
+        return (ln.replace("<mark>", '<span class="mark">').replace("</mark>", "</span>")
+                .replace("<b>", '<span class="blue">').replace("</b>", "</span>"))
+    txt = "".join(f"<div>{deco(ln)}</div>" for ln in str(th["text"]).split("<br>"))
+    text_all = plain(th["text"]) + th.get("number", "") + th.get("tag", "") + ep.get("brand", "") + ep.get("category", "")
+    faces = subset_fonts(text_all, work / "fonts")
+    theme = THEMES.get(ep.get("theme")) or looks.THEMES.get(ep.get("theme") or "basic", "")
+    doc = f"""<!doctype html><html><head><meta charset="UTF-8"><style>{faces}
+:root{{--bg:#F4F6FB;--ink:#111827;--accent:#2F6BFF;--warm:#F2552C;--muted:#6B7280}}
+{THUMB_CSS}{theme}</style></head><body><div class="tb">{img_html or '<div class="tbstripe"></div>'}
+{f'<div class="tbtag">{esc(th["tag"])}</div>' if th.get("tag") else ""}
+{f'<div class="tbnum"><span>{esc(th["number"])}</span></div>' if th.get("number") and img_html else ""}
+<div class="tbtxt{"" if img_html else " noimg"}" style="font-size:{fit_px(th["text"], 140, 960)}px">{txt}</div>
+{f'<div class="tbnum" style="top:1180px"><span>{esc(th["number"])}</span></div>' if th.get("number") and not img_html else ""}
+<div class="tbfoot"><span><i></i> {esc(ep.get("brand",""))}</span><b>{esc(ep.get("category",""))}</b></div>
+</div></body></html>"""
+    (work / "thumb.html").write_text(doc, encoding="utf-8")
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path="/usr/bin/google-chrome" if Path("/usr/bin/google-chrome").exists() else None)
+        page = b.new_page(viewport={"width": 1080, "height": 1920})
+        page.goto((work / "thumb.html").resolve().as_uri(), wait_until="load")
+        page.wait_for_timeout(400)
+        page.screenshot(path=str(out_path), type="jpeg", quality=92)
+        b.close()
+    return out_path
 
 
 def render_preview(bundle, doc, head, total, out):

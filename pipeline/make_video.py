@@ -17,6 +17,9 @@ episode.json 형식 (Claude 예약 작업이 작성):
     {"kind": "outro", "title": "...<br><mark>...</mark>", "image_query": "...", "say": "..."}
   ]
 }
+첫 장면 후킹: {"kind":"hook","title":"두 줄 후킹 문구(<b>강조</b>)","tag":"작은 딱지(선택)","say":"...","min":1.6}
+마지막 장면 참여 유도: outro 에 "cta": {"text":"댓글 질문 한 줄","actions":["comment","like","save","follow"|"share"]} (첫 아이콘이 깜빡임)
+썸네일: 최상위 "thumb": {"text":"두~세 줄 후킹 문구(<b>강조</b>,<mark>)","number":"-11.2%"(선택),"tag":"딱지"(선택),"image_query":"영어"(선택)} → <이름>_thumb.jpg
 분위기 테마와 그래프 장면(versus, trend, rank, gauge), title 의 "badge" 는 render/looks.py 맨 위 설명.
 선택 항목: "theme": basic|alert|growth|home|tech|life|ent (기사 분위기), "tennis"(남색+라임 테마), "voice_env": "TENNIS_VOICE_ID"(시리즈 전용 목소리 비밀값 이름, 없으면 NEWS_VOICE_ID),
 장면의 "video_query": Pixabay 스톡 영상을 사진 자리에 소리 없이 넣음(못 찾으면 사진으로). title/photo/outro 장면에서 사용.
@@ -153,11 +156,23 @@ def make(job_dir, out_dir):
             elif sc["kind"] == "photo":          # 사진을 못 찾으면 사진 장면은 글자 장면으로
                 sc["kind"] = "title"
         print(f"장면 {n} 준비 완료", flush=True)
+    th = ep.get("thumb") or {}
+    if th.get("image_query"):   # 썸네일 전용 사진 (없으면 첫 사진 장면 사진)
+        img, credit = pixabay(th["image_query"], src, used)
+        if img:
+            th["image"] = img
+            credits.append(credit)
     (work / "episode.json").write_text(json.dumps(ep, ensure_ascii=False, indent=1), encoding="utf-8")
     res = hf2.build(work / "episode.json", src, work, preview=True)
     final = out_dir / f'{ep["name"]}.mp4'
     Path(res["preview"]).rename(final)
-    return {"name": ep["name"], "video": final.name, "duration": res["duration"], "photo_credits": credits}
+    out = {"name": ep["name"], "video": final.name, "duration": res["duration"], "photo_credits": credits}
+    try:
+        thumb = hf2.thumbnail(ep, src, out_dir / f'{ep["name"]}_thumb.jpg')
+        out["thumb"] = thumb.name
+    except Exception as e:   # 썸네일이 실패해도 영상은 살린다
+        print(f"썸네일 실패: {e}", file=sys.stderr)
+    return out
 
 
 if __name__ == "__main__":

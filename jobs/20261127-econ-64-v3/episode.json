@@ -1,0 +1,137 @@
+{
+ "name": "20261127-econ-64-v3",
+ "theme": "home",
+ "category": "경제 · 부동산",
+ "brand": "오늘의 인포",
+ "source": "한국부동산원 주간 아파트가격 동향 (2026.11.26)",
+ "article": "https://biz.heraldcorp.com/article/10950304",
+ "scenes": [
+  {
+   "kind": "hook",
+   "tag": "서울 아파트",
+   "title": "94주 오른 집값<br><b>이제 꺾이나?</b>",
+   "min": 1.6,
+   "say": "94주 동안 오른 서울 집값, 이제 꺾일까요?"
+  },
+  {
+   "kind": "title",
+   "title": "서울 집값<br>상승 <b>0.01%</b>",
+   "chip": "94주 상승 멈추나",
+   "image_query": "seoul apartment buildings",
+   "min": 2.2,
+   "say": "서울 아파트값 상승폭이 0.01%까지 줄었어요."
+  },
+  {
+   "kind": "versus",
+   "title": "서울 아파트 주간 상승률",
+   "left": {
+    "label": "지난주",
+    "value": "0.03",
+    "unit": "%"
+   },
+   "right": {
+    "label": "이번 주",
+    "value": "0.01",
+    "unit": "%",
+    "sub": "11월 23일 기준",
+    "on": true
+   },
+   "note": "상승은 지켰지만 사실상 보합이에요",
+   "min": 3.0,
+   "say": "지난주 0.03%에서 이번 주 0.01%로 사실상 보합이에요."
+  },
+  {
+   "kind": "highlight",
+   "icon": "calendar",
+   "title": "연속 상승 기록",
+   "value": "94",
+   "unit": "주",
+   "desc": "이번 주까지는 간신히 상승을 지켰어요",
+   "min": 3.0,
+   "say": "94주째 이어진 상승세가 멈출 위기예요."
+  },
+  {
+   "kind": "rank",
+   "title": "자치구별 이번 주 변동률",
+   "unit": "%",
+   "items": [
+    {
+     "label": "성북",
+     "value": "0.33"
+    },
+    {
+     "label": "노원",
+     "value": "0.27"
+    },
+    {
+     "label": "영등포",
+     "value": "-0.01"
+    },
+    {
+     "label": "강남",
+     "value": "-0.34"
+    },
+    {
+     "label": "송파",
+     "value": "-0.50"
+    }
+   ],
+   "note": "외곽은 오르고 강남권은 내렸어요",
+   "min": 3.0,
+   "say": "성북은 0.33% 올랐지만 송파는 0.50% 내렸어요."
+  },
+  {
+   "kind": "icons",
+   "title": "강남 이어<br><mark><b>한강벨트도 하락</b></mark>",
+   "icons": [
+    "home",
+    "office",
+    "chart",
+    "store"
+   ],
+   "min": 3.2,
+   "say": "영등포와 광진도 이번 주 하락으로 돌아섰어요."
+  },
+  {
+   "kind": "list",
+   "title": "꼭 알아둘 3가지",
+   "items": [
+    {
+     "t": "전세 0.14% 상승",
+     "d": "(지난주와 같은 폭)"
+    },
+    {
+     "t": "강남 -0.34% 낙폭 확대",
+     "d": "(지난주 -0.30%)"
+    },
+    {
+     "t": "대출 규제·금리 변수",
+     "d": "(관망세 길어질 수도)"
+    }
+   ],
+   "min": 2.8,
+   "say": "전세는 0.14% 올라 지난주와 같은 폭을 이어갔어요."
+  },
+  {
+   "kind": "outro",
+   "title": "서울 평균 말고<br><mark>우리 동네 시세</mark>",
+   "image_query": "city street apartments evening",
+   "min": 2.6,
+   "say": "서울 평균보다 우리 동네 시세가 어떤지 댓글로 알려 주세요.",
+   "cta": {
+    "text": "우리 동네 시세는 어때요?",
+    "actions": [
+     "comment",
+     "like",
+     "save",
+     "follow"
+    ]
+   }
+  }
+ ],
+ "thumb": {
+  "text": "94주 오른 서울 집값<br><b>멈추기 직전</b>",
+  "number": "+0.01%",
+  "tag": "주간 시세"
+ }
+}
