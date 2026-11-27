@@ -18,6 +18,7 @@ from fontTools.ttLib import TTCollection
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import diagrams  # noqa: E402
+import looks  # noqa: E402
 PLAN_FOR_PREVIEW = []
 FPS = 30
 PAD_IN, PAD_OUT = 0.08, 0.16
@@ -85,7 +86,7 @@ def plain(s):
 
 def subset_fonts(text, out_dir):
     out_dir.mkdir(parents=True, exist_ok=True)
-    chars = set(text) | set("0123456789,.%▲▼()·:/-+원년월일 ●")
+    chars = set(text) | set("0123456789,.%▲▼()·:/-+원년월일 ●VS")
     faces = []
     for w, fn in WEIGHTS.items():
         col = TTCollection(str(FONT_DIR / fn))
@@ -211,7 +212,8 @@ def scene(ep, sc, i, s, d, img, style):
         photo = (f'<div class="photo" id="{sid}-ph"><img id="{sid}-img" src="{img}" alt="">'
                  f'<span class="credit">사진: {esc(sc.get("credit",""))}</span></div>')
     if k == "title":
-        inner = (title_lines(sc["title"], sid, "t1")
+        inner = ((f'<div><span class="ttl-badge" id="{sid}-badge">{esc(sc["badge"])}</span></div>' if sc.get("badge") else "")
+                 + title_lines(sc["title"], sid, "t1")
                  + (f'<div><span class="chip" id="{sid}-chip">{esc(sc["chip"])}</span></div>' if sc.get("chip") else "") + photo)
         body = f'<div class="stack">{inner}</div>'
     elif k == "number":
@@ -241,6 +243,14 @@ def scene(ep, sc, i, s, d, img, style):
         svg = sc["_svg"]
         body = (f'<div class="stack top dgwrap">{title_lines(sc["title"], sid, "t3")}<div class="dgbox" id="{sid}-dg">{svg}</div>'
                 + (f'<p class="note dgnote" id="{sid}-note">{sc["note"]}</p>' if sc.get("note") else "") + "</div>")
+    elif k == "versus":
+        body = looks.versus_html(sc, sid, title_lines)
+    elif k == "trend":
+        body = looks.trend_html(sc, sid, title_lines)
+    elif k == "rank":
+        body = looks.rank_html(sc, sid, title_lines)
+    elif k == "gauge":
+        body = looks.gauge_html(sc, sid, title_lines)
     elif k == "photo":
         body = f'<div class="stack">{title_lines(sc["title"], sid, "t2")}{photo}</div>'
     elif k == "list":
@@ -266,10 +276,23 @@ def scene(ep, sc, i, s, d, img, style):
             f'<div class="src">출처: {esc(ep["source"])}</div></div></div>')
 
 
-def scene_js(sc, i, s, d, voice_len):
+def scene_js(sc, i, s, d, voice_len, theme=None):
     sid, k = f"s{i}", sc["kind"]
     a = lambda x: f"{s + x:.3f}"
     j = [f"// --- {sid} {k} {s:.2f}~{s + d:.2f}"]
+    tr = looks.TRANS.get(theme or "basic")
+    if tr and i > 1:   # 테마별 장면 전환
+        j.append(f'tl.fromTo("#{sid} .scene-content",{tr[0]},{tr[1]},{a(0)});')
+    if k == "versus":
+        j += looks.versus_js(sc, sid, a)
+    elif k == "trend":
+        j += looks.trend_js(sc, sid, a, d)
+    elif k == "rank":
+        j += looks.rank_js(sc, sid, a)
+    elif k == "gauge":
+        j += looks.gauge_js(sc, sid, a)
+    if sc.get("badge"):
+        j.append(f'tl.from("#{sid}-badge",{{scale:0.5,autoAlpha:0,duration:0.4,ease:"back.out(2)"}},{a(0.05)});')
     j.append(f'tl.from(".{sid}-h",{{autoAlpha:0,y:-16,duration:0.35,ease:"power2.out",stagger:0.05}},{a(0.05)});')
     j.append(f'tl.from(".{sid}-ln",{{yPercent:105,duration:0.55,ease:"expo.out",stagger:0.1}},{a(0.1)});')
     j.append(f'tl.to("#{sid} .mark",{{backgroundSize:"100% 34%",duration:0.5,ease:"power2.out"}},{a(0.6)});')
@@ -399,7 +422,7 @@ def build(ep_path, src_dir, outdir, preview=False):
             js.append(f'tl.set("#s{i}",{{autoAlpha:1}},{s:.3f});')
         if i < len(plan):
             js.append(f'tl.set("#s{i}",{{autoAlpha:0}},{s + d:.3f});')
-        js.append(scene_js(sc, i, s, d, vl))
+        js.append(scene_js(sc, i, s, d, vl, ep.get("theme")))
     head = ('<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>\n'
             '<script src="https://cdn.jsdelivr.net/npm/@hyperframes/core/dist/hyperframe.runtime.iife.js"></script>')
     doc = f"""<!doctype html>
@@ -410,7 +433,8 @@ def build(ep_path, src_dir, outdir, preview=False):
 <style>
 {faces}
 {CSS}
-{THEMES.get(ep.get("theme"), "")}
+{looks.CSS}
+{THEMES.get(ep.get("theme")) or looks.THEMES.get(ep.get("theme") or "basic", "")}
 </style>
 </head>
 <body>
