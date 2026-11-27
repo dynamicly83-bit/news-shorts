@@ -524,13 +524,13 @@ THUMB_CSS = """
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"KR",sans-serif;-webkit-font-smoothing:antialiased}
 .tb{position:absolute;inset:0;background:var(--bg);overflow:hidden}
-.tbimg{position:absolute;left:0;top:0;width:1080px;height:1060px;object-fit:cover;-webkit-mask-image:linear-gradient(#000 62%,transparent)}
+.tbimg{position:absolute;left:0;top:0;width:1080px;height:980px;object-fit:cover;-webkit-mask-image:linear-gradient(#000 70%,transparent 98%)}
 .tbstripe{position:absolute;inset:0;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--accent) 10%,transparent) 0 46px,transparent 46px 92px)}
 .tbtag{position:absolute;left:70px;top:290px;background:var(--ink);color:var(--bg);font-size:46px;font-weight:900;padding:14px 34px;border-radius:16px}
-.tbnum{position:absolute;left:0;right:0;top:700px;display:flex;justify-content:center}
+.tbnum{position:absolute;left:0;right:0;top:690px;display:flex;justify-content:center}
 .tbnum span{background:var(--accent);color:#fff;font-size:180px;font-weight:900;letter-spacing:-6px;line-height:1;padding:26px 56px 34px;border-radius:40px;
   transform:rotate(-4deg);box-shadow:0 24px 50px rgba(0,0,0,.35);border:8px solid #fff;white-space:nowrap}
-.tbtxt{position:absolute;left:60px;right:60px;top:1010px;text-align:center;font-size:124px;line-height:1.2;font-weight:900;letter-spacing:-4px;word-break:keep-all}
+.tbtxt{position:absolute;left:60px;right:60px;top:1050px;text-align:center;font-size:124px;line-height:1.3;font-weight:900;letter-spacing:-4px;word-break:keep-all}
 .tbtxt.noimg{top:560px}
 .tbtxt .blue{color:#fff;background:var(--accent);padding:0 .14em;border-radius:.14em}
 .tbtxt .mark{background:linear-gradient(color-mix(in srgb,var(--accent) 40%,transparent),color-mix(in srgb,var(--accent) 40%,transparent)) no-repeat 0 88%/100% 34%}
