@@ -1,0 +1,146 @@
+{
+ "name": "tennis-20261129-ep05",
+ "theme": "tennis",
+ "voice_env": "TENNIS_VOICE_ID",
+ "category": "EP.05 물리",
+ "brand": "테니스 과학 노트",
+ "source": "Cross 2008·2011 (Physics Today, Ball Trajectories) · Yandell 슬라이스 실측",
+ "scenes": [
+  {
+   "kind": "title",
+   "title": "슬라이스는<br><b>왜 낮게 깔릴까</b>",
+   "chip": "백스핀 궤적",
+   "video_query": "tennis backhand",
+   "min": 2.4,
+   "say": "슬라이스는 왜 낮게 깔릴까요? 비밀은 회전보다 각도예요."
+  },
+  {
+   "kind": "diagram",
+   "title": "같은 깊이도<br><mark>낮고 평평하게</mark>",
+   "note": "시속 90km·1,500rpm·타점 1m, 약 21m 착지 계산 · 개념도",
+   "diagram": {
+    "type": "trajectory",
+    "shots": [
+     {
+      "speed_kmh": 90,
+      "angle": 14.5,
+      "spin": 25,
+      "label": "톱스핀 · 최고 2.3m"
+     },
+     {
+      "speed_kmh": 90,
+      "angle": 7,
+      "spin": -25,
+      "label": "슬라이스 · 최고 1.6m",
+      "on": true
+     }
+    ]
+   },
+   "say": "백스핀, 즉 아랫면이 앞으로 도는 회전은 공을 띄워서, 같은 깊이도 최고 2.3미터 대신 1.6미터로 낮게 날아가요."
+  },
+  {
+   "kind": "diagram",
+   "title": "코트에 닿는 각도<br><mark>15° vs 23°</mark>",
+   "note": "지면과 공 경로 사이 각도 · 위와 같은 조건 계산 · 개념도",
+   "diagram": {
+    "type": "angle",
+    "subject": "arrow",
+    "angle": 15,
+    "dir": "up",
+    "ground": false,
+    "label": "연두 슬라이스 · 주황 톱스핀",
+    "ghost": {
+     "angle": 23,
+     "label": "톱스핀"
+    }
+   },
+   "say": "그래서 코트에 닿는 각도도 약 15도로, 톱스핀 약 23도보다 낮아요."
+  },
+  {
+   "kind": "highlight",
+   "icon": "ball",
+   "title": "미끄러지는 경계 각도",
+   "value": "20",
+   "unit": "°",
+   "desc": "이보다 낮게 들어오면 바운드 내내 미끄러져요<br>백스핀은 미끄러지는 범위를 넓혀요 (Cross 2008)",
+   "say": "약 20도보다 낮게 들어오면 공은 바운드 내내 미끄러지고, 백스핀은 미끄럼을 더 키워요."
+  },
+  {
+   "kind": "number",
+   "value": "61",
+   "unit": "cm",
+   "delta": "회전이 많을수록 낮게 튀어요",
+   "bars": [
+    {
+     "label": "1,500rpm",
+     "text": "약 74cm",
+     "pct": 100
+    },
+    {
+     "label": "2,000rpm",
+     "text": "약 69cm",
+     "pct": 93
+    },
+    {
+     "label": "3,200rpm",
+     "text": "약 61cm",
+     "pct": 83,
+     "on": true
+    }
+   ],
+   "note": "시속 약 80km 슬라이스 바운드 높이 · 3명 실측 (Yandell, Tennisplayer)",
+   "min": 3.0,
+   "say": "실측에서도 회전이 1,500에서 3,200rpm으로 늘자 바운드가 약 74에서 61센티미터로 낮아졌어요."
+  },
+  {
+   "kind": "diagram",
+   "title": "무릎 높이에선<br><mark>더 들어 올려야</mark>",
+   "note": "상대 시속 90km 톱스핀 리턴 가정, 최소 각도 7.9°→9.8° 계산 · 개념도",
+   "diagram": {
+    "type": "trajectory",
+    "windows": [
+     {
+      "speed_kmh": 90,
+      "spin": 25,
+      "height": 1.0,
+      "label": "허리 1m"
+     },
+     {
+      "speed_kmh": 90,
+      "spin": 25,
+      "height": 0.61,
+      "label": "무릎 61cm",
+      "on": true
+     }
+    ]
+   },
+   "say": "받는 쪽은 무릎 높이에서 약 2도 더 들어 쳐야 해서 실수가 늘어요."
+  },
+  {
+   "kind": "list",
+   "title": "코트에서 이렇게 적용",
+   "min": 3.4,
+   "items": [
+    {
+     "t": "네트 위로 평평하게",
+     "d": "높이 띄우면 낮게 안 깔려요"
+    },
+    {
+     "t": "상대 무릎 아래로",
+     "d": "들어 올려 치게 만들어요"
+    },
+    {
+     "t": "받을 땐 무릎부터",
+     "d": "몸을 낮춰 공 밑으로 라켓을"
+    }
+   ],
+   "say": "네트 위로 평평하게, 상대 무릎 아래로 보내고, 받을 땐 무릎부터 굽히세요."
+  },
+  {
+   "kind": "outro",
+   "title": "낮은 건<br><mark>각도 덕분이에요</mark>",
+   "image_query": "tennis court ball",
+   "say": "낮게 깔리는 건 평평한 각도 덕분이에요. 내일은 코트 표면마다 다르게 튀는 이유예요."
+  }
+ ]
+}
