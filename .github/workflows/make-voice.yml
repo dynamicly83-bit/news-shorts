@@ -1,0 +1,35 @@
+name: 목소리만 만들기
+
+on:
+  push:
+    paths:
+      - "jobs/**/voice.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: 도구 설치
+        run: pip install -q playwright fonttools pillow
+      - name: 목소리 만들기
+        env:
+          HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
+          NEWS_VOICE_ID: ${{ secrets.NEWS_VOICE_ID }}
+          TENNIS_VOICE_ID: ${{ secrets.TENNIS_VOICE_ID }}
+        run: |
+          for d in jobs/*/; do
+            [ -f "$d/voice.json" ] || continue
+            python3 pipeline/make_voice.py "$d"
+          done
+      - name: 기록 올리기
+        run: |
+          git config user.name "news-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add jobs/*/voice/ 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "목소리 파일 만들기" && git pull --rebase && git push)
