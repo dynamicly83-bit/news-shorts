@@ -22,6 +22,9 @@ TOPICS_DEFAULT = {
 }
 TOPICS = json.loads(os.environ["CC_TOPICS"]) if os.environ.get("CC_TOPICS") else TOPICS_DEFAULT
 DAYS = int(os.environ.get("CC_DAYS", "7"))
+REGION = os.environ.get("CC_REGION") or "KR"     # 해외 게임 영상: US
+LANG = os.environ.get("CC_LANG") or "ko"         # 해외 게임 영상: en
+CATEGORY = os.environ.get("CC_CATEGORY") or ""   # 인기 차트 분야 (게임: 20)
 # 남의 영상을 퍼 와서 CC로 잘못 표시했을 가능성이 높은 신호
 RISKY = re.compile(r"(KBS|MBC|SBS|JTBC|tvN|YTN|MBN|TV조선|채널A|연합뉴스|뉴스TV|EBS|Mnet|M/V|MV|뮤직비디오|직캠|full ver|다시보기|무편집|풀영상|드라마|예능|영화 리뷰|하이라이트)", re.I)
 
@@ -56,7 +59,8 @@ def main():
     since = (dt.datetime.utcnow() - dt.timedelta(days=DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     rows, seen, stats = [], set(), {}
     # 1) 인기 차트
-    chart = get("videos", part="id", chart="mostPopular", regionCode="KR", maxResults=50).get("items", [])
+    chart = get("videos", part="id", chart="mostPopular", regionCode=REGION, maxResults=50,
+                **({"videoCategoryId": CATEGORY} if CATEGORY else {})).get("items", [])
     chart_d = details([c["id"] for c in chart])
     cc_chart = [v for v in chart_d if v.get("status", {}).get("license") == "creativeCommon"]
     stats["인기차트_전체"] = len(chart_d)
@@ -68,8 +72,8 @@ def main():
     for topic, qs in TOPICS.items():
         ids = []
         for q in qs:
-            res = get("search", part="id", type="video", q=q, videoLicense="creativeCommon", regionCode="KR",
-                      relevanceLanguage="ko", publishedAfter=since, order="viewCount", maxResults=25)
+            res = get("search", part="id", type="video", q=q, videoLicense="creativeCommon", regionCode=REGION,
+                      relevanceLanguage=LANG, publishedAfter=since, order="viewCount", maxResults=25)
             ids += [it["id"]["videoId"] for it in res.get("items", []) if it["id"]["videoId"] not in seen]
         ids = list(dict.fromkeys(ids))
         found = [v for v in details(ids) if v.get("status", {}).get("license") == "creativeCommon"]

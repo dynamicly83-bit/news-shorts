@@ -1,0 +1,31 @@
+name: 게임 CC 영상 후보 찾기 (해외)
+
+on:
+  schedule:
+    - cron: "10 22 * * *"   # 매일 07:10 (한국 시간)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 후보 찾기 (미국 지역, 영어, 최근 3일, 게임 인기 차트 포함)
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          CC_REGION: US
+          CC_LANG: en
+          CC_CATEGORY: "20"
+          CC_DAYS: "3"
+          CC_SUFFIX: "-game"
+          CC_TOPICS: '{"GTA6":["GTA 6 tips","GTA 6 secrets","GTA 6 guide"],"WoW Forever":["WoW Forever guide","WoW Forever tips"],"신작·화제작":["game tips and tricks","things the game doesnt tell you","new game gameplay walkthrough","hidden features game"]}'
+        run: python3 pipeline/cc_scan.py
+      - name: 결과 올리기
+        run: |
+          git config user.name "news-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add scans/
+          git diff --cached --quiet || (git commit -m "게임 CC 후보 $(date +%F)" && git pull --rebase && git push)
