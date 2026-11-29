@@ -1,0 +1,170 @@
+{
+ "tag": "GTA 6 꿀팁",
+ "title": "경찰 {완벽하게} 따돌리기",
+ "out": "gta6_police_tip_02.mp4",
+ "sources": {
+  "l": {
+   "file": "hoDsRlvULr0.mp4",
+   "credit": "영상: LunarGaming · CC BY",
+   "url": "https://youtu.be/hoDsRlvULr0",
+   "license_checked": "2026-11-29"
+  },
+  "n": {
+   "file": "NXt_5yQ_Lxk.mp4",
+   "credit": "영상: How to Everything · CC BY",
+   "url": "https://youtu.be/NXt_5yQ_Lxk",
+   "license_checked": "2026-11-29"
+  }
+ },
+ "shots": [
+  {
+   "src": "l",
+   "ss": 440,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "별 사라질 때까지 숨으면",
+    "{끝?} 아닙니다"
+   ],
+   "sticker": [
+    "숨기만 하면 실패",
+    "red"
+   ]
+  },
+  {
+   "src": "l",
+   "ss": 100,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "경찰이 {얼굴·차·옷}까지",
+    "{기억}합니다"
+   ],
+   "sticker": [
+    "다 기억함",
+    "red"
+   ]
+  },
+  {
+   "src": "l",
+   "ss": 178,
+   "cx": 640,
+   "bright": false,
+   "caps": [
+    "첫째, {시야부터 끊기}",
+    "골목으로 빠져서",
+    "{수색 구역} 벗어나기"
+   ],
+   "sticker": [
+    "TIP 1",
+    "orange"
+   ]
+  },
+  {
+   "src": "n",
+   "ss": 14,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "둘째, {경찰이 아는 걸 지우기}",
+    "타던 차는 {버리거나 도색}"
+   ],
+   "sticker": [
+    "TIP 2",
+    "orange"
+   ]
+  },
+  {
+   "src": "l",
+   "ss": 398,
+   "cx": 600,
+   "bright": false,
+   "caps": [
+    "{옷 갈아입으면}",
+    "인상착의 표시 삭제"
+   ]
+  },
+  {
+   "src": "l",
+   "ss": 262,
+   "cx": 600,
+   "bright": false,
+   "caps": [
+    "범행 전 {모자·선글라스}",
+    "도망칠 때 {벗기}"
+   ],
+   "sticker": [
+    "꿀팁",
+    "green"
+   ]
+  },
+  {
+   "src": "l",
+   "ss": 428,
+   "cx": 640,
+   "bright": false,
+   "caps": [
+    "셋째, {둘이 흩어지기}",
+    "같이 다니면",
+    "{바로 알아봐요}"
+   ],
+   "sticker": [
+    "TIP 3",
+    "orange"
+   ]
+  },
+  {
+   "src": "l",
+   "ss": 48,
+   "cx": 640,
+   "bright": false,
+   "caps": [
+    "가게 {CCTV 영상}은",
+    "보안실에서 {지우기}"
+   ],
+   "sticker": [
+    "CCTV 삭제",
+    "orange"
+   ]
+  },
+  {
+   "src": "n",
+   "ss": 64,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "추격 끝나도 그 동네엔",
+    "{열기가 남아요}"
+   ],
+   "sticker": [
+    "열기 주의",
+    "red"
+   ]
+  },
+  {
+   "src": "l",
+   "ss": 458,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "팔로우하고",
+    "더 다양한 {게임 소식} 만나 보세요"
+   ]
+  }
+ ],
+ "thumb": {
+  "src": "l",
+  "ss": 104,
+  "cx": 656,
+  "bright": false,
+  "corner": "GTA 6",
+  "lines": [
+   "별 사라져도 {안 끝남}?!",
+   "경찰 {완벽 따돌리기}"
+  ],
+  "sticker": [
+   "TIP 3개",
+   "orange"
+  ]
+ }
+}
