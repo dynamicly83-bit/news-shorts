@@ -25,11 +25,17 @@ SHOTS = [(SRCS[s["src"]][0], s["ss"], s.get("cx", 656), s.get("bright", False), 
 def dur(p):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
 
-def rich(d, y, text, f, stroke=9):
+# 쇼츠 안전 영역: 오른쪽 버튼(약 x>900), 위 아이콘(y<230), 아래 제목·채널(y>1500) 피하기
+SAFE_CX, SAFE_W = 470, 820
+
+def rich(d, y, text, f, stroke=9, cx=SAFE_CX, maxw=SAFE_W):
     parts = re.split(r"(\{[^}]*\})", text)
     segs = [(p[1:-1], YEL) if p.startswith("{") else (p, (255, 255, 255)) for p in parts if p]
     total = sum(d.textlength(s, font=f) for s, _ in segs)
-    x = (W - total) / 2
+    while total > maxw and f.size > 40:
+        f = font("Black", f.size - 4)
+        total = sum(d.textlength(s, font=f) for s, _ in segs)
+    x = cx - total / 2
     for s, c in segs:
         d.text((x, y), s, font=f, fill=c, stroke_width=stroke, stroke_fill=(0, 0, 0))
         x += d.textlength(s, font=f)
@@ -37,23 +43,23 @@ def rich(d, y, text, f, stroke=9):
 def cap_png(text, path):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     f = font("Black", 96 if len(re.sub(r"[{}]", "", text)) <= 10 else 84)
-    rich(d, 1180, text, f)
+    rich(d, 1060, text, f)
     im.save(path)
 
 def frame_png(src, sticker, path):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     # 위쪽 어둡게 + 제목
-    for y in range(420):
-        d.line([(0, y), (W, y)], fill=(0, 0, 0, int(170 * (1 - y / 420))))
-    for y in range(1050, H):
-        d.line([(0, y), (W, y)], fill=(0, 0, 0, int(150 * (y - 1050) / (H - 1050))))
+    for y in range(560):
+        d.line([(0, y), (W, y)], fill=(0, 0, 0, int(170 * (1 - y / 560))))
+    for y in range(950, H):
+        d.line([(0, y), (W, y)], fill=(0, 0, 0, int(150 * (y - 950) / (H - 950))))
     f = font("Bold", 36); t = JOB["tag"]
     w = d.textlength(t, font=f)
-    d.rounded_rectangle(((W - w) / 2 - 24, 70, (W + w) / 2 + 24, 130), radius=30, fill=ORG)
-    d.text(((W - w) / 2, 74), t, font=f, fill="white")
-    rich(d, 150, JOB["title"], font("Black", 78), stroke=7)
+    d.rounded_rectangle((SAFE_CX - w / 2 - 24, 250, SAFE_CX + w / 2 + 24, 310), radius=30, fill=ORG)
+    d.text((SAFE_CX - w / 2, 254), t, font=f, fill="white")
+    rich(d, 325, JOB["title"], font("Black", 74), stroke=7)
     fc = font("Medium", 28); t = CR[src]; w = d.textlength(t, font=fc)
-    d.text(((W - w) / 2, 1830), t, font=fc, fill=(220, 220, 220), stroke_width=2, stroke_fill=(0, 0, 0))
+    d.text((SAFE_CX - w / 2, 1330), t, font=fc, fill=(220, 220, 220), stroke_width=2, stroke_fill=(0, 0, 0))
     im.save(path)
     if sticker:
         txt, col = sticker
@@ -63,7 +69,7 @@ def frame_png(src, sticker, path):
         bd.rounded_rectangle((0, 0, box.width - 1, 149), radius=36, fill=col + (255,), outline=(255, 255, 255), width=6)
         bd.text((45, 8), txt, font=f, fill="white")
         box = box.rotate(-4, expand=True, resample=Image.BICUBIC)
-        s.alpha_composite(box, ((W - box.width) // 2, 340))
+        s.alpha_composite(box, (int(SAFE_CX - box.width / 2), 460))
         s.save(path.replace(".png", "_st.png"))
 
 def run(c): subprocess.run(c, check=True)
@@ -136,9 +142,7 @@ if TH:
     for k, ln in enumerate(TH["lines"]):
         size = 150 if k == 0 else 118
         f = font("Black", size)
-        while d.textlength(re.sub(r"[{}]", "", ln), font=f) > W - 60:
-            size -= 6; f = font("Black", size)
-        rich(d, y, ln, f, stroke=14)
+        rich(d, y, ln, f, stroke=14, cx=W / 2, maxw=W - 80)
         y += int(size * 1.22)
     if TH.get("sticker"):
         txt, cn = TH["sticker"]; f = font("Black", 120); w = d.textlength(txt, font=f)
