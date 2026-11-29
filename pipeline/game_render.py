@@ -105,7 +105,7 @@ for i, (src, ss, cx, bright, caps, sticker) in enumerate(SHOTS):
         vf += f";[{last}][{k}:v]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[v{k}]"
         last = f"v{k}"; k += 1
     inputs += ["-i", VOICE.format(n)]
-    vf += (f";[{last}]drawbox=x=0:y=0:w='1080*({off:.3f}+t)/{TOTAL:.3f}':h=12:color=0xFFDD00:t=fill,"
+    vf += (f";[{last}]"
            f"fade=t=in:st=0:d=0.12:color=white,format=yuv420p[vo];"
            f"[{k}:a]adelay=80|80,apad,atrim=0:{D},aformat=sample_rates=48000:channel_layouts=stereo[ao]")
     run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", vf, "-map", "[vo]", "-map", "[ao]",
