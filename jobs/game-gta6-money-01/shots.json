@@ -1,0 +1,152 @@
+{
+ "tag": "GTA 6 꿀팁",
+ "title": "돈 {날리지 않는} 법",
+ "out": "gta6_money_tip_v2.mp4",
+ "sources": {
+  "dpj": {
+   "file": "KiMdEoQJMAU.mp4",
+   "credit": "영상: DPJ · CC BY",
+   "url": "https://youtu.be/KiMdEoQJMAU",
+   "license_checked": "2026-11-29"
+  },
+  "hte": {
+   "file": "_VJkGIm9oLs.mp4",
+   "credit": "영상: How to Everything · CC BY",
+   "url": "https://youtu.be/_VJkGIm9oLs",
+   "license_checked": "2026-11-29"
+  }
+ },
+ "shots": [
+  {
+   "src": "dpj",
+   "ss": 101,
+   "cx": 640,
+   "bright": true,
+   "caps": [
+    "GTA 6에서 번 돈",
+    "한순간에 {다 날릴 수} 있습니다"
+   ],
+   "sticker": [
+    "돈 다 날림 주의",
+    "red"
+   ]
+  },
+  {
+   "src": "dpj",
+   "ss": 134,
+   "cx": 560,
+   "bright": true,
+   "caps": [
+    "주머니 현금은",
+    "죽거나 {체포되는 순간}",
+    "{전부 사라집니다}"
+   ],
+   "sticker": [
+    "현금 → $0",
+    "red"
+   ]
+  },
+  {
+   "src": "hte",
+   "ss": 84,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "안전한 돈은 딱 하나",
+    "{은행에 넣은 돈}"
+   ]
+  },
+  {
+   "src": "dpj",
+   "ss": 229.5,
+   "cx": 700,
+   "bright": true,
+   "caps": [
+    "은행 열리기 전엔",
+    "{바닥 판자 밑에}",
+    "숨겨 두세요"
+   ],
+   "sticker": [
+    "TIP 1",
+    "orange"
+   ]
+  },
+  {
+   "src": "dpj",
+   "ss": 245.5,
+   "cx": 700,
+   "bright": true,
+   "caps": [
+    "여기 넣은 돈은",
+    "{죽어도 그대로}"
+   ],
+   "sticker": [
+    "+$5,000",
+    "green"
+   ]
+  },
+  {
+   "src": "hte",
+   "ss": 0.5,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "챕터 1 {'Buck Me'} 깨면",
+    "{은행 계좌 오픈}"
+   ],
+   "sticker": [
+    "TIP 2",
+    "orange"
+   ]
+  },
+  {
+   "src": "hte",
+   "ss": 13.0,
+   "cx": 640,
+   "bright": false,
+   "caps": [
+    "입금은 {폰으론 안 되고}",
+    "오직 {ATM에서만}"
+   ],
+   "sticker": [
+    "ATM ONLY",
+    "orange"
+   ]
+  },
+  {
+   "src": "dpj",
+   "ss": 362,
+   "cx": 640,
+   "bright": true,
+   "caps": [
+    "강도·추격전 전엔",
+    "{ATM부터} 들르세요"
+   ]
+  },
+  {
+   "src": "dpj",
+   "ss": 184,
+   "cx": 600,
+   "bright": true,
+   "caps": [
+    "전리품 가방도",
+    "죽으면 {같이 사라져요}",
+    "바로 {장물아비}에게"
+   ],
+   "sticker": [
+    "TIP 3",
+    "orange"
+   ]
+  },
+  {
+   "src": "dpj",
+   "ss": 372,
+   "cx": 640,
+   "bright": true,
+   "caps": [
+    "다음 편 {경찰 따돌리기}",
+    "팔로우하고 기다려 주세요"
+   ]
+  }
+ ]
+}

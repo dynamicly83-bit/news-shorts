@@ -1,0 +1,113 @@
+"""게임 팁 쇼츠: 게임 화면 풀스크린 + 큰 자막 + 빠른 컷 (클로드 작업 공간에서 실행)
+사용: python3 pipeline/game_render.py jobs/<작업>/shots.json <원본클립폴더> <출력폴더>
+shots.json: {"tag":"GTA 6 꿀팁","title":"돈 {날리지 않는} 법","out":"파일이름.mp4",
+  "sources":{"키":{"file":"영상ID.mp4","credit":"영상: 채널 · CC BY"}},
+  "shots":[{"src":"키","ss":101,"cx":640,"bright":true,"caps":["자막 {강조}"],"sticker":["TIP 1","orange"]}]}
+목소리는 jobs/<작업>/voice/voice_NN.wav (make-voice 워크플로가 voice.json 으로 만듦), 샷 순서와 1:1.
+"""
+import subprocess, json, re, os, sys
+from PIL import Image, ImageDraw, ImageFont
+
+W, H = 1080, 1920
+JOB = json.load(open(sys.argv[1], encoding="utf-8"))
+JOBDIR = os.path.dirname(os.path.abspath(sys.argv[1]))
+SRC, OUT = sys.argv[2], sys.argv[3]; os.makedirs(OUT, exist_ok=True)
+VOICE = os.path.join(JOBDIR, "voice", "voice_{:02d}.wav")
+F = "/usr/share/fonts/opentype/noto/NotoSansCJK-{}.ttc"
+def font(w, s): return ImageFont.truetype(F.format(w), s, index=1)
+YEL = (255, 221, 0)
+COL = {"red": (240, 60, 70), "green": (40, 210, 110), "orange": (255, 122, 26)}
+ORG = COL["orange"]
+SRCS = {k: (os.path.join(SRC, v["file"]), v["credit"]) for k, v in JOB["sources"].items()}
+CR = {p: c for p, c in SRCS.values()}
+SHOTS = [(SRCS[s["src"]][0], s["ss"], s.get("cx", 656), s.get("bright", False), s["caps"],
+          (s["sticker"][0], COL[s["sticker"][1]]) if s.get("sticker") else None) for s in JOB["shots"]]
+def dur(p):
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
+
+def rich(d, y, text, f, stroke=9):
+    parts = re.split(r"(\{[^}]*\})", text)
+    segs = [(p[1:-1], YEL) if p.startswith("{") else (p, (255, 255, 255)) for p in parts if p]
+    total = sum(d.textlength(s, font=f) for s, _ in segs)
+    x = (W - total) / 2
+    for s, c in segs:
+        d.text((x, y), s, font=f, fill=c, stroke_width=stroke, stroke_fill=(0, 0, 0))
+        x += d.textlength(s, font=f)
+
+def cap_png(text, path):
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    f = font("Black", 96 if len(re.sub(r"[{}]", "", text)) <= 10 else 84)
+    rich(d, 1180, text, f)
+    im.save(path)
+
+def frame_png(src, sticker, path):
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    # 위쪽 어둡게 + 제목
+    for y in range(420):
+        d.line([(0, y), (W, y)], fill=(0, 0, 0, int(170 * (1 - y / 420))))
+    for y in range(1050, H):
+        d.line([(0, y), (W, y)], fill=(0, 0, 0, int(150 * (y - 1050) / (H - 1050))))
+    f = font("Bold", 36); t = JOB["tag"]
+    w = d.textlength(t, font=f)
+    d.rounded_rectangle(((W - w) / 2 - 24, 70, (W + w) / 2 + 24, 130), radius=30, fill=ORG)
+    d.text(((W - w) / 2, 74), t, font=f, fill="white")
+    rich(d, 150, JOB["title"], font("Black", 78), stroke=7)
+    fc = font("Medium", 28); t = CR[src]; w = d.textlength(t, font=fc)
+    d.text(((W - w) / 2, 1830), t, font=fc, fill=(220, 220, 220), stroke_width=2, stroke_fill=(0, 0, 0))
+    im.save(path)
+    if sticker:
+        txt, col = sticker
+        s = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(s)
+        f = font("Black", 92); w = d.textlength(txt, font=f)
+        box = Image.new("RGBA", (int(w) + 90, 150), (0, 0, 0, 0)); bd = ImageDraw.Draw(box)
+        bd.rounded_rectangle((0, 0, box.width - 1, 149), radius=36, fill=col + (255,), outline=(255, 255, 255), width=6)
+        bd.text((45, 8), txt, font=f, fill="white")
+        box = box.rotate(-4, expand=True, resample=Image.BICUBIC)
+        s.alpha_composite(box, ((W - box.width) // 2, 340))
+        s.save(path.replace(".png", "_st.png"))
+
+def run(c): subprocess.run(c, check=True)
+
+ENC = ["-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", "30"]
+voice_d = [dur(VOICE.format(i + 1)) for i in range(len(SHOTS))]
+durs = [v + 0.25 for v in voice_d]
+TOTAL = sum(durs); off = 0.0
+for i, (src, ss, cx, bright, caps, sticker) in enumerate(SHOTS):
+    n = i + 1; D = durs[i]; vd = voice_d[i]
+    frame_png(src, sticker, f"{OUT}/f{n}.png")
+    # 자막 묶음 시간: 글자 수 비례
+    lens = [len(re.sub(r"[{}\s]", "", c)) for c in caps]; tot = sum(lens); t0 = 0.05
+    cap_in = []
+    for j, c in enumerate(caps):
+        p = f"{OUT}/c{n}_{j}.png"; cap_png(c, p)
+        t1 = t0 + vd * lens[j] / tot
+        cap_in.append((p, t0, t1 if j < len(caps) - 1 else D))
+        t0 = t1
+    eq = ",eq=brightness=0.05:gamma=1.45:saturation=1.15" if bright else ",eq=saturation=1.1:gamma=1.1"
+    N = int(D * 30)
+    vf = (f"[0:v]trim=duration={D},setpts=PTS-STARTPTS,fps=30,crop=608:1080:{cx}:0,scale=1080:1920{eq},"
+          f"zoompan=z='1.0+0.10*on/{N}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30[v0];"
+          f"[v0][1:v]overlay=0:0[v1]")
+    inputs = ["-ss", str(ss), "-t", str(D + 0.5), "-i", src, "-i", f"{OUT}/f{n}.png"]
+    last, k = "v1", 2
+    if sticker:
+        inputs += ["-loop", "1", "-t", str(D), "-i", f"{OUT}/f{n}_st.png"]
+        vf += f";[{k}:v]format=rgba,fade=t=in:st=0.15:d=0.12:alpha=1[st];[{last}][st]overlay=0:0:enable='gte(t,0.15)'[v{k}]"
+        last = f"v{k}"; k += 1
+    for p, a, b in cap_in:
+        inputs += ["-i", p]
+        vf += f";[{last}][{k}:v]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[v{k}]"
+        last = f"v{k}"; k += 1
+    inputs += ["-i", VOICE.format(n)]
+    vf += (f";[{last}]drawbox=x=0:y=0:w='1080*({off:.3f}+t)/{TOTAL:.3f}':h=12:color=0xFFDD00:t=fill,"
+           f"fade=t=in:st=0:d=0.12:color=white,format=yuv420p[vo];"
+           f"[{k}:a]adelay=80|80,apad,atrim=0:{D},aformat=sample_rates=48000:channel_layouts=stereo[ao]")
+    run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", vf, "-map", "[vo]", "-map", "[ao]",
+         "-t", str(D), *ENC, "-c:a", "aac", "-b:a", "160k", f"{OUT}/s{n}.mp4"])
+    off += D
+    print("shot", n, round(D, 2))
+
+with open(f"{OUT}/list.txt", "w") as f:
+    for i in range(len(SHOTS)): f.write(f"file 's{i+1}.mp4'\n")
+run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{OUT}/list.txt", "-c", "copy", f"{OUT}/{JOB['out']}"])
+print("total", TOTAL)
