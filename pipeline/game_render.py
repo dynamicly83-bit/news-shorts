@@ -129,20 +129,21 @@ if TH:
          "-vf", f"crop=608:1080:{TH.get('cx', 656)}:0,scale=1080:1920{eq}", raw])
     im = Image.open(raw).convert("RGBA")
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
-    for y in range(760):
-        sd.line([(0, y), (W, y)], fill=(0, 0, 0, int(190 * (1 - y / 760))))
+    for y in range(950):
+        sd.line([(0, y), (W, y)], fill=(0, 0, 0, int(190 * (1 - y / 950))))
     for y in range(1350, H):
         sd.line([(0, y), (W, y)], fill=(0, 0, 0, int(170 * (y - 1350) / (H - 1350))))
     im.alpha_composite(sh); d = ImageDraw.Draw(im)
     # 왼쪽 위 게임 이름
     fc = font("Black", 58); t = TH.get("corner", JOB["tag"]); w = d.textlength(t, font=fc)
-    d.rounded_rectangle((50, 70, 50 + w + 60, 170), radius=24, fill=ORG)
-    d.text((80, 82), t, font=fc, fill="white")
-    y = 230
+    # 썸네일도 가장자리가 잘리므로 가운데 안전 영역(x 110~970, y 300~1450)에만 배치
+    d.rounded_rectangle((W / 2 - w / 2 - 30, 330, W / 2 + w / 2 + 30, 430), radius=24, fill=ORG)
+    d.text((W / 2 - w / 2, 342), t, font=fc, fill="white")
+    y = 470
     for k, ln in enumerate(TH["lines"]):
         size = 150 if k == 0 else 118
         f = font("Black", size)
-        rich(d, y, ln, f, stroke=14, cx=W / 2, maxw=W - 80)
+        rich(d, y, ln, f, stroke=14, cx=W / 2, maxw=860)
         y += int(size * 1.22)
     if TH.get("sticker"):
         txt, cn = TH["sticker"]; f = font("Black", 120); w = d.textlength(txt, font=f)
@@ -150,7 +151,7 @@ if TH:
         bd.rounded_rectangle((0, 0, box.width - 1, 189), radius=44, fill=COL[cn] + (255,), outline=(255, 255, 255), width=8)
         bd.text((55, 12), txt, font=f, fill="white")
         box = box.rotate(6, expand=True, resample=Image.BICUBIC)
-        im.alpha_composite(box, ((W - box.width) // 2, 1380))
+        im.alpha_composite(box, ((W - box.width) // 2, 1200))
     tp = f"{OUT}/" + JOB["out"].replace(".mp4", "_thumb.jpg")
     im.convert("RGB").save(tp, quality=92)
     print("thumb", tp)
