@@ -60,13 +60,13 @@ def heygen(method, path, body=None):
             raise RuntimeError(f"HeyGen {e.code}: {e.read().decode(errors='ignore')[:300]}")
 
 
-def tts(text, path, voice_env="NEWS_VOICE_ID"):
+def tts(text, path, voice_env="NEWS_VOICE_ID", language="ko"):
     voice = os.environ.get(voice_env) or os.environ["NEWS_VOICE_ID"]   # 시리즈 목소리가 없으면 뉴스 목소리
     last = None
     for model in ("heygen-voice-1-turbo", "heygen-voice-1", "heygen-voice-1-turbo-free"):
         try:
             d = heygen("POST", "/v3/models/audio/tts", {"voice_id": voice, "text": text,
-                                                         "language": "ko", "model": model, "speed": 1.05})["data"]
+                                                         "language": language, "model": model, "speed": 1.05})["data"]
             urllib.request.urlretrieve(d["audio_url"], path)
             return
         except RuntimeError as e:

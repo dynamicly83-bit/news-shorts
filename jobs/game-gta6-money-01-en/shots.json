@@ -1,0 +1,166 @@
+{
+ "tag": "GTA 6 TIPS",
+ "title": "{Never} Lose Your Cash",
+ "out": "gta6_money_tip_EN.mp4",
+ "sources": {
+  "dpj": {
+   "file": "KiMdEoQJMAU.mp4",
+   "credit": "Video: DPJ · CC BY",
+   "url": "https://youtu.be/KiMdEoQJMAU",
+   "license_checked": "2026-11-29"
+  },
+  "hte": {
+   "file": "_VJkGIm9oLs.mp4",
+   "credit": "Video: How to Everything · CC BY",
+   "url": "https://youtu.be/_VJkGIm9oLs",
+   "license_checked": "2026-11-29"
+  }
+ },
+ "shots": [
+  {
+   "src": "dpj",
+   "ss": 101,
+   "cx": 640,
+   "bright": true,
+   "caps": [
+    "Your GTA 6 money",
+    "can {vanish} in a second"
+   ],
+   "sticker": [
+    "DON'T LOSE IT",
+    "red"
+   ]
+  },
+  {
+   "src": "dpj",
+   "ss": 134,
+   "cx": 560,
+   "bright": true,
+   "caps": [
+    "Cash in your pocket",
+    "is {gone} when you",
+    "{die or get busted}"
+   ],
+   "sticker": [
+    "CASH → $0",
+    "red"
+   ]
+  },
+  {
+   "src": "hte",
+   "ss": 84,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "The only safe money:",
+    "{money in the bank}"
+   ]
+  },
+  {
+   "src": "dpj",
+   "ss": 229.5,
+   "cx": 700,
+   "bright": true,
+   "caps": [
+    "No bank yet?",
+    "Hide it {under the floorboards}"
+   ],
+   "sticker": [
+    "TIP 1",
+    "orange"
+   ]
+  },
+  {
+   "src": "dpj",
+   "ss": 245.5,
+   "cx": 700,
+   "bright": true,
+   "caps": [
+    "Stashed cash",
+    "{stays} even if you die"
+   ],
+   "sticker": [
+    "+$5,000",
+    "green"
+   ]
+  },
+  {
+   "src": "hte",
+   "ss": 0.5,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "Beat {Buck Me}",
+    "to {open your bank account}"
+   ],
+   "sticker": [
+    "TIP 2",
+    "orange"
+   ]
+  },
+  {
+   "src": "hte",
+   "ss": 13.0,
+   "cx": 640,
+   "bright": false,
+   "caps": [
+    "{No phone} deposits",
+    "{ATMs only}"
+   ],
+   "sticker": [
+    "ATM ONLY",
+    "orange"
+   ]
+  },
+  {
+   "src": "dpj",
+   "ss": 362,
+   "cx": 640,
+   "bright": true,
+   "caps": [
+    "Before a robbery or chase,",
+    "{hit an ATM first}"
+   ]
+  },
+  {
+   "src": "dpj",
+   "ss": 184,
+   "cx": 600,
+   "bright": true,
+   "caps": [
+    "Loot bags {vanish} too",
+    "Sell them to a {fence}",
+    "{right away}"
+   ],
+   "sticker": [
+    "TIP 3",
+    "orange"
+   ]
+  },
+  {
+   "src": "dpj",
+   "ss": 372,
+   "cx": 640,
+   "bright": true,
+   "caps": [
+    "Follow for more",
+    "{game tips} and news"
+   ]
+  }
+ ],
+ "thumb": {
+  "src": "dpj",
+  "ss": 247.5,
+  "cx": 640,
+  "bright": true,
+  "corner": "GTA 6",
+  "lines": [
+   "Die = {$0}?!",
+   "{Don't lose} your cash"
+  ],
+  "sticker": [
+   "+$5,000",
+   "green"
+  ]
+ }
+}

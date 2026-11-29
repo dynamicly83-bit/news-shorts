@@ -1,0 +1,170 @@
+{
+ "tag": "GTA 6 TIPS",
+ "title": "Lose the Cops {for Good}",
+ "out": "gta6_police_tip_EN.mp4",
+ "sources": {
+  "l": {
+   "file": "hoDsRlvULr0.mp4",
+   "credit": "Video: LunarGaming · CC BY",
+   "url": "https://youtu.be/hoDsRlvULr0",
+   "license_checked": "2026-11-29"
+  },
+  "n": {
+   "file": "NXt_5yQ_Lxk.mp4",
+   "credit": "Video: How to Everything · CC BY",
+   "url": "https://youtu.be/NXt_5yQ_Lxk",
+   "license_checked": "2026-11-29"
+  }
+ },
+ "shots": [
+  {
+   "src": "l",
+   "ss": 440,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "Hiding till the stars fade?",
+    "{Think again}"
+   ],
+   "sticker": [
+    "HIDING ISN'T ENOUGH",
+    "red"
+   ]
+  },
+  {
+   "src": "l",
+   "ss": 100,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "Cops remember your",
+    "{face, car and outfit}"
+   ],
+   "sticker": [
+    "THEY REMEMBER",
+    "red"
+   ]
+  },
+  {
+   "src": "l",
+   "ss": 178,
+   "cx": 640,
+   "bright": false,
+   "caps": [
+    "First, {break line of sight}",
+    "Duck into an alley",
+    "Leave the {search zone}"
+   ],
+   "sticker": [
+    "TIP 1",
+    "orange"
+   ]
+  },
+  {
+   "src": "n",
+   "ss": 14,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "Second, {erase what they know}",
+    "{Ditch or respray} your car"
+   ],
+   "sticker": [
+    "TIP 2",
+    "orange"
+   ]
+  },
+  {
+   "src": "l",
+   "ss": 398,
+   "cx": 600,
+   "bright": false,
+   "caps": [
+    "{Change your outfit}",
+    "to clear your description"
+   ]
+  },
+  {
+   "src": "l",
+   "ss": 262,
+   "cx": 600,
+   "bright": false,
+   "caps": [
+    "{Hat & sunglasses} before",
+    "{take them off} to escape"
+   ],
+   "sticker": [
+    "PRO TIP",
+    "green"
+   ]
+  },
+  {
+   "src": "l",
+   "ss": 428,
+   "cx": 640,
+   "bright": false,
+   "caps": [
+    "Third, {split up}",
+    "Together they're",
+    "{easy to spot}"
+   ],
+   "sticker": [
+    "TIP 3",
+    "orange"
+   ]
+  },
+  {
+   "src": "l",
+   "ss": 48,
+   "cx": 640,
+   "bright": false,
+   "caps": [
+    "Wipe the {CCTV footage}",
+    "in the {security room}"
+   ],
+   "sticker": [
+    "WIPE CCTV",
+    "orange"
+   ]
+  },
+  {
+   "src": "n",
+   "ss": 64,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "After the chase,",
+    "{heat lingers} in the area"
+   ],
+   "sticker": [
+    "HEAT WARNING",
+    "red"
+   ]
+  },
+  {
+   "src": "l",
+   "ss": 458,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "Follow for more",
+    "{game tips} and news"
+   ]
+  }
+ ],
+ "thumb": {
+  "src": "l",
+  "ss": 104,
+  "cx": 656,
+  "bright": false,
+  "corner": "GTA 6",
+  "lines": [
+   "Stars gone, {still wanted}?!",
+   "Lose the cops {for good}"
+  ],
+  "sticker": [
+   "3 TIPS",
+   "orange"
+  ]
+ }
+}
