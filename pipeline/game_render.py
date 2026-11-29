@@ -150,3 +150,12 @@ if TH:
     tp = f"{OUT}/" + JOB["out"].replace(".mp4", "_thumb.jpg")
     im.convert("RGB").save(tp, quality=92)
     print("thumb", tp)
+    # 썸네일 화면을 영상 맨 앞 0.5초에 넣기 (쇼츠 앱에서 썸네일로 고르기 쉽게)
+    run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", "0.5", "-i", tp,
+         "-f", "lavfi", "-t", "0.5", "-i", "anullsrc=r=48000:cl=stereo",
+         "-vf", "scale=1080:1920,format=yuv420p", *ENC, "-c:a", "aac", "-b:a", "160k", "-shortest", f"{OUT}/s0.mp4"])
+    with open(f"{OUT}/list.txt", "w") as f:
+        f.write("file 's0.mp4'\n")
+        for i in range(len(SHOTS)): f.write(f"file 's{i+1}.mp4'\n")
+    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{OUT}/list.txt", "-c", "copy", f"{OUT}/{JOB['out']}"])
+    print("thumb intro added")
