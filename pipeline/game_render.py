@@ -111,3 +111,42 @@ with open(f"{OUT}/list.txt", "w") as f:
     for i in range(len(SHOTS)): f.write(f"file 's{i+1}.mp4'\n")
 run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{OUT}/list.txt", "-c", "copy", f"{OUT}/{JOB['out']}"])
 print("total", TOTAL)
+
+# ---- 후킹 썸네일 (shots.json 의 "thumb") ----
+# "thumb": {"src":"키","ss":초,"cx":x,"bright":true,"lines":["큰 문구 {강조}","둘째 줄"],"sticker":["+$5,000","green"],"corner":"GTA 6"}
+TH = JOB.get("thumb")
+if TH:
+    p, _ = SRCS[TH["src"]]
+    raw = f"{OUT}/thumb_raw.png"
+    eq = ",eq=brightness=0.08:gamma=1.6:saturation=1.3:contrast=1.1" if TH.get("bright") else ",eq=saturation=1.25:contrast=1.08"
+    run(["ffmpeg", "-v", "error", "-y", "-ss", str(TH["ss"]), "-i", p, "-frames:v", "1",
+         "-vf", f"crop=608:1080:{TH.get('cx', 656)}:0,scale=1080:1920{eq}", raw])
+    im = Image.open(raw).convert("RGBA")
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
+    for y in range(760):
+        sd.line([(0, y), (W, y)], fill=(0, 0, 0, int(190 * (1 - y / 760))))
+    for y in range(1350, H):
+        sd.line([(0, y), (W, y)], fill=(0, 0, 0, int(170 * (y - 1350) / (H - 1350))))
+    im.alpha_composite(sh); d = ImageDraw.Draw(im)
+    # 왼쪽 위 게임 이름
+    fc = font("Black", 58); t = TH.get("corner", JOB["tag"]); w = d.textlength(t, font=fc)
+    d.rounded_rectangle((50, 70, 50 + w + 60, 170), radius=24, fill=ORG)
+    d.text((80, 82), t, font=fc, fill="white")
+    y = 230
+    for k, ln in enumerate(TH["lines"]):
+        size = 150 if k == 0 else 118
+        f = font("Black", size)
+        while d.textlength(re.sub(r"[{}]", "", ln), font=f) > W - 60:
+            size -= 6; f = font("Black", size)
+        rich(d, y, ln, f, stroke=14)
+        y += int(size * 1.22)
+    if TH.get("sticker"):
+        txt, cn = TH["sticker"]; f = font("Black", 120); w = d.textlength(txt, font=f)
+        box = Image.new("RGBA", (int(w) + 110, 190), (0, 0, 0, 0)); bd = ImageDraw.Draw(box)
+        bd.rounded_rectangle((0, 0, box.width - 1, 189), radius=44, fill=COL[cn] + (255,), outline=(255, 255, 255), width=8)
+        bd.text((55, 12), txt, font=f, fill="white")
+        box = box.rotate(6, expand=True, resample=Image.BICUBIC)
+        im.alpha_composite(box, ((W - box.width) // 2, 1380))
+    tp = f"{OUT}/" + JOB["out"].replace(".mp4", "_thumb.jpg")
+    im.convert("RGB").save(tp, quality=92)
+    print("thumb", tp)
