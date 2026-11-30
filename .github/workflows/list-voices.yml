@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: 도구 설치
+        run: pip install -q fonttools pillow
       - name: 목록 받기
         env:
           HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
