@@ -2,31 +2,31 @@
  "narrator": {
   "name": "정순자(71)",
   "voice_id": "330290724a1b470fb63153f34d4c0183",
-  "heygen_name": "Annie - Lifelike",
-  "preview": "https://resource2.heygen.ai/text_to_speech/561ac7e163fa4d42a9115b5db9beeaf6/330290724a1b470fb63153f34d4c0183/id=8a40de08-a60e-4d1a-8d03-066c135ebb93&locale=en-US.wav"
+  "heygen_name": "",
+  "preview": ""
  },
  "son": {
   "name": "박동훈(45)",
   "voice_id": "d2f4f24783d04e22ab49ee8fdc3715e0",
-  "heygen_name": "Chill Brian",
-  "preview": "https://resource.heygen.ai/text_to_speech/WpSDQvmLGXEqXZVZQiVeg6.mp3"
+  "heygen_name": "",
+  "preview": ""
  },
  "daughter_in_law": {
   "name": "최미경(43)",
   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
-  "heygen_name": "Minseo",
-  "preview": "https://resource2.heygen.ai/voice_preview/v99bJF6s1PHbq6txaFkl.mp3"
+  "heygen_name": "",
+  "preview": ""
  },
  "granddaughter": {
   "name": "박서윤(22)",
   "voice_id": "0047732240584155b1588455313e78ec",
-  "heygen_name": "Zain",
-  "preview": "https://resource2.heygen.ai/text_to_speech/6825eafbb8004373baaa86a97bbb000d/0047732240584155b1588455313e78ec/id=9c348edf-fcbc-48c2-a5a2-2b21ba9dd98c.wav"
+  "heygen_name": "",
+  "preview": ""
  },
  "lawyer": {
   "name": "법무사(50대)",
   "voice_id": "f38a635bee7a4d1f9b0a654a31d050d2",
-  "heygen_name": "Chill Brian",
-  "preview": "https://resource.heygen.ai/text_to_speech/WpSDQvmLGXEqXZVZQiVeg6.mp3"
+  "heygen_name": "",
+  "preview": ""
  }
 }
