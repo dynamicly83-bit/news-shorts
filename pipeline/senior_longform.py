@@ -58,11 +58,13 @@ def list_korean_voices():
     return voices
 
 
-def design_voices(prompt, gender, seed):
+def design_voices(prompt, gender, seed, locale=None):
     """HeyGen 목소리 디자인(설명으로 찾기): 최대 3개"""
     body = {"prompt": prompt, "seed": seed}
     if gender:
         body["gender"] = gender
+    if locale:
+        body["locale"] = locale
     try:
         d = heygen("POST", "/v3/voices", body)
     except RuntimeError as e:
@@ -72,7 +74,28 @@ def design_voices(prompt, gender, seed):
     data = d.get("data") or {}
     vs = data.get("voices", data) if isinstance(data, dict) else data
     return [{"voice_id": v["voice_id"], "name": v.get("name", ""), "gender": (v.get("gender") or "").lower(),
+             "language": v.get("language", ""),
              "preview": v.get("preview_audio_url") or v.get("preview_audio", "")} for v in (vs or []) if v.get("voice_id")]
+
+
+def korean_native(w, used, found):
+    """한국어 원어민 목소리만: 디자인(locale ko-KR) 결과 중 언어가 Korean 인 것, 없으면 한국어 목록에서"""
+    cands = []
+    for seed in range(6):
+        for v in design_voices(w.get("prompt") or w["desc"], w.get("gender"), seed, "ko-KR"):
+            found[v["voice_id"]] = v
+            if "korean" in v["language"].lower() and v["voice_id"] not in used:
+                cands.append(v)
+        if len(cands) >= 3:
+            break
+    if not cands:
+        for v in list_v3({"language": "Korean", "gender": w.get("gender") or "female"}):
+            v["language"] = "Korean"
+            found[v["voice_id"]] = v
+            if v["voice_id"] not in used:
+                cands.append(v)
+    print("한국어 원어민 후보", [(c["name"], c["language"]) for c in cands], file=sys.stderr)
+    return cands
 
 
 def cast(ep, job):
@@ -90,6 +113,13 @@ def cast(ep, job):
         if k in chosen:
             continue
         w = want[k]
+        if w.get("native_korean"):
+            cands = korean_native(w, used, found)
+            if cands:
+                chosen[k] = cands[0]["voice_id"]
+                used.add(chosen[k])
+                found["_cands_" + k] = cands
+                continue
         tries = [(w.get("prompt") or w["desc"], w.get("gender"), sd) for sd in range(3)] + \
                 [(w.get("prompt") or w["desc"], None, sd) for sd in range(2)]
         for prompt, gender, seed in tries:
@@ -112,6 +142,9 @@ def cast(ep, job):
     info = {k: {"name": want[k]["name"], "voice_id": chosen[k],
                 "heygen_name": found.get(chosen[k], {}).get("name", ""),
                 "preview": found.get(chosen[k], {}).get("preview", "")} for k in want}
+    for k in want:
+        if found.get("_cands_" + k):
+            info["_후보_" + k] = found["_cands_" + k]
     (job / "casting.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
     print("배정:", {k: v["heygen_name"] for k, v in info.items()}, file=sys.stderr)
     return chosen

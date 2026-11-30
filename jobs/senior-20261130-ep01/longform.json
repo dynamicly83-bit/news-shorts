@@ -10,10 +10,11 @@
  "voices": {
   "narrator": {
    "name": "정순자(71)",
-   "desc": "70대 한국 여성. 차분하고 따뜻하며 조금 느린 말투. 담담하지만 울컥하는 순간이 있는 회고 톤.",
-   "speed": 0.88,
-   "prompt": "Elderly Korean woman in her seventies, warm, calm, gentle storyteller, slow and soft, slightly emotional",
-   "gender": "female"
+   "desc": "70대 후반 한국 할머니 목소리. 한국어 원어민 발음. 낮고 살짝 갈라진 음색, 차분하고 따뜻한 회고 톤.",
+   "speed": 0.9,
+   "prompt": "Native Korean grandmother in her late seventies, elderly aged voice, low and slightly husky, warm, slow, calm storyteller, natural Korean pronunciation",
+   "gender": "female",
+   "native_korean": true
   },
   "son": {
    "name": "박동훈(45)",
