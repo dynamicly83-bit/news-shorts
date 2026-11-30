@@ -78,6 +78,11 @@ def design_voices(prompt, gender, seed):
 def cast(ep, job):
     want = ep["voices"]
     chosen = {k: v["voice_id"] for k, v in want.items() if v.get("voice_id")}
+    prev = job / "casting.json"            # 이미 정한 목소리가 있으면 그대로 (다시 만들 때 목소리가 바뀌지 않게)
+    if prev.exists():
+        for k, v in json.loads(prev.read_text(encoding="utf-8")).items():
+            if k in want and k not in chosen and isinstance(v, dict) and v.get("voice_id"):
+                chosen[k] = v["voice_id"]
     used = set(chosen.values())
     found = {}
     order = sorted(want, key=lambda k: -sum(1 for s in ep["scenes"] for l in s["lines"] if l["speaker"] == k))

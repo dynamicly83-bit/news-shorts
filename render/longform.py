@@ -105,16 +105,19 @@ def main():
               "eq=brightness=-0.06:saturation=0.9",
               f"drawbox=x=0:y={H-300}:w={W}:h=300:color=black@0.55:t=fill"]
         for ci, (a, b, ln) in enumerate(cues):
-            tf = os.path.join(tmp, f"t{si}_{ci}.txt")
-            open(tf, "w", encoding="utf-8").write(wrap(ln["text"]))
-            nf = os.path.join(tmp, f"n{si}_{ci}.txt")
             name = ep["voices"][ln["speaker"]]["name"].split("(")[0]
+            nf = os.path.join(tmp, f"n{si}_{ci}.txt")
             open(nf, "w", encoding="utf-8").write(name)
             col = COLORS.get(ln["speaker"], "#FFFFFF")
             en = f"enable='between(t,{a:.2f},{b+GAP*0.9:.2f})'"
-            vf.append(f"drawtext=fontfile='{esc(FONT)}':textfile='{esc(nf)}':fontsize=38:fontcolor={col}:x=140:y={H-280}:{en}")
-            vf.append(f"drawtext=fontfile='{esc(FONT)}':textfile='{esc(tf)}':fontsize=54:fontcolor=white:line_spacing=18:"
-                      f"borderw=3:bordercolor=black@0.8:x=(w-text_w)/2:y={H-215}:{en}")
+            vf.append(f"drawtext=fontfile='{esc(FONT)}':textfile='{esc(nf)}':fontsize=36:fontcolor={col}:x=140:y={H-285}:{en}")
+            rows = textwrap.wrap(ln["text"], width=36, break_long_words=True)[:3]
+            top = H - 222 + (3 - len(rows)) * 30      # 줄 수가 적으면 가운데쯤으로
+            for ri, row in enumerate(rows):          # 줄마다 따로 그려야 줄바꿈 문자가 네모로 안 나옴
+                tf = os.path.join(tmp, f"t{si}_{ci}_{ri}.txt")
+                open(tf, "w", encoding="utf-8").write(row)
+                vf.append(f"drawtext=fontfile='{esc(FONT)}':textfile='{esc(tf)}':fontsize=48:fontcolor=white:"
+                          f"borderw=3:bordercolor=black@0.8:x=(w-text_w)/2:y={top + ri*64}:{en}")
         if si == 1:  # 시작 고지 문구 (5초)
             nt = os.path.join(tmp, "notice.txt")
             open(nt, "w", encoding="utf-8").write(ep["notice"])
