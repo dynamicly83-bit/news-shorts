@@ -51,6 +51,7 @@ def row(v, topic, how):
             "published": sn.get("publishedAt"), "views": int(st.get("viewCount", 0)), "likes": int(st.get("likeCount", 0) or 0),
             "duration": v.get("contentDetails", {}).get("duration"), "license": v.get("status", {}).get("license"),
             "lang": sn.get("defaultAudioLanguage") or sn.get("defaultLanguage"),
+            "desc": (sn.get("description") or "")[:1500],
             "risk": sorted(set(x for x in risk)), "ok": not risk}
 
 
