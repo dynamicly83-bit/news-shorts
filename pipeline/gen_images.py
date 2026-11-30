@@ -7,6 +7,9 @@
 import base64, json, os, pathlib, sys, time, urllib.error, urllib.request
 
 
+WORKERS = int(os.environ.get("IMAGE_WORKERS") or 6)
+
+
 def post(url, body, headers):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
                                  headers={"Content-Type": "application/json", **headers})
@@ -70,16 +73,28 @@ def main():
         print("그림 API 키가 없어 AI 그림을 건너뜁니다 (사진으로 대신)", file=sys.stderr)
         return
     (job / "images").mkdir(exist_ok=True)
-    made = 0
+    todo = []
     for si, sc in enumerate(ep["scenes"], 1):
         for li, ln in enumerate(sc["lines"], 1):
             p = job / "images" / f"s{si}_l{li}.png"
-            if p.exists() or not ln.get("shot"):
-                continue
-            p.write_bytes(gen(build_prompt(ep, ln["shot"])))
-            made += 1
-            print(f"{who} 그림 s{si}_l{li}", file=sys.stderr, flush=True)
-    print(f"새로 그린 그림 {made}장", file=sys.stderr)
+            if not p.exists() and ln.get("shot"):
+                todo.append((p, build_prompt(ep, ln["shot"])))
+    print(f"{who} 그림 {len(todo)}장 그리기 (동시 {WORKERS}장)", file=sys.stderr, flush=True)
+    errors = []
+
+    def one(item):
+        p, prompt = item
+        try:
+            p.write_bytes(gen(prompt))
+            print("그림", p.name, file=sys.stderr, flush=True)
+        except Exception as e:
+            errors.append(f"{p.name}: {e}")
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(WORKERS) as ex:
+        list(ex.map(one, todo))
+    if errors:
+        raise RuntimeError(f"그림 {len(errors)}장 실패: " + " | ".join(errors[:3]))
 
 
 if __name__ == "__main__":
