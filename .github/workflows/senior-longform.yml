@@ -31,6 +31,9 @@ jobs:
           HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           NEWS_VOICE_ID: ${{ secrets.NEWS_VOICE_ID }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          IMAGE_MODEL: ${{ vars.IMAGE_MODEL }}
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p output
@@ -39,7 +42,14 @@ jobs:
             [ -f "$d/result.json" ] && continue
             name=$(basename "$d")
             echo "::group::$name"
-            if python3 pipeline/senior_longform.py "$d" output > "output/$name.log.json" 2> "output/$name.err"; then
+            set +e
+            python3 pipeline/senior_longform.py "$d" output > "output/$name.log.json" 2> "output/$name.err"
+            rc=$?
+            set -e
+            if [ $rc -eq 3 ]; then
+              echo "그림 키 대기: 목소리만 저장"; tail -n 5 "output/$name.err"; echo "::endgroup::"; continue
+            fi
+            if [ $rc -eq 0 ]; then
               mp4=$(ls output/*.mp4 | head -1)
               safe=$(printf '%s' "$name" | LC_ALL=C tr -c 'A-Za-z0-9._-' '-' | sed 's/--*/-/g; s/^-//; s/-$//')-${GITHUB_RUN_ID}
               cp "$mp4" "output/$safe.mp4"

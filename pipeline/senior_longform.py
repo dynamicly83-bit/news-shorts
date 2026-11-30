@@ -175,11 +175,20 @@ def main():
             if not p.exists():
                 tts(ln["text"], p, voices[ln["speaker"]], ep["voices"][ln["speaker"]].get("speed", 1.0))
         img = job / "images" / f"s{si}.jpg"
-        if not img.exists() and sc.get("image"):
+        has_shots = any(l.get("shot") for s2 in ep["scenes"] for l in s2["lines"])
+        if not img.exists() and sc.get("image") and not has_shots:
             fn, _ = pixabay(sc["image"], job / "images", used)
             if fn:
                 (job / "images" / fn).rename(img)
         print(f"장면 {si} 재료 준비", file=sys.stderr)
+    if any(l.get("shot") for s2 in ep["scenes"] for l in s2["lines"]):
+        if not (os.environ.get("OPENAI_API_KEY") or os.environ.get("GEMINI_API_KEY")):
+            print(json.dumps({"status": "대기", "reason": "AI 그림 키(OPENAI_API_KEY 또는 GEMINI_API_KEY)가 없어 목소리만 만들고 멈춤"},
+                             ensure_ascii=False))
+            sys.exit(3)
+        import gen_images
+        sys.argv = ["gen_images.py", str(job)]
+        gen_images.main()
     env = dict(os.environ, LF_FILE="longform.json", LF_OUT=str(out.resolve()))
     subprocess.run([sys.executable, str(ROOT / "render" / "longform.py"), str(job)], check=True, env=env,
                    stdout=sys.stderr)
