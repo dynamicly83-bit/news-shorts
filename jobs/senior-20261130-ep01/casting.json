@@ -2,7 +2,7 @@
  "narrator": {
   "name": "정순자(71)",
   "voice_id": "be5b3e3e3d5242f0b62df4708d2b5855",
-  "heygen_name": "Yuna",
+  "heygen_name": "",
   "preview": ""
  },
  "son": {
@@ -14,14 +14,14 @@
  "daughter_in_law": {
   "name": "최미경(43)",
   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
-  "heygen_name": "Minseo",
-  "preview": "https://resource2.heygen.ai/voice_preview/v99bJF6s1PHbq6txaFkl.mp3"
+  "heygen_name": "",
+  "preview": ""
  },
  "granddaughter": {
   "name": "박서윤(22)",
   "voice_id": "0047732240584155b1588455313e78ec",
-  "heygen_name": "Zain",
-  "preview": "https://resource2.heygen.ai/text_to_speech/6825eafbb8004373baaa86a97bbb000d/0047732240584155b1588455313e78ec/id=9c348edf-fcbc-48c2-a5a2-2b21ba9dd98c.wav"
+  "heygen_name": "",
+  "preview": ""
  },
  "lawyer": {
   "name": "법무사(50대)",
