@@ -54,6 +54,16 @@ def clip(job, tmp, n, img, voice, total, lead, draw, zoom_in=True):
     return out
 
 
+def img_for(job, key):
+    """그 대사의 컷 그림, 없으면 같은 장면의 앞 컷 그림"""
+    si, li = key[1:].split("_l")
+    for k in range(int(li), 0, -1):
+        p = os.path.join(job, "images", f"s{si}_l{k}.png")
+        if os.path.exists(p):
+            return p
+    return os.path.join(job, "images", f"s{si}.jpg")
+
+
 def main():
     job, spec_p, dst = sys.argv[1:4]
     ep = json.load(open(os.path.join(job, "longform.json"), encoding="utf-8"))
@@ -82,7 +92,7 @@ def main():
             y0 += 70
         for ri, row in enumerate(textwrap.wrap(ln["text"], 17)[:5]):
             draw.append(dt(tf(tmp, f"t{n}_{ri}.txt", row), 58, "white", "(w-text_w)/2", y0 + ri * 78, border=7))
-        clips.append(clip(job, tmp, n, os.path.join(job, "images", c["key"] + ".png"), voice, total, lead, draw, n % 2 == 1))
+        clips.append(clip(job, tmp, n, img_for(job, c["key"]), voice, total, lead, draw, n % 2 == 1))
     # 마지막: 풀버전 유도
     e = sp["end"]
     voice = os.path.join(job, "voice", e["key"] + ".mp3")
@@ -94,7 +104,7 @@ def main():
     draw.append(dt(tf(tmp, "cta.txt", e["cta"]), 66, "white", "(w-text_w)/2", IMG_Y + IMG_H + 120, border=0))
     draw.append(dt(tf(tmp, "arrow.txt", "▼"), 110, "white", "(w-text_w)/2",
                    f"{IMG_Y+IMG_H+300}+20*sin(t*6)", FONTB, 6))
-    clips.append(clip(job, tmp, 99, os.path.join(job, "images", e["image"] + ".png"), voice, total, 0.15, draw))
+    clips.append(clip(job, tmp, 99, img_for(job, e["image"]), voice, total, 0.15, draw))
     lst = os.path.join(tmp, "list.txt")
     open(lst, "w").write("".join(f"file '{os.path.abspath(c)}'\n" for c in clips))
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", "-movflags", "+faststart", dst])
