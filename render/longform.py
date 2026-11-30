@@ -50,7 +50,7 @@ def main():
     ep = json.load(open(os.path.join(job, os.environ.get("LF_FILE", "longform.json")), encoding="utf-8"))
     tmp = os.path.join(job, "tmp"); out = os.environ.get("LF_OUT") or os.path.join(job, "out")
     os.makedirs(tmp, exist_ok=True); os.makedirs(out, exist_ok=True)
-    clips, cut_no = [], 0
+    clips, cut_no, last_img = [], 0, None
 
     for si, sc in enumerate(ep["scenes"], 1):
         n = len(sc["lines"])
@@ -80,8 +80,13 @@ def main():
             run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", alist, "-c:a", "pcm_s16le", aud])
 
             # 2) 그림: 컷 그림 → 장면 사진 → 어두운 배경
-            img = next((os.path.join(job, "images", f) for f in (f"s{si}_l{li}.png", f"s{si}_l{li}.jpg", f"s{si}.jpg")
+            img = next((os.path.join(job, "images", f) for f in (f"s{si}_l{li}.png", f"s{si}_l{li}.jpg")
                         if os.path.exists(os.path.join(job, "images", f))), None)
+            if img is None and li > 1 and last_img:      # 그림이 없는 대사는 앞 컷 그림을 다른 카메라 움직임으로
+                img = last_img
+            if img is None and os.path.exists(os.path.join(job, "images", f"s{si}.jpg")):
+                img = os.path.join(job, "images", f"s{si}.jpg")
+            last_img = img
             vin = ["-framerate", str(FPS), "-i", img] if img else ["-f", "lavfi", "-i", f"color=c=0x2a2620:s={W}x{H}:r={FPS}"]
             frames = int(round(total * FPS))
             z0, z1, dx, dy = MOVES[cut_no % len(MOVES)]
