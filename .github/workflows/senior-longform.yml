@@ -1,0 +1,68 @@
+name: 시니어 사연 롱폼 만들기
+
+on:
+  push:
+    paths:
+      - "jobs/**/longform.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: senior-longform
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 도구 설치
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+          pip install -q fonttools pillow
+
+      - name: 아직 안 만든 롱폼 만들기
+        env:
+          HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          NEWS_VOICE_ID: ${{ secrets.NEWS_VOICE_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p output
+          for d in jobs/*/; do
+            [ -f "$d/longform.json" ] || continue
+            [ -f "$d/result.json" ] && continue
+            name=$(basename "$d")
+            echo "::group::$name"
+            if python3 pipeline/senior_longform.py "$d" output > "output/$name.log.json" 2> "output/$name.err"; then
+              mp4=$(ls output/*.mp4 | head -1)
+              safe=$(printf '%s' "$name" | LC_ALL=C tr -c 'A-Za-z0-9._-' '-' | sed 's/--*/-/g; s/^-//; s/-$//')-${GITHUB_RUN_ID}
+              cp "$mp4" "output/$safe.mp4"
+              gh release create "video-$safe" "output/$safe.mp4" --title "$name" --notes "시니어 사연 롱폼"
+              url="https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$safe/$safe.mp4"
+              python3 - "$d" "$url" "output/$name.log.json" <<'PY'
+          import json, sys, datetime
+          d, url, log = sys.argv[1:4]
+          info = json.loads(open(log, encoding="utf-8").read().strip().splitlines()[-1])
+          info.update(status="완료", video_url=url, made_at=datetime.datetime.utcnow().isoformat() + "Z")
+          open(d + "/result.json", "w", encoding="utf-8").write(json.dumps(info, ensure_ascii=False, indent=1))
+          PY
+            else
+              tail -n 40 "output/$name.err"
+              python3 -c "import json,sys;open(sys.argv[1]+'/result.json','w',encoding='utf-8').write(json.dumps({'status':'실패','error':open(sys.argv[2],encoding='utf-8',errors='ignore').read()[-1500:]},ensure_ascii=False,indent=1))" "$d" "output/$name.err"
+            fi
+            rm -f output/*.mp4
+            echo "::endgroup::"
+          done
+
+      - name: 결과 기록 올리기
+        run: |
+          git config user.name "news-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add jobs/*/result.json jobs/*/casting.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "시니어 롱폼 결과 기록" && git pull --rebase && git push)
