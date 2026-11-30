@@ -4,6 +4,19 @@ on:
   schedule:
     - cron: "10 22 * * *"   # 매일 07:10 (한국 시간)
   workflow_dispatch:
+    inputs:
+      topics:
+        description: "검색 주제 JSON (비우면 기본값)"
+        required: false
+        default: ""
+      suffix:
+        description: "결과 파일 이름 끝 (기본 -game)"
+        required: false
+        default: ""
+      days:
+        description: "최근 며칠 (기본 3)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -19,9 +32,9 @@ jobs:
           CC_REGION: US
           CC_LANG: en
           CC_CATEGORY: "20"
-          CC_DAYS: "3"
-          CC_SUFFIX: "-game"
-          CC_TOPICS: '{"GTA6":["GTA 6 tips","GTA 6 secrets","GTA 6 guide"],"WoW Forever":["WoW Forever guide","WoW Forever tips"],"신작·화제작":["game tips and tricks","things the game doesnt tell you","new game gameplay walkthrough","hidden features game"]}'
+          CC_DAYS: ${{ inputs.days || '3' }}
+          CC_SUFFIX: ${{ inputs.suffix || '-game' }}
+          CC_TOPICS: ${{ inputs.topics || '{"GTA6":["GTA 6 tips","GTA 6 secrets","GTA 6 guide"],"WoW Forever":["WoW Forever guide","WoW Forever tips"],"신작·화제작":["game tips and tricks","things the game doesnt tell you","new game gameplay walkthrough","hidden features game"]}' }}
         run: python3 pipeline/cc_scan.py
       - name: 결과 올리기
         run: |
