@@ -8,7 +8,7 @@
 4) render/longform.py 로 렌더 -> <out_dir>/<name>.mp4
 사용: python3 pipeline/senior_longform.py jobs/<작업> output
 """
-import json, os, pathlib, subprocess, sys, urllib.request
+import json, os, pathlib, subprocess, sys, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
@@ -17,8 +17,32 @@ from make_video import heygen, pixabay  # noqa: E402
 FEMALE_HINT = ("여성", "female", "woman")
 
 
+def list_v3(params):
+    out, token = [], None
+    for _ in range(10):
+        q = dict(params, limit=100)
+        if token:
+            q["token"] = token
+        try:
+            d = heygen("GET", "/v3/voices?" + urllib.parse.urlencode(q))
+        except RuntimeError as e:
+            print("v3 목록 실패", q, e, file=sys.stderr)
+            break
+        items = d.get("data") or []
+        if isinstance(items, dict):
+            items = items.get("voices", [])
+        for v in items:
+            out.append({"voice_id": v["voice_id"], "name": v.get("name", ""), "gender": (v.get("gender") or "").lower(),
+                        "preview": v.get("preview_audio_url") or v.get("preview_audio", "")})
+        token = d.get("next_token") or (d.get("pagination") or {}).get("next_token") if isinstance(d, dict) else None
+        if not token or not d.get("has_more", True):
+            break
+    print("v3 목록", params, len(out), file=sys.stderr)
+    return out
+
+
 def list_korean_voices():
-    voices = []
+    voices = list_v3({"language": "Korean"}) + list_v3({"language": "Multilingual"})
     for path in ("/v2/voices",):
         try:
             d = heygen("GET", path)
@@ -44,6 +68,7 @@ def design_voices(prompt, gender, seed):
     except RuntimeError as e:
         print("목소리 디자인 실패", e, file=sys.stderr)
         return []
+    print("디자인 응답", prompt[:30], gender, seed, json.dumps(d, ensure_ascii=False)[:400], file=sys.stderr)
     data = d.get("data") or {}
     vs = data.get("voices", data) if isinstance(data, dict) else data
     return [{"voice_id": v["voice_id"], "name": v.get("name", ""), "gender": (v.get("gender") or "").lower(),
@@ -60,8 +85,10 @@ def cast(ep, job):
         if k in chosen:
             continue
         w = want[k]
-        for seed in range(4):
-            for v in design_voices(w.get("prompt") or w["desc"], w.get("gender"), seed):
+        tries = [(w.get("prompt") or w["desc"], w.get("gender"), sd) for sd in range(3)] + \
+                [(w.get("prompt") or w["desc"], None, sd) for sd in range(2)]
+        for prompt, gender, seed in tries:
+            for v in design_voices(prompt, gender, seed):
                 found[v["voice_id"]] = v
                 if v["voice_id"] not in used:
                     chosen[k] = v["voice_id"]
