@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 후보 찾기 (미국 지역, 영어, 최근 3일, 게임 인기 차트 포함)
+      - name: 후보 찾기 (미국 지역, 영어, 최근 3일, 여러 게임 팁·웃긴 영상)
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           CC_REGION: US
@@ -34,7 +34,7 @@ jobs:
           CC_CATEGORY: "20"
           CC_DAYS: ${{ inputs.days || '3' }}
           CC_SUFFIX: ${{ inputs.suffix || '-game' }}
-          CC_TOPICS: ${{ inputs.topics || '{"GTA6":["GTA 6 tips","GTA 6 secrets","GTA 6 guide"],"WoW Forever":["WoW Forever guide","WoW Forever tips"],"신작·화제작":["game tips and tricks","things the game doesnt tell you","new game gameplay walkthrough","hidden features game"]}' }}
+          CC_TOPICS: ${{ inputs.topics || '{"GTA6":["GTA 6 tips","GTA 6 secrets","GTA 6 guide"],"WoW Forever":["WoW Forever guide","WoW Forever tips"],"마인크래프트":["Minecraft tips","Minecraft funny moments"],"포트나이트":["Fortnite tips","Fortnite funny moments"],"로블록스":["Roblox tips","Roblox funny moments"],"콜오브듀티":["Black Ops 7 tips","Call of Duty funny moments"],"배틀필드6":["Battlefield 6 tips"],"신작·화제작":["game tips and tricks","things the game doesnt tell you","hidden features game"],"웃긴 영상":["GTA 6 funny moments","WoW Forever funny moments","funny gaming moments","gaming fails funny"]}' }}
         run: python3 pipeline/cc_scan.py
       - name: 결과 올리기
         run: |
