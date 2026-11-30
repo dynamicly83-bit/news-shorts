@@ -1,0 +1,100 @@
+[
+ {
+  "name": "Minseo",
+  "gender": "female",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "f0": 175.8,
+  "file": "female_Minseo.mp3"
+ },
+ {
+  "name": "Yuna",
+  "gender": "female",
+  "voice_id": "be5b3e3e3d5242f0b62df4708d2b5855",
+  "f0": 186.0,
+  "file": "female_Yuna.mp3"
+ },
+ {
+  "name": "Hana",
+  "gender": "female",
+  "voice_id": "31e85992b86c499d9a32084eb8ec0c07",
+  "f0": 188.2,
+  "file": "female_Hana.mp3"
+ },
+ {
+  "name": "Soomin",
+  "gender": "female",
+  "voice_id": "46d5171a068a44eda12fac3978f4149f",
+  "f0": 189.4,
+  "file": "female_Soomin.mp3"
+ },
+ {
+  "name": "Jin - Professional",
+  "gender": "female",
+  "voice_id": "f5d52985019847c5b0501a445c66dba8",
+  "f0": 202.5,
+  "file": "female_Jin_Professional.mp3"
+ },
+ {
+  "name": "Seoyeon",
+  "gender": "female",
+  "voice_id": "0c4b61a981d2486593c6d28e602369da",
+  "f0": 205.1,
+  "file": "female_Seoyeon.mp3"
+ },
+ {
+  "name": "Choi",
+  "gender": "female",
+  "voice_id": "a7c0ab8052cf49e9943f03a6bf7b0252",
+  "f0": 222.2,
+  "file": "female_Choi.mp3"
+ },
+ {
+  "name": "Yejin",
+  "gender": "female",
+  "voice_id": "7c1c4b3ebb8f4893b8b6564b582f36db",
+  "f0": 228.6,
+  "file": "female_Yejin.mp3"
+ },
+ {
+  "name": "Ji-soo - Voice 1",
+  "gender": "female",
+  "voice_id": "ba1cb30899e44496a646d72a98df1cc1",
+  "f0": 235.3,
+  "file": "female_Ji_soo_Voice_1.mp3"
+ },
+ {
+  "name": "sunmi - Voice 1",
+  "gender": "female",
+  "voice_id": "JzZh50a2DmuSdX2HDwe7",
+  "f0": 235.3,
+  "file": "female_sunmi_Voice_1.mp3"
+ },
+ {
+  "name": "TCK여자 - Voice 1",
+  "gender": "female",
+  "voice_id": "eiVG8qbApPP4kT0ItppL",
+  "f0": 262.3,
+  "file": "female_TCK여자_Voice_1.mp3"
+ },
+ {
+  "name": "Minho",
+  "gender": "male",
+  "voice_id": "de650d5d1a7f46c4a6e1549d127d250c",
+  "f0": 115.1,
+  "file": "male_Minho.mp3"
+ },
+ {
+  "name": "TCK 남자 - Voice 1",
+  "gender": "male",
+  "voice_id": "aFFG9iJViV1R95R4GjwU",
+  "f0": 118.1,
+  "file": "male_TCK_남자_Voice_1.mp3"
+ },
+ {
+  "name": "Korean Fin-Analyst",
+  "gender": "male",
+  "voice_id": "x9yUsHEv2yOPCBKlOk10",
+  "f0": 139.7,
+  "file": "male_Korean_Fin_Analyst.mp3"
+ }
+]
