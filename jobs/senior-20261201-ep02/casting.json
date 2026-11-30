@@ -1,0 +1,44 @@
+{
+ "narrator": {
+  "name": "정미숙(64)",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "husband": {
+  "name": "김진호(67)",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "youngja": {
+  "name": "김영자(77)",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "youngsoon": {
+  "name": "김영순(70)",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "malsoon": {
+  "name": "박말순(97)",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "suhyun": {
+  "name": "김수현(36)",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "lawyer": {
+  "name": "변호사",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ }
+}
