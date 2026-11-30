@@ -14,7 +14,7 @@
    "speed": 0.9,
    "prompt": "Native Korean grandmother in her late seventies, elderly aged voice, low and slightly husky, warm, slow, calm storyteller, natural Korean pronunciation",
    "gender": "female",
-   "native_korean": true
+   "voice_id": "be5b3e3e3d5242f0b62df4708d2b5855"
   },
   "son": {
    "name": "박동훈(45)",
