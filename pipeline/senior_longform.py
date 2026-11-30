@@ -146,7 +146,7 @@ def cast(ep, job):
         if found.get("_cands_" + k):
             info["_후보_" + k] = found["_cands_" + k]
     (job / "casting.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
-    print("배정:", {k: v["heygen_name"] for k, v in info.items()}, file=sys.stderr)
+    print("배정:", {k: v["heygen_name"] for k, v in info.items() if isinstance(v, dict)}, file=sys.stderr)
     return chosen
 
 

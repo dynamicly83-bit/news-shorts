@@ -1,0 +1,43 @@
+name: HeyGen 한국어 목소리 목록 저장
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 목록 받기
+        env:
+          HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, sys, urllib.parse
+          sys.path.insert(0, "pipeline")
+          from make_video import heygen
+          out = {}
+          for g in ("female", "male"):
+              items, token = [], None
+              for _ in range(30):
+                  q = {"language": "Korean", "gender": g, "limit": 100}
+                  if token: q["token"] = token
+                  d = heygen("GET", "/v3/voices?" + urllib.parse.urlencode(q))
+                  data = d.get("data") or []
+                  items += data if isinstance(data, list) else data.get("voices", [])
+                  token = d.get("next_token")
+                  if not token or not d.get("has_more", True): break
+              out[g] = items
+          out["_sample_keys"] = {k: list(v[0].keys()) for k, v in out.items() if v}
+          open("cache/heygen_voices_ko.json", "w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False, indent=0))
+          print({k: len(v) for k, v in out.items()})
+          PY
+      - name: 올리기
+        run: |
+          git config user.name "news-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add cache/heygen_voices_ko.json
+          git diff --cached --quiet || (git commit -m "HeyGen 한국어 목소리 목록" && git pull --rebase && git push)
