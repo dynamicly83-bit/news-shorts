@@ -1,0 +1,40 @@
+name: 썸네일 배경 그리기
+
+on:
+  push:
+    paths:
+      - "jobs/**/thumb/prompts.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  thumb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 그리기
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          IMAGE_QUALITY: high
+        run: |
+          python3 - <<'PY'
+          import json, glob, os, sys, pathlib
+          sys.path.insert(0, "pipeline")
+          import gen_images as g
+          gen = g.openai_image if os.environ.get("OPENAI_API_KEY") else g.gemini_image
+          for f in glob.glob("jobs/*/thumb/prompts.json"):
+              d = pathlib.Path(f).parent
+              for k, prompt in json.load(open(f, encoding="utf-8")).items():
+                  p = d / f"bg_{k}.png"
+                  if not p.exists():
+                      p.write_bytes(gen(prompt)); print("그림", p)
+          PY
+      - name: 올리기
+        run: |
+          git config user.name "news-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add jobs/*/thumb/
+          git diff --cached --quiet || (git commit -m "썸네일 배경" && git pull --rebase && git push)
