@@ -15,7 +15,7 @@ import json, os, subprocess, sys, shutil, textwrap
 
 FONT = os.environ.get("KFONT") or next((p for p in ["/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"] if os.path.exists(p)), "")
 W, H, FPS = 1920, 1080, 30
-GAP = 0.35        # 대사 사이 쉼(초)
+GAP = 0.45        # 대사 사이 쉼(초)
 TAIL = 0.6        # 장면 끝 여유(초)
 VENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS)]
 AENC = ["-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2"]

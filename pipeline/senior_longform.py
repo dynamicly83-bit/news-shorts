@@ -1,7 +1,7 @@
 """시니어 사연 롱폼: jobs/<작업>/longform.json -> 인물별 목소리(HeyGen) + 장면 사진(Pixabay) -> 16:9 영상
 
 1) 인물별 목소리 정하기: longform.json voices.<화자>.voice_id 가 있으면 그대로,
-   없으면 HeyGen 한국어 목소리 목록에서 성별·나이 설명에 맞춰 서로 다른 목소리를 자동 배정.
+   없으면 HeyGen 목소리 디자인(voices.<화자>.prompt 설명)으로 인물마다 서로 다른 목소리를 찾아 배정.
    정한 결과는 jobs/<작업>/casting.json 에 남김 (마음에 안 들면 voice_id 를 longform.json 에 적고 다시 실행).
 2) 대사마다 그 화자 목소리로 voice/s{장면}_l{대사}.mp3 생성 (이미 있으면 건너뜀)
 3) 장면 사진: images/s{장면}.jpg (scene.image 로 Pixabay 검색, 이미 있으면 건너뜀)
@@ -34,34 +34,54 @@ def list_korean_voices():
     return voices
 
 
+def design_voices(prompt, gender, seed):
+    """HeyGen 목소리 디자인(설명으로 찾기): 최대 3개"""
+    body = {"prompt": prompt, "seed": seed}
+    if gender:
+        body["gender"] = gender
+    try:
+        d = heygen("POST", "/v3/voices", body)
+    except RuntimeError as e:
+        print("목소리 디자인 실패", e, file=sys.stderr)
+        return []
+    data = d.get("data") or {}
+    vs = data.get("voices", data) if isinstance(data, dict) else data
+    return [{"voice_id": v["voice_id"], "name": v.get("name", ""), "gender": (v.get("gender") or "").lower(),
+             "preview": v.get("preview_audio_url") or v.get("preview_audio", "")} for v in (vs or []) if v.get("voice_id")]
+
+
 def cast(ep, job):
     want = ep["voices"]
     chosen = {k: v["voice_id"] for k, v in want.items() if v.get("voice_id")}
-    env_default = os.environ.get("NEWS_VOICE_ID")
-    pool = list_korean_voices()
-    print(f"HeyGen 한국어 목소리 {len(pool)}개", file=sys.stderr)
     used = set(chosen.values())
-    # 말이 많은 화자부터 배정
+    found = {}
     order = sorted(want, key=lambda k: -sum(1 for s in ep["scenes"] for l in s["lines"] if l["speaker"] == k))
     for k in order:
         if k in chosen:
             continue
-        female = any(h in want[k]["desc"] for h in FEMALE_HINT)
-        cands = [v for v in pool if v["voice_id"] not in used and (v["gender"].startswith("f") if female else v["gender"].startswith("m"))]
-        if not cands:
-            cands = [v for v in pool if v["voice_id"] not in used]
-        if cands:
-            chosen[k] = cands[0]["voice_id"]
-        elif env_default:
-            chosen[k] = env_default
-        else:
-            raise SystemExit(f"{k} 에게 줄 목소리가 없습니다")
+        w = want[k]
+        for seed in range(4):
+            for v in design_voices(w.get("prompt") or w["desc"], w.get("gender"), seed):
+                found[v["voice_id"]] = v
+                if v["voice_id"] not in used:
+                    chosen[k] = v["voice_id"]
+                    break
+            if k in chosen:
+                break
+        if k not in chosen:   # 디자인이 안 되면 한국어 목록에서
+            for v in list_korean_voices():
+                found[v["voice_id"]] = v
+                if v["voice_id"] not in used and (not w.get("gender") or v["gender"].startswith(w["gender"][0])):
+                    chosen[k] = v["voice_id"]
+                    break
+        if k not in chosen:
+            raise SystemExit(f"{k} 에게 줄 다른 목소리를 찾지 못했습니다")
         used.add(chosen[k])
     info = {k: {"name": want[k]["name"], "voice_id": chosen[k],
-                "heygen_name": next((v["name"] for v in pool if v["voice_id"] == chosen[k]), ""),
-                "preview": next((v["preview"] for v in pool if v["voice_id"] == chosen[k]), "")} for k in want}
-    info["_korean_voices"] = pool
+                "heygen_name": found.get(chosen[k], {}).get("name", ""),
+                "preview": found.get(chosen[k], {}).get("preview", "")} for k in want}
     (job / "casting.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("배정:", {k: v["heygen_name"] for k, v in info.items()}, file=sys.stderr)
     return chosen
 
 
