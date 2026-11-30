@@ -22,15 +22,26 @@ def post(url, body, headers):
 
 
 def openai_image(prompt):
-    d = post("https://api.openai.com/v1/images/generations",
-             {"model": os.environ.get("IMAGE_MODEL", "gpt-image-1"), "prompt": prompt, "size": "1536x1024",
-              "quality": os.environ.get("IMAGE_QUALITY", "medium"), "n": 1},
-             {"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]})
-    return base64.b64decode(d["data"][0]["b64_json"])
+    models = [os.environ.get("IMAGE_MODEL") or "gpt-image-2", "gpt-image-1.5", "gpt-image-1"]
+    last = None
+    for m in dict.fromkeys(models):
+        size = "1536x864" if m.startswith("gpt-image-2") else "1536x1024"   # gpt-image-2 는 16:9 크기 지원
+        try:
+            d = post("https://api.openai.com/v1/images/generations",
+                     {"model": m, "prompt": prompt, "size": size,
+                      "quality": os.environ.get("IMAGE_QUALITY") or "medium", "n": 1},
+                     {"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]})
+            return base64.b64decode(d["data"][0]["b64_json"])
+        except RuntimeError as e:
+            last = e
+            if "model" not in str(e).lower():
+                raise
+            print("모델 안 됨:", m, str(e)[:200], file=sys.stderr)
+    raise last
 
 
 def gemini_image(prompt):
-    model = os.environ.get("IMAGE_MODEL", "gemini-2.5-flash-image")
+    model = os.environ.get("IMAGE_MODEL") or "gemini-2.5-flash-image"
     d = post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
              {"contents": [{"parts": [{"text": prompt}]}],
               "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "16:9"}}},
