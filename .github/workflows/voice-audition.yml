@@ -1,0 +1,27 @@
+name: 한국어 목소리 오디션
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audition:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 도구 설치
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q fonttools pillow numpy
+      - name: 오디션
+        env:
+          HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
+        run: python3 pipeline/voice_audition.py
+      - name: 올리기
+        run: |
+          git config user.name "news-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add cache/audition
+          git diff --cached --quiet || (git commit -m "한국어 목소리 오디션 결과" && git pull --rebase && git push)
