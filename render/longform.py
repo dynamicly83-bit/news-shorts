@@ -130,7 +130,43 @@ def main():
     open(lst, "w").write("".join(f"file '{os.path.abspath(c)}'\n" for c in clips))
     dst = os.path.join(out, ep["name"] + ("-test" if test else "") + ".mp4")
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", "-movflags", "+faststart", dst])
+    credits = add_bgm(ep, dst, tmp)
+    if credits:
+        open(os.path.join(out, ep["name"] + ".music.txt"), "w", encoding="utf-8").write("\n".join(credits))
     print("완성:", dst, f"{dur(dst)/60:.1f}분, 컷 {len(clips)}개")
+
+
+def add_bgm(ep, dst, tmp):
+    """배경음악 깔기: music/ 의 곡을 이어 붙여 영상 길이만큼 반복, 말할 때는 자동으로 작아짐(덕킹)."""
+    if ep.get("bgm") is False:
+        return []
+    mdir = os.environ.get("LF_MUSIC") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "music")
+    tracks = []
+    tj = os.path.join(mdir, "tracks.json")
+    meta = json.load(open(tj, encoding="utf-8")) if os.path.exists(tj) else []
+    for t in meta:
+        p = os.path.join(mdir, t["file"])
+        if os.path.exists(p):
+            tracks.append((p, t["credit"]))
+    if not tracks and os.path.exists(os.path.join(mdir, "ambient_piano.wav")):
+        tracks = [(os.path.join(mdir, "ambient_piano.wav"), "")]
+    if not tracks:
+        return []
+    total = dur(dst)
+    lst = os.path.join(tmp, "bgm.txt")
+    open(lst, "w").write("".join(f"file '{os.path.abspath(p)}'\n" for p, _ in tracks))
+    bgm = os.path.join(tmp, "bgm_all.wav")
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-ar", "44100", "-ac", "2", bgm])
+    vol = ep.get("bgm_volume", 0.18)
+    mixed = dst.replace(".mp4", ".bgm.mp4")
+    fc = (f"[0:a]asplit[v1][v2];"
+          f"[1:a]volume={vol},atrim=0:{total:.2f},afade=t=in:st=0:d=3,afade=t=out:st={max(total-5,0):.2f}:d=5[b];"
+          f"[b][v1]sidechaincompress=threshold=0.02:ratio=4:attack=30:release=600[bd];"
+          f"[v2][bd]amix=inputs=2:duration=first:normalize=0[a]")
+    run(["ffmpeg", "-y", "-i", dst, "-stream_loop", "-1", "-i", bgm, "-filter_complex", fc,
+         "-map", "0:v", "-map", "[a]", "-c:v", "copy", *AENC, "-movflags", "+faststart", mixed])
+    os.replace(mixed, dst)
+    return [c for _, c in tracks if c]
 
 
 if __name__ == "__main__":

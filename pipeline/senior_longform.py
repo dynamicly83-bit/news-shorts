@@ -195,7 +195,10 @@ def main():
     mp4 = out / f"{ep['name']}.mp4"
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp4)],
                                capture_output=True, text=True).stdout.strip())
-    print(json.dumps({"name": ep["name"], "title": ep["title"], "minutes": round(dur / 60, 1)}, ensure_ascii=False))
+    mt = out / f"{ep['name']}.music.txt"
+    music = mt.read_text(encoding="utf-8").splitlines() if mt.exists() else []
+    print(json.dumps({"name": ep["name"], "title": ep["title"], "minutes": round(dur / 60, 1), "music_credit": music},
+                     ensure_ascii=False))
 
 
 if __name__ == "__main__":
