@@ -1,0 +1,155 @@
+{
+ "tag": "와우 포에버",
+ "tag_color": "blue",
+ "title": "몹 {111마리} 혼자 끌기",
+ "out": "wow_megapull_01.mp4",
+ "sources": {
+  "v": {
+   "file": "hxoxyiN0zew.mp4",
+   "credit": "영상: KallTorak · CC BY",
+   "url": "https://youtu.be/hxoxyiN0zew",
+   "license_checked": "2026-12-01"
+  }
+ },
+ "shots": [
+  {
+   "src": "v",
+   "ss": 300,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "몹 {111마리}를",
+    "{혼자} 끌고 다니는 전사"
+   ],
+   "sticker": [
+    "111마리",
+    "red"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 262,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "던전 하나를",
+    "{통째로 한 번에}"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 30,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "시간당 골드",
+    "{25~50골드}"
+   ],
+   "sticker": [
+    "골드 파밍",
+    "green"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 70,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "비결 1",
+    "{트롤} 종족 = 빠른 체력 재생"
+   ],
+   "sticker": [
+    "비결 1",
+    "blue"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 100,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "비결 2",
+    "{오래 버티는 장비}"
+   ],
+   "sticker": [
+    "비결 2",
+    "blue"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 180,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "그중 핵심은",
+    "{해골불꽃 방패}"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 330,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "모아 둔 몹을",
+    "{한꺼번에 녹이기}"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 364,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "바닥에",
+    "{전리품 한가득}"
+   ],
+   "sticker": [
+    "전리품",
+    "green"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 465,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "111마리 상대로",
+    "{끝까지 생존}"
+   ],
+   "sticker": [
+    "생존!",
+    "green"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 350,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "팔로우하고",
+    "더 다양한 {게임 소식} 만나 보세요"
+   ]
+  }
+ ],
+ "thumb": {
+  "src": "v",
+  "ss": 300,
+  "cx": 656,
+  "bright": true,
+  "corner": "와우 포에버",
+  "lines": [
+   "몹 {111마리}를 혼자?!",
+   "전사 {한 방 몰이}"
+  ],
+  "sticker": [
+   "111마리",
+   "red"
+  ]
+ }
+}

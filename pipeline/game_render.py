@@ -16,8 +16,9 @@ VOICE = os.path.join(JOBDIR, "voice", "voice_{:02d}.wav")
 F = "/usr/share/fonts/opentype/noto/NotoSansCJK-{}.ttc"
 def font(w, s): return ImageFont.truetype(F.format(w), s, index=1)
 YEL = (255, 221, 0)
-COL = {"red": (240, 60, 70), "green": (40, 210, 110), "orange": (255, 122, 26)}
+COL = {"red": (240, 60, 70), "green": (40, 210, 110), "orange": (255, 122, 26), "blue": (40, 120, 235)}
 ORG = COL["orange"]
+TAGC = COL[JOB.get("tag_color", "orange")]   # 게임별 배지 색 (GTA 주황, 와우 파랑)
 SRCS = {k: (os.path.join(SRC, v["file"]), v["credit"]) for k, v in JOB["sources"].items()}
 CR = {p: c for p, c in SRCS.values()}
 SHOTS = [(SRCS[s["src"]][0], s["ss"], s.get("cx", 656), s.get("bright", False), s["caps"],
@@ -55,7 +56,7 @@ def frame_png(src, sticker, path):
         d.line([(0, y), (W, y)], fill=(0, 0, 0, int(150 * (y - 950) / (H - 950))))
     f = font("Bold", 36); t = JOB["tag"]
     w = d.textlength(t, font=f)
-    d.rounded_rectangle((SAFE_CX - w / 2 - 24, 250, SAFE_CX + w / 2 + 24, 310), radius=30, fill=ORG)
+    d.rounded_rectangle((SAFE_CX - w / 2 - 24, 250, SAFE_CX + w / 2 + 24, 310), radius=30, fill=TAGC)
     d.text((SAFE_CX - w / 2, 254), t, font=f, fill="white")
     rich(d, 325, JOB["title"], font("Black", 74), stroke=7)
     fc = font("Medium", 28); t = CR[src]; w = d.textlength(t, font=fc)
@@ -137,7 +138,7 @@ if TH:
     # 왼쪽 위 게임 이름
     fc = font("Black", 58); t = TH.get("corner", JOB["tag"]); w = d.textlength(t, font=fc)
     # 썸네일도 가장자리가 잘리므로 가운데 안전 영역(x 110~970, y 300~1450)에만 배치
-    d.rounded_rectangle((W / 2 - w / 2 - 30, 330, W / 2 + w / 2 + 30, 430), radius=24, fill=ORG)
+    d.rounded_rectangle((W / 2 - w / 2 - 30, 330, W / 2 + w / 2 + 30, 430), radius=24, fill=TAGC)
     d.text((W / 2 - w / 2, 342), t, font=fc, fill="white")
     y = 470
     for k, ln in enumerate(TH["lines"]):

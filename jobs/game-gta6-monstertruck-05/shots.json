@@ -1,0 +1,160 @@
+{
+ "tag": "GTA 6 꿀팁",
+ "tag_color": "orange",
+ "title": "몬스터 트럭 {공짜로} 얻기",
+ "out": "gta6_monstertruck_05.mp4",
+ "sources": {
+  "v": {
+   "file": "RRmvzll_CiI.mp4",
+   "credit": "영상: TheNeonBrief · CC BY",
+   "url": "https://youtu.be/RRmvzll_CiI",
+   "license_checked": "2026-12-01"
+  }
+ },
+ "shots": [
+  {
+   "src": "v",
+   "ss": 2,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "GTA 6 {몬스터 트럭}",
+    "돈 주고는 {절대 못 삽니다}"
+   ],
+   "sticker": [
+    "돈으론 못 삼",
+    "red"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 10,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "대신 {훔치는 건}",
+    "가능합니다"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 56,
+   "cx": 700,
+   "bright": false,
+   "caps": [
+    "{진흙 클럽} 트럭은",
+    "{열쇠 없이} 몰고 가기"
+   ],
+   "sticker": [
+    "TIP 1",
+    "orange"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 123,
+   "cx": 640,
+   "bright": false,
+   "caps": [
+    "시골 {헛간}에도",
+    "한 대 숨어 있어요"
+   ],
+   "sticker": [
+    "TIP 2",
+    "orange"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 130,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "{두 사람}이 지키고 있어요",
+    "조심하세요"
+   ],
+   "sticker": [
+    "경비 2명",
+    "red"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 159,
+   "cx": 720,
+   "bright": false,
+   "caps": [
+    "{항구 도시} 길가에도",
+    "한 대 서 있어요"
+   ],
+   "sticker": [
+    "TIP 3",
+    "orange"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 214,
+   "cx": 800,
+   "bright": false,
+   "caps": [
+    "훔친 트럭은",
+    "{차고에 넣는 요령}",
+    "꼭 챙기세요"
+   ],
+   "sticker": [
+    "보관 필수",
+    "green"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 248,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "이 트럭으로",
+    "{기차를 막으면}?"
+   ],
+   "sticker": [
+    "트럭 vs 기차",
+    "orange"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 260,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "결과는...",
+    "{직접 보세요}"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 268,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "팔로우하고",
+    "더 다양한 {게임 소식} 만나 보세요"
+   ]
+  }
+ ],
+ "thumb": {
+  "src": "v",
+  "ss": 262,
+  "cx": 656,
+  "bright": false,
+  "corner": "GTA 6",
+  "lines": [
+   "몬스터 트럭 {vs 기차}?!",
+   "돈으론 {못 사는} 트럭"
+  ],
+  "sticker": [
+   "3곳 공개",
+   "orange"
+  ]
+ }
+}
