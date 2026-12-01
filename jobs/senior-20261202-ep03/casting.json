@@ -1,0 +1,44 @@
+{
+ "narrator": {
+  "name": "한경숙(59)",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "kyungsook": {
+  "name": "경숙",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "husband": {
+  "name": "오재석(61)",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "minji": {
+  "name": "오민지(30)",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "junho": {
+  "name": "오준호(28)",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "mother": {
+  "name": "시어머니",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "lawyer": {
+  "name": "변호사",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ }
+}
