@@ -1,0 +1,931 @@
+{
+ "name": "20261202-senior-ep03",
+ "title": "\"남은 인생 혼자 편하게\" 정년 앞두고 이혼 서류 내민 남편",
+ "size": [
+  1920,
+  1080
+ ],
+ "notice": "본 영상은 실제 상담 사연을 바탕으로 재구성하였습니다. 인물·지명 등은 실제 인물과는 상관없습니다.",
+ "motif": "모티브: YTN 라디오 '조인섭 변호사의 상담소'(2026.11.10) 사연, 대법원 2014년 전원합의체 판결(퇴직급여 재산분할)",
+ "voices": {
+  "narrator": {
+   "name": "한경숙(59)",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.9
+  },
+  "kyungsook": {
+   "name": "경숙",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.9
+  },
+  "husband": {
+   "name": "오재석(61)",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.9
+  },
+  "minji": {
+   "name": "오민지(30)",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.9
+  },
+  "junho": {
+   "name": "오준호(28)",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.9
+  },
+  "mother": {
+   "name": "시어머니",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.9
+  },
+  "lawyer": {
+   "name": "변호사",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.9
+  }
+ },
+ "style": "Korean webtoon-style storybook illustration, soft painterly digital art, warm muted colors, gentle cinematic lighting, wide 16:9 composition, contemporary Korean everyday setting, consistent character designs, no text, no letters, no captions, no logos, no brand marks, no watermark",
+ "characters": {
+  "KYUNGSOOK": "59-year-old Korean woman, shoulder-length permed dark hair with some gray, gentle tired face, plain cardigan; younger versions when the scene says so",
+  "JAESEOK": "61-year-old Korean man, neatly combed gray-black hair, rimless glasses, stiff proud face, business suit or golf wear; younger versions when the scene says so",
+  "MINJI": "30-year-old Korean woman, straight shoulder-length hair, smart office outfit, determined warm face",
+  "JUNHO": "28-year-old Korean man, short hair, casual office shirt, soft face",
+  "MOTHER": "Korean grandmother (mother-in-law), white hair in a short perm, small frame; stern in her 50s, frail and kind in her late 70s-80s",
+  "FATHER-IN-LAW": "elderly Korean man in his 80s, thin, bedridden, gentle eyes",
+  "SOONRYE": "60-year-old Korean woman, short gray hair, worn padded jacket, tired face",
+  "LAWYER": "Korean woman lawyer in her 40s, neat bob haircut, navy suit, calm and kind"
+ },
+ "scenes": [
+  {
+   "title": "1 훅",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "가정법원 조정실이었습니다. 제 앞에 서류 한 장이 놓여 있었고, 손에는 볼펜이 들려 있었어요.",
+     "shot": "A small family-court mediation room, KYUNGSOOK (59) sitting at a table with a pen hovering over a document, JAESEOK (61) in a suit across from her looking impatient, a mediator at the head of the table"
+    },
+    {
+     "speaker": "husband",
+     "text": "빨리 써. 거기 이름 쓰고 도장만 찍으면 끝나."
+    },
+    {
+     "speaker": "narrator",
+     "text": "서른두 해를 함께 산 남편이 시계를 보며 재촉했습니다. 저는 펜 끝을 종이에 댔어요."
+    },
+    {
+     "speaker": "minji",
+     "text": "엄마, 잠깐! 그 맨 아래 줄, 읽어 봤어?",
+     "shot": "The door bursting open, MINJI (30) rushing in out of breath with a folder, pointing at the document"
+    },
+    {
+     "speaker": "narrator",
+     "text": "딸 민지가 숨을 헐떡이며 뛰어 들어왔습니다. 그리고 서류 맨 아래, 아주 작은 글씨를 손가락으로 짚었어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 한 줄 때문에, 저는 노후를 통째로 잃을 뻔했습니다.",
+     "shot": "Close-up of a document's fine print at the bottom with a finger pointing at it, text unreadable, JAESEOK's face stiffening in the background"
+    },
+    {
+     "speaker": "narrator",
+     "text": "오늘은 서른두 해 동안 영수증을 검사받으며 살았던 여자가, 그 영수증으로 남편에게 무엇을 돌려받았는지 들려드리려고 합니다."
+    }
+   ]
+  },
+  {
+   "title": "2 서른두 해 전",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "저는 올해 쉰아홉, 한경숙입니다. 스물일곱에 은행 창구에서 일하다가 남편을 만났어요.",
+     "shot": "A 1990s Korean office, young KYUNGSOOK (27) as a bank teller smiling, young JAESEOK (29) in a public-company uniform depositing money, flirting"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 공기업에 다니는 성실한 사람이었습니다. 매주 같은 요일에 와서 적금을 넣고 갔지요. 그게 저를 보러 온 거였다고, 나중에 고백하더라고요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "결혼하고 이 년 만에 첫째 민지가 생겼습니다. 시어머니가 말씀하셨어요.",
+     "shot": "A modest 1990s Korean wedding, young KYUNGSOOK and JAESEOK, JAESEOK's mother MOTHER (a stern but fair woman in her 50s) watching"
+    },
+    {
+     "speaker": "mother",
+     "text": "애는 엄마가 키워야지. 은행 그만둬라. 재석이 월급이면 충분하다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 그렇게 은행을 그만뒀습니다. 그때는 그게 당연한 줄 알았어요. 남편도 고개를 끄덕였고요.",
+     "shot": "Young KYUNGSOOK handing in a resignation envelope at the bank counter, colleagues looking sorry, she touches her pregnant belly"
+    },
+    {
+     "speaker": "husband",
+     "text": "걱정 마. 내가 평생 책임질게."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 말을, 저는 서른두 해 동안 믿었습니다."
+    }
+   ]
+  },
+  {
+   "title": "2a 신혼",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "신혼 때 남편은 다정한 사람이었습니다. 단칸방에서 라면 하나를 나눠 먹어도 웃음이 끊이지 않았어요.",
+     "shot": "A small rented room in the 1990s, young JAESEOK and KYUNGSOOK eating ramyeon together on the floor, laughing, a tiny TV"
+    },
+    {
+     "speaker": "husband",
+     "text": "경숙아, 우리 십 년만 고생하자. 그다음엔 내가 호강시켜 줄게."
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 퇴근길에 붕어빵을 사 오곤 했습니다. 식을까 봐 품에 안고 뛰어왔다면서요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 붕어빵 봉투가 언제부터 영수증 봉투로 바뀌었는지, 저도 정확히는 모르겠습니다.",
+     "shot": "Young JAESEOK handing KYUNGSOOK a paper bag of fish-shaped bread, his coat open, steam rising, both smiling"
+    },
+    {
+     "speaker": "narrator",
+     "text": "아마 시어머님이 처음 집에 오신 날부터였던 것 같아요. 새로 산 전기밥솥을 보시고 아들에게 조용히 말씀하셨지요.",
+     "shot": "Young JAESEOK's MOTHER visiting the small apartment, frowning at a new rice cooker, whispering to JAESEOK in the hallway"
+    },
+    {
+     "speaker": "mother",
+     "text": "재석아, 며느리한테 돈 맡기면 금방 샌다. 네가 잘 봐라."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 이후로 남편은 영수증을 달라고 했습니다. 시어머님은 나중에 그 말을 많이 후회하셨어요. 하지만 남편은 그 습관을 서른 해 동안 버리지 않았습니다."
+    }
+   ]
+  },
+  {
+   "title": "3 백만 원과 영수증",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "결혼하고 몇 해 뒤부터 남편은 매달 생활비를 봉투에 넣어 줬습니다. 처음엔 칠십만 원, 나중엔 백만 원이었어요.",
+     "shot": "A modest apartment kitchen in the 2000s, JAESEOK handing KYUNGSOOK a thin white envelope of cash, a small notebook open on the table"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그런데 조건이 있었습니다."
+    },
+    {
+     "speaker": "husband",
+     "text": "쓴 데는 영수증 다 모아 놔. 월말에 확인할 거야."
+    },
+    {
+     "speaker": "narrator",
+     "text": "월말이면 남편은 식탁에 앉아 영수증을 한 장씩 넘겼습니다. 계산기를 두드리면서요.",
+     "shot": "JAESEOK at the dining table at night checking a pile of receipts with a calculator, KYUNGSOOK standing beside him nervously"
+    },
+    {
+     "speaker": "husband",
+     "text": "이 삼만 원은 뭐야? 애들 학원비? 이건 왜 이렇게 비싸?"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 콩나물 값 이백 원까지 설명해야 했어요. 시부모님 반찬값, 아이들 학원비, 경조사비까지 그 백만 원 안에서 다 했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "검사가 끝난 영수증은 버릴 수도 없었습니다. 다음 달에 또 물어볼까 봐요. 그래서 해마다 신발 상자에 담아 장롱 위에 올려 뒀어요.",
+     "shot": "KYUNGSOOK alone late at night putting receipts neatly into a shoebox labeled with a year (no readable text), stacking it on top of other shoeboxes in a closet"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 상자가 서른 개가 넘게 쌓일 줄은, 그때는 몰랐습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그러면서 남편은 골프를 치고, 동창회에 나가고, 시계를 바꿨습니다. 남편 돈은 남편 돈이었어요.",
+     "shot": "JAESEOK coming home with golf clubs and a new expensive watch, KYUNGSOOK looking at the watch silently"
+    },
+    {
+     "speaker": "husband",
+     "text": "내가 번 돈 내가 쓰는 거야. 당신은 집에 있잖아."
+    }
+   ]
+  },
+  {
+   "title": "3a 몰래 한 부업",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "백만 원으로는 아이 둘 학원비를 감당할 수 없었습니다. 그래서 아이들이 잠들면 부엌에서 인형 눈을 붙였어요. 하나에 이십 원이었습니다.",
+     "shot": "Night: KYUNGSOOK at the kitchen table gluing eyes onto stuffed toys as piecework, piles of toys around her, children asleep"
+    },
+    {
+     "speaker": "narrator",
+     "text": "손끝이 접착제에 갈라져도 그 돈으로 민지 피아노 학원을 보냈어요. 남편은 끝내 몰랐습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "민지가 열두 살 때 맹장 수술을 했습니다. 수술비를 내야 하는데 남편이 지방 출장 중이었어요.",
+     "shot": "A hospital corridor: young MINJI (12) in a hospital bed after appendix surgery, KYUNGSOOK on the phone looking desperate"
+    },
+    {
+     "speaker": "husband",
+     "text": "그 정도는 생활비에서 알아서 해. 그러라고 주는 거잖아."
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 인형 눈 붙여서 모은 돈을 찾았습니다. 그 통장이 바닥나던 날, 저는 은행 앞에서 한참을 서 있었어요.",
+     "shot": "KYUNGSOOK at a bank ATM withdrawing her small secret savings, counting bills with trembling hands"
+    },
+    {
+     "speaker": "narrator",
+     "text": "은행 창구 너머로 예전의 제가 보였습니다. 그 자리에 계속 있었다면 어땠을까. 그 생각을 처음 했어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "아들 준호가 대학에 붙던 날도 그랬습니다. 등록금 얘기를 꺼내자 남편은 신문에서 눈도 떼지 않았어요.",
+     "shot": "JUNHO as a teenager receiving a university acceptance letter, KYUNGSOOK hugging him, JAESEOK reading a newspaper in the background not looking up"
+    },
+    {
+     "speaker": "husband",
+     "text": "대출받아. 요즘 애들 다 그렇게 해."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 등록금 대출은 결국 제가 부업을 두 개 더 해서 갚았습니다."
+    }
+   ]
+  },
+  {
+   "title": "4 시부모님",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "민지가 열 살 때 시아버님이 쓰러지셨습니다. 저희 집으로 두 분을 모셨어요. 남편은 장남이었으니까요.",
+     "shot": "The in-laws moving into the apartment, KYUNGSOOK carrying bags, FATHER-IN-LAW with a cane, MOTHER smiling gratefully"
+    },
+    {
+     "speaker": "narrator",
+     "text": "시아버님은 삼 년을 누워 계시다 돌아가셨고, 그 뒤로는 시어머님과 둘이 살림을 했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "시어머님은 처음엔 엄하셨지만, 같이 살다 보니 정이 들었어요. 김장을 하다가 이런 말씀을 하신 적도 있습니다.",
+     "shot": "MOTHER (now in her 70s) and KYUNGSOOK making kimchi together in the apartment veranda, laughing"
+    },
+    {
+     "speaker": "mother",
+     "text": "경숙아, 너 아니었으면 이 집이 어떻게 굴러갔겠니. 재석이는 그걸 몰라."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 시어머님이 여든 되시던 해, 치매 진단을 받으셨습니다. 그날 병원에 남편은 없었어요. 중요한 회의가 있다고 했지요.",
+     "shot": "A doctor's office: an elderly doctor showing a brain scan, MOTHER (late 70s) confused, KYUNGSOOK holding her hand, JAESEOK absent"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그게 팔 년 간병의 시작이었습니다."
+    }
+   ]
+  },
+  {
+   "title": "4a 시아버님",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "시아버님은 삼 년 동안 누워만 계셨습니다. 목욕도, 대소변도 제가 받아 냈어요.",
+     "shot": "KYUNGSOOK bathing bedridden FATHER-IN-LAW with a washcloth, sweating, the old man embarrassed but grateful"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 아버지 방에 들어가면 냄새가 난다고 문간에서 인사만 하고 나갔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "돌아가시기 며칠 전, 시아버님이 베개 밑에서 낡은 봉투를 꺼내 제 손에 쥐여 주셨어요.",
+     "shot": "FATHER-IN-LAW whispering to KYUNGSOOK and pressing a small worn envelope into her hand, eyes wet"
+    },
+    {
+     "speaker": "narrator",
+     "text": "얼마 안 되는 비상금이었습니다. 며느리 고생값이라고, 아들한테는 말하지 말라고 하셨지요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 그 돈을 쓰지 못했습니다. 지금도 그 봉투째로 상자 맨 밑에 있어요."
+    }
+   ]
+  },
+  {
+   "title": "5 팔 년",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "새벽마다 기저귀를 갈고, 밤에는 어머님이 문을 열고 나가실까 봐 거실에서 쪽잠을 잤습니다.",
+     "shot": "Night: KYUNGSOOK changing MOTHER's bedding, exhausted, a clock showing 3 a.m., JAESEOK's closed bedroom door in the background"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 각방을 쓰기 시작했어요. 어머님 때문에 잠을 못 자면 회사 일에 지장이 있다고요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "간병에 드는 돈은 생활비 백만 원으로는 턱없이 모자랐습니다. 기저귀, 약값, 주간보호센터 비용까지요.",
+     "shot": "KYUNGSOOK at a pharmacy counter paying with her own small wallet, counting coins, the pharmacist sympathetic"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 친정엄마가 물려주신 금반지를 팔았습니다. 남편한테 말하면 또 영수증 얘기를 할 것 같아서요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정신이 드실 때면 어머님은 제 얼굴을 두 손으로 감싸셨어요.",
+     "shot": "MOTHER in a lucid moment holding KYUNGSOOK's face with both hands, tears in both their eyes, afternoon light"
+    },
+    {
+     "speaker": "mother",
+     "text": "경숙아, 미안하다. 내가 너를 이렇게 고생시킨다. 재석이 대신 내가 빈다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 말씀에 저는 다 괜찮다고 했습니다. 정말로 괜찮았어요. 어머님이 저를 알아보시는 것만으로도요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "팔 년째 되던 겨울, 어머님이 돌아가셨습니다. 장례식장에서 제일 많이 운 사람은 저였어요.",
+     "shot": "MOTHER's funeral: KYUNGSOOK crying the hardest in mourning clothes, JAESEOK greeting guests with a composed face, checking his phone"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 조문객을 맞으며 내내 휴대폰을 봤습니다. 그때 화면에 뜬 이름을, 저는 별생각 없이 봤어요. 동창 미영."
+    }
+   ]
+  },
+  {
+   "title": "5a 엄마라고 부르던 날",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "어머님은 치매가 깊어지면서 자꾸 집을 나가셨습니다. 한겨울 새벽에 잠옷 바람으로 버스 정류장에 앉아 계신 걸 찾은 적도 있어요.",
+     "shot": "Winter night street: KYUNGSOOK running in slippers searching for MOTHER, finding her at a bus stop in thin pajamas, wrapping her own coat around her"
+    },
+    {
+     "speaker": "mother",
+     "text": "엄마, 엄마 왜 이제 왔어. 나 무서웠어."
+    },
+    {
+     "speaker": "narrator",
+     "text": "어머님은 저를 엄마라고 부르셨습니다. 저는 제 외투를 벗어 어머님께 둘러 드리고, 그 자리에서 같이 울었어요."
+    },
+    {
+     "speaker": "husband",
+     "text": "요양원 알아봤어. 당신도 힘들잖아. 보내자.",
+     "shot": "Living room: JAESEOK showing KYUNGSOOK a nursing-home brochure, MOTHER clutching KYUNGSOOK's sleeve, refusing"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 그때 처음으로 제가 힘들다는 걸 알아준 것처럼 말했습니다. 하지만 그건 제 걱정이 아니었어요. 퇴근해서 시끄러운 게 싫었던 거지요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "어머님이 제 소매를 꼭 붙잡으셨습니다. 말은 못 하셨지만 가기 싫다는 눈빛이었어요.",
+     "shot": "MOTHER holding KYUNGSOOK's hand tightly with both hands, shaking her head like a frightened child"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 그 손을 놓지 못했습니다. 그래서 끝까지 집에서 모셨어요. 주간보호센터 기록이랑 병원 기록이 팔 년 치 고스란히 남아 있는 건 그 때문입니다."
+    }
+   ]
+  },
+  {
+   "title": "6 이혼 통보",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "어머님이 가시고 아이들도 모두 독립했습니다. 집에는 남편과 저, 둘만 남았어요.",
+     "shot": "An empty, quiet apartment a year later, KYUNGSOOK and JAESEOK eating dinner in silence at opposite ends of the table, children's rooms empty"
+    },
+    {
+     "speaker": "narrator",
+     "text": "오 년째 각방이었고, 하루에 나누는 말은 밥 먹었느냐가 전부였습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그러던 지난가을, 남편이 저녁상 위에 서류 한 장을 내밀었습니다. 이혼 신청서였어요.",
+     "shot": "JAESEOK placing divorce papers on the dining table, sliding them toward KYUNGSOOK, calm and cold"
+    },
+    {
+     "speaker": "husband",
+     "text": "나 내년 6월이면 정년이야. 남은 인생은 혼자 편하게 살고 싶어."
+    },
+    {
+     "speaker": "narrator",
+     "text": "젓가락을 쥔 손이 떨렸습니다. 혼자 편하게라니요. 서른두 해 동안 저는 한 번도 편한 적이 없었는데요.",
+     "shot": "KYUNGSOOK frozen with chopsticks in hand, staring at the papers, her face pale"
+    },
+    {
+     "speaker": "narrator",
+     "text": "겨우 입을 열어 물었습니다. 그럼 재산은 어떻게 하느냐고요."
+    },
+    {
+     "speaker": "husband",
+     "text": "퇴직금은 아직 안 받은 돈이니까 나눌 게 없어. 국민연금은 내가 삼십 년 넘게 부은 거니까 내 거고. 이 아파트도 내 명의야.",
+     "shot": "JAESEOK counting on his fingers with a smug, lecturing expression"
+    },
+    {
+     "speaker": "husband",
+     "text": "당신 몫은... 예금 조금 남은 거 반 줄게. 그 정도면 됐잖아."
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편이 방으로 들어간 뒤, 저는 불 꺼진 부엌에 한참을 앉아 있었습니다.",
+     "shot": "KYUNGSOOK sitting alone in the dark kitchen after JAESEOK leaves, the divorce papers in front of her, moonlight"
+    },
+    {
+     "speaker": "narrator",
+     "text": "예순을 바라보는 나이에, 경력도 없고, 집도 없고, 연금도 없는 여자. 그게 저였어요."
+    }
+   ]
+  },
+  {
+   "title": "6a 아들의 말",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "이혼 얘기를 들은 아들 준호는 처음엔 제 편이 아니었습니다.",
+     "shot": "KYUNGSOOK on the phone with JUNHO (28) who is in his office cubicle, looking uncomfortable"
+    },
+    {
+     "speaker": "junho",
+     "text": "엄마, 아빠도 이제 쉬고 싶은 거겠지. 엄마가 좀 참아. 이 나이에 이혼은 좀 그렇잖아."
+    },
+    {
+     "speaker": "narrator",
+     "text": "아들한테 서운하다는 말은 하지 않았습니다. 그 아이는 아빠가 어떤 사람인지 몰랐으니까요. 제가 늘 다 덮어 줬으니까요.",
+     "shot": "KYUNGSOOK hanging up, sitting on the edge of the bed, looking at an old family photo on the wall"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 벌써 짐을 싸기 시작했습니다. 아파트는 팔 거라고 했어요.",
+     "shot": "JAESEOK packing his golf bag and clothes into boxes, labeling them, while KYUNGSOOK watches from the doorway"
+    },
+    {
+     "speaker": "husband",
+     "text": "당신은 친정 근처에 방 하나 얻어. 예금 반이면 보증금은 되잖아."
+    },
+    {
+     "speaker": "narrator",
+     "text": "친정엄마는 이미 돌아가셨는데요. 남편은 그것도 잊고 있었습니다."
+    }
+   ]
+  },
+  {
+   "title": "7 휴대폰 속 이름",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "며칠 뒤 아침, 남편이 씻는 동안 식탁 위 휴대폰이 울렸습니다. 화면에 메시지가 떴어요. 보낸 사람은 동창 미영이었습니다.",
+     "shot": "Morning: JAESEOK's phone lighting up on the kitchen counter while he showers, KYUNGSOOK glancing at the message preview"
+    },
+    {
+     "speaker": "narrator",
+     "text": "전원주택 계약금 날짜 잡혔어. 퇴직금 나오면 바로 잔금 치르자. 이제 우리 둘이 편하게 살자."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그제야 모든 게 이해됐습니다. 혼자 편하게가 아니었어요. 둘이 편하게였던 거지요.",
+     "shot": "KYUNGSOOK's hand covering her mouth, the phone screen glowing, steam from the bathroom door in the background"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 퇴직금으로 그 여자와 전원주택을 살 생각이었습니다. 그래서 정년 전에, 퇴직금이 나오기 전에 서둘러 이혼을 하려던 거예요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 휴대폰을 제자리에 내려놓았습니다. 그리고 처음으로, 남편 앞에서 아무렇지 않은 척을 했어요.",
+     "shot": "JAESEOK coming out of the bathroom drying his hair, KYUNGSOOK quickly putting the phone down, pretending nothing happened"
+    },
+    {
+     "speaker": "narrator",
+     "text": "울 때가 아니었습니다. 생각을 해야 했어요."
+    }
+   ]
+  },
+  {
+   "title": "8a 친구 순례",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "민지를 만나기 전날, 저는 친구 순례를 만났습니다. 순례는 삼 년 전에 황혼이혼을 했어요.",
+     "shot": "A small park bench, KYUNGSOOK with her old friend SOONRYE (60), who looks tired and poor, holding a cheap coffee cup"
+    },
+    {
+     "speaker": "narrator",
+     "text": "순례는 제 얘기를 듣더니 한숨부터 쉬었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "자기는 남편이 내민 합의서를 그냥 찍었다고 했어요. 빨리 끝내고 싶어서, 한 줄도 안 읽고요.",
+     "shot": "SOONRYE showing KYUNGSOOK her empty pension booklet, bitter smile"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그런데 나중에 보니 연금을 포기한다는 문구가 들어 있었대요. 지금은 청소 일을 하며 혼자 산다고 했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "순례가 제 손을 꽉 잡았습니다. 경숙아, 남편이 주는 종이는 무조건 한 줄 한 줄 다 읽어. 나처럼 되지 마.",
+     "shot": "SOONRYE gripping KYUNGSOOK's hand firmly, serious expression"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 말이 그날 조정실에서 저를 살렸습니다. 민지가 뛰어 들어온 것도, 제가 전날 밤 딸에게 순례 얘기를 했기 때문이었거든요."
+    }
+   ]
+  },
+  {
+   "title": "8 딸",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그날 오후 저는 딸 민지를 만났습니다. 민지는 보험회사에서 연금 상담을 하는 아이예요.",
+     "shot": "A café: MINJI (30, in a neat office outfit) listening to KYUNGSOOK, shocked, holding her mother's hand across the table"
+    },
+    {
+     "speaker": "narrator",
+     "text": "얘기를 다 들은 민지가 한동안 말이 없더니, 제 손을 꽉 잡았습니다."
+    },
+    {
+     "speaker": "minji",
+     "text": "엄마, 아빠 말 다 틀렸어. 퇴직금도, 국민연금도 엄마가 나눠 받을 수 있어."
+    },
+    {
+     "speaker": "minji",
+     "text": "퇴직 전이라도 이혼 재판할 때 퇴직하면 받을 예상 퇴직금, 그것도 나누는 거야. 대법원이 2014년에 그렇게 바꿨어.",
+     "shot": "MINJI drawing a simple diagram on a napkin with arrows, explaining earnestly, KYUNGSOOK leaning in"
+    },
+    {
+     "speaker": "minji",
+     "text": "국민연금도 결혼한 기간이 오 년 넘으면, 그 기간 연금은 원칙적으로 반씩 나눠. 분할연금이라고 해."
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 그 말을 듣고도 믿기지가 않았습니다. 서른두 해 동안 제 것은 하나도 없다고 생각하며 살았거든요.",
+     "shot": "KYUNGSOOK staring at the napkin, eyes filling with tears, a mix of relief and disbelief"
+    },
+    {
+     "speaker": "kyungsook",
+     "text": "그런데 민지야, 아빠가 나는 돈 한 푼 안 벌었다고..."
+    },
+    {
+     "speaker": "minji",
+     "text": "엄마, 엄마가 집에서 한 일, 할머니 할아버지 모신 거, 그게 다 기여야. 법원도 그렇게 봐."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 카페에서 저는 딸을 안고 엉엉 울었습니다. 민지가 제 등을 두드리며 말했어요.",
+     "shot": "MINJI hugging KYUNGSOOK across the café table, other customers glancing, warm light"
+    },
+    {
+     "speaker": "minji",
+     "text": "이제 엄마 차례야. 엄마 몫, 하나도 빼앗기지 마."
+    }
+   ]
+  },
+  {
+   "title": "9 연금공단",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "다음 날 저는 민지와 함께 국민연금공단에 갔습니다. 태어나서 처음 가 보는 곳이었어요.",
+     "shot": "KYUNGSOOK and MINJI at a National Pension Service counter, a staff member printing out a statement, KYUNGSOOK holding her ID card"
+    },
+    {
+     "speaker": "narrator",
+     "text": "직원분이 남편의 예상 연금액과, 제가 받을 수 있는 분할연금 예상액을 뽑아 주셨습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 예순넷이 되면 남편 연금 가운데 결혼 기간 몫의 절반을 받을 수 있다고 했어요. 한 번 받기 시작하면 남편이 어떻게 되든, 제가 재혼을 하든 끊기지 않는 제 권리라고요.",
+     "shot": "Close-up of a pension statement on the counter with numbers blurred, KYUNGSOOK's finger tracing a line, hopeful expression"
+    },
+    {
+     "speaker": "narrator",
+     "text": "공단을 나오는데 하늘이 유난히 파랬습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "민지가 법률구조공단 변호사님 상담도 잡아 줬습니다.",
+     "shot": "A legal aid office: a kind female LAWYER in her 40s reviewing documents with KYUNGSOOK and MINJI"
+    },
+    {
+     "speaker": "lawyer",
+     "text": "어머님, 서른 해 넘은 혼인이면 기여도를 절반 정도로 보는 경우가 많습니다. 시부모님 부양과 팔 년 간병까지 하셨으면, 그 이상도 주장해 볼 만해요."
+    },
+    {
+     "speaker": "lawyer",
+     "text": "다만 증거가 중요합니다. 어머님이 집안을 어떻게 꾸리셨는지, 간병을 어떻게 하셨는지 보여 줄 기록이 있으면 좋겠어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "기록이라는 말에, 머릿속에 장롱 위 신발 상자들이 떠올랐습니다.",
+     "shot": "KYUNGSOOK suddenly looking up, realization dawning, remembering the shoeboxes"
+    }
+   ]
+  },
+  {
+   "title": "10 서른두 개의 상자",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그날 밤, 민지와 함께 장롱 위 상자를 하나씩 내렸습니다. 서른두 개였어요. 일 년에 하나씩.",
+     "shot": "The bedroom closet: KYUNGSOOK and MINJI lifting down dozens of shoeboxes from the top of the wardrobe, dust in the light, boxes piled on the floor"
+    },
+    {
+     "speaker": "narrator",
+     "text": "상자를 열자 서른두 해가 쏟아져 나왔습니다. 콩나물 영수증, 아이들 학원비, 시아버님 병원비, 어머님 기저귀와 약값까지.",
+     "shot": "The bedroom floor covered with organized receipts sorted into piles: groceries, pharmacy, school fees, adult diapers, day-care center bills"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편이 검사하겠다며 모으라고 한 영수증들이었어요. 그게 제가 이 집을 어떻게 지켰는지 보여 주는 증거가 된 겁니다."
+    },
+    {
+     "speaker": "minji",
+     "text": "엄마, 이거 봐. 할머니 간병비만 팔 년 동안 매달 생활비를 넘었어. 모자란 건 엄마가 어디서 채웠어?",
+     "shot": "MINJI typing on a laptop on the floor, building a spreadsheet chart (unreadable), receipts around her"
+    },
+    {
+     "speaker": "kyungsook",
+     "text": "... 외할머니 금반지 팔았어."
+    },
+    {
+     "speaker": "narrator",
+     "text": "민지가 타자를 멈추고 저를 봤습니다. 그 얘기는 아무한테도 한 적이 없었거든요.",
+     "shot": "MINJI stopping typing, looking at her mother with wet eyes, KYUNGSOOK looking away, embarrassed"
+    },
+    {
+     "speaker": "narrator",
+     "text": "금은방 영수증도 상자 안에 있었습니다. 제가 버리지 못한 영수증 한 장이요."
+    }
+   ]
+  },
+  {
+   "title": "10a 가족",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "영수증을 정리하던 사흘째 밤, 준호가 찾아왔습니다. 누나한테 얘기를 다 들었다고요.",
+     "shot": "Late night: JUNHO arriving at the apartment with convenience-store snacks, seeing his mother and sister surrounded by receipts, stunned"
+    },
+    {
+     "speaker": "narrator",
+     "text": "준호는 거실에 펼쳐진 영수증 더미를 한참 내려다봤습니다. 그중에 자기 대학 등록금 대출 상환 영수증이 있었어요."
+    },
+    {
+     "speaker": "junho",
+     "text": "엄마, 이거 아빠가 갚은 줄 알았어. 미안해, 엄마. 내가 몰랐어.",
+     "shot": "JUNHO kneeling on the floor holding the receipt, tears falling, KYUNGSOOK stroking his back"
+    },
+    {
+     "speaker": "narrator",
+     "text": "스물여덟 살 아들이 영수증 한 장을 들고 어린애처럼 울었습니다. 그날 밤 우리 셋은 새벽까지 영수증을 날짜순으로 붙였어요."
+    }
+   ]
+  },
+  {
+   "title": "11 조정실",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그리고 다시, 그 조정실로 돌아갑니다. 남편은 비싼 변호사를 데려왔고, 저는 민지가 일이 끝나고 온다고 해서 혼자 먼저 들어갔어요.",
+     "shot": "Back to the family-court mediation room: JAESEOK and his expensive LAWYER confident, KYUNGSOOK alone at first with a pen, the mediator reading"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편 쪽 변호사가 서류를 내밀었습니다. 예금의 절반을 주는 대신 서로 더는 아무것도 청구하지 않는다는 내용이었어요."
+    },
+    {
+     "speaker": "husband",
+     "text": "이게 당신한테 제일 좋은 조건이야. 재판 가면 시간만 끌고 한 푼도 못 받아."
+    },
+    {
+     "speaker": "narrator",
+     "text": "솔직히 그 순간 흔들렸습니다. 재판이라는 말만 들어도 무서웠어요. 그냥 빨리 끝내고 싶었습니다.",
+     "shot": "KYUNGSOOK hesitating, pen touching the paper, exhausted, the mediator looking at her kindly"
+    },
+    {
+     "speaker": "narrator",
+     "text": "펜을 들었을 때, 민지가 문을 열고 뛰어 들어온 거예요."
+    },
+    {
+     "speaker": "minji",
+     "text": "여기 맨 아래. 분할연금 청구권을 포기한다. 엄마, 이거 쓰면 국민연금 한 푼도 못 받아.",
+     "shot": "MINJI reading the fine print aloud, pointing, JAESEOK's lawyer looking away, the mediator raising eyebrows"
+    },
+    {
+     "speaker": "narrator",
+     "text": "아주 작은 글씨로 그렇게 적혀 있었습니다. 연금을 포기한다는 한 줄이요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "조정위원님이 남편을 쳐다보셨습니다. 남편은 고개를 돌렸어요.",
+     "shot": "The mediator turning to JAESEOK with a stern look, JAESEOK's face red, KYUNGSOOK putting the pen down firmly"
+    },
+    {
+     "speaker": "kyungsook",
+     "text": "저 이거 안 씁니다. 재판하겠습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "서른두 해 만에 처음으로, 남편 앞에서 아니라고 말했습니다. 목소리가 떨렸지만 끝까지 말했어요."
+    }
+   ]
+  },
+  {
+   "title": "12 재판",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "재판이 열렸습니다. 우리 변호사님이 서른두 해 영수증을 정리한 서류철 열두 권을 판사님 앞에 올려놓으셨어요.",
+     "shot": "A family courtroom: KYUNGSOOK's LAWYER placing stacks of receipt binders on the table, the judge looking closely, JAESEOK's side murmuring"
+    },
+    {
+     "speaker": "lawyer",
+     "text": "피고는 매달 생활비 영수증을 검사받으며 가계를 운영했고, 시부모 두 분을 십삼 년간 부양했으며, 치매 시어머니를 팔 년간 간병했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편 쪽 변호사는 이렇게 말했어요. 퇴직금은 아직 받지 않은 돈이라 분할 대상이 아니라고요.",
+     "shot": "JAESEOK's lawyer standing and arguing, gesturing dismissively"
+    },
+    {
+     "speaker": "lawyer",
+     "text": "대법원은 2014년 전원합의체 판결로, 이혼 소송 변론이 끝날 때 퇴직한다면 받을 수 있는 퇴직급여도 재산분할 대상이라고 판단했습니다."
+    }
+   ]
+  },
+  {
+   "title": "12a 각방",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "남편 쪽 변호사가 또 다른 주장을 했습니다. 두 사람은 오 년 넘게 각방을 썼으니 그 기간은 혼인 관계가 없었던 것이고, 연금을 나눌 기간에서 빼야 한다고요.",
+     "shot": "The courtroom: JAESEOK's lawyer arguing confidently, holding up a document, JAESEOK nodding"
+    },
+    {
+     "speaker": "lawyer",
+     "text": "같은 집에서 방만 따로 쓴 것은 별거가 아닙니다. 그 기간에도 피고는 같은 집에서 시어머니를 간병하고 살림을 했습니다. 주간보호센터 기록과 이웃 주민들의 진술서가 있습니다.",
+     "shot": "KYUNGSOOK's LAWYER standing calmly, presenting day-care center records and neighbors' written statements"
+    },
+    {
+     "speaker": "narrator",
+     "text": "아파트 경비 아저씨와 앞집 할머니가 써 주신 진술서였어요. 새벽마다 어머님을 찾아 헤매던 저를 다 보셨다고요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "판사님이 고개를 끄덕이셨습니다. 서른두 해를 살면서 저를 알아봐 준 사람들이, 남편 말고도 이렇게 많았어요.",
+     "shot": "The judge nodding while reading the statements, JAESEOK's lawyer sitting down"
+    }
+   ]
+  },
+  {
+   "title": "12b",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "판사님이 남편에게 물으셨습니다. 정년 직전에 이혼을 서두른 이유가 있느냐고요.",
+     "shot": "The judge asking JAESEOK a question, JAESEOK fidgeting"
+    },
+    {
+     "speaker": "husband",
+     "text": "그냥... 남은 인생 혼자 편하게 살고 싶어서요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "변호사님이 서류 한 장을 더 내셨습니다. 남편이 동창 미영 씨와 함께 계약한 전원주택 계약서였어요. 남편 얼굴에서 핏기가 가셨습니다.",
+     "shot": "The LAWYER calmly presenting a printout of a property purchase contract for a country house with two buyers' names blurred, JAESEOK's face turning pale"
+    },
+    {
+     "speaker": "narrator",
+     "text": "몇 달 뒤 판결이 나왔습니다. 아파트와 예금, 그리고 남편의 예상 퇴직금까지 재산분할 대상으로 인정됐어요.",
+     "shot": "The judge reading a verdict from the bench months later, KYUNGSOOK and MINJI holding hands, JAESEOK slumped"
+    },
+    {
+     "speaker": "narrator",
+     "text": "서른두 해 가사와 시부모님 부양, 팔 년 간병이 기여로 인정돼서 제 몫은 절반이 넘었습니다. 국민연금은 결혼 기간 몫의 절반을 제가 받게 됐고요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "법원 문을 나서는데 아들 준호가 꽃다발을 들고 서 있었습니다. 엄마 고생했다고, 이제 엄마 인생 살라고요.",
+     "shot": "KYUNGSOOK walking out of the courthouse into bright sunlight, MINJI and son JUNHO (28) waiting with flowers"
+    }
+   ]
+  },
+  {
+   "title": "13 그 후",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "남편과 그 여자의 전원주택 계약은 깨졌다고 들었습니다. 퇴직금이 반으로 줄자, 미영 씨가 연락을 끊었다고요.",
+     "shot": "JAESEOK alone in a small studio apartment eating instant noodles, a phone showing a missed call list, the country-house contract crumpled on the table"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 지금 작은 원룸에서 혼자 지낸다고 합니다. 혼자 편하게 살고 싶다던 소원은 이루어진 셈이지요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "한번은 밤늦게 남편에게서 전화가 왔습니다. 받지 않았어요. 미워서가 아니라, 이제 제 시간이 소중해서요.",
+     "shot": "Late night, KYUNGSOOK's phone ringing with JAESEOK's name, she looks at it calmly and turns it face down"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 작은 전셋집을 얻었습니다. 주민센터에서 컴퓨터를 배우고, 요양보호사 자격증 공부도 시작했어요. 팔 년 간병한 솜씨가 어디 가겠어요.",
+     "shot": "KYUNGSOOK at a community center class learning to use a computer, smiling among other women her age"
+    },
+    {
+     "speaker": "narrator",
+     "text": "얼마 전 어머님 산소에 다녀왔습니다. 어머님, 저 이제 괜찮아요. 그렇게 말씀드렸어요.",
+     "shot": "KYUNGSOOK visiting her mother-in-law's grave with a small bouquet, talking quietly, autumn light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "바람이 불어 국화 향이 났습니다. 어머님이 웃으시는 것 같았어요."
+    }
+   ]
+  },
+  {
+   "title": "13a 마지막 부탁",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "이혼하고 일 년쯤 지났을 때, 남편이 한번 보자고 연락을 했습니다.",
+     "shot": "A café a year later: JAESEOK (looking older, thinner) sitting across from KYUNGSOOK, holding his coffee cup with both hands, humble"
+    },
+    {
+     "speaker": "husband",
+     "text": "경숙아, 내가 잘못했다. 미영이는 떠났고... 혼자 밥 먹는 게 이렇게 힘든 줄 몰랐어. 우리 다시 합칠 수 없을까?"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 대답 대신 봉투 하나를 내밀었습니다. 시아버님이 주셨던, 그 낡은 비상금 봉투였어요.",
+     "shot": "KYUNGSOOK calmly sliding a small envelope across the table, JAESEOK looking at it, confused"
+    },
+    {
+     "speaker": "kyungsook",
+     "text": "아버님이 당신 몰래 주신 거예요. 며느리 고생값이라고요. 이건 당신이 가지세요. 아버님 마음이니까."
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 봉투에 적힌 아버님 글씨를 보고 한참 말이 없었습니다. 저는 커피값을 내고 먼저 일어났어요. 영수증은 받지 않았습니다.",
+     "shot": "JAESEOK staring at his father's handwriting on the envelope, tears in his eyes, KYUNGSOOK standing up to leave, calm smile"
+    }
+   ]
+  },
+  {
+   "title": "14 꼭 알아야 할 3가지",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "여러분, 혹시 저와 비슷한 상황이시라면 이 세 가지는 꼭 기억하세요.",
+     "shot": "KYUNGSOOK sitting by a window speaking warmly to the viewer like a storyteller, a cup of tea and a small shoebox beside her"
+    },
+    {
+     "speaker": "narrator",
+     "text": "첫째, 남편이 아직 퇴직하지 않았어도, 이혼 재판 때 퇴직하면 받을 예상 퇴직금은 나눌 수 있습니다.",
+     "shot": "Simple illustration: a retirement document, a pension booklet, and a stack of receipts on a wooden table"
+    },
+    {
+     "speaker": "narrator",
+     "text": "둘째, 국민연금은 혼인 기간이 오 년 넘으면 그 기간 몫을 원칙적으로 반씩 나눕니다. 그리고 합의서나 조정서에 연금을 포기한다는 문구가 없는지, 꼭 한 줄 한 줄 읽어 보세요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "셋째, 가계부와 영수증, 간병 기록을 버리지 마세요. 집에서 한 일도 기여입니다. 그걸 보여 줄 증거가 있어야 해요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이혼 전에 국민연금공단에서 예상 연금액을 꼭 확인해 보시고, 구체적인 사정은 변호사와 상담하세요.",
+     "shot": "KYUNGSOOK smiling at the viewer, warm afternoon light, a small potted plant on the sill"
+    },
+    {
+     "speaker": "narrator",
+     "text": "서른두 해 동안 저는 제 이름으로 된 게 하나도 없는 줄 알았습니다. 그런데 아니었어요. 그 세월이 다 제 것이었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "여러분은 지금, 누구의 인생을 살고 계신가요? 댓글로 들려주세요."
+    }
+   ]
+  }
+ ]
+}
