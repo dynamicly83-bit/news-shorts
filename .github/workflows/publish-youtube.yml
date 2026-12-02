@@ -1,0 +1,56 @@
+name: 유튜브 업로드 (한주임)
+
+# jobs/<작업>/youtube.json(업로드 요청)이 올라온 작업만 올린다.
+# 업로드 요청은 대표가 사무실 결재함에서 '업로드 결재'를 승인했을 때만 만들어진다.
+on:
+  push:
+    paths:
+      - "jobs/**/youtube.json"
+      - "jobs/**/youtube-short.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-youtube
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: 도구 설치(쇼츠 만들기용)
+        run: |
+          if ls jobs/*/youtube-short.json >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+          fi
+      - name: 승인된 영상 업로드
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_REFRESH_TOKEN_GAME: ${{ secrets.YT_REFRESH_TOKEN_GAME }}
+          YT_REFRESH_TOKEN_SENIOR: ${{ secrets.YT_REFRESH_TOKEN_SENIOR }}
+        run: |
+          n=0
+          # 롱폼 먼저, 그다음 쇼츠(쇼츠 설명에 롱폼 링크를 넣기 때문)
+          for req in youtube.json youtube-short.json; do
+            for d in jobs/*/; do
+              [ -f "$d/$req" ] || continue
+              [ -f "$d/${req%.json}-result.json" ] && continue
+              echo "::group::$(basename "$d") $req"
+              python3 pipeline/publish_youtube.py "$d" "$req"
+              echo "::endgroup::"
+              n=$((n+1))
+            done
+          done
+          echo "업로드 시도: $n"
+      - name: 결과 기록 올리기
+        run: |
+          git config user.name "news-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add jobs/*/youtube-result.json jobs/*/youtube-short-result.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "유튜브 업로드 결과 기록" && git pull --rebase && git push)
