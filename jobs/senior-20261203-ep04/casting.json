@@ -1,0 +1,38 @@
+{
+ "narrator": {
+  "name": "정순(72)",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "jeongsun": {
+  "name": "정순",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "migyeong": {
+  "name": "미경(45)",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "sangwoo": {
+  "name": "상우(48)",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "sunja": {
+  "name": "순자",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "sadon": {
+  "name": "사돈어른",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ }
+}
