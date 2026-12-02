@@ -1,0 +1,47 @@
+name: 유튜브 업로드 (한주임)
+
+# jobs/<작업>/youtube.json(업로드 요청)이 올라온 작업만 올린다.
+# 업로드 요청은 대표가 사무실 결재함에서 '업로드 결재'를 승인했을 때만 만들어진다.
+on:
+  push:
+    paths:
+      - "jobs/**/youtube.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-youtube
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: 승인된 영상 업로드
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_REFRESH_TOKEN_GAME: ${{ secrets.YT_REFRESH_TOKEN_GAME }}
+          YT_REFRESH_TOKEN_SENIOR: ${{ secrets.YT_REFRESH_TOKEN_SENIOR }}
+        run: |
+          n=0
+          for d in jobs/*/; do
+            [ -f "$d/youtube.json" ] || continue
+            [ -f "$d/youtube-result.json" ] && continue
+            echo "::group::$(basename "$d")"
+            python3 pipeline/publish_youtube.py "$d"
+            echo "::endgroup::"
+            n=$((n+1))
+          done
+          echo "업로드 시도: $n"
+      - name: 결과 기록 올리기
+        run: |
+          git config user.name "news-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add jobs/*/youtube-result.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "유튜브 업로드 결과 기록" && git pull --rebase && git push)
