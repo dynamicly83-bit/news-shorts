@@ -50,6 +50,20 @@ def http(method, url, data=None, headers=None, timeout=600):
         raise RuntimeError(f"유튜브 API {e.code}: {msg}")
 
 
+def fetch(url):
+    """비공개 저장소의 릴리스 파일은 주소로 바로 못 받으므로(404) gh 로 받음"""
+    import re, subprocess, tempfile
+    m = re.match(r"https://github\.com/([^/]+/[^/]+)/releases/download/([^/]+)/([^/?#]+)", url)
+    if m:
+        d = tempfile.mkdtemp()
+        r = subprocess.run(["gh", "release", "download", m.group(2), "-R", m.group(1), "-p", m.group(3), "-D", d],
+                           capture_output=True, text=True)
+        if r.returncode:
+            raise RuntimeError("영상 파일 받기 실패: " + (r.stderr or r.stdout)[-200:])
+        return (Path(d) / m.group(3)).read_bytes()
+    return http("GET", url, timeout=600)[2]
+
+
 def access_token(channel):
     cid, sec = os.environ.get("YT_CLIENT_ID", ""), os.environ.get("YT_CLIENT_SECRET", "")
     rt = os.environ.get(f"YT_REFRESH_TOKEN_{channel.upper()}", "") if channel else ""
@@ -106,7 +120,7 @@ def main(job_dir, req_name="youtube.json"):
     tok = access_token(req.get("channel", ""))
     auth = {"Authorization": f"Bearer {tok}"}
 
-    video = render_short(job, req["render_short"]) if short else http("GET", res["video_url"], timeout=600)[2]
+    video = render_short(job, req["render_short"]) if short else fetch(res["video_url"])
     # 재개 가능 업로드: 세션 만들고 → 파일 한 번에 보냄
     _, h, _ = http("POST", "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&notifySubscribers=true",
                    json.dumps(meta).encode(), {**auth, "Content-Type": "application/json; charset=UTF-8",
@@ -120,7 +134,7 @@ def main(job_dir, req_name="youtube.json"):
     note = ""
     if res.get("thumbnail_url") and not short:
         try:
-            _, _, img = http("GET", res["thumbnail_url"], timeout=120)
+            img = fetch(res["thumbnail_url"])
             http("POST", f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}", img, {**auth, "Content-Type": "image/jpeg"}, 120)
         except Exception as e:  # 썸네일은 채널 인증(전화번호)이 안 됐으면 실패할 수 있음 — 영상 업로드는 그대로 둠
             note = f"썸네일 실패: {e}"

@@ -34,6 +34,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_REFRESH_TOKEN_GAME: ${{ secrets.YT_REFRESH_TOKEN_GAME }}
           YT_REFRESH_TOKEN_SENIOR: ${{ secrets.YT_REFRESH_TOKEN_SENIOR }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           n=0
           # 롱폼 먼저, 그다음 쇼츠(쇼츠 설명에 롱폼 링크를 넣기 때문)
@@ -52,5 +53,5 @@ jobs:
         run: |
           git config user.name "news-shorts-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add jobs/*/youtube-result.json jobs/*/youtube-short-result.json 2>/dev/null || true
+          for f in jobs/*/youtube-result.json jobs/*/youtube-short-result.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet || (git commit -m "유튜브 업로드 결과 기록" && git pull --rebase && git push)
