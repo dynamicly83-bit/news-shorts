@@ -24,7 +24,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
-          pip install -q fonttools pillow
+          pip install -q fonttools pillow numpy
 
       - name: 배경음악 받기
         run: python3 pipeline/get_music.py
