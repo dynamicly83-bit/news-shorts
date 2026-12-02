@@ -15,6 +15,12 @@
 영상: jobs/<작업>/result.json 의 video_url (상태 '완료'), 썸네일: thumbnail_url(있으면)
 결과: jobs/<작업>/youtube-result.json  {"status": "업로드 완료", "video_id", "url", "privacy", "uploaded_at"} 또는 {"status": "실패", "error"}
 
+쇼츠(풀버전 유도): jobs/<작업>/youtube-short.json  — 위와 같은 항목 + "render_short": "short1.json"
+  롱폼 컷 그림·목소리로 render/teaser_short.py 를 돌려 9:16 쇼츠를 만들어 올린다.
+  description 안의 {long} 은 같은 작업 youtube-result.json 의 롱폼 주소로 바뀐다(롱폼이 먼저 올라가 있어야 함).
+  제목에 #Shorts 가 없으면 붙인다. 결과: jobs/<작업>/youtube-short-result.json
+  ※ 쇼츠 '관련 동영상' 연결은 유튜브 API 로 할 수 없어 스튜디오에서 직접(설명 첫 줄에 롱폼 링크는 자동으로 들어감).
+
 필요한 비밀 값: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (채널별이면 YT_REFRESH_TOKEN_<CHANNEL>)
 """
 import datetime
@@ -55,13 +61,36 @@ def access_token(channel):
     return json.loads(body)["access_token"]
 
 
-def main(job_dir):
+def render_short(job, spec):
+    import subprocess, tempfile
+    dst = Path(tempfile.mkdtemp()) / "short.mp4"
+    root = Path(__file__).resolve().parent.parent
+    r = subprocess.run([sys.executable, str(root / "render" / "teaser_short.py"), str(job), str(job / spec), str(dst)],
+                       capture_output=True, text=True)
+    if r.returncode or not dst.exists():
+        raise RuntimeError("쇼츠 만들기 실패: " + (r.stderr or r.stdout)[-300:])
+    return dst.read_bytes()
+
+
+def main(job_dir, req_name="youtube.json"):
     job = Path(job_dir)
-    req = json.loads((job / "youtube.json").read_text(encoding="utf-8"))
+    req = json.loads((job / req_name).read_text(encoding="utf-8"))
     res = json.loads((job / "result.json").read_text(encoding="utf-8"))
     if res.get("status") != "완료" or not res.get("video_url"):
         raise RuntimeError("완성된 영상이 없어요 (result.json 상태가 완료가 아님)")
-    title = (req.get("title") or res.get("name") or job.name).strip()[:100]
+    short = bool(req.get("render_short"))
+    desc = req.get("description") or ""
+    if "{long}" in desc:
+        lr = job / "youtube-result.json"
+        lres = json.loads(lr.read_text(encoding="utf-8")) if lr.exists() else {}
+        if lres.get("status") != "업로드 완료":
+            raise RuntimeError("롱폼이 아직 업로드되지 않아 쇼츠 설명에 넣을 링크가 없어요")
+        desc = desc.replace("{long}", lres["url"])
+    req["description"] = desc
+    title = (req.get("title") or res.get("name") or job.name).strip()
+    if short and "#shorts" not in title.lower():
+        title = title[:91] + " #Shorts"
+    title = title[:100]
     privacy = req.get("privacy") or "private"
     status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": bool(req.get("made_for_kids", False))}
     if req.get("publish_at"):
@@ -77,7 +106,7 @@ def main(job_dir):
     tok = access_token(req.get("channel", ""))
     auth = {"Authorization": f"Bearer {tok}"}
 
-    _, _, video = http("GET", res["video_url"], timeout=600)
+    video = render_short(job, req["render_short"]) if short else http("GET", res["video_url"], timeout=600)[2]
     # 재개 가능 업로드: 세션 만들고 → 파일 한 번에 보냄
     _, h, _ = http("POST", "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&notifySubscribers=true",
                    json.dumps(meta).encode(), {**auth, "Content-Type": "application/json; charset=UTF-8",
@@ -89,7 +118,7 @@ def main(job_dir):
     v = json.loads(body)
     vid = v["id"]
     note = ""
-    if res.get("thumbnail_url"):
+    if res.get("thumbnail_url") and not short:
         try:
             _, _, img = http("GET", res["thumbnail_url"], timeout=120)
             http("POST", f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}", img, {**auth, "Content-Type": "image/jpeg"}, 120)
@@ -100,14 +129,15 @@ def main(job_dir):
            "uploaded_at": datetime.datetime.utcnow().isoformat() + "Z"}
     if note:
         out["note"] = note
-    (job / "youtube-result.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    (job / req_name.replace(".json", "-result.json")).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(out, ensure_ascii=False))
 
 
 if __name__ == "__main__":
     d = sys.argv[1]
+    name = sys.argv[2] if len(sys.argv) > 2 else "youtube.json"
     try:
-        main(d)
+        main(d, name)
     except Exception as e:
-        Path(d, "youtube-result.json").write_text(json.dumps({"status": "실패", "error": str(e)}, ensure_ascii=False, indent=1), encoding="utf-8")
+        Path(d, name.replace(".json", "-result.json")).write_text(json.dumps({"status": "실패", "error": str(e)}, ensure_ascii=False, indent=1), encoding="utf-8")
         print("실패:", e)
