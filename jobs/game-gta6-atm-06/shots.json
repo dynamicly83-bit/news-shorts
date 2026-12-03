@@ -1,0 +1,159 @@
+{
+ "tag": "GTA 6 꿀팁",
+ "tag_color": "orange",
+ "title": "경찰 {없이} ATM 털기",
+ "out": "gta6_atm_06.mp4",
+ "sources": {
+  "v": {
+   "file": "iY2vPyqSem0.mp4",
+   "credit": "영상: LunarGaming · CC BY",
+   "url": "https://youtu.be/iY2vPyqSem0",
+   "license_checked": "2026-12-03"
+  }
+ },
+ "shots": [
+  {
+   "src": "v",
+   "ss": 291,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "{ATM}을",
+    "{통째로} 뜯어 가기"
+   ],
+   "sticker": [
+    "ATM 통째로",
+    "orange"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 183,
+   "cx": 560,
+   "bright": false,
+   "caps": [
+    "조건은 딱 하나",
+    "{경찰 안 부르기}"
+   ],
+   "sticker": [
+    "경찰 0명",
+    "red"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 39,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "첫째, {픽업트럭} 준비",
+    "{짐칸}이 필요해요"
+   ],
+   "sticker": [
+    "TIP 1",
+    "orange"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 255,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "괜히 부수려 들면",
+    "{수배}가 붙기 쉬워요"
+   ],
+   "sticker": [
+    "부수면 수배",
+    "red"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 219,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "둘째, {지게차} 같은 중장비로",
+    "ATM {통째로 들기}"
+   ],
+   "sticker": [
+    "TIP 2",
+    "orange"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 303,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "들어 올린 ATM은",
+    "{짐칸에 싣기}"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 363,
+   "cx": 500,
+   "bright": false,
+   "caps": [
+    "셋째, {다른 곳으로 옮겨서}",
+    "{돈 꺼내면 끝}"
+   ],
+   "sticker": [
+    "TIP 3",
+    "orange"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 339,
+   "cx": 700,
+   "bright": false,
+   "caps": [
+    "{추격전 없이}",
+    "돈만 챙기기"
+   ],
+   "sticker": [
+    "수배 없음",
+    "green"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 387,
+   "cx": 560,
+   "bright": false,
+   "caps": [
+    "{챕터 3}부터 쓸 수 있는",
+    "빠른 돈벌이"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 399,
+   "cx": 640,
+   "bright": false,
+   "caps": [
+    "팔로우하고",
+    "더 다양한 {게임 소식} 만나 보세요"
+   ]
+  }
+ ],
+ "thumb": {
+  "src": "v",
+  "ss": 291,
+  "cx": 656,
+  "bright": false,
+  "corner": "GTA 6",
+  "lines": [
+   "ATM {통째로} 털기?!",
+   "경찰이 {안 와요}"
+  ],
+  "sticker": [
+   "수배 0",
+   "green"
+  ]
+ }
+}
