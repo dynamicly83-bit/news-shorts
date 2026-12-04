@@ -1,0 +1,563 @@
+{
+ "name": "20261205-senior-ep05",
+ "title": "매일 새벽 문 앞에 놓인 연탄 두 장… 40년 만에 알게 된 진실",
+ "size": [
+  1920,
+  1080
+ ],
+ "notice": "본 영상은 창작 드라마입니다. 인물·지명 등은 실제 인물과는 상관없습니다.",
+ "motif": "민서 팀장 기획안 1번 「연탄 두 장」 (창작)",
+ "voices": {
+  "narrator": {
+   "name": "정순(78)",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.97
+  },
+  "jeongsun": {
+   "name": "정순",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.97
+  },
+  "husband": {
+   "name": "남편",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.97
+  },
+  "son": {
+   "name": "아들",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.97
+  },
+  "daughter": {
+   "name": "딸",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.97
+  },
+  "landlady": {
+   "name": "주인 할머니",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.97
+  },
+  "oh": {
+   "name": "오 사장",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.97
+  }
+ },
+ "style": "Korean webtoon-style storybook illustration, soft painterly digital art, warm muted colors, gentle cinematic lighting, wide 16:9 composition, Korean winter setting (1984 hillside shantytown or present day), consistent character designs, no text, no letters, no captions, no logos, no brand marks, no watermark",
+ "characters": {
+  "JEONGSUN": "Korean woman; at 78 (present day) short wavy white hair, small frame, kind round face with deep smile lines, beige cardigan; at 36 (1984) black hair tied back with a knitted headscarf, thin tired but gentle face, old padded jacket",
+  "HUSBAND": "40-year-old Korean man in 1984, short black hair, stubble, thin face, worn sweater",
+  "DAUGHTER": "Korean girl age 9 in 1984 with bobbed hair and red knit sweater; at 51 (present day) short bob hair with some gray, round glasses, padded jacket",
+  "SON": "6-year-old Korean boy in 1984, buzz-cut hair, chubby cheeks, old striped sweater",
+  "NEIGHBOR": "45-year-old Korean man in 1984 with a thick black beard, worn work jacket",
+  "LANDLADY": "70-year-old Korean grandmother in 1984, gray hair in a bun, traditional quilted vest",
+  "YOUNG OH": "skinny 16-year-old Korean boy in 1984, short messy hair, soot on cheeks, patched army-style jacket, cracked red hands",
+  "OH": "58-year-old Korean man (present day), stocky, short gray hair, warm square face, navy padded vest"
+ },
+ "scenes": [
+  {
+   "title": "1 오프닝",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "올해도 첫눈이 왔습니다. 저는 첫눈이 오면 꼭 보리차를 끓입니다.",
+     "shot": "Present-day winter, a warm Korean apartment living room, first snow falling outside the big window, JEONGSUN (78, white hair) holding a steaming cup of barley tea with both hands, gazing out"
+    },
+    {
+     "speaker": "narrator",
+     "text": "주전자에서 김이 오르는 걸 보고 있으면, 마흔 해도 더 지난 그 겨울이 떠오르거든요.",
+     "shot": "Close-up of an old aluminum kettle on a gas stove, steam rising, golden barley tea, cozy kitchen light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "매일 새벽, 우리 집 문 앞에 놓여 있던 연탄 두 장. 누가 놓고 갔는지 저는 평생 몰랐습니다.",
+     "shot": "Dawn, two fresh black coal briquettes placed neatly side by side on white snow in front of a shabby wooden kitchen door, blue morning light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "제 이름은 정순입니다. 올해 일흔여덟이 되었지요.",
+     "shot": "JEONGSUN (78) sitting on a sofa wrapped in a cardigan, gentle wrinkled smile, looking at the viewer, warm lamp light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "오늘은 제가 평생 가슴에 품고 살았던 수수께끼 하나와, 그 수수께끼가 마흔 해 만에 풀린 이야기를 해 드리려고 합니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "어떤 분은 그게 뭐 대단한 이야기냐 하실지도 모르겠어요. 그래도 끝까지 들어 주시면, 아마 오늘 밤 따뜻한 차 한 잔이 생각나실 겁니다."
+    }
+   ]
+  },
+  {
+   "title": "2 1984년 달동네",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "1984년 겨울, 저는 서른여섯이었습니다.",
+     "shot": "1984 Seoul hillside shantytown (daldongne) in winter, narrow steep alleys, slate roofs, piles of used gray coal briquette ash along the alley, smoke from chimneys"
+    },
+    {
+     "speaker": "narrator",
+     "text": "수돗물은 골목 아래 공동 수도에서 길어 와야 했고, 화장실도 여러 집이 같이 쓰는 그런 동네였어요. 그래도 그땐 다들 그렇게 살았으니까, 서럽다는 생각은 별로 안 했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "산비탈 꼭대기 단칸 셋방에서 남편과 아홉 살 딸, 여섯 살 아들과 살았지요.",
+     "shot": "Inside a tiny single-room rented home in 1984 Korea, young JEONGSUN (36) folding laundry, DAUGHTER (9) and SON (6) under a thick old blanket, low ceiling, paper door"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그해 가을, 공사장에서 일하던 남편이 비계에서 떨어졌습니다.",
+     "shot": "1984 Korean construction site, wooden scaffolding, workers rushing toward a fallen man, dusty autumn light, dramatic but not graphic"
+    },
+    {
+     "speaker": "narrator",
+     "text": "다리뼈가 부러져 석 달은 꼼짝도 못 한다고 했어요.",
+     "shot": "HUSBAND (40) lying on a floor mattress with his leg in a white plaster cast, worried face, JEONGSUN (36) kneeling beside him"
+    },
+    {
+     "speaker": "narrator",
+     "text": "병원비를 치르고 나니 손에 남은 게 없었습니다. 남편은 천장만 바라보며 한숨을 쉬었지요."
+    },
+    {
+     "speaker": "husband",
+     "text": "여보, 미안하오. 내가 이 모양이라…"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 그 말이 듣기 싫어서 괜히 더 크게 웃었습니다. 괜찮다고, 우리 금방 일어선다고요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 밤, 아이들이 잠든 걸 보고 저는 가계부를 펼쳤습니다. 아무리 더하고 빼 봐도, 이번 겨울을 날 방법이 보이지 않았어요."
+    }
+   ]
+  },
+  {
+   "title": "3 쌀과 연탄 사이",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "저는 새벽엔 시장 국밥집에서 설거지를 하고,",
+     "shot": "Before dawn, the back kitchen of a 1984 Korean market gukbap restaurant, young JEONGSUN (36) washing a mountain of bowls in a big basin, steam everywhere, red hands"
+    },
+    {
+     "speaker": "narrator",
+     "text": "낮엔 집에 돌아와 종이봉투 붙이는 부업을 했습니다.",
+     "shot": "Young JEONGSUN (36) at a low table gluing paper bags, stacks of paper bags around her, the two children helping, dim winter daylight through a small window"
+    },
+    {
+     "speaker": "narrator",
+     "text": "손끝이 터지도록 일해도 쌀을 사면 연탄이 모자랐고, 연탄을 사면 쌀이 모자랐어요.",
+     "shot": "A nearly empty rice jar and only one coal briquette left beside a small 1980s Korean kitchen furnace, symbolic still life"
+    },
+    {
+     "speaker": "narrator",
+     "text": "국밥집 주인아주머니는 가끔 남은 밥을 싸 주셨어요. 그걸 들고 언덕을 오를 때면, 오늘은 아이들 배는 안 곯리겠구나 싶어 발걸음이 조금 가벼워졌지요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "구멍가게 앞을 지날 때마다 외상 장부에 적힌 제 이름이 생각나서, 저는 고개를 숙이고 걸었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 시절 연탄 한 장 값이 이백 원 남짓이었습니다. 지금 생각하면 아무것도 아닌 돈인데, 그때 저한테는 그 이백 원이 산처럼 높았어요."
+    }
+   ]
+  },
+  {
+   "title": "4 꺼져 가는 아궁이",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "십이월 들어 한파가 왔습니다.",
+     "shot": "Night, freezing cold winter wind sweeping through the hillside alley, icicles hanging from slate eaves"
+    },
+    {
+     "speaker": "narrator",
+     "text": "하루에 연탄 세 장은 때야 방이 데워지는데, 저는 두 장, 어떤 날은 한 장으로 버텼습니다.",
+     "shot": "A Korean ondol furnace hole (agungi) with a coal briquette turning pale white and cold, faint dying glow, cold breath visible in the room"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 연탄집게로 식어 가는 연탄을 이리저리 뒤집어 봤습니다. 불씨가 조금이라도 살아 있기를 빌면서요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "어느 밤 아들이 기침을 시작했어요. 이마가 불덩이 같았습니다.",
+     "shot": "Young JEONGSUN (36) pressing her palm on the forehead of SON (6) who is coughing under a blanket, his cheeks flushed with fever, a single dim bulb"
+    },
+    {
+     "speaker": "son",
+     "text": "엄마, 추워…"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 꺼져 가는 아궁이 앞에 쪼그리고 앉아 소리 없이 울었습니다.",
+     "shot": "Young JEONGSUN (36) crouching alone in front of the cold furnace in a dark kitchen, covering her mouth to cry silently, moonlight from the door crack"
+    },
+    {
+     "speaker": "narrator",
+     "text": "엄마가 돼서 방 하나 못 데워 주는구나, 싶어서요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 밤 저는 아들을 품에 안고 밤을 새웠습니다. 제 체온이라도 나눠 주고 싶어서요. 창문 틈으로 들어오는 바람 소리가 그렇게 무서울 수가 없었습니다."
+    }
+   ]
+  },
+  {
+   "title": "5 문 앞의 연탄 두 장",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그다음 날 새벽이었습니다. 국밥집에 나가려고 부엌문을 열었는데,",
+     "shot": "Blue dawn, young JEONGSUN (36) in a padded jacket and headscarf opening a shabby wooden kitchen door, snow outside"
+    },
+    {
+     "speaker": "narrator",
+     "text": "문 앞에 새 연탄 두 장이 가지런히 놓여 있었어요. 쌓인 눈 위에, 까맣고 반듯하게요.",
+     "shot": "Two brand-new black cylindrical coal briquettes placed neatly on fresh snow right at the doorstep, close-up, soft dawn light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "처음엔 누가 잘못 놓고 간 줄 알았어요. 남의 연탄을 함부로 쓸 수는 없잖아요. 그래서 그날은 손도 안 대고 일을 나갔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "골목을 내다봤지만 아무도 없었습니다. 발자국은 눈발에 이미 덮여 있었고요.",
+     "shot": "Young JEONGSUN (36) looking around a completely empty snowy alley at dawn, falling snow covering footprints"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그런데 저녁에 돌아와 보니 연탄은 그 자리에 그대로 있었어요. 아무도 찾으러 오지 않았지요. 저는 한참을 망설이다가, 아들 생각에 결국 그 연탄을 아궁이에 넣었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "다음 날도, 그다음 날도 연탄은 놓여 있었습니다. 늘 두 장. 늘 해 뜨기 전에.",
+     "shot": "Montage-like composition: the same doorstep on different snowy mornings, always two coal briquettes neatly placed, calendar pages of December 1984"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 연탄 덕분에 방바닥이 다시 따뜻해졌고, 사흘 만에 아들의 열이 내렸습니다.",
+     "shot": "Warm glowing red coal in the furnace, SON (6) sleeping peacefully with color back in his cheeks, DAUGHTER (9) beside him, warm orange light"
+    },
+    {
+     "speaker": "daughter",
+     "text": "엄마, 방이 따뜻해!"
+    }
+   ]
+  },
+  {
+   "title": "6 누구일까",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "저는 누가 그랬는지 꼭 알고 싶었습니다.",
+     "shot": "Young JEONGSUN (36) standing at the doorstep holding a coal briquette with tongs, puzzled thoughtful expression"
+    },
+    {
+     "speaker": "narrator",
+     "text": "처음엔 옆집 털보 아저씨인 줄 알았어요. 그런데 아저씨네도 형편이 빠듯한 걸 저는 알고 있었지요.",
+     "shot": "NEIGHBOR (45), a bearded Korean man in a worn work jacket, smiling awkwardly at his doorway in the 1984 alley"
+    },
+    {
+     "speaker": "narrator",
+     "text": "집주인 할머니께 여쭤봤더니 손사래를 치셨습니다.",
+     "shot": "LANDLADY (70), a Korean grandmother with gray hair in a bun and a traditional quilted vest, waving her hand in denial, in a small courtyard"
+    },
+    {
+     "speaker": "landlady",
+     "text": "아이고, 나는 아니야. 나도 연탄 아끼느라 죽겠는데."
+    },
+    {
+     "speaker": "narrator",
+     "text": "국밥집에 오는 단골손님들 얼굴도 하나하나 떠올려 봤어요. 그래도 짐작 가는 사람이 없었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그래서 쪽지를 써서 문 앞에 두었습니다. 고맙습니다, 누구신지 꼭 알고 싶어요.",
+     "shot": "Young JEONGSUN (36) writing a small note with a pencil by the light of a bulb, two boiled eggs on a plate beside her"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 옆에 삶은 달걀 두 알도 놓았고요. 우리 식구 먹을 것도 빠듯했지만, 그거라도 드리고 싶었습니다."
+    }
+   ]
+  },
+  {
+   "title": "7 따뜻했어요",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "이튿날 새벽, 달걀은 없어졌고 연탄 두 장은 그대로 놓여 있었습니다.",
+     "shot": "Dawn doorstep: two coal briquettes on snow, an empty plate, and a folded small paper note weighed down by a pebble"
+    },
+    {
+     "speaker": "narrator",
+     "text": "쪽지를 뒤집어 보니, 연필로 딱 한 줄이 적혀 있었어요.",
+     "shot": "Close-up of young JEONGSUN's cold red hands unfolding a small piece of paper, pencil handwriting not readable, snow flakes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "따뜻했어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "무엇이 따뜻했다는 걸까. 저는 그 말이 오래도록, 정말 오래도록 궁금했습니다.",
+     "shot": "Young JEONGSUN (36) sitting by the warm furnace at night holding the small note against her chest, wondering expression"
+    }
+   ]
+  },
+  {
+   "title": "8 봄, 그리고 이사",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "삼월이 되자 연탄은 더 이상 놓이지 않았습니다.",
+     "shot": "Early spring in the hillside shantytown, snow melting, forsythia blooming yellow along the alley wall, the empty doorstep"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 목발을 짚고 다시 일을 나갔고, 이듬해 우리는 그 동네를 떠났습니다.",
+     "shot": "1985, a Korean family moving out with belongings loaded on a hand cart, HUSBAND on crutches, JEONGSUN pulling, the two kids pushing, forsythia alley"
+    },
+    {
+     "speaker": "narrator",
+     "text": "떠나던 날 저는 마지막으로 부엌문 앞을 한참 바라봤어요. 혹시 누가 나타날까 싶어서요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "살면서 그 겨울을 잊은 적은 없습니다. 아이들이 자라 결혼을 하고, 남편을 먼저 보내고,",
+     "shot": "Passage of time: a family photo album on a table with faded photos, a wedding photo, a funeral portrait frame with black ribbon in the corner, soft nostalgic light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "가끔 새벽에 눈이 오면, 저도 모르게 현관문을 열어 보곤 했어요. 혹시 거기 연탄 두 장이 놓여 있을까 싶어서요. 아이들은 그런 저를 보고 웃었지요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그렇게 마흔 해가 넘게 흘렀지만, 연탄의 주인은 끝내 알지 못했습니다."
+    }
+   ]
+  },
+  {
+   "title": "9 딸의 연탄 봉사",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "올해 십일월, 쉰이 넘은 딸이 회사 동료들과 연탄 봉사를 다녀왔습니다.",
+     "shot": "Present-day 2026 winter, volunteers in black aprons and gloves passing coal briquettes hand to hand in a line up a steep alley, DAUGHTER (51, short bob hair) among them with soot on her cheek"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 저녁에 전화가 왔는데, 목소리가 떨리더군요.",
+     "shot": "JEONGSUN (78) answering a smartphone in her apartment kitchen in the evening, surprised face"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 무슨 말인지 몰라 몇 번이고 되물었습니다. 딸도 울먹이느라 말을 잘 잇지 못했어요."
+    },
+    {
+     "speaker": "daughter",
+     "text": "엄마, 봉사단 대표님한테 우리 옛날 얘기를 했거든. 84년 겨울에 엄마 문 앞에 연탄이 놓였던 얘기.",
+     "shot": "DAUGHTER (51) talking with OH (58), a stocky Korean man with short gray hair in a volunteer vest, on a snowy alley, his face frozen in shock"
+    },
+    {
+     "speaker": "daughter",
+     "text": "그랬더니 대표님이 그 동네 이름을 묻고는, 한참 동안 말을 못 하셨어."
+    },
+    {
+     "speaker": "daughter",
+     "text": "그분이 엄마를 꼭 한번 만나고 싶대."
+    }
+   ]
+  },
+  {
+   "title": "10 다시 만난 날",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "딸이 약속을 잡아 주었습니다. 약속 날 아침, 저는 옷장 앞에서 한참을 서 있었습니다. 무슨 옷을 입고 가야 할지, 무슨 말부터 해야 할지 아무것도 정할 수가 없었어요.",
+     "shot": "JEONGSUN (78) standing in front of an open wardrobe in her apartment holding up a blouse, nervous and excited, morning light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "동네 찻집 문을 열고 들어가니, 그분이 먼저 와 계셨습니다. 쉰여덟의 오 사장님이었어요.",
+     "shot": "A quiet Korean neighborhood tea house, JEONGSUN (78) and OH (58) sitting across a wooden table, two cups of tea, OH looking emotional"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그분은 자리에서 일어나 제 손을 두 손으로 꼭 잡더니, 이렇게 말했습니다.",
+     "shot": "Close-up of OH's rough big hands gently holding JEONGSUN's wrinkled hands on the table"
+    },
+    {
+     "speaker": "oh",
+     "text": "아주머니, 저 기억 안 나시지요."
+    },
+    {
+     "speaker": "oh",
+     "text": "저는 그 겨울 새벽마다 연탄을 지고 그 언덕을 오르던 배달꾼이었습니다. 열여섯 살이었어요.",
+     "shot": "1984 before dawn, a skinny 16-year-old boy (YOUNG OH) carrying a wooden A-frame jige loaded with coal briquettes up a steep icy alley, breath steaming, soot on his face"
+    }
+   ]
+  },
+  {
+   "title": "11 배달 소년",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그분은 그해 봄에 어머니를 여의고, 새벽 연탄 배달로 어린 동생 셋을 먹여 살렸다고 했습니다.",
+     "shot": "YOUNG OH (16) in a tiny room at night sharing a small pot of ramen with three younger siblings, tired but caring older brother"
+    },
+    {
+     "speaker": "narrator",
+     "text": "손이 얼어 터지고, 발이 얼어도, 쉬는 날이 하루도 없었대요.",
+     "shot": "YOUNG OH (16) blowing on his cracked frozen hands in a dark alley before dawn, coal-stained gloves, snow falling"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그런데 시장 국밥집 뒷문 앞을 지날 때면,",
+     "shot": "Dawn, the back door of the market gukbap restaurant with steam pouring out, YOUNG OH (16) passing by with his load"
+    },
+    {
+     "speaker": "narrator",
+     "text": "설거지하던 젊은 아주머니가 늘 김이 나는 보리차 한 잔을 건넸다고요.",
+     "shot": "Young JEONGSUN (36) in a rubber apron at the back door handing a steaming cup of barley tea to YOUNG OH (16), warm light from inside, snow outside"
+    },
+    {
+     "speaker": "jeongsun",
+     "text": "얼어 죽겠다, 이거라도 마시고 가라."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그게 저였습니다."
+    }
+   ]
+  },
+  {
+   "title": "12 보리차 한 잔",
+   "lines": [
+    {
+     "speaker": "oh",
+     "text": "그 보리차가 그 겨울 제가 받은 유일한 따뜻함이었어요.",
+     "shot": "YOUNG OH (16) holding the steaming cup with both hands, eyes closed, savoring the warmth, steam on his face"
+    },
+    {
+     "speaker": "oh",
+     "text": "그런데 어느 날 배달을 가다 보니, 그 아주머니 집 아궁이가 하얗게 식어 있는 걸 봤습니다.",
+     "shot": "YOUNG OH (16) peeking through a gap in a shabby kitchen door, seeing a cold pale white briquette in the furnace, worried face"
+    },
+    {
+     "speaker": "oh",
+     "text": "그래서 배달하고 남는 두 장을, 제 품삯에서 떼어 놓고 갔어요. 매일 새벽에요.",
+     "shot": "Blue dawn, YOUNG OH (16) quietly placing two coal briquettes on the snow in front of the wooden kitchen door, looking around"
+    },
+    {
+     "speaker": "oh",
+     "text": "달걀 두 알, 그거 제 동생들이랑 나눠 먹었습니다. 쪽지도 제가 쓴 거예요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 말을 듣는데 머릿속이 하얘졌습니다. 그 새벽, 국밥집 뒷문 앞에서 꽁꽁 언 손으로 잔을 받아 들던 깡마른 소년의 얼굴이, 그제야 어렴풋이 떠올랐어요."
+    }
+   ]
+  },
+  {
+   "title": "13 마흔 해 만의 답",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "따뜻했어요. 마흔 해 동안 궁금했던 그 한 줄이, 그제야 풀렸습니다.",
+     "shot": "JEONGSUN (78) in the tea house with tears streaming down, hand over her chest, OH (58) also teary, soft window light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 정말 기억이 나지 않았어요.",
+     "shot": "Close-up of JEONGSUN (78)'s face, shocked and moved, wet eyes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "매일 새벽 건넨 보리차 한 잔을, 저는 그저 당연한 일이라고 여겼던 거지요."
+    },
+    {
+     "speaker": "jeongsun",
+     "text": "제가 무슨… 그건 아무것도 아니었는데요."
+    },
+    {
+     "speaker": "oh",
+     "text": "아주머니한테는 아무것도 아니었겠지만, 저한테는 그게 전부였습니다.",
+     "shot": "OH (58) smiling through tears and bowing his head deeply toward JEONGSUN across the table"
+    },
+    {
+     "speaker": "narrator",
+     "text": "우리는 그렇게 찻집에서 한참을 울다가, 한참을 웃었습니다."
+    }
+   ]
+  },
+  {
+   "title": "14 다시 나르는 연탄",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "이번 겨울, 저는 오 사장님 봉사단을 따라 연탄을 날랐습니다.",
+     "shot": "Present-day snowy hillside alley, JEONGSUN (78) in a black apron and gloves carrying coal briquettes alongside OH (58) and DAUGHTER (51), volunteers line"
+    },
+    {
+     "speaker": "narrator",
+     "text": "무릎이 시원찮아 많이는 못 들었어요. 한 번에 딱 두 장씩만요.",
+     "shot": "Close-up of JEONGSUN (78)'s gloved hands holding exactly two coal briquettes, smiling"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 오 사장님이 그러시더군요. 아주머니 보리차 덕분에 자기가 이 봉사를 삼십 년째 하고 있다고요. 저는 그 말에 또 한참을 울었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "어느 집 문 앞에 연탄을 내려놓으면서 생각했습니다.",
+     "shot": "JEONGSUN (78) placing two coal briquettes in front of an old wooden door of a poor house, an elderly resident smiling at the door"
+    },
+    {
+     "speaker": "narrator",
+     "text": "내가 건넨 보리차 한 잔이 연탄 두 장이 되어 돌아왔고, 그 연탄이 내 아이들을 살렸구나."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 이제 그 연탄이, 또 누군가의 겨울을 데우겠구나.",
+     "shot": "Wide shot of the snowy hillside village at dusk, warm lights in many small windows, smoke curling from chimneys"
+    }
+   ]
+  },
+  {
+   "title": "15 마무리",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "여러분, 오늘 누군가에게 건네는 작은 친절을 너무 가볍게 여기지 마세요.",
+     "shot": "Back in the cozy apartment living room, two steaming cups of barley tea on a small table by the window, snow falling outside"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그게 언제, 어떤 모습으로 돌아올지 아무도 모릅니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "첫눈 오는 날, 따뜻한 차 한 잔 하시면서 오늘 이야기 오래 기억해 주시면 좋겠습니다.",
+     "shot": "JEONGSUN (78) smiling warmly at the window holding a cup of barley tea, soft snow, peaceful ending mood"
+    },
+    {
+     "speaker": "narrator",
+     "text": "사연극장, 민서였습니다."
+    }
+   ]
+  }
+ ]
+}
