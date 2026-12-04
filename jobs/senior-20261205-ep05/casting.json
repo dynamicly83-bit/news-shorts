@@ -1,0 +1,44 @@
+{
+ "narrator": {
+  "name": "정순(78)",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "jeongsun": {
+  "name": "정순",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "husband": {
+  "name": "남편",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "son": {
+  "name": "아들",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "daughter": {
+  "name": "딸",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "landlady": {
+  "name": "주인 할머니",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ },
+ "oh": {
+  "name": "오 사장",
+  "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+  "heygen_name": "",
+  "preview": ""
+ }
+}
