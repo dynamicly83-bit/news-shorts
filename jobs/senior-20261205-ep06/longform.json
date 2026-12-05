@@ -1,0 +1,567 @@
+{
+ "name": "20261205-senior-ep06",
+ "title": "남편 장례식에 나타난 낯선 여자와 열 살 아이 \"이 아이도 상주예요\"",
+ "size": [
+  1920,
+  1080
+ ],
+ "notice": "본 영상은 창작 드라마입니다. 인물·지명 등은 실제 인물과는 상관없습니다.",
+ "motif": "민서 팀장 자극적 소재 기획안 1번 「장례식의 낯선 여자」 (창작)",
+ "voices": {
+  "narrator": {
+   "name": "순자(72)",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.97
+  },
+  "sunja": {
+   "name": "순자",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.97
+  },
+  "migyeong": {
+   "name": "박미경",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.97
+  },
+  "taeho": {
+   "name": "큰아들 태호",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.97
+  },
+  "sujin": {
+   "name": "딸 수진",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.97
+  },
+  "doyun": {
+   "name": "도윤",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.97
+  },
+  "husband": {
+   "name": "남편 정만(편지)",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.97
+  }
+ },
+ "style": "Korean webtoon-style storybook illustration, soft painterly digital art, muted colors, cinematic dramatic lighting, wide 16:9 composition, contemporary Korea (present day) with some 1994 flashbacks, consistent character designs, no text, no letters, no captions, no logos, no brand marks, no watermark",
+ "characters": {
+  "SUNJA": "72-year-old Korean woman, short permed gray hair, small frame, dignified gentle face with fine wrinkles; at the funeral wears a black mourning hanbok with a white hair ribbon, otherwise a lavender cardigan or long dark winter coat",
+  "HUSBAND": "Korean man; at 75 (portrait) thin face, gray crew cut, stern but kind eyes; in his 40s-50s short black hair, tanned weathered face, work jacket",
+  "TAEHO": "46-year-old Korean man, eldest son, short black hair, square jaw, black funeral suit or casual jacket",
+  "SUJIN": "43-year-old Korean woman, daughter, shoulder-length brown hair, soft round face",
+  "MIGYEONG": "40-year-old Korean woman, sharp pale face, black hair in a low ponytail, tired eyes, black suit",
+  "DOYUN": "10-year-old Korean boy, neat short hair, big shy eyes, navy school jacket",
+  "YOUNGCHUL": "Korean man in his early 40s in 1994, broad smile, short hair, sturdy build, work clothes and hard hat"
+ },
+ "scenes": [
+  {
+   "title": "1 오프닝",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "남편의 영정 사진 앞에서, 저는 사흘 내내 제대로 울지도 못했습니다.",
+     "shot": "A Korean funeral hall altar: framed portrait photo of HUSBAND surrounded by white chrysanthemums and incense smoke, SUNJA in a black mourning hanbok sitting before it with an empty gaze"
+    },
+    {
+     "speaker": "narrator",
+     "text": "마흔두 해를 같이 산 사람이 그렇게 갑자기 떠날 줄은 몰랐거든요.",
+     "shot": "Close-up of SUNJA's wrinkled hands holding a white handkerchief and an old gold wedding ring, soft dim light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그런데 장례 이틀째 저녁, 장례식장 문이 열리던 그 순간을 저는 평생 잊지 못할 겁니다.",
+     "shot": "The entrance door of a Korean funeral hall opening, backlit silhouette of a woman in a black suit holding the hand of a small boy, mourners turning their heads"
+    },
+    {
+     "speaker": "narrator",
+     "text": "제 이름은 순자입니다. 올해 일흔둘이에요.",
+     "shot": "SUNJA at home in the present day, sitting by a sunny window in a lavender cardigan, calm and dignified, looking at the viewer"
+    },
+    {
+     "speaker": "narrator",
+     "text": "오늘은 남편이 떠나고 나서야 알게 된 비밀, 그리고 그 비밀이 남긴 숙제를 제가 어떻게 마무리했는지 들려 드리려고 합니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "처음엔 저도 남편을 원망했습니다. 그래도 끝까지 들어 보시면, 왜 제가 지금은 꽃을 들고 남편 산소를 찾는지 아시게 될 거예요."
+    }
+   ]
+  },
+  {
+   "title": "2 무뚝뚝한 남편",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "남편 김정만은 평생 집 짓는 일을 했습니다. 말수가 적고, 참 무뚝뚝한 사람이었지요.",
+     "shot": "HUSBAND in his fifties at a construction site wearing a white hard hat, studying blueprints, serious face, dusty afternoon light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "젊어서는 작은 건설 회사를 동업으로 꾸렸는데, 서른 해 전쯤 갑자기 회사를 접고 남의 현장 반장으로 들어갔어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "왜 회사를 접었느냐고 물어도 그이는 늘 '운이 없었지' 한마디뿐이었습니다.",
+     "shot": "HUSBAND at a small dining table at night, turning his face away from SUNJA, a cup of barley tea in front of him, a single lamp"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그래도 성실한 사람이었습니다. 큰아들 태호, 딸 수진이 둘 다 대학 보내고, 이 작은 집 한 채도 마련했으니까요.",
+     "shot": "Warm 1990s scene: SUNJA and HUSBAND in their forties with a teenage son and a younger daughter standing proudly in front of a small two-story Korean brick house"
+    },
+    {
+     "speaker": "narrator",
+     "text": "다만 한 가지. 매달 25일이면 그이는 꼭 혼자 은행에 다녀왔습니다. 저는 그게 적금인 줄로만 알았지요.",
+     "shot": "HUSBAND walking alone into a small Korean neighborhood bank branch, holding a paper envelope, overcast day"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그렇게 별일 없이 사는 줄 알았습니다. 지난가을, 그이가 현관 앞에서 쓰러지기 전까지는요.",
+     "shot": "Autumn evening, fallen yellow ginkgo leaves on the steps of a house, red ambulance lights reflecting on the leaves, a pair of old work shoes left by the door"
+    }
+   ]
+  },
+  {
+   "title": "3 장례식장의 낯선 여자",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "장례 이틀째 저녁이었습니다. 조문객이 한창 많을 때였어요.",
+     "shot": "A busy Korean funeral reception room, mourners in black seated at low tables, TAEHO and SUJIN in mourning clothes bowing to guests"
+    },
+    {
+     "speaker": "narrator",
+     "text": "검은 정장을 입은 마흔쯤 된 여자가, 열 살쯤 된 남자아이 손을 잡고 들어왔습니다.",
+     "shot": "MIGYEONG in a black suit holding DOYUN's hand, standing at the entrance of the funeral hall, everyone turning to look at them"
+    },
+    {
+     "speaker": "narrator",
+     "text": "여자는 향을 피우고 절을 두 번 한 다음, 상주 자리에 서 있던 우리 큰아들 앞에 섰어요."
+    },
+    {
+     "speaker": "migyeong",
+     "text": "이 아이도 상주예요. 김정만 씨 아들입니다.",
+     "shot": "MIGYEONG facing TAEHO at the chief mourner's spot, DOYUN half hidden behind her, tense standoff in front of the altar"
+    },
+    {
+     "speaker": "narrator",
+     "text": "순간 장례식장이 얼음처럼 굳었습니다.",
+     "shot": "Mourners frozen at their tables, chopsticks stopped mid-air, people whispering behind their hands, shocked faces"
+    },
+    {
+     "speaker": "taeho",
+     "text": "지금 무슨 소리를 하는 겁니까!"
+    },
+    {
+     "speaker": "narrator",
+     "text": "큰아들이 달려들려는 걸 사위가 겨우 붙잡았고, 딸 수진이는 그 자리에 주저앉아 울었습니다.",
+     "shot": "TAEHO being held back by another man in a black suit, SUJIN crouching on the floor in tears, chaotic funeral hall"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 저는… 이상하게도 그 아이 얼굴만 보였습니다. 겁에 질려서 엄마 치맛자락을 꼭 쥐고 있던 그 작은 손이요.",
+     "shot": "Close-up of DOYUN's small hand tightly clutching his mother's black skirt, his frightened wet eyes looking up"
+    }
+   ]
+  },
+  {
+   "title": "4 의심받는 아내",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "장례를 마치고 집에 돌아온 날 밤, 자식들이 저를 거실에 앉혔습니다.",
+     "shot": "Night, a Korean living room, TAEHO and SUJIN sitting across from SUNJA on the floor, heavy silence, a funeral portrait leaning on the wall"
+    },
+    {
+     "speaker": "taeho",
+     "text": "엄마, 솔직히 말해 봐. 엄마는 알고 있었어?"
+    },
+    {
+     "speaker": "sunja",
+     "text": "알긴 뭘 알아. 나도 오늘 처음 봤다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그런데 딸이 아버지 통장을 정리하다가 이상한 걸 찾아냈습니다."
+    },
+    {
+     "speaker": "sujin",
+     "text": "엄마, 이거 봐. 아빠가 매달 25일마다 이백만 원씩 누구한테 보냈어. 30년 동안이나.",
+     "shot": "SUJIN holding up an old bankbook full of repeated monthly entries, SUNJA's face frozen in shock"
+    },
+    {
+     "speaker": "narrator",
+     "text": "25일. 제가 적금 붓는 날인 줄로만 알았던 바로 그날이었습니다.",
+     "shot": "A wall calendar with the 25th circled in red pen, SUNJA staring at it in the dark kitchen"
+    },
+    {
+     "speaker": "narrator",
+     "text": "받는 사람은 정옥분이라는 낯선 이름이었는데, 작년부터는 박미경으로 바뀌어 있었어요. 장례식장의 그 여자 이름이었지요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "자식들 얼굴에 의심이 스쳤습니다. 아버지만이 아니라 저까지요. 엄마가 알면서 덮어 준 거 아니냐는 눈빛이었습니다.",
+     "shot": "TAEHO turning away with crossed arms, SUJIN glancing at her mother with doubt, SUNJA sitting alone in lamp light, hurt"
+    }
+   ]
+  },
+  {
+   "title": "5 내용증명",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "일주일 뒤, 변호사 사무실에서 내용증명이 날아왔습니다.",
+     "shot": "SUNJA at the front gate receiving a thick white legal envelope from a mail carrier, cold winter morning"
+    },
+    {
+     "speaker": "narrator",
+     "text": "박미경이라는 그 여자가, 아들 도윤이 몫으로 이 집 절반과 남편 보험금 일부를 내놓으라는 내용이었지요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "검사를 하자면 하겠다, 다만 시끄러워지면 고인 명예만 더럽혀지지 않겠느냐, 조용히 합의하자는 말까지 덧붙여 있었습니다.",
+     "shot": "A formal letter lying on a low table beside a pair of reading glasses and a cold cup of tea, the text blurred, gloomy light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "큰아들은 당장 소송하자 했고, 딸은 차라리 돈 주고 끝내자 했습니다. 자식들끼리 언성이 높아졌어요.",
+     "shot": "TAEHO and SUJIN arguing loudly in the kitchen, SUNJA standing in the background with tired eyes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 밤 저는 남편 옷장 앞에 혼자 앉아 있었습니다.",
+     "shot": "Night, SUNJA sitting alone on the floor in front of an open wardrobe full of HUSBAND's old suits, moonlight through the curtain"
+    },
+    {
+     "speaker": "sunja",
+     "text": "이 사람아, 나한테 무슨 말을 못 하고 갔어. 마흔두 해를 살았는데, 내가 그렇게 못 미더웠어?"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그이 양복을 하나씩 쓰다듬는데, 제일 낡은 회색 양복 안주머니에서 딱딱한 게 손에 잡혔습니다.",
+     "shot": "Close-up of SUNJA's wrinkled hand pulling a small brass key out of the inner pocket of a worn gray suit jacket"
+    }
+   ]
+  },
+  {
+   "title": "6 은행 대여금고",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "작은 열쇠 하나였습니다. 번호가 새겨진 꼬리표가 달려 있었어요.",
+     "shot": "Close-up of a small brass safe deposit key with a numbered round tag lying in an old woman's palm"
+    },
+    {
+     "speaker": "narrator",
+     "text": "다음 날 아침 저는 혼자 은행에 갔습니다. 무엇이 나오든 제가 먼저 봐야 할 것 같았거든요.",
+     "shot": "SUNJA in a long winter coat and scarf walking alone toward a bank building in the cold morning, determined face"
+    },
+    {
+     "speaker": "narrator",
+     "text": "직원이 열어 준 대여금고 안에는 낡은 서류 봉투 두 개와 편지 한 통이 들어 있었습니다.",
+     "shot": "Inside a bank vault room, an opened safe deposit box containing two old manila envelopes and a sealed letter, SUNJA's hands hesitating above it"
+    },
+    {
+     "speaker": "narrator",
+     "text": "첫 번째 봉투에는 30년치 송금 영수증이 차곡차곡 묶여 있었어요. 통장에서 본 그 이름, 정옥분.",
+     "shot": "Thick stacks of old yellowed bank receipts tied with string, spread on a small table"
+    },
+    {
+     "speaker": "narrator",
+     "text": "두 번째 봉투에는 빛바랜 신문 기사 한 장이 있었습니다. 1994년, 공사장 사고로 인부 한 명이 숨졌다는 짧은 기사였지요.",
+     "shot": "A yellowed 1994 newspaper clipping with a grainy photo of a collapsed construction scaffold, text unreadable"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 편지 봉투 겉면에는 남편의 삐뚤삐뚤한 글씨가 있었습니다. 순자에게, 내가 먼저 가거든 열어 보시오.",
+     "shot": "A sealed old envelope with blurred handwriting, held in SUNJA's trembling hands in a small private bank room"
+    }
+   ]
+  },
+  {
+   "title": "7 남편의 편지",
+   "lines": [
+    {
+     "speaker": "husband",
+     "text": "순자야, 미안하다. 평생 당신한테 못 한 이야기를 이제야 쓴다.",
+     "shot": "SUNJA reading a handwritten letter in a small quiet bank room, soft window light, her lips pressed together"
+    },
+    {
+     "speaker": "husband",
+     "text": "1994년 봄, 내 동업자 박영철이가 우리 현장에서 떨어져 세상을 떠났다. 비계 점검을 미룬 건 나였다. 공사비 아끼자고 미룬 점검이었다.",
+     "shot": "1994 spring construction site, HUSBAND (43) and YOUNGCHUL laughing together in hard hats in front of a concrete building frame with scaffolding, warm light"
+    },
+    {
+     "speaker": "husband",
+     "text": "사고는 사고로 처리됐지만, 나는 안다. 그 사람을 그렇게 만든 건 나였다.",
+     "shot": "1994, HUSBAND alone at a dusk construction site, head bowed deeply, empty scaffolding behind him, somber purple sky"
+    },
+    {
+     "speaker": "husband",
+     "text": "영철이 처 정옥분 씨와 여덟 살 딸 미경이가 남았다. 나는 회사를 접고 매달 그 집에 생활비를 보냈다.",
+     "shot": "1990s, HUSBAND standing far away in a narrow alley, watching a young widow and a little 8-year-old girl with pigtails walking into a small rented house"
+    },
+    {
+     "speaker": "husband",
+     "text": "당신 몰래 보낸 건, 당신까지 내 죄를 지고 살게 하고 싶지 않아서였다. 옥분 씨가 몇 번이나 돌려보냈지만, 미경이 공부는 마쳐야 하지 않겠느냐고 내가 빌었다."
+    },
+    {
+     "speaker": "husband",
+     "text": "순자야, 내가 가고 나면 그 돈이 끊길 거다. 염치없지만 당신이 판단해 주시오. 당신은 늘 나보다 옳은 사람이었으니까.",
+     "shot": "Close-up of the handwritten letter in SUNJA's hands, a single teardrop falling on the paper, handwriting blurred"
+    },
+    {
+     "speaker": "narrator",
+     "text": "편지를 다 읽고 나서야 저는 울었습니다. 장례식 내내 나오지 않던 눈물이 은행 그 작은 방에서 한꺼번에 쏟아졌어요.",
+     "shot": "SUNJA crying alone in a small bank room, pressing the letter against her chest, shoulders shaking"
+    },
+    {
+     "speaker": "narrator",
+     "text": "원망도 되고, 불쌍하기도 하고… 30년을 혼자 그 무거운 걸 지고 다닌 사람이 그제야 보였습니다."
+    }
+   ]
+  },
+  {
+   "title": "8 맞춰지는 퍼즐",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그렇다면 박미경은 누구였을까요. 맞습니다. 그 사고로 아버지를 잃은 여덟 살 딸이었습니다.",
+     "shot": "1994, a little Korean girl (8) with pigtails in a black dress holding her young mother's hand at a simple funeral, looking up confused"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 도윤이는 남편의 아이가 아니라, 박영철 씨의 손자였던 거예요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "옥분 씨가 작년에 세상을 떠난 뒤로 남편은 미경이에게 직접 돈을 보냈고, 남편마저 떠나자 그 돈이 끊긴 거지요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미경이는 그 돈이 왜 왔는지 몰랐을 겁니다. 어머니가 끝내 말하지 않았을 테니까요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이혼하고 빚에 쫓기던 그 사람은, 그 짐작 하나에 기대서 아들 손을 잡고 장례식장에 온 겁니다.",
+     "shot": "Night, MIGYEONG sitting in a small cramped room surrounded by unpaid bills, DOYUN asleep under a blanket beside her, she stares at her phone with exhausted eyes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "알고 나니 화가 나기보다… 마음이 먼저 무너지더군요.",
+     "shot": "SUNJA riding a city bus home at dusk, forehead against the window, city lights blurring"
+    }
+   ]
+  },
+  {
+   "title": "9 가족회의",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그날 저녁 저는 자식들을 불러 편지와 영수증을 식탁 위에 펼쳐 놓았습니다.",
+     "shot": "Dining table covered with the letter, bundles of receipts and the old newspaper clipping, TAEHO and SUJIN leaning in, SUNJA sitting at the head"
+    },
+    {
+     "speaker": "narrator",
+     "text": "큰아들은 편지를 두 번 읽더니, 고개를 숙인 채 한참을 아무 말도 못 했습니다.",
+     "shot": "TAEHO with his head bowed holding the letter, eyes red, hand covering his forehead"
+    },
+    {
+     "speaker": "taeho",
+     "text": "아버지가… 그래서 그렇게 옷 한 벌 안 사 입으시고, 그 낡은 양복만 입으셨구나."
+    },
+    {
+     "speaker": "sujin",
+     "text": "엄마, 나 아빠 의심했어. 엄마까지 의심했어. 미안해.",
+     "shot": "SUJIN hugging SUNJA tightly with tears, SUNJA patting her back"
+    },
+    {
+     "speaker": "sunja",
+     "text": "아니다. 이건 아버지가 끝까지 못 끝낸 숙제다. 이제 우리가 같이 끝내 주자."
+    },
+    {
+     "speaker": "taeho",
+     "text": "그럼 그 여자는 어떻게 해요. 거짓말로 집 절반을 달라고 한 사람이잖아요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "아들 말도 틀린 건 아니었습니다. 거짓은 거짓이니까요. 저는 우선 유전자 검사부터 하자고 했습니다. 진실은 분명히 해 두어야 했으니까요."
+    }
+   ]
+  },
+  {
+   "title": "10 찻집의 대면",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "검사 결과가 나온 날, 저는 미경이를 동네 찻집으로 불렀습니다. 변호사도, 자식들도 없이 혼자 나갔어요.",
+     "shot": "A quiet old-fashioned Korean tea house, SUNJA sitting alone by the window with two cups of tea, waiting calmly"
+    },
+    {
+     "speaker": "narrator",
+     "text": "미경이는 처음엔 꼿꼿했습니다. 결과지를 보기 전까지는요.",
+     "shot": "MIGYEONG sitting stiffly across from SUNJA, arms crossed, a sealed document envelope on the table between them"
+    },
+    {
+     "speaker": "narrator",
+     "text": "친자 관계 아님. 그 한 줄 앞에서 미경이 얼굴이 하얗게 질렸습니다.",
+     "shot": "MIGYEONG holding a document, her face drained pale, the paper's text blurred"
+    },
+    {
+     "speaker": "migyeong",
+     "text": "…고소하실 거죠. 알아요. 저 같은 사람은 그래도 싸요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 아무 말 없이 남편의 편지를 그 앞으로 밀어 주었습니다.",
+     "shot": "SUNJA's wrinkled hand sliding the old handwritten letter across the tea table toward MIGYEONG"
+    },
+    {
+     "speaker": "narrator",
+     "text": "편지를 읽어 내려가던 미경이 손이 떨리더니, 어느 순간 편지를 붙든 채 소리 내 울었습니다.",
+     "shot": "MIGYEONG weeping over the letter, covering her mouth, SUNJA watching her with sad gentle eyes"
+    },
+    {
+     "speaker": "migyeong",
+     "text": "엄마가… 엄마가 돌아가실 때까지 한 번도 말을 안 했어요. 그 돈이 아버지 일 때문이었다는 걸."
+    },
+    {
+     "speaker": "migyeong",
+     "text": "저는 그 아저씨가 그냥 엄마를 좋아했던 사람인 줄 알았어요. 그래서 그런 거짓말을 할 수 있었어요. 정말 죄송합니다."
+    }
+   ]
+  },
+  {
+   "title": "11 벤치의 아이",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "찻집 창밖 벤치에는 도윤이가 혼자 앉아 있었습니다. 엄마를 기다리며 발을 흔들면서요.",
+     "shot": "View through a tea house window: DOYUN sitting alone on a street bench swinging his legs, winter afternoon, breath visible"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 아이는 아무것도 몰랐습니다. 자기가 왜 장례식장에 갔는지도, 엄마가 왜 우는지도요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 밖으로 나가 도윤이 옆에 앉았습니다.",
+     "shot": "SUNJA sitting next to DOYUN on the bench, handing him a warm can of drink, he looks up shyly"
+    },
+    {
+     "speaker": "doyun",
+     "text": "할머니, 우리 엄마 혼나요?"
+    },
+    {
+     "speaker": "sunja",
+     "text": "아니, 안 혼나. 할머니가 너희 엄마랑 약속 하나 하려고 그래."
+    },
+    {
+     "speaker": "narrator",
+     "text": "아이 손이 꽁꽁 얼어 있었어요. 장례식장에서 엄마 치맛자락을 쥐고 있던, 바로 그 손이었습니다.",
+     "shot": "Close-up of SUNJA's wrinkled hands wrapping around DOYUN's small red cold hands, warm soft light"
+    }
+   ]
+  },
+  {
+   "title": "12 순자의 약속",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "저는 다시 찻집에 들어가 미경이에게 말했습니다."
+    },
+    {
+     "speaker": "sunja",
+     "text": "고소는 안 한다. 대신 내용증명은 오늘 거둬 가거라. 이 집도 보험금도 네 몫은 없다.",
+     "shot": "SUNJA speaking firmly but kindly across the tea table, MIGYEONG listening with wet eyes"
+    },
+    {
+     "speaker": "sunja",
+     "text": "그 대신 도윤이 학비는 내가 대마. 대학 갈 때까지. 우리 영감이 너희 집에 한 약속을, 이번엔 내가 지키마."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미경이는 탁자에 이마가 닿도록 고개를 숙였습니다. 한참을 일어나지 못했어요.",
+     "shot": "MIGYEONG bowing deeply with her forehead nearly touching the table, SUNJA's hand resting on her shoulder"
+    },
+    {
+     "speaker": "narrator",
+     "text": "집에 와서 이야기했더니 큰아들은 처음엔 펄쩍 뛰었습니다. 그런데 사흘 뒤 저를 찾아와 이러더군요."
+    },
+    {
+     "speaker": "taeho",
+     "text": "엄마, 도윤이 학비 반은 내가 낼게요. 아버지 숙제면 내 숙제이기도 하잖아요.",
+     "shot": "TAEHO handing SUNJA a white envelope with an awkward shy smile at the front door, SUNJA surprised and touched"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 저는 생각했습니다. 우리 영감, 자식 하나는 참 잘 키웠구나 하고요."
+    }
+   ]
+  },
+  {
+   "title": "13 봄날의 성묘",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "봄이 오고, 저는 남편 산소에 첫 성묘를 갔습니다. 혼자가 아니었어요.",
+     "shot": "Spring hillside cemetery with blossoming cherry trees, SUNJA, TAEHO and SUJIN walking up a stone path carrying flowers"
+    },
+    {
+     "speaker": "narrator",
+     "text": "미경이와 도윤이도 함께였습니다. 그리고 산 아래쪽, 박영철 씨 산소에도 들렀지요.",
+     "shot": "MIGYEONG and DOYUN placing white chrysanthemums at a small grave on a hillside, SUNJA standing beside them"
+    },
+    {
+     "speaker": "narrator",
+     "text": "두 무덤에 똑같이 국화를 놓고, 저는 마음속으로 말했습니다.",
+     "shot": "Two graves on a sunny hillside each with a bouquet of white chrysanthemums, soft spring breeze"
+    },
+    {
+     "speaker": "sunja",
+     "text": "영감, 이제 그 짐 내려놓고 편히 쉬어요. 남은 건 내가 다 할게요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그때 도윤이가 제 손을 잡더니, 할머니 내년에도 같이 와요, 하더군요.",
+     "shot": "DOYUN holding SUNJA's hand and smiling up at her, cherry petals falling, warm spring sunlight"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 그러자고 했습니다. 남편이 30년을 혼자 지고 간 그 무게를, 이제는 여럿이 나눠 지니 하나도 무겁지가 않았어요."
+    }
+   ]
+  },
+  {
+   "title": "14 마무리",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "사람들은 묻습니다. 거짓말로 집을 뺏으려던 사람을 왜 용서했느냐고요.",
+     "shot": "SUNJA at home in the present day by a bright window, spring light, a gentle peaceful smile"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 용서한 게 아니라, 남편이 하던 사과를 마저 했을 뿐이라고 대답합니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "여러분 곁에도 말 못 할 무게를 혼자 지고 있는 사람이 있지 않을까요. 오늘은 그 사람 어깨를 한 번 바라봐 주세요.",
+     "shot": "A framed portrait of HUSBAND on a wooden sideboard beside a small vase of fresh spring flowers and the brass key, warm afternoon light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "끝까지 들어 주셔서 고맙습니다. 여러분의 이야기도 댓글로 들려주세요."
+    }
+   ]
+  }
+ ]
+}
