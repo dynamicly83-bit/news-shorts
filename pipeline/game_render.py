@@ -92,7 +92,7 @@ for i, (src, ss, cx, bright, caps, sticker) in enumerate(SHOTS):
         t0 = t1
     eq = ",eq=brightness=0.05:gamma=1.45:saturation=1.15" if bright else ",eq=saturation=1.1:gamma=1.1"
     N = int(D * 30)
-    vf = (f"[0:v]trim=duration={D},setpts=PTS-STARTPTS,fps=30,crop=608:1080:{cx}:0,scale=1080:1920{eq},"
+    vf = (f"[0:v]trim=duration={D},setpts=PTS-STARTPTS,fps=30,scale=-2:1080,crop=608:1080:{cx}:0,scale=1080:1920{eq},"
           f"zoompan=z='1.0+0.10*on/{N}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30[v0];"
           f"[v0][1:v]overlay=0:0[v1]")
     inputs = ["-ss", str(ss), "-t", str(D + 0.5), "-i", src, "-i", f"{OUT}/f{n}.png"]
@@ -127,7 +127,7 @@ if TH:
     raw = f"{OUT}/thumb_raw.png"
     eq = ",eq=brightness=0.08:gamma=1.6:saturation=1.3:contrast=1.1" if TH.get("bright") else ",eq=saturation=1.25:contrast=1.08"
     run(["ffmpeg", "-v", "error", "-y", "-ss", str(TH["ss"]), "-i", p, "-frames:v", "1",
-         "-vf", f"crop=608:1080:{TH.get('cx', 656)}:0,scale=1080:1920{eq}", raw])
+         "-vf", f"scale=-2:1080,crop=608:1080:{TH.get('cx', 656)}:0,scale=1080:1920{eq}", raw])
     im = Image.open(raw).convert("RGBA")
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
     for y in range(950):

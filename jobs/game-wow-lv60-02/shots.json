@@ -1,0 +1,159 @@
+{
+ "tag": "와우 포에버",
+ "tag_color": "blue",
+ "title": "만렙 60 {첫 할 일}",
+ "out": "wow_lv60_02.mp4",
+ "sources": {
+  "v": {
+   "file": "gDh0I6hpdHw.mp4",
+   "credit": "영상: Gillee · CC BY",
+   "url": "https://youtu.be/gDh0I6hpdHw",
+   "license_checked": "2026-12-05"
+  }
+ },
+ "shots": [
+  {
+   "src": "v",
+   "ss": 500,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "60레벨 찍었다면",
+    "{이 순서대로}"
+   ],
+   "sticker": [
+    "만렙 60",
+    "red"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 180,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "최고 장비",
+    "{처음부터 다 맞출 필요 X}"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 24,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "첫째",
+    "{오닉시아 입장 퀘스트}"
+   ],
+   "sticker": [
+    "TIP 1",
+    "orange"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 188,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "둘째",
+    "전문 기술 {300까지}"
+   ],
+   "sticker": [
+    "TIP 2",
+    "orange"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 484,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "셋째",
+    "{쓸 만한 장비부터} 교체"
+   ],
+   "sticker": [
+    "TIP 3",
+    "orange"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 76,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "넷째",
+    "{평판·주간 퀘스트} 챙기기"
+   ],
+   "sticker": [
+    "TIP 4",
+    "orange"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 324,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "다섯째",
+    "{물약·음식} 미리 쟁이기"
+   ],
+   "sticker": [
+    "TIP 5",
+    "orange"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 336,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "마법부여는",
+    "{가성비면 충분}"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 492,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "그다음은",
+    "{레이드·PvP·골드} 반복"
+   ],
+   "sticker": [
+    "반복!",
+    "green"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 128,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "팔로우하고",
+    "더 다양한 {게임 소식} 만나 보세요"
+   ]
+  }
+ ],
+ "thumb": {
+  "src": "v",
+  "ss": 500,
+  "cx": 656,
+  "bright": true,
+  "corner": "와우 포에버",
+  "lines": [
+   "60 찍고 {뭐 하죠}?!",
+   "이거 모르면 {시간 낭비}"
+  ],
+  "sticker": [
+   "만렙 60",
+   "red"
+  ]
+ }
+}
