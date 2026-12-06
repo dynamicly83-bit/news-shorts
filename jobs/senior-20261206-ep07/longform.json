@@ -1,0 +1,524 @@
+{
+ "name": "20261206-senior-ep07",
+ "title": "40년 국밥집 노후자금 3억에 손댄 외아들 \"어머님은 어차피 곧 돌아가시잖아요\"",
+ "size": [
+  1920,
+  1080
+ ],
+ "notice": "본 영상은 창작 드라마입니다. 인물·지명 등은 실제 인물과는 상관없습니다.",
+ "motif": "민서 팀장 자극적 소재 기획안 2번 「노후자금 3억을 빼 간 아들」 (창작)",
+ "voices": {
+  "narrator": {
+   "name": "말순(74)",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.97
+  }
+ },
+ "style": "Korean webtoon-style storybook illustration, soft painterly digital art, muted colors, cinematic dramatic lighting, wide 16:9 composition, contemporary Korea (present day) with some 1980s-90s and two-years-ago flashbacks, consistent character designs, no text, no letters, no captions, no logos, no brand marks, no watermark",
+ "characters": {
+  "MALSUN": "74-year-old Korean woman, short curly gray permed hair, sturdy small frame, sun-tanned kind but strong face with deep wrinkles, usually wears a white cotton apron over a dark padded vest or a plain cardigan; in flashbacks of the 1980s she is in her late 20s-40s with black permed hair",
+  "SANGWOO": "46-year-old Korean man, only son, slightly heavy build, short neat black hair, tired puffy eyes, expensive navy suit (later a white apron); as a young man slim with a graduation gown",
+  "HYEJIN": "44-year-old Korean woman, daughter-in-law, sleek shoulder-length dark hair, sharp elegant face, beige coat and luxury handbag",
+  "MR_CHOI": "72-year-old Korean man, retired bank branch manager, neat silver hair, thin gold-rimmed reading glasses, gray cardigan or tidy jacket, calm gentle face"
+ },
+ "scenes": [
+  {
+   "title": "1 오프닝",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "새벽 네 시. 사골 솥에 불을 올리는 일로 제 하루는 사십 년 동안 시작됐습니다.",
+     "shot": "Pre-dawn inside a small old Korean market gukbap restaurant, MALSUN lighting a gas burner under a huge steaming stainless pot of beef bone broth, warm orange flame in the dark"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그렇게 한 그릇에 몇천 원씩 모은 돈이 삼억이었습니다. 그 돈은 제 노후이자, 제 목숨값이었지요.",
+     "shot": "Close-up of MALSUN's rough, wrinkled hands holding an old bank passbook on a worn wooden restaurant table, dim kitchen light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그런데 그 목숨값에 손을 댄 사람이, 제가 세상에서 제일 사랑한 외아들이었습니다.",
+     "shot": "Silhouette of SANGWOO walking away out of a bank branch at dusk, MALSUN's small figure watching from across the street"
+    },
+    {
+     "speaker": "narrator",
+     "text": "제 이름은 말순입니다. 올해 일흔넷이에요.",
+     "shot": "MALSUN in the present day sitting at a restaurant table by the window in a white apron, calm and dignified, looking at the viewer"
+    },
+    {
+     "speaker": "narrator",
+     "text": "오늘은 아들이 제 통장을 비우던 날, 그리고 그 아들이 제 앞에서 무릎을 꿇던 날까지의 이야기를 들려 드리려고 합니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "끝까지 들어 보시면, 제가 왜 그 아들에게 고소장 대신 앞치마를 건넸는지 아시게 될 거예요."
+    }
+   ]
+  },
+  {
+   "title": "2 국밥집 사십 년",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "스물아홉에 남편을 잃었습니다. 공사장에서 떨어진 사고였어요. 그때 상우는 겨우 네 살이었지요.",
+     "shot": "1980s Korean scene: young MALSUN in her late twenties in a plain black mourning dress holding the hand of a 4-year-old boy in front of a small funeral altar with a framed photo"
+    },
+    {
+     "speaker": "narrator",
+     "text": "먹고살 길이 막막해서, 시장 귀퉁이에 국밥 한 솥 끓여 놓고 장사를 시작했습니다.",
+     "shot": "1980s crowded traditional Korean market alley, young MALSUN in an apron ladling soup at a tiny stall with a hand-painted sign shape (no readable text), steam rising"
+    },
+    {
+     "speaker": "narrator",
+     "text": "겨울엔 손이 터서 피가 났고, 여름엔 솥 앞에서 몇 번이나 쓰러질 뻔했어요.",
+     "shot": "Young MALSUN wiping sweat in a hot cramped kitchen, cracked red hands, a child sleeping on a folded blanket in the corner"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그래도 단골들이 하나둘 늘었습니다. 새벽 장꾼, 택시 기사, 은행 다니던 양반들까지요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "가게 이름은 따로 없었어요. 다들 그냥 '말순이네'라고 불렀지요.",
+     "shot": "A busy humble gukbap restaurant at lunchtime, workers, taxi drivers and office men in suits eating at steel tables, MALSUN in her forties serving bowls, warm light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "돈은 한 푼도 허투루 안 썼습니다. 옷은 시장 좌판에서 사 입고, 반찬은 가게 남은 걸로 먹었어요.",
+     "shot": "MALSUN at night counting crumpled bills and coins into a tin box under a single bare bulb"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그렇게 사십 년. 통장에 찍힌 숫자가 삼억이 되던 날, 저는 혼자 가게 문을 닫고 한참을 울었습니다."
+    }
+   ]
+  },
+  {
+   "title": "3 외아들 상우",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "상우는 제 자랑이었습니다. 공부도 곧잘 해서 서울에 있는 대학에 붙었지요.",
+     "shot": "1990s photo-like scene: proud MALSUN in her best cardigan beside SANGWOO in a graduation gown and cap, flowers in hand"
+    },
+    {
+     "speaker": "narrator",
+     "text": "합격 소식을 듣던 날, 가게 손님들한테 국밥을 공짜로 돌렸어요. 그날만큼은 하나도 안 아까웠습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "졸업하고 회사 다니다가, 마흔 넘어 자기 사업을 하겠다고 나섰어요. 수입 가구 사업이라고 했지요.",
+     "shot": "SANGWOO in his early forties in a sharp suit standing in a stylish furniture showroom, confident smile"
+    },
+    {
+     "speaker": "narrator",
+     "text": "며느리 혜진이는 서울 깍쟁이였습니다. 시장 국밥집 시어머니가 썩 내키지 않는 눈치였지요.",
+     "shot": "HYEJIN in an elegant beige coat sitting stiffly at a steel table in the gukbap restaurant, barely touching her soup, polite cold smile"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그래도 저는 섭섭한 내색 한 번 안 했습니다. 내 아들 기죽을까 봐서요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "명절에도 바쁘다고 잘 안 왔어요. 전화도 뜸해졌고요. 저는 그게 다 사업이 잘돼서 그런 줄만 알았습니다.",
+     "shot": "MALSUN alone on a holiday evening at a small low table with a few side dishes and an untouched extra rice bowl, looking at a silent phone"
+    }
+   ]
+  },
+  {
+   "title": "4 꽃다발과 인감도장",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그런데 지난봄, 상우가 연락도 없이 가게에 찾아왔습니다. 손에는 커다란 꽃다발을 들고요.",
+     "shot": "SANGWOO entering the gukbap restaurant holding a large bouquet of pink carnations, wide awkward smile, MALSUN surprised behind the counter"
+    },
+    {
+     "speaker": "narrator",
+     "text": "엄마, 고생 많았지. 이제 좀 쉬어. 그러더니 제 손을 꼭 잡더라고요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그러고는 이런 얘기를 꺼냈습니다. 엄마 나이에 은행 다니기 힘드니까, 이제 통장 정리는 자기가 대신 봐 주겠다고요.",
+     "shot": "SANGWOO and MALSUN sitting across a steel table, SANGWOO leaning in earnestly, the carnation bouquet on the table between them"
+    },
+    {
+     "speaker": "narrator",
+     "text": "인감도장이랑 신분증은 어디 있느냐고, 슬쩍 묻더군요.",
+     "shot": "Close-up of SANGWOO's eyes glancing toward an old wooden drawer behind the counter"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 웃으면서 됐다고, 아직 내 발로 다닐 만하다고 했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 밤, 가게 서랍 안의 인감도장 위치가 조금 바뀌어 있었다는 걸, 저는 한참 뒤에야 알았습니다.",
+     "shot": "Night, an empty dark restaurant, an old wooden drawer slightly open, a red seal stamp case lying askew inside, moonlight through the window"
+    }
+   ]
+  },
+  {
+   "title": "5 텅 빈 통장",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "열흘 뒤, 가겟세를 내려고 은행에 갔습니다.",
+     "shot": "MALSUN in a padded winter vest walking into a bright modern Korean bank branch, holding her old passbook"
+    },
+    {
+     "speaker": "narrator",
+     "text": "창구 직원이 화면을 보더니 고개를 갸웃했어요. 어머님, 잔액이 영 원인데요.",
+     "shot": "A young bank teller behind the counter looking puzzled at a monitor, MALSUN's shocked face reflected in the glass partition"
+    },
+    {
+     "speaker": "narrator",
+     "text": "어제 아드님이 위임장 가지고 오셔서 전부 찾아가셨다고 하더군요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "직원이 보여 준 위임장에는 제 이름이 적혀 있었습니다. 제 글씨가 아니었어요. 그 아래 찍힌 건, 분명 제 인감도장이었습니다.",
+     "shot": "Close-up of a document on a bank counter with a red seal impression, MALSUN's trembling finger pointing at it"
+    },
+    {
+     "speaker": "narrator",
+     "text": "다리에 힘이 쭉 빠졌습니다. 은행 의자에 주저앉아서, 한참을 일어나지 못했어요.",
+     "shot": "MALSUN sitting slumped alone on a bank waiting chair, people passing blurred around her, cold fluorescent light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "전화를 걸었더니, 상우는 받지 않았습니다. 열 번, 스무 번을 걸어도요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그런데 여러분. 그날 제 다리가 풀린 건, 사실 돈 때문이 아니었습니다. 그 이야기는 조금 뒤에 하겠습니다."
+    }
+   ]
+  },
+  {
+   "title": "6 며느리의 최후통첩",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "사흘 뒤, 찾아온 건 아들이 아니라 며느리였습니다.",
+     "shot": "HYEJIN standing at the doorway of MALSUN's small old house, arms folded, expensive handbag, cold expression"
+    },
+    {
+     "speaker": "narrator",
+     "text": "어머님, 통장 일은 그이가 사업 정리하느라 잠깐 빌린 거예요. 그걸로 경찰 부르시면 손주들 얼굴 다시는 못 보세요.",
+     "shot": "Inside a modest Korean living room, HYEJIN sitting upright on the sofa speaking sharply, MALSUN on the floor cushion looking down"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그러더니 가방에서 종이 한 장을 꺼냈어요. 요양원 안내문이었습니다.",
+     "shot": "Close-up of a glossy nursing home brochure placed on a low wooden table, MALSUN's hand hesitating above it"
+    },
+    {
+     "speaker": "narrator",
+     "text": "좋은 데 알아봤어요. 이 집이랑 가게는 정리하시고, 남은 건 그이 빚 갚는 데 보태시면 되잖아요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "제가 아무 말 못 하고 있자, 며느리가 혼잣말처럼 이렇게 말했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "어머님은 어차피 곧 돌아가시잖아요. 그 돈, 쓰지도 못하고 가실 거면서.",
+     "shot": "HYEJIN turning away toward the door with an indifferent face, MALSUN frozen in the background, harsh window light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 말은, 제 휴대폰에 고스란히 녹음돼 있었습니다. 왜 녹음을 켜 두었는지도, 곧 말씀드릴게요.",
+     "shot": "An old flip-style smartphone lying face up on the floor cushion next to MALSUN's knee, a small red recording light glowing"
+    }
+   ]
+  },
+  {
+   "title": "7 아무도 오지 않는 병실",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그날 밤, 저는 가게 솥 앞에서 쓰러졌습니다. 혈압이 터질 뻔했다고 하더군요.",
+     "shot": "Night in the gukbap kitchen, a ladle fallen on the floor, MALSUN collapsed beside the steaming pot, red ambulance lights through the window"
+    },
+    {
+     "speaker": "narrator",
+     "text": "병원에서 눈을 떴을 때, 제 곁엔 아무도 없었습니다.",
+     "shot": "A quiet hospital ward, MALSUN in a hospital gown lying on a bed with an IV drip, an empty visitor chair beside her"
+    },
+    {
+     "speaker": "narrator",
+     "text": "보호자 연락처에 적힌 번호는 하나뿐이었는데, 그 번호는 끝내 꺼져 있었어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "다른 침대엔 아들딸이 과일을 깎아 주는데, 저는 창밖만 바라봤습니다.",
+     "shot": "View from MALSUN's bed: across the room another elderly patient surrounded by family peeling apples, MALSUN turning her face to the window"
+    },
+    {
+     "speaker": "narrator",
+     "text": "사십 년 동안 남의 배는 불려 줬는데, 정작 내 곁엔 국 한 그릇 떠 줄 사람이 없더군요."
+    }
+   ]
+  },
+  {
+   "title": "8 단골손님",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "사흘째 되던 날, 병실 문이 열렸습니다. 국밥집 삼십 년 단골, 최 지점장님이었어요.",
+     "shot": "MR_CHOI entering the hospital ward holding a thermos and a paper bag, gentle concerned smile"
+    },
+    {
+     "speaker": "narrator",
+     "text": "은행 지점장으로 은퇴한 양반인데, 아침마다 우리 가게에서 해장국을 드시던 분이지요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "말순 씨, 그동안 내가 얻어먹은 국밥이 몇 그릇인데. 오늘은 내가 끓여 왔어요.",
+     "shot": "MR_CHOI pouring soup from a thermos into a small bowl at MALSUN's bedside, MALSUN smiling with teary eyes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그러고는 목소리를 낮춰 이렇게 물었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이제 그 서류, 꺼낼 때가 된 것 같지요?",
+     "shot": "Close-up of MR_CHOI's calm, serious eyes behind reading glasses"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 고개를 끄덕였습니다. 그래요. 이제 2년 전 이야기를 해야겠습니다."
+    }
+   ]
+  },
+  {
+   "title": "9 2년 전, 경마 신문",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "2년 전 가을, 상우가 저를 차에 태워 준 적이 있었어요. 오랜만에 밥이나 먹자면서요.",
+     "shot": "Flashback with warm faded tones: MALSUN in the passenger seat of a luxury car, SANGWOO driving, autumn trees outside"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그런데 조수석 발밑에 신문 뭉치가 굴러다니더군요. 펼쳐 보니 경마 신문이었습니다. 빨간 펜으로 동그라미가 잔뜩 쳐져 있었어요.",
+     "shot": "Close-up of a crumpled horse racing newspaper on a car floor mat with many red pen circles, MALSUN's hand picking it up"
+    },
+    {
+     "speaker": "narrator",
+     "text": "식당에선 상우 전화가 쉴 새 없이 울렸습니다. 받지도 못하고 뒤집어 놓더라고요.",
+     "shot": "SANGWOO at a restaurant table nervously flipping his buzzing phone face down, sweat on his forehead, MALSUN watching quietly"
+    },
+    {
+     "speaker": "narrator",
+     "text": "화장실 간 사이에 울린 문자를 보고 말았습니다. 이자 연체, 오늘까지 안 넣으면 가족한테 연락한다고."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 밤 저는 한숨도 못 잤어요. 내 아들이 도박 빚을 지고 있구나.",
+     "shot": "Flashback: MALSUN sitting awake at night on her floor mattress, holding the racing newspaper, moonlight on her face"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그런데 무서웠던 건 빚보다도, 그 빚이 결국 어디로 향할지 뻔히 보였다는 거였습니다. 제 통장이었지요."
+    }
+   ]
+  },
+  {
+   "title": "10 신탁 계약",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "다음 날 아침, 해장국을 드시던 최 지점장님께 처음으로 제 사정을 털어놨습니다.",
+     "shot": "Flashback: early morning in the gukbap restaurant, MALSUN sitting across from MR_CHOI at a steel table, speaking quietly over steaming bowls"
+    },
+    {
+     "speaker": "narrator",
+     "text": "지점장님은 한참 생각하시더니, 노후 자금을 신탁에 묶어 두자고 하셨어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "돈을 믿을 만한 곳에 맡기고, 제가 살아 있는 동안 다달이 생활비만 나오게 하는 방법이라고요. 해지하려면 저 본인이 직접, 정해진 절차를 밟아야 하고요.",
+     "shot": "Flashback: MALSUN and MR_CHOI at a desk in a quiet trust company office, a professional advisor explaining documents, MALSUN signing carefully"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 상우가 아는 그 낡은 통장에는, 가게 운영비 정도만 남겨 두기로 했습니다.",
+     "shot": "Flashback: MALSUN placing the old passbook back into the restaurant drawer next to the red seal case, thoughtful expression"
+    },
+    {
+     "speaker": "narrator",
+     "text": "지점장님이 그러셨어요. 말순 씨, 이건 미끼가 될 수도 있고, 시험이 될 수도 있어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 그게 시험으로만 끝나기를 빌었습니다. 내 아들이 그 통장에 손대지 않기를요.",
+     "shot": "MALSUN alone in the empty restaurant at night, hands folded, looking at the drawer with sad hope"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그래서 은행 창구에서 다리가 풀렸던 겁니다. 돈이 아니라, 내 아들이 그 시험에서 떨어졌다는 게 서러워서요.",
+     "shot": "Return to the bank scene: MALSUN slumped on the bank chair, a single tear running down her cheek"
+    },
+    {
+     "speaker": "narrator",
+     "text": "며느리가 올 때 녹음을 켜 둔 것도 지점장님 당부였어요. 혹시 모르니 무슨 말이 오가는지 남겨 두라고요."
+    }
+   ]
+  },
+  {
+   "title": "11 걸려 온 전화",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "퇴원하던 날, 신탁 회사에서 전화가 왔습니다.",
+     "shot": "MALSUN in a coat at the hospital entrance holding her phone to her ear, MR_CHOI carrying her bag beside her"
+    },
+    {
+     "speaker": "narrator",
+     "text": "아드님이 위임장을 가지고 오셔서 계약을 해지하려고 하셨는데, 본인 확인이 안 돼서 돌려보냈다고요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "위임장도, 그때 창구 상황도 전부 기록으로 남아 있다고 했습니다.",
+     "shot": "A trust company counter with a security camera in the corner, a forged power-of-attorney document lying on the desk"
+    },
+    {
+     "speaker": "narrator",
+     "text": "통장의 돈만으로는 모자라니까, 진짜 노후 자금까지 손대려 했던 거지요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "지점장님이 조용히 말했습니다. 말순 씨, 이건 이제 가족 일이 아니라 범죄예요.",
+     "shot": "MR_CHOI and MALSUN sitting on a bench outside the hospital, MR_CHOI speaking firmly, MALSUN staring at the ground"
+    },
+    {
+     "speaker": "narrator",
+     "text": "알아요. 그래도 그 아이는 내 아들이에요. 제가 할 수 있는 건, 이 아이를 제대로 혼내는 것뿐이었습니다."
+    }
+   ]
+  },
+  {
+   "title": "12 가족회의",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "저는 상우 내외를 가게로 불렀습니다. 할 이야기가 있다고요.",
+     "shot": "Evening in the closed gukbap restaurant, SANGWOO and HYEJIN entering hesitantly, MALSUN sitting at the center table with a folder"
+    },
+    {
+     "speaker": "narrator",
+     "text": "며느리는 들어오자마자 요양원 계약서를 내밀었어요. 오늘 도장만 찍으시면 된다고.",
+     "shot": "HYEJIN pushing a contract across the steel table with a fake smile, SANGWOO avoiding eye contact"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 대답 대신 서류를 하나씩 펼쳤습니다. 신탁 계약서, 은행의 위임장 사본, 신탁 회사의 기록.",
+     "shot": "Close-up of MALSUN's weathered hands spreading documents across the table one by one"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 휴대폰을 켰지요. 어머님은 어차피 곧 돌아가시잖아요. 며느리 목소리가 가게 안에 울렸습니다.",
+     "shot": "MALSUN placing her phone on the table, HYEJIN's face turning pale, SANGWOO staring at her in shock"
+    },
+    {
+     "speaker": "narrator",
+     "text": "며느리 얼굴이 하얗게 질렸고, 상우는 그 자리에서 무너졌습니다.",
+     "shot": "SANGWOO slowly sinking to his knees on the restaurant floor beside the table, head bowed, HYEJIN standing frozen"
+    },
+    {
+     "speaker": "narrator",
+     "text": "엄마, 잘못했어. 빚이 너무 커서, 정신이 나갔었어. 처음엔 한 번만 따면 다 갚을 줄 알았어."
+    },
+    {
+     "speaker": "narrator",
+     "text": "사기, 사문서 위조. 지점장님 말로는 고소하면 실형도 피하기 어렵다고 했습니다. 며느리가 울면서 매달렸어요. 어머님, 제발요.",
+     "shot": "HYEJIN crying and clutching MALSUN's sleeve, MALSUN sitting very still with a stern, sorrowful face"
+    }
+   ]
+  },
+  {
+   "title": "13 앞치마",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "저는 한참 아들을 내려다보다가, 벽에 걸린 앞치마를 벗겨 왔습니다. 사십 년 동안 제가 매던 그 앞치마요.",
+     "shot": "MALSUN taking down an old stained white apron from a hook on the restaurant wall"
+    },
+    {
+     "speaker": "narrator",
+     "text": "고소는 안 하마. 대신 조건이 두 개다.",
+     "shot": "MALSUN standing over the kneeling SANGWOO holding out the apron, warm overhead light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "첫째, 도박 치료 받아라. 병원 기록 매달 내 눈으로 확인할 거다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "둘째, 일 년 동안 이 가게에서 일해라. 새벽 네 시에 나와서 솥에 불부터 올려라."
+    },
+    {
+     "speaker": "narrator",
+     "text": "내가 어떻게 그 돈을 모았는지, 네 손으로 직접 알아 와라. 그러고도 그 돈이 탐나면, 그때 다시 얘기하자.",
+     "shot": "Close-up of SANGWOO's trembling hands taking the apron from MALSUN's hands"
+    },
+    {
+     "speaker": "narrator",
+     "text": "위임장과 녹음은 지점장님이 봉투에 넣어 보관하시기로 했습니다. 약속을 어기면, 그날로 경찰서에 가는 겁니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "며느리는 그날 처음으로 제게 고개를 숙였습니다. 어머님, 죄송합니다.",
+     "shot": "HYEJIN bowing deeply to MALSUN at the restaurant door, her expression finally humble"
+    }
+   ]
+  },
+  {
+   "title": "14 일 년 뒤",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그리고 일 년이 지났습니다. 상우는 지금도 새벽 네 시면 가게에 나옵니다.",
+     "shot": "Pre-dawn gukbap kitchen one year later, SANGWOO in the white apron lighting the burner under the big pot, focused face"
+    },
+    {
+     "speaker": "narrator",
+     "text": "처음 석 달은 손에 화상 자국이 끊이질 않더니, 요즘은 육수 맛이 제법 저를 닮았다고들 해요.",
+     "shot": "SANGWOO ladling soup for regular customers including MR_CHOI, who gives a thumbs up, MALSUN watching proudly from the side"
+    },
+    {
+     "speaker": "narrator",
+     "text": "도박 치료도 꼬박꼬박 다니고, 빚은 가게 월급으로 조금씩 갚아 나가고 있습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "며느리는 주말마다 손주들 데리고 와서 설거지를 거들어요. 처음엔 어색했는데, 이젠 제법 웃으면서 하더군요.",
+     "shot": "Weekend afternoon in the restaurant, HYEJIN washing dishes and two young grandchildren eating soup at a table, warm sunlight"
+    },
+    {
+     "speaker": "narrator",
+     "text": "사람들은 묻습니다. 그렇게 당하고도 왜 고소를 안 했느냐고요.",
+     "shot": "MALSUN at a window table in the present day, gentle smile, steam from a bowl in front of her"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 이렇게 대답합니다. 돈은 지켰으니, 이번엔 아들을 지키고 싶었다고요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "여러분도 노후 자금만큼은 꼭 스스로 지키세요. 사랑하는 자식일수록, 지켜 주는 게 진짜 사랑일 때가 있습니다.",
+     "shot": "Close-up of MALSUN's and SANGWOO's hands together holding a bowl of gukbap, warm morning light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "끝까지 들어 주셔서 고맙습니다. 여러분의 이야기도 댓글로 들려주세요."
+    }
+   ]
+  }
+ ]
+}
