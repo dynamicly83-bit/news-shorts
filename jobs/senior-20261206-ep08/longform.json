@@ -1,0 +1,489 @@
+{
+ "name": "20261206-senior-ep08",
+ "title": "집 넘겨받자 \"어머님, 요양원 자리 났대요\" 증여 석 달 만에 쫓겨나던 어머니",
+ "size": [
+  1920,
+  1080
+ ],
+ "notice": "본 영상은 창작 드라마입니다. 인물·지명 등은 실제 인물과는 상관없습니다.",
+ "motif": "민서 팀장 기획안(2026-12-06) 2번 「집 넘겨받자 방 빼라는 아들」 (창작)",
+ "voices": {
+  "narrator": {
+   "name": "정옥자(74)",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.97
+  }
+ },
+ "style": "Korean webtoon-style storybook illustration, soft painterly digital art, muted colors, cinematic dramatic lighting, wide 16:9 composition, contemporary Korea (present day) with some 1980s-90s and three-years-ago flashbacks, consistent character designs, no text, no letters, no captions, no logos, no brand marks, no watermark",
+ "characters": {
+  "OKJA": "74-year-old Korean woman, short gray permed hair, small slightly bent frame, gentle tired face with deep wrinkles, usually wears a lavender knit cardigan over a plain blouse; in 1980s-90s flashbacks she is in her late 20s-40s with black permed hair and a white apron",
+  "DONGSU": "Korean man, OKJA's late husband, quiet and kind, thin face with thick eyebrows; in flashbacks in his 30s-40s with short black hair and a work jumper; three years ago 75 years old, very thin, gray hair, in a hospital gown",
+  "HYUNWOO": "48-year-old Korean man, only son, medium build, short black hair with gray at the temples, anxious tired eyes, wrinkled white shirt and loosened navy tie; as a boy in a 1990s middle school uniform",
+  "EUNJUNG": "46-year-old Korean woman, daughter-in-law, shoulder-length wavy brown hair, sharp tired face, cream knit sweater",
+  "HANEUL": "17-year-old Korean girl, granddaughter, long black hair in a ponytail, round warm face, navy Korean high school uniform",
+  "LAWYER_OH": "late-60s Korean man, old friend and lawyer, neat white hair, round black-rimmed glasses, gray wool coat over a dark suit, calm dignified face"
+ },
+ "scenes": [
+  {
+   "title": "1 오프닝",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "\"어머님, 요양원 자리 났대요. 이번 주말까지 짐 좀 정리해 주세요. 이제 이 집, 저희 명의잖아요.\"",
+     "shot": "Morning in a modern Korean apartment kitchen, EUNJUNG standing coldly and placing a nursing home brochure (no readable text) on the dining table in front of seated OKJA, cold gray light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "며느리가 식탁 위에 요양원 안내문을 내려놓으며 한 말이었습니다.",
+     "shot": "Close-up of OKJA's wrinkled trembling hand next to a glossy brochure and a cup of barley tea on a dining table"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 집을 아들에게 넘겨준 지, 꼭 석 달 만이었지요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "제 이름은 정옥자입니다. 올해 일흔넷, 시장에서 사십 년 동안 떡집을 했어요.",
+     "shot": "OKJA in the present day sitting by a window in a small simple room, dignified, gentle sad smile, looking at the viewer"
+    },
+    {
+     "speaker": "narrator",
+     "text": "오늘은 제가 요양원 가방을 싸던 날, 그리고 먼저 간 남편이 남긴 목소리 하나가 제 아들을 멈춰 세운 날의 이야기를 들려 드리려고 합니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "끝까지 들어 보시면, 제가 왜 그 서류에 끝내 서명하지 않았는지 아시게 될 거예요."
+    }
+   ]
+  },
+  {
+   "title": "2 떡집 사십 년",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "스물여섯에 시집와서, 남편이랑 시장 귀퉁이에 작은 떡집을 차렸습니다.",
+     "shot": "1980s crowded traditional Korean market alley, young OKJA in her late twenties and young DONGSU opening a tiny rice cake shop with steaming trays, hand-painted sign shape with no readable text"
+    },
+    {
+     "speaker": "narrator",
+     "text": "새벽 세 시면 쌀을 불리고, 떡 찌는 김 속에서 하루가 시작됐어요.",
+     "shot": "Pre-dawn in a cramped rice cake shop kitchen, young OKJA lifting the lid of a big wooden steamer, thick white steam glowing in warm lamp light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 말수가 적은 사람이었지만, 무거운 쌀가마니는 늘 먼저 짊어졌지요.",
+     "shot": "Young DONGSU in his thirties carrying a heavy rice sack on his shoulder into the shop, quiet kind face"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그렇게 한 푼 두 푼 모은 돈으로 아파트 한 채를 마련했습니다. 현우가 중학교에 들어가던 해였어요.",
+     "shot": "1990s Korean family of three standing proudly in front of a new apartment building, a boy in a middle school uniform between OKJA and DONGSU in their forties"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 집은 우리 부부의 평생이었습니다. 벽지 한 장, 장판 한 장까지 다 우리 손으로 골랐으니까요."
+    }
+   ]
+  },
+  {
+   "title": "3 남편이 떠나던 해",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "삼 년 전 겨울, 남편이 폐암 판정을 받았습니다.",
+     "shot": "Korean hospital room in winter, elderly DONGSU in a hospital gown lying in bed, OKJA sitting beside him holding his hand, snow outside the window"
+    },
+    {
+     "speaker": "narrator",
+     "text": "병원 침대에서도 남편은 제 걱정만 했어요. '여보, 내가 가면 당신 혼자 어떡하나.'"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 웃으면서 말했지요. '걱정 마요. 우리 현우가 있잖아요.'",
+     "shot": "OKJA smiling bravely at her husband, while DONGSU turns his head toward the window with a worried, silent expression"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그때 남편은 한참 창밖만 보다가 아무 말도 하지 않았습니다. 그 침묵의 뜻을, 저는 한참 뒤에야 알았어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편이 떠나기 한 달 전, 오랜 친구인 오 변호사님이 병실에 다녀가셨습니다. 저는 그저 옛 친구가 문병 온 줄로만 알았지요.",
+     "shot": "LAWYER_OH in a gray coat sitting by DONGSU's hospital bed, talking quietly, a brown envelope and an old smartphone on the bedside table"
+    },
+    {
+     "speaker": "narrator",
+     "text": "장례를 치르고 나니, 그 넓은 집에 저 혼자 남았습니다.",
+     "shot": "Night, OKJA alone in a quiet dim apartment living room, a framed portrait of DONGSU with a black ribbon on a cabinet"
+    }
+   ]
+  },
+  {
+   "title": "4 증여의 날",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "석 달 전 어느 일요일, 아들 내외가 갈비를 사 들고 찾아왔습니다.",
+     "shot": "HYUNWOO and EUNJUNG at OKJA's apartment door smiling broadly, holding a wrapped gift box of meat, OKJA surprised and happy"
+    },
+    {
+     "speaker": "narrator",
+     "text": "밥을 먹고 나서 현우가 제 손을 잡더군요. '엄마, 혼자 계시는 거 마음이 안 놓여요. 저희가 들어와서 모시고 살게요.'",
+     "shot": "HYUNWOO holding his mother OKJA's hands across the dining table after dinner, earnest face"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그러면서 조심스럽게 서류 한 장을 내밀었어요. 세금 문제도 있으니, 미리 집을 자기 앞으로 해 두는 게 좋겠다고요.",
+     "shot": "A document (no readable text) and a red ink stamp pad pushed across a dining table, HYUNWOO's hand on it"
+    },
+    {
+     "speaker": "narrator",
+     "text": "며느리도 거들었습니다. '어머님, 저희가 잘 모실게요. 하늘이도 할머니랑 사는 거 좋아해요.'",
+     "shot": "EUNJUNG smiling sweetly beside HYUNWOO at the table, leaning toward OKJA"
+    },
+    {
+     "speaker": "narrator",
+     "text": "도장을 쥔 손이 한참 떨렸습니다. 이상하게 남편 얼굴이 자꾸 떠올랐어요.",
+     "shot": "Close-up of OKJA's wrinkled hand hesitating with a traditional Korean personal seal over a document"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그래도 하나뿐인 아들이었습니다. 저는 결국 도장을 찍었지요."
+    }
+   ]
+  },
+  {
+   "title": "5 달라진 집",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "아들네가 이사 들어오던 날, 현우는 '엄마, 이제 아무 걱정 마세요' 했습니다.",
+     "shot": "Moving day in the apartment, cardboard boxes everywhere, HYUNWOO hugging OKJA's shoulders, EUNJUNG directing movers"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그런데 한 달이 지나자 제 방에 있던 장롱이 베란다로 나갔어요. 하늘이 공부방이 필요하다고요.",
+     "shot": "OKJA's old wooden wardrobe standing on a cold apartment balcony, OKJA looking at it sadly"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 현관 옆 작은 창고 방으로 옮겼습니다. 창문도 없는 방이었지요.",
+     "shot": "OKJA sitting alone on a thin mattress in a tiny windowless storage room cluttered with boxes, a single bare bulb"
+    },
+    {
+     "speaker": "narrator",
+     "text": "두 달째에는 밥상에서 제 자리가 사라졌습니다. 다들 바빠서 따로 먹는 게 편하다고들 했어요.",
+     "shot": "OKJA eating a small bowl of rice alone at the kitchen counter late at night, the dining table empty and cleared"
+    },
+    {
+     "speaker": "narrator",
+     "text": "며느리는 제가 부엌에 들어가면 한숨부터 쉬었습니다. '어머님, 냄새 배요. 떡은 이제 그만 찌세요.'",
+     "shot": "EUNJUNG frowning with arms crossed in the kitchen, OKJA holding a small steamer pot, embarrassed"
+    },
+    {
+     "speaker": "narrator",
+     "text": "아들은 늦게 들어와 제 방 앞을 그냥 지나갔어요. 문틈으로 들리던 그 발소리가, 그렇게 서운할 수가 없었습니다.",
+     "shot": "Night hallway, light under a small closed door, HYUNWOO in a loosened tie walking past it without stopping"
+    }
+   ]
+  },
+  {
+   "title": "6 손녀의 꿀떡",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그 집에서 저를 사람으로 봐 준 건, 열일곱 살 손녀 하늘이뿐이었습니다.",
+     "shot": "HANEUL in a Korean high school uniform with a backpack, kind bright face, standing at the storage room door"
+    },
+    {
+     "speaker": "narrator",
+     "text": "하늘이는 학원 끝나고 오는 길에, 시장에서 꿀떡 한 봉지를 사서 몰래 제 방에 두고 갔어요.",
+     "shot": "Night, HANEUL quietly placing a small paper bag of honey rice cakes on OKJA's pillow in the storage room"
+    },
+    {
+     "speaker": "narrator",
+     "text": "봉지 위에는 쪽지 한 장이 붙어 있었습니다. '할머니 떡보다는 못하지만.'",
+     "shot": "Close-up of a small paper bag of colorful rice cakes with a folded handwritten note on top (no readable text), soft lamp light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 쪽지를 보고, 저는 이불을 뒤집어쓰고 한참을 울었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "어느 밤 하늘이가 제 옆에 앉아 속삭였어요. '할머니, 아빠가 요즘 이상해요. 밤마다 베란다에서 누구한테 사정하듯 전화해요.'",
+     "shot": "HANEUL sitting beside OKJA on the mattress whispering worriedly; in the background through a glass door, HYUNWOO on the balcony on the phone"
+    }
+   ]
+  },
+  {
+   "title": "7 방 빼는 날",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그리고 지난달, 며느리가 식탁 위에 그 안내문을 내려놓은 겁니다.",
+     "shot": "Wide shot of the dining table, EUNJUNG standing, OKJA seated small and still, the brochure between them"
+    },
+    {
+     "speaker": "narrator",
+     "text": "'요양원이 시설도 좋고, 어머님 또래 친구분들도 많대요. 저희도 이제 한계예요.'"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 아들을 쳐다봤습니다. 현우는 제 눈을 피하고 휴대폰만 보고 있었어요.",
+     "shot": "HYUNWOO sitting at the table staring down at his phone avoiding eye contact, OKJA looking at him with hurt eyes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "'현우야, 너도 같은 생각이니?' 아들은 대답 대신 '엄마, 거기가 엄마한테도 편할 거예요'라고 하더군요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 밤, 저는 떡집 시절 쓰던 낡은 가방을 꺼냈습니다.",
+     "shot": "Night, OKJA kneeling on the floor of the storage room packing an old worn cloth bag"
+    },
+    {
+     "speaker": "narrator",
+     "text": "옷 몇 벌, 남편 사진, 떡살 하나. 일흔넷 인생이 가방 하나에 다 들어가더군요.",
+     "shot": "Close-up of the open old bag with folded clothes, a framed photo of DONGSU and a carved wooden rice cake stamp"
+    }
+   ]
+  },
+  {
+   "title": "8 요양원 가는 아침",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "요양원 가는 날 아침, 현관에 가방을 내려놓고 신발을 신는데 초인종이 울렸습니다.",
+     "shot": "Morning at the apartment entrance, OKJA in a plain coat bending to put on shoes, the old bag at her feet"
+    },
+    {
+     "speaker": "narrator",
+     "text": "문을 여니 오 변호사님이 서 계셨어요. 남편 장례식 이후 처음이었지요.",
+     "shot": "LAWYER_OH in a gray coat holding a leather briefcase standing at the open front door, serious gentle face"
+    },
+    {
+     "speaker": "narrator",
+     "text": "'제수씨, 늦어서 미안합니다. 동수가 부탁한 게 있어서요.'"
+    },
+    {
+     "speaker": "narrator",
+     "text": "거실로 들어온 변호사님이 서류 봉투와 낡은 휴대폰 하나를 탁자에 올려놓았습니다.",
+     "shot": "Living room, a brown document envelope and an old smartphone placed on the coffee table, HYUNWOO and EUNJUNG looking surprised on the sofa"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 봉투를 본 순간, 현우 얼굴이 하얗게 질리더군요.",
+     "shot": "Close-up of HYUNWOO's pale shocked face"
+    }
+   ]
+  },
+  {
+   "title": "9 남편의 약속",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "'동수가 세상 떠나기 전에 저한테 맡긴 겁니다. 이 집에 대한 약속이에요.'",
+     "shot": "LAWYER_OH opening the envelope and laying out an old document on the coffee table"
+    },
+    {
+     "speaker": "narrator",
+     "text": "서류에는 남편 글씨로 이렇게 적혀 있었습니다. 집을 아들에게 넘기더라도, 아내를 끝까지 모시는 것이 조건이라고요.",
+     "shot": "Close-up of an old handwritten document with a red seal mark (no readable text), OKJA's fingers touching it"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 약속을 지키지 않으면 증여를 되돌릴 수 있도록, 남편이 미리 준비해 둔 서류였어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "변호사님이 말했습니다. '이걸로 절차를 밟으시면, 집은 다시 제수씨 앞으로 돌아올 수 있습니다.'"
+    },
+    {
+     "speaker": "narrator",
+     "text": "며느리가 소리쳤어요. '그런 게 어디 있어요! 이미 저희 명의라고요!'",
+     "shot": "EUNJUNG standing up and shouting angrily, LAWYER_OH sitting calmly, OKJA silent"
+    }
+   ]
+  },
+  {
+   "title": "10 아버지의 녹음",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "변호사님은 대답 대신 휴대폰의 재생 버튼을 눌렀습니다.",
+     "shot": "Close-up of a finger pressing play on an old smartphone lying on the coffee table"
+    },
+    {
+     "speaker": "narrator",
+     "text": "병실에서 녹음한 남편의 목소리가 거실에 울렸어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "'현우야, 아빠다. 네가 이걸 듣고 있다면, 엄마가 많이 서운하셨다는 뜻이겠구나.'",
+     "shot": "Flashback: thin elderly DONGSU in a hospital bed speaking into a phone held by LAWYER_OH, soft window light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "'이 집은 엄마가 새벽마다 떡을 쪄서 지킨 집이다. 엄마를 모시지 않으면, 이 집은 엄마 것이다.'"
+    },
+    {
+     "speaker": "narrator",
+     "text": "'아들아, 엄마 손 한 번만 잡아 드려라. 그거면 된다.'",
+     "shot": "Flashback close-up of DONGSU's tired loving face with tears in his eyes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "녹음이 끝나자 거실에 아무 소리도 없었습니다. 현우의 손이 덜덜 떨리고 있었어요.",
+     "shot": "Close-up of HYUNWOO's trembling hands clasped on his knees, tears falling"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 침묵 속에서, 삼 년 전 병실 창밖을 보던 남편 얼굴이 떠올랐습니다. 그이는 이미 다 알고 있었던 거예요."
+    }
+   ]
+  },
+  {
+   "title": "11 아들의 고백",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "현우가 제 앞에 무릎을 꿇었습니다. '엄마, 잘못했어요.'",
+     "shot": "HYUNWOO kneeling on the living room floor in front of OKJA, head bowed, OKJA standing in her coat"
+    },
+    {
+     "speaker": "narrator",
+     "text": "작년에 회사에서 구조조정을 당했는데, 아내에게도 말을 못 하고 몰래 대출을 받아 버텼다고 했어요.",
+     "shot": "Flashback: HYUNWOO sitting alone on a park bench in a suit holding a cardboard box of office belongings"
+    },
+    {
+     "speaker": "narrator",
+     "text": "빚이 불어나자, 집을 담보로 돈을 더 빌리려고 증여를 서둘렀던 거였습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "요양원 이야기도, 제가 그 집에 살고 있으면 대출이 어려워서였대요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "며느리는 그 자리에 털썩 주저앉았습니다. 남편의 빚을 그날 처음 알았던 거예요.",
+     "shot": "EUNJUNG collapsed onto the sofa in shock, hand over her mouth"
+    },
+    {
+     "speaker": "narrator",
+     "text": "'어머님, 저는… 정말 몰랐어요. 학원비에, 생활비에, 저도 너무 지쳐서 그만….'"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그때 방문 뒤에서 하늘이가 울면서 뛰어나왔습니다. '할머니 가지 마. 할머니 가면 나도 따라갈 거야.'",
+     "shot": "HANEUL in tears running to hug OKJA tightly in the living room"
+    }
+   ]
+  },
+  {
+   "title": "12 옥자의 선택",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "변호사님이 저를 봤습니다. '제수씨, 어떻게 하시겠습니까? 서명만 하시면 됩니다.'",
+     "shot": "A pen and the document placed in front of OKJA on the coffee table, LAWYER_OH waiting"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 한참 동안 서류를 내려다봤어요. 서명 한 번이면 집은 다시 제 것이 되는 거였지요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그런데 남편 목소리가 자꾸 귓가에 맴돌았습니다. 엄마 손 한 번만 잡아 드려라."
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 펜을 내려놓았습니다. 그리고 무릎 꿇은 아들의 손을 잡았어요.",
+     "shot": "OKJA bending down to take kneeling HYUNWOO's hands, the pen set aside on the table"
+    },
+    {
+     "speaker": "narrator",
+     "text": "'현우야, 집은 다시 안 받으마. 대신 약속 하나만 해라. 빚은 숨기지 말고 식구들이랑 같이 갚아라. 그리고 이 집에서 나를 다시는 손님처럼 대하지 마라.'"
+    },
+    {
+     "speaker": "narrator",
+     "text": "아들은 제 손에 얼굴을 묻고 아이처럼 울었습니다. 마흔여덟 먹은 아들이 그렇게 우는 건 처음 봤어요.",
+     "shot": "HYUNWOO burying his face in OKJA's hands, sobbing like a child"
+    },
+    {
+     "speaker": "narrator",
+     "text": "서류는 변호사님께 그대로 맡겨 두기로 했습니다. 아들이 약속을 지키는 동안은, 꺼낼 일이 없을 테니까요.",
+     "shot": "LAWYER_OH putting the envelope back into his briefcase with a small knowing smile"
+    }
+   ]
+  },
+  {
+   "title": "13 떡 한 접시",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "한 달 뒤, 베란다에 나가 있던 제 장롱이 다시 방으로 들어왔습니다.",
+     "shot": "HYUNWOO and HANEUL carrying the old wooden wardrobe back into a bright room"
+    },
+    {
+     "speaker": "narrator",
+     "text": "현우는 작은 회사에 다시 일자리를 얻었어요. 빚은 식구들이 함께 조금씩 갚아 나가기로 했지요.",
+     "shot": "Morning, HYUNWOO in a work jacket leaving for work, OKJA seeing him off at the door"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 현관 옆 그 창고 방을, 아들이 직접 작은 떡방으로 꾸며 주었습니다.",
+     "shot": "The former storage room transformed into a cozy small rice cake kitchen with a steamer, wooden table and warm light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "주말이면 동네 사람들이 떡을 사러 옵니다. 며느리가 포장을 하고, 하늘이가 계산을 해요.",
+     "shot": "Weekend, EUNJUNG wrapping rice cakes and HANEUL at a small counter, smiling neighbors buying"
+    },
+    {
+     "speaker": "narrator",
+     "text": "어느 날 며느리가 떡을 빚다가 말했어요. '어머님, 이 떡 만드는 법, 저한테도 가르쳐 주세요.'",
+     "shot": "OKJA and EUNJUNG shaping half-moon rice cakes together at a table, EUNJUNG shyly smiling"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 말 한마디에, 그동안 쌓였던 서운함이 눈 녹듯 녹더군요."
+    }
+   ]
+  },
+  {
+   "title": "14 마무리",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "지금도 저는 새벽 세 시면 쌀을 불립니다. 이번엔 혼자가 아니라, 아들과 며느리, 손녀가 함께요.",
+     "shot": "Early morning, three generations OKJA, HYUNWOO, EUNJUNG and HANEUL making rice cakes together in the small rice cake room, steam and warm light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편 사진은 떡방 선반에 올려 두었어요. 아침마다 첫 떡은 그이 앞에 놓습니다.",
+     "shot": "A framed photo of DONGSU on a wooden shelf with a small plate of fresh rice cakes in front of it, morning sunlight"
+    },
+    {
+     "speaker": "narrator",
+     "text": "사람들은 묻습니다. 그렇게 서운하게 하고도 왜 집을 되찾지 않았느냐고요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 이렇게 대답해요. 남편이 남긴 건 집문서가 아니라, 우리 식구가 다시 한 밥상에 앉을 기회였다고요.",
+     "shot": "Family dinner table, all four eating together, OKJA in the center, warm evening light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "다만 여러분께 꼭 드리고 싶은 말씀이 있어요. 자식에게 재산을 넘기실 때는, 사랑만큼 약속도 꼭 글로 남겨 두세요. 그게 자식을 지키는 길이기도 하더군요.",
+     "shot": "OKJA by the window with a gentle smile, steam rising from a plate of rice cakes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "끝까지 들어 주셔서 고맙습니다. 여러분의 이야기도 댓글로 들려주세요."
+    }
+   ]
+  }
+ ]
+}
