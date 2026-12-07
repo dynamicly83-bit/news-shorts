@@ -28,6 +28,12 @@
    "credit": "영상: NASA (애니메이션)",
    "url": "https://images.nasa.gov/details/NHQ_2025_0307_Artemis II to the Moon Launch to Splashdown (NASA Mission Animation)",
    "license_checked": "2026-12-07"
+  },
+  "m2": {
+   "file": "nasa_NHQ_2025_0307_Artemis_II_to_the_Moon_Launch_to_Splashdown_NASA_Mission_Animation.mp4",
+   "credit": "영상: NASA",
+   "url": "https://images.nasa.gov/details/NHQ_2025_0307_Artemis II to the Moon Launch to Splashdown (NASA Mission Animation)",
+   "license_checked": "2026-12-07"
   }
  },
  "shots": [
@@ -77,8 +83,8 @@
   },
   {
    "src": "m",
-   "ss": 340,
-   "cx": 656,
+   "ss": 186,
+   "cx": 600,
    "sticker": [
     "왜 갔을까?",
     "red"
@@ -104,7 +110,7 @@
    ]
   },
   {
-   "src": "m",
+   "src": "m2",
    "ss": 31,
    "cx": 540,
    "sticker": [
