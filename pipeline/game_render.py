@@ -43,6 +43,8 @@ def rich(d, y, text, f, stroke=9, cx=SAFE_CX, maxw=SAFE_W):
 
 # ---- 깔끔한 스타일 (shots.json "style":"clean") : 얇은 그림자·하늘색 강조·납작한 라벨 ----
 STYLE = JOB.get("style", "game")
+# clean 스타일 자막 위치: 화면 가운데(피사체)를 덜 가리고, 아래 유튜브 제목·채널(y>1500)과 오른쪽 버튼(x>900)은 피함
+CAP_Y, CREDIT_Y = 1270, 1400
 ACC = tuple(JOB.get("accent", [120, 205, 255]))
 
 def soft(im, draw_fn, blur=10, alpha=170, off=(0, 4)):
@@ -88,7 +90,7 @@ def clean_label(im, x_c, y, txt, size=40, dot=None, fill=(10, 14, 24, 150)):
 def cap_png(text, path):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     if STYLE == "clean":
-        clean_text(im, 1080, text, 76 if len(re.sub(r"[{}]", "", text)) <= 10 else 66, alpha=210, back=True)
+        clean_text(im, CAP_Y, text, 64 if len(re.sub(r"[{}]", "", text)) <= 12 else 56, alpha=210, back=True)
         im.save(path); return
     f = font("Black", 96 if len(re.sub(r"[{}]", "", text)) <= 10 else 84)
     rich(d, 1060, text, f)
@@ -104,7 +106,7 @@ def frame_png(src, sticker, path):
         clean_label(im, SAFE_CX, 252, JOB["tag"], size=30, dot=ACC)
         clean_text(im, 318, JOB["title"], 60, weight="Bold", blur=8, alpha=150)
         fc = font("Regular", 24); t = CR[src]; w = d.textlength(t, font=fc)
-        d.text((SAFE_CX - w / 2, 1340), t, font=fc, fill=(255, 255, 255, 200), stroke_width=1, stroke_fill=(0, 0, 0, 120))
+        d.text((SAFE_CX - w / 2, CREDIT_Y), t, font=fc, fill=(255, 255, 255, 200), stroke_width=1, stroke_fill=(0, 0, 0, 120))
         im.save(path)
         if sticker:
             s = Image.new("RGBA", (W, H), (0, 0, 0, 0))
