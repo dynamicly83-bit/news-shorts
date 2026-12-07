@@ -2,7 +2,7 @@
  "style": "clean",
  "tag": "SPACE · 우주 쇼츠",
  "tag_color": "blue",
- "title": "아르테미스 2호 {슬로모션}",
+ "title": "아르테미스 2호 {10일 여정}",
  "out": "space_artemis2_slomo_01.mp4",
  "sources": {
   "a": {
@@ -15,6 +15,18 @@
    "file": "nasa_KSC_ART_II_Cause_Way_Launch_low_angle.mp4",
    "credit": "영상: NASA",
    "url": "https://images.nasa.gov/details/KSC ART II Cause Way Launch low angle",
+   "license_checked": "2026-12-07"
+  },
+  "s": {
+   "file": "nasa_KSC-20260410-MH-JBP01-0001-Artemis_II_Splashdown_GSS_Visual_60fps-M19183.mp4",
+   "credit": "영상: NASA",
+   "url": "https://images.nasa.gov/details/KSC-20260410-MH-JBP01-0001-Artemis_II_Splashdown_GSS_Visual_60fps-M19183",
+   "license_checked": "2026-12-07"
+  },
+  "m": {
+   "file": "nasa_NHQ_2025_0307_Artemis_II_to_the_Moon_Launch_to_Splashdown_NASA_Mission_Animation.mp4",
+   "credit": "영상: NASA (애니메이션)",
+   "url": "https://images.nasa.gov/details/NHQ_2025_0307_Artemis II to the Moon Launch to Splashdown (NASA Mission Animation)",
    "license_checked": "2026-12-07"
   }
  },
@@ -38,38 +50,16 @@
    "cx": 600,
    "caps": [
     "2026년 {4월 1일}",
-    "케네디 우주센터"
-   ]
-  },
-  {
-   "src": "a",
-   "ss": 14,
-   "cx": 600,
-   "caps": [
-    "아르테미스 2호",
     "우주비행사 {4명}"
-   ],
-   "sticker": [
-    "유인 비행",
-    "green"
    ]
   },
   {
    "src": "a",
-   "ss": 33,
-   "cx": 610,
+   "ss": 40,
+   "cx": 620,
    "caps": [
-    "양옆 {부스터 2개}",
-    "먼저 점화"
-   ]
-  },
-  {
-   "src": "a",
-   "ss": 41,
-   "cx": 626,
-   "caps": [
-    "가운데 {엔진 4개}",
-    "까지 합쳐서"
+    "부스터 2개 +",
+    "{엔진 4개}"
    ]
   },
   {
@@ -82,25 +72,60 @@
    ]
   },
   {
-   "src": "a",
-   "ss": 110,
-   "cx": 900,
+   "src": "m",
+   "ss": 300,
+   "cx": 300,
    "caps": [
-    "발사대는",
-    "{연기 속으로}"
+    "달에 내렸을까?",
+    "{달 뒤편을 돌아} 나와요"
+   ],
+   "sticker": [
+    "착륙 X",
+    "orange"
    ]
   },
   {
-   "src": "a",
-   "ss": 318,
-   "cx": 900,
+   "src": "m",
+   "ss": 306,
+   "cx": 656,
    "caps": [
-    "목적지는 {달}",
-    "약 {열흘} 여정"
+    "{4월 6일}",
+    "달 뒤편을 지나며"
+   ]
+  },
+  {
+   "src": "s",
+   "ss": 20,
+   "cx": 800,
+   "caps": [
+    "{4월 10일}",
+    "낙하산을 펴고"
    ],
    "sticker": [
-    "약 10일",
-    "orange"
+    "귀환",
+    "green"
+   ]
+  },
+  {
+   "src": "s",
+   "ss": 128,
+   "cx": 720,
+   "caps": [
+    "샌디에이고 앞바다",
+    "{무사히 착수}"
+   ]
+  },
+  {
+   "src": "s",
+   "ss": 165,
+   "cx": 900,
+   "caps": [
+    "약 {열흘} 만에",
+    "{4명 모두} 귀환"
+   ],
+   "sticker": [
+    "성공",
+    "green"
    ]
   },
   {
@@ -109,11 +134,7 @@
    "cx": 566,
    "caps": [
     "1972년 이후",
-    "{반세기 만에}"
-   ],
-   "sticker": [
-    "다시 달로",
-    "red"
+    "{반세기 만에} 달로"
    ]
   },
   {
@@ -132,12 +153,12 @@
   "cx": 626,
   "corner": "아르테미스 2호",
   "lines": [
-   "달 로켓 {발사 순간}",
-   "느리게 보면 {이래요}"
+   "4명, {달에 다녀왔다}",
+   "발사부터 {귀환까지}"
   ],
   "sticker": [
-   "슬로모션",
-   "red"
+   "10일 여정",
+   "green"
   ]
  }
 }
