@@ -6,7 +6,7 @@ shots.json: {"tag":"GTA 6 꿀팁","title":"돈 {날리지 않는} 법","out":"�
 목소리는 jobs/<작업>/voice/voice_NN.wav (make-voice 워크플로가 voice.json 으로 만듦), 샷 순서와 1:1.
 """
 import subprocess, json, re, os, sys
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H = 1080, 1920
 JOB = json.load(open(sys.argv[1], encoding="utf-8"))
@@ -41,14 +41,76 @@ def rich(d, y, text, f, stroke=9, cx=SAFE_CX, maxw=SAFE_W):
         d.text((x, y), s, font=f, fill=c, stroke_width=stroke, stroke_fill=(0, 0, 0))
         x += d.textlength(s, font=f)
 
+# ---- 깔끔한 스타일 (shots.json "style":"clean") : 얇은 그림자·하늘색 강조·납작한 라벨 ----
+STYLE = JOB.get("style", "game")
+ACC = tuple(JOB.get("accent", [120, 205, 255]))
+
+def soft(im, draw_fn, blur=10, alpha=170, off=(0, 4)):
+    """글자 모양 그대로 부드러운 그림자를 깔고 그 위에 글자를 그린다."""
+    m = Image.new("RGBA", im.size, (0, 0, 0, 0)); draw_fn(ImageDraw.Draw(m), True)
+    a = m.split()[3].point(lambda v: v * alpha // 255).filter(ImageFilter.GaussianBlur(blur))
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh.putalpha(a)
+    im.alpha_composite(sh, off); draw_fn(ImageDraw.Draw(im), False)
+
+def clean_text(im, y, text, size, weight="Bold", cx=SAFE_CX, maxw=SAFE_W, blur=10, alpha=170, back=False):
+    parts = re.split(r"(\{[^}]*\})", text)
+    segs = [(q[1:-1], ACC) if q.startswith("{") else (q, (255, 255, 255)) for q in parts if q]
+    d0 = ImageDraw.Draw(im); f = font(weight, size)
+    tot = lambda f: sum(d0.textlength(t, font=f) for t, _ in segs)
+    while tot(f) > maxw and f.size > 36: f = font(weight, f.size - 4)
+    if back:   # 글자 뒤 반투명 어두운 판(가장자리 흐리게) — 밝은 불꽃·하늘 위에서도 잘 읽히게
+        bw, bh = tot(f) + size * 1.1, size * 1.55
+        b = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        ImageDraw.Draw(b).rounded_rectangle((cx - bw / 2, y - size * 0.12, cx + bw / 2, y - size * 0.12 + bh),
+                                            radius=int(bh / 2), fill=(8, 12, 22, 135))
+        im.alpha_composite(b.filter(ImageFilter.GaussianBlur(6)))
+    def draw(d, mask):
+        x = cx - tot(f) / 2
+        for t, c in segs:
+            d.text((x, y), t, font=f, fill=(0, 0, 0, 255) if mask else c,
+                   stroke_width=2, stroke_fill=(0, 0, 0, 255 if mask else 90))
+            x += d.textlength(t, font=f)
+    soft(im, draw, blur, alpha)
+
+def clean_label(im, x_c, y, txt, size=40, dot=None, fill=(10, 14, 24, 150)):
+    d = ImageDraw.Draw(im); f = font("Bold", size); w = d.textlength(txt, font=f)
+    pad = int(size * 0.7); dw = int(size * 0.55) if dot else 0
+    bw, bh = int(w + pad * 2 + dw), int(size * 1.75)
+    x0 = int(x_c - bw / 2)
+    box = Image.new("RGBA", (bw, bh), (0, 0, 0, 0)); bd = ImageDraw.Draw(box)
+    bd.rounded_rectangle((0, 0, bw - 1, bh - 1), radius=bh // 2, fill=fill, outline=(255, 255, 255, 110), width=2)
+    if dot:
+        r = size * 0.18; cy = bh / 2
+        bd.ellipse((pad - 4, cy - r, pad - 4 + 2 * r, cy + r), fill=dot)
+    bd.text((pad + dw, bh / 2), txt, font=f, fill="white", anchor="lm")
+    im.alpha_composite(box, (x0, y))
+
 def cap_png(text, path):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if STYLE == "clean":
+        clean_text(im, 1080, text, 76 if len(re.sub(r"[{}]", "", text)) <= 10 else 66, alpha=210, back=True)
+        im.save(path); return
     f = font("Black", 96 if len(re.sub(r"[{}]", "", text)) <= 10 else 84)
     rich(d, 1060, text, f)
     im.save(path)
 
 def frame_png(src, sticker, path):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if STYLE == "clean":
+        for y in range(480):
+            d.line([(0, y), (W, y)], fill=(0, 0, 0, int(110 * (1 - y / 480) ** 1.6)))
+        for y in range(1000, H):
+            d.line([(0, y), (W, y)], fill=(0, 0, 0, int(120 * ((y - 1000) / (H - 1000)) ** 1.3)))
+        clean_label(im, SAFE_CX, 252, JOB["tag"], size=30, dot=ACC)
+        clean_text(im, 318, JOB["title"], 60, weight="Bold", blur=8, alpha=150)
+        fc = font("Regular", 24); t = CR[src]; w = d.textlength(t, font=fc)
+        d.text((SAFE_CX - w / 2, 1340), t, font=fc, fill=(255, 255, 255, 200), stroke_width=1, stroke_fill=(0, 0, 0, 120))
+        im.save(path)
+        if sticker:
+            s = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            clean_label(s, SAFE_CX, 470, sticker[0], size=44, dot=sticker[1], fill=(10, 14, 24, 165))
+            s.save(path.replace(".png", "_st.png"))
+        return
     # 위쪽 어둡게 + 제목
     for y in range(560):
         d.line([(0, y), (W, y)], fill=(0, 0, 0, int(170 * (1 - y / 560))))
@@ -135,24 +197,35 @@ if TH:
     for y in range(1350, H):
         sd.line([(0, y), (W, y)], fill=(0, 0, 0, int(170 * (y - 1350) / (H - 1350))))
     im.alpha_composite(sh); d = ImageDraw.Draw(im)
-    # 왼쪽 위 게임 이름
-    fc = font("Black", 58); t = TH.get("corner", JOB["tag"]); w = d.textlength(t, font=fc)
-    # 썸네일도 가장자리가 잘리므로 가운데 안전 영역(x 110~970, y 300~1450)에만 배치
-    d.rounded_rectangle((W / 2 - w / 2 - 30, 330, W / 2 + w / 2 + 30, 430), radius=24, fill=TAGC)
-    d.text((W / 2 - w / 2, 342), t, font=fc, fill="white")
-    y = 470
-    for k, ln in enumerate(TH["lines"]):
-        size = 150 if k == 0 else 118
-        f = font("Black", size)
-        rich(d, y, ln, f, stroke=14, cx=W / 2, maxw=860)
-        y += int(size * 1.22)
-    if TH.get("sticker"):
-        txt, cn = TH["sticker"]; f = font("Black", 120); w = d.textlength(txt, font=f)
-        box = Image.new("RGBA", (int(w) + 110, 190), (0, 0, 0, 0)); bd = ImageDraw.Draw(box)
-        bd.rounded_rectangle((0, 0, box.width - 1, 189), radius=44, fill=COL[cn] + (255,), outline=(255, 255, 255), width=8)
-        bd.text((55, 12), txt, font=f, fill="white")
-        box = box.rotate(6, expand=True, resample=Image.BICUBIC)
-        im.alpha_composite(box, ((W - box.width) // 2, 1200))
+    if STYLE == "clean":
+        clean_label(im, W / 2, 340, TH.get("corner", JOB["tag"]), size=44, dot=ACC)
+        y = 470
+        for k, ln in enumerate(TH["lines"]):
+            size = 128 if k == 0 else 96
+            clean_text(im, y, ln, size, weight="Black" if k == 0 else "Bold", cx=W / 2, maxw=880, blur=14, alpha=200)
+            y += int(size * 1.3)
+        if TH.get("sticker"):
+            clean_label(im, W / 2, 1230, TH["sticker"][0], size=60, dot=COL[TH["sticker"][1]], fill=(10, 14, 24, 170))
+    else:
+        d = ImageDraw.Draw(im)
+        # 왼쪽 위 게임 이름
+        fc = font("Black", 58); t = TH.get("corner", JOB["tag"]); w = d.textlength(t, font=fc)
+        # 썸네일도 가장자리가 잘리므로 가운데 안전 영역(x 110~970, y 300~1450)에만 배치
+        d.rounded_rectangle((W / 2 - w / 2 - 30, 330, W / 2 + w / 2 + 30, 430), radius=24, fill=TAGC)
+        d.text((W / 2 - w / 2, 342), t, font=fc, fill="white")
+        y = 470
+        for k, ln in enumerate(TH["lines"]):
+            size = 150 if k == 0 else 118
+            f = font("Black", size)
+            rich(d, y, ln, f, stroke=14, cx=W / 2, maxw=860)
+            y += int(size * 1.22)
+        if TH.get("sticker"):
+            txt, cn = TH["sticker"]; f = font("Black", 120); w = d.textlength(txt, font=f)
+            box = Image.new("RGBA", (int(w) + 110, 190), (0, 0, 0, 0)); bd = ImageDraw.Draw(box)
+            bd.rounded_rectangle((0, 0, box.width - 1, 189), radius=44, fill=COL[cn] + (255,), outline=(255, 255, 255), width=8)
+            bd.text((55, 12), txt, font=f, fill="white")
+            box = box.rotate(6, expand=True, resample=Image.BICUBIC)
+            im.alpha_composite(box, ((W - box.width) // 2, 1200))
     tp = f"{OUT}/" + JOB["out"].replace(".mp4", "_thumb.jpg")
     im.convert("RGB").save(tp, quality=92)
     print("thumb", tp)

@@ -1,23 +1,143 @@
 {
- "tag": "우주 쇼츠",
+ "style": "clean",
+ "tag": "SPACE · 우주 쇼츠",
  "tag_color": "blue",
  "title": "아르테미스 2호 {슬로모션}",
  "out": "space_artemis2_slomo_01.mp4",
  "sources": {
-  "a": {"file": "nasa_KSC-04012026-C4829.mp4", "credit": "영상: NASA", "url": "https://images.nasa.gov/details/KSC-04012026-C4829", "license_checked": "2026-12-07"},
-  "b": {"file": "nasa_KSC_ART_II_Cause_Way_Launch_low_angle.mp4", "credit": "영상: NASA", "url": "https://images.nasa.gov/details/KSC ART II Cause Way Launch low angle", "license_checked": "2026-12-07"}
+  "a": {
+   "file": "nasa_KSC-04012026-C4829.mp4",
+   "credit": "영상: NASA",
+   "url": "https://images.nasa.gov/details/KSC-04012026-C4829",
+   "license_checked": "2026-12-07"
+  },
+  "b": {
+   "file": "nasa_KSC_ART_II_Cause_Way_Launch_low_angle.mp4",
+   "credit": "영상: NASA",
+   "url": "https://images.nasa.gov/details/KSC ART II Cause Way Launch low angle",
+   "license_checked": "2026-12-07"
+  }
  },
  "shots": [
-  {"src": "a", "ss": 52, "cx": 626, "caps": ["달로 간 로켓", "{느리게} 보면?"], "sticker": ["슬로모션", "red"]},
-  {"src": "a", "ss": 2, "cx": 600, "caps": ["2026년 {4월 1일}", "케네디 우주센터"]},
-  {"src": "a", "ss": 14, "cx": 600, "caps": ["아르테미스 2호", "우주비행사 {4명}"], "sticker": ["유인 비행", "green"]},
-  {"src": "a", "ss": 33, "cx": 610, "caps": ["양옆 {부스터 2개}", "먼저 점화"]},
-  {"src": "a", "ss": 41, "cx": 626, "caps": ["가운데 {엔진 4개}", "까지 합쳐서"]},
-  {"src": "a", "ss": 58, "cx": 656, "caps": ["천천히,", "{정말 천천히}"]},
-  {"src": "a", "ss": 110, "cx": 900, "caps": ["발사대는", "{연기 속으로}"]},
-  {"src": "a", "ss": 318, "cx": 900, "caps": ["목적지는 {달}", "약 {열흘} 여정"], "sticker": ["약 10일", "orange"]},
-  {"src": "b", "ss": 50, "cx": 566, "caps": ["1972년 이후", "{반세기 만에}"], "sticker": ["다시 달로", "red"]},
-  {"src": "a", "ss": 330, "cx": 800, "caps": ["팔로우하고", "{더 많은 우주 소식}"]}
+  {
+   "src": "a",
+   "ss": 52,
+   "cx": 626,
+   "caps": [
+    "달로 간 로켓",
+    "{느리게} 보면?"
+   ],
+   "sticker": [
+    "슬로모션",
+    "red"
+   ]
+  },
+  {
+   "src": "a",
+   "ss": 2,
+   "cx": 600,
+   "caps": [
+    "2026년 {4월 1일}",
+    "케네디 우주센터"
+   ]
+  },
+  {
+   "src": "a",
+   "ss": 14,
+   "cx": 600,
+   "caps": [
+    "아르테미스 2호",
+    "우주비행사 {4명}"
+   ],
+   "sticker": [
+    "유인 비행",
+    "green"
+   ]
+  },
+  {
+   "src": "a",
+   "ss": 33,
+   "cx": 610,
+   "caps": [
+    "양옆 {부스터 2개}",
+    "먼저 점화"
+   ]
+  },
+  {
+   "src": "a",
+   "ss": 41,
+   "cx": 626,
+   "caps": [
+    "가운데 {엔진 4개}",
+    "까지 합쳐서"
+   ]
+  },
+  {
+   "src": "a",
+   "ss": 58,
+   "cx": 656,
+   "caps": [
+    "천천히,",
+    "{정말 천천히}"
+   ]
+  },
+  {
+   "src": "a",
+   "ss": 110,
+   "cx": 900,
+   "caps": [
+    "발사대는",
+    "{연기 속으로}"
+   ]
+  },
+  {
+   "src": "a",
+   "ss": 318,
+   "cx": 900,
+   "caps": [
+    "목적지는 {달}",
+    "약 {열흘} 여정"
+   ],
+   "sticker": [
+    "약 10일",
+    "orange"
+   ]
+  },
+  {
+   "src": "b",
+   "ss": 50,
+   "cx": 566,
+   "caps": [
+    "1972년 이후",
+    "{반세기 만에}"
+   ],
+   "sticker": [
+    "다시 달로",
+    "red"
+   ]
+  },
+  {
+   "src": "a",
+   "ss": 330,
+   "cx": 800,
+   "caps": [
+    "팔로우하고",
+    "{더 많은 우주 소식}"
+   ]
+  }
  ],
- "thumb": {"src": "a", "ss": 55, "cx": 626, "corner": "아르테미스 2호", "lines": ["달 로켓 {발사 순간}", "느리게 보면 {이래요}"], "sticker": ["슬로모션", "red"]}
+ "thumb": {
+  "src": "a",
+  "ss": 55,
+  "cx": 626,
+  "corner": "아르테미스 2호",
+  "lines": [
+   "달 로켓 {발사 순간}",
+   "느리게 보면 {이래요}"
+  ],
+  "sticker": [
+   "슬로모션",
+   "red"
+  ]
+ }
 }
