@@ -1,0 +1,147 @@
+{
+ "tag": "와우 포에버",
+ "tag_color": "blue",
+ "title": "레이드 {12/9 오픈}",
+ "out": "wow_raid_03.mp4",
+ "sources": {
+  "v": {
+   "file": "ulDLNPT1QZ8.mp4",
+   "credit": "영상: Mana im Rucksack · CC BY",
+   "url": "https://www.youtube.com/watch?v=ulDLNPT1QZ8",
+   "license_checked": "2026-12-07"
+  }
+ },
+ "shots": [
+  {
+   "src": "v",
+   "ss": 185,
+   "cx": 900,
+   "bright": true,
+   "caps": [
+    "와우 포에버 {레이드}",
+    "12월 9일 오픈"
+   ],
+   "sticker": [
+    "곧 오픈",
+    "red"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 49,
+   "cx": 500,
+   "bright": true,
+   "caps": [
+    "{세 곳}이",
+    "동시에 열려요"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 16,
+   "cx": 660,
+   "bright": true,
+   "caps": [
+    "바로우 딥스 {10인}",
+    "하이잘 정상 {20인}"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 301.75,
+   "cx": 620,
+   "bright": true,
+   "caps": [
+    "오닉시아 둥지 {40인}",
+    "보스는 하나"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 188.8,
+   "cx": 560,
+   "bright": true,
+   "caps": [
+    "오닉시아는",
+    "{전원 목걸이} 필수"
+   ],
+   "sticker": [
+    "TIP 1",
+    "orange"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 268,
+   "cx": 200,
+   "bright": true,
+   "caps": [
+    "착용 안 해도 OK",
+    "{가방에만} 있으면"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 220.8,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "앞 보스 다섯이",
+    "{브로치 조각}"
+   ],
+   "sticker": [
+    "TIP 2",
+    "orange"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 172,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "{평판}이 있어야",
+    "문이 열려요"
+   ],
+   "sticker": [
+    "TIP 3",
+    "orange"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 276.4,
+   "cx": 300,
+   "bright": true,
+   "caps": [
+    "{전설 지팡이}",
+    "누가 먼저?"
+   ]
+  },
+  {
+   "src": "v",
+   "ss": 355.5,
+   "cx": 800,
+   "bright": true,
+   "caps": [
+    "팔로우하고",
+    "{더 많은 게임 소식}"
+   ]
+  }
+ ],
+ "thumb": {
+  "src": "v",
+  "ss": 302,
+  "cx": 620,
+  "bright": true,
+  "corner": "WoW 포에버",
+  "lines": [
+   "오닉시아 {입장 불가}?!",
+   "목걸이 없으면 {못 가요}"
+  ],
+  "sticker": [
+   "12/9 오픈",
+   "green"
+  ]
+ }
+}
