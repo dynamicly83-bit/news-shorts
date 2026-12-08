@@ -19,7 +19,7 @@ def post(url, body, headers):
                 return json.loads(r.read().decode())
         except urllib.error.HTTPError as e:
             msg = e.read().decode(errors="ignore")[:400]
-            if e.code in (429, 500, 502, 503, 504) and attempt < 4:
+            if e.code in (429, 500, 502, 503, 504) and attempt < 4 and "insufficient_quota" not in msg:
                 time.sleep(10 * (attempt + 1)); continue
             raise RuntimeError(f"그림 API {e.code}: {msg}")
 
@@ -56,6 +56,23 @@ def gemini_image(prompt):
     raise RuntimeError("Gemini 응답에 그림이 없습니다: " + json.dumps(d)[:300])
 
 
+_OPENAI_DEAD = []
+
+
+def openai_or_gemini(prompt):
+    """OpenAI 크레딧이 떨어지면(429 insufficient_quota) Gemini 로 자동 전환."""
+    if not _OPENAI_DEAD:
+        try:
+            return openai_image(prompt)
+        except RuntimeError as e:
+            msg = str(e)
+            if not (("insufficient_quota" in msg or "credit" in msg or "billing" in msg) and os.environ.get("GEMINI_API_KEY")):
+                raise
+            _OPENAI_DEAD.append(1)
+            print("OpenAI 크레딧 없음 → Gemini 로 전환", file=sys.stderr, flush=True)
+    return gemini_image(prompt)
+
+
 def build_prompt(ep, shot):
     chars = [f"{k}: {v}" for k, v in ep.get("characters", {}).items() if k in shot]
     return (ep.get("style", "") + "\n" + ("Characters (keep exactly consistent): " + "; ".join(chars) + "\n" if chars else "")
@@ -66,7 +83,7 @@ def main():
     job = pathlib.Path(sys.argv[1])
     ep = json.loads((job / "longform.json").read_text(encoding="utf-8"))
     if os.environ.get("OPENAI_API_KEY"):
-        gen, who = openai_image, "OpenAI"
+        gen, who = openai_or_gemini, "OpenAI(잔액 없으면 Gemini)"
     elif os.environ.get("GEMINI_API_KEY"):
         gen, who = gemini_image, "Gemini"
     else:

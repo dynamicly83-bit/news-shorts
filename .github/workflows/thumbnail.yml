@@ -24,7 +24,7 @@ jobs:
           import json, glob, os, sys, pathlib
           sys.path.insert(0, "pipeline")
           import gen_images as g
-          gen = g.openai_image if os.environ.get("OPENAI_API_KEY") else g.gemini_image
+          gen = g.openai_or_gemini if os.environ.get("OPENAI_API_KEY") else g.gemini_image
           for f in glob.glob("jobs/*/thumb/prompts.json"):
               d = pathlib.Path(f).parent
               for k, prompt in json.load(open(f, encoding="utf-8")).items():
