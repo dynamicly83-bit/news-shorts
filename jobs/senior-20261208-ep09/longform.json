@@ -1,0 +1,1357 @@
+{
+ "name": "20261208-senior-ep09",
+ "title": "\"난 너 처음부터 마음에 안 들었다\" 아들 불륜녀를 칠순 잔치에서 새 며느리로 소개한 시어머니",
+ "size": [
+  1920,
+  1080
+ ],
+ "notice": "실화를 바탕으로 재구성하였습니다. 인물·지명 등은 실제 인물과는 상관없습니다.",
+ "motif": "JTBC 사건반장 제보(뉴스1 보도) 「아들 불륜녀 두둔한 시어머니」 실화 재구성 + 후반부 창작",
+ "voices": {
+  "narrator": {
+   "name": "한지수(44)",
+   "desc": "민서 낭독",
+   "voice_id": "0029fa65c1ee45a68c76261cf0573eb2",
+   "speed": 0.97
+  }
+ },
+ "style": "Photorealistic cinematic film still, Korean drama look, real Korean people, natural skin texture, 35mm lens, shallow depth of field, soft cinematic lighting and color grading, wide 16:9 composition, contemporary Korea (present day, with some 2000s flashbacks), consistent characters, no text, no letters, no captions, no subtitles, no logos, no brand marks, no watermark",
+ "characters": {
+  "JISU": "44-year-old Korean woman, shoulder-length straight black hair usually in a low ponytail, gentle oval face, light natural makeup, slim average build, wears a beige knit cardigan or plain navy coat; in flashbacks in her twenties with longer hair",
+  "TAEHO": "46-year-old Korean man, short neat black hair, slim, clean-shaven, office worker, wears trendy slim shirts; in flashbacks in his twenties",
+  "MALSOON": "71-year-old Korean woman, short permed salt-and-pepper hair, sharp narrow eyes, thin lips, pearl earrings, flashy patterned blouses; at the party a deep red hanbok; at the end an old worn padded jacket and looks frail; in flashbacks in her fifties",
+  "NARAE": "46-year-old Korean woman, long glossy wavy brown hair, glamorous, red lipstick, fitted beige or black dresses, gold jewelry",
+  "SEOYUN": "15-year-old Korean girl, long straight black hair, bangs, wears a hoodie or a navy school-style coat; as a 5-year-old in flashbacks with pigtails",
+  "WOOSEOK": "48-year-old Korean man, black-rimmed glasses, short hair with gray at the temples, gray suit, tired serious face",
+  "LAWYER": "Korean woman lawyer in her fifties, short bob haircut, dark suit, calm intelligent face"
+ },
+ "scenes": [
+  {
+   "title": "1 오프닝",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "시어머니 칠순 잔치가 열리던 날이었습니다.",
+     "shot": "Wide shot of a luxurious Korean hotel banquet hall set for a 70th birthday party, round tables with white cloths, a decorated stage with a big golden backdrop (no readable text), warm chandelier light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "호텔 연회장에는 친척만 마흔 명이 넘게 모였고, 무대 위에는 금색 글씨로 '오말순 여사 칠순'이라고 적혀 있었지요.",
+     "shot": "Dozens of Korean relatives in formal clothes seated at round banquet tables, chatting and eating, festive mood"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 초대받지 못했습니다. 그래도 열다섯 살 딸 서윤이 손을 잡고, 연회장 맨 뒷자리에 앉아 있었어요.",
+     "shot": "At the very back table of the banquet hall, JISU in a plain navy coat sits quietly holding the hand of SEOYUN in a school-style navy coat, both tense, uninvited"
+    },
+    {
+     "speaker": "narrator",
+     "text": "사회자가 마이크를 넘기자, 시어머니가 한복 차림으로 무대에 올랐습니다.",
+     "shot": "MALSOON in a bright deep-red Korean hanbok walks up onto the banquet stage, proud smile, holding a microphone"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 한 여자의 손을 꼭 잡고 이렇게 말했어요.",
+     "shot": "Close-up of MALSOON on stage firmly holding the hand of NARAE, NARAE in a glamorous fitted beige dress smiling sweetly"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"여러분, 인사하세요. 앞으로 우리 태호랑 같이 살 사람이에요. 얼마나 싹싹한지 몰라요.\"",
+     "shot": "MALSOON on stage beaming and presenting NARAE to the crowd with an open hand, TAEHO standing beside them awkwardly"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 여자는 제 남편의 고등학교 동창, 김나래였습니다.",
+     "shot": "Close-up of NARAE's face on stage, confident red-lipstick smile, glossy wavy hair, spotlight"
+    },
+    {
+     "speaker": "narrator",
+     "text": "아직 이혼 도장도 찍지 않은 남편의, 상간녀였지요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "친척들이 웅성거렸고, 서윤이 손이 제 손 안에서 바들바들 떨렸습니다.",
+     "shot": "Close-up of JISU's hand tightly holding SEOYUN's trembling hand under the banquet table"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그런데 바로 그때, 연회장 뒷문이 쾅 열렸습니다.",
+     "shot": "The tall back doors of the banquet hall bursting open, a figure silhouetted in the doorway, dramatic backlight"
+    },
+    {
+     "speaker": "narrator",
+     "text": "양복 입은 남자 하나가 서류 봉투를 들고 성큼성큼 무대로 걸어갔어요.",
+     "shot": "WOOSEOK in a gray suit and glasses striding down the aisle between banquet tables holding a brown document envelope, determined face"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"김나래 씨. 제 아내 맞으시죠? 우리 아직 이혼 안 했는데, 여기서 뭐 하는 겁니까?\"",
+     "shot": "WOOSEOK standing below the stage pointing at NARAE, NARAE frozen in shock, guests turning their heads"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 순간, 시어머니 얼굴에서 핏기가 싹 가셨습니다.",
+     "shot": "Extreme close-up of MALSOON's face in the red hanbok turning pale with shock, microphone lowered"
+    },
+    {
+     "speaker": "narrator",
+     "text": "오늘 이 이야기, 어느 동네에서 듣고 계신지 댓글로 살짝 알려 주세요.",
+     "shot": "Soft night view of a quiet Korean residential neighborhood with warm lit apartment windows"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 이 시어머니에게 꼭 해 주고 싶은 말이 있으시면, 한 줄 남겨 주셔도 좋습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "좋아요 한 번, 댓글 한 줄이 다음 이야기를 만드는 큰 힘이 됩니다.",
+     "shot": "A warm Korean living room at night with a cup of barley tea on a low table and a radio, cozy calm mood"
+    },
+    {
+     "speaker": "narrator",
+     "text": "듣고 계신 모든 분의 가정이 오늘도 평안하시길 바랍니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그럼, 열일곱 해 결혼 생활이 무너지고, 다시 일어서기까지의 이야기를 지금부터 들려 드리겠습니다.",
+     "shot": "An old family photo of a smiling young Korean couple with a baby, lying on a table, softly lit, slightly faded"
+    }
+   ]
+  },
+  {
+   "title": "2 열일곱 해",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "제 이름은 한지수, 올해 마흔넷입니다.",
+     "shot": "JISU, 44, sitting by a window in a small tidy Korean apartment, calm sad face, looking at the camera, soft daylight"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편 박태호와는 대학 시절 아르바이트하던 식당에서 만났어요.",
+     "shot": "Flashback 2000s: young JISU in her early twenties and young TAEHO working part-time in a busy small Korean restaurant, exchanging shy smiles"
+    },
+    {
+     "speaker": "narrator",
+     "text": "삼 년 연애하고 스물일곱에 결혼했으니, 올해로 열일곱 해째였지요.",
+     "shot": "Flashback: young JISU in a white wedding dress and young TAEHO in a tuxedo at a modest Korean wedding hall, happy"
+    },
+    {
+     "speaker": "narrator",
+     "text": "신혼집은 시어머니가 보태 주신 돈으로 얻은 작은 아파트였습니다.",
+     "shot": "Flashback: a small modest Korean apartment living room with new furniture, newly married young JISU arranging cups"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"내가 집에 돈 보탠 거, 잊지 마라.\" 시어머니는 그 말을 결혼 내내 하셨어요.",
+     "shot": "Flashback: MALSOON in her fifties sitting on a sofa wagging her finger at young JISU, stern expression"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그래도 저는 불평하지 않았습니다. 명절이면 제일 먼저 가서 장을 보고, 생신이면 미역국을 끓였지요.",
+     "shot": "JISU busy in a crowded holiday kitchen preparing many Korean dishes alone, sweat on her forehead"
+    },
+    {
+     "speaker": "narrator",
+     "text": "시어머니는 늘 제 음식에 한마디씩 얹으셨어요. \"간이 왜 이러니. 친정에서 뭘 배웠어.\"",
+     "shot": "MALSOON at a dining table tasting soup and frowning critically while JISU stands holding a tray"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 그럴 때마다 제 손을 식탁 밑에서 꼭 잡아 주었습니다.",
+     "shot": "Close-up under a dining table: TAEHO's hand gently holding JISU's hand"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"엄마가 원래 저래. 마음은 안 그래.\" 저는 그 손 하나 믿고 열일곱 해를 살았어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "딸 서윤이가 태어나고부터는, 정말 하루하루가 행복했습니다.",
+     "shot": "JISU holding a newborn baby girl in a hospital room, TAEHO beside her smiling with tears"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 퇴근하면 서윤이 목말을 태우고 놀이터를 돌았고, 주말이면 셋이 김밥을 싸서 한강에 갔어요.",
+     "shot": "TAEHO carrying little SEOYUN as a 5-year-old on his shoulders at a playground at sunset, JISU laughing beside them"
+    },
+    {
+     "speaker": "narrator",
+     "text": "동네 사람들은 우리를 보고 잉꼬부부라고 불렀습니다.",
+     "shot": "The family of three having a picnic with gimbap on a mat by the Han River on a sunny day"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저도 그렇게 믿었어요. 작년 가을, 그 동창회가 있기 전까지는요.",
+     "shot": "Present day: JISU alone looking at a framed family photo in a dim living room, autumn leaves outside the window"
+    }
+   ]
+  },
+  {
+   "title": "2-1 처음 인사 가던 날",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "돌이켜 보면, 시어머니는 처음부터 저를 반기지 않으셨습니다.",
+     "shot": "Flashback 2000s: exterior of an older Korean apartment building in spring, young JISU looking up at it nervously"
+    },
+    {
+     "speaker": "narrator",
+     "text": "결혼 허락을 받으러 처음 인사 가던 날, 저는 백화점에서 제일 좋은 한과 세트를 사 들고 갔어요.",
+     "shot": "Flashback: young JISU in a neat dress at the front door of an old Korean apartment, holding a wrapped premium Korean snack gift box, nervous smile"
+    },
+    {
+     "speaker": "narrator",
+     "text": "시어머니는 상자를 열어 보지도 않고 현관 신발장 위에 올려 두셨지요.",
+     "shot": "Flashback: MALSOON in her fifties placing the unopened gift box on the shoe cabinet by the door without looking at it"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"아버님은 뭐 하시니?\" 첫 질문이었습니다.",
+     "shot": "Flashback: MALSOON seated at a dining table looking young JISU up and down with cold appraising eyes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"시골에서 과수원 하세요. 사과 농사요.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"아이고, 농사. 우리 태호는 대기업 다니는데.\"",
+     "shot": "Flashback: MALSOON sighing and looking away, young TAEHO in a suit next to her, young JISU's smile fading"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 말끝에 붙은 한숨을, 저는 지금도 잊지 못합니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "식사 자리에서 시어머니는 남편 고등학교 시절 이야기를 길게 하셨어요.",
+     "shot": "Flashback: a family dinner table, MALSOON talking animatedly with a proud face, young TAEHO laughing awkwardly"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"우리 태호가 학교 다닐 때 얼마나 인기가 많았는지 몰라. 반에 예쁜 애가 하나 있었는데, 걔가 매일 집 앞까지 따라왔다니까.\"",
+     "shot": "Flashback memory of 1990s Korean high school: a pretty schoolgirl with long wavy hair waiting near an apartment gate, nostalgic hazy look"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 \"엄마, 그런 얘기를 왜 해\" 하며 웃었지만, 저는 그냥 웃어넘겼습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그때는 몰랐어요. 그 '예쁜 애'가, 이십 년 뒤 제 인생을 송두리째 흔들게 될 줄은요.",
+     "shot": "Close-up of young JISU's polite but uneasy smile at the dinner table"
+    },
+    {
+     "speaker": "narrator",
+     "text": "돌아오는 길에 남편이 말했어요. \"엄마가 낯을 좀 가려서 그래. 시간 지나면 너 예뻐하실 거야.\"",
+     "shot": "Flashback: young TAEHO and young JISU walking home at night under street lamps, TAEHO comforting her"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 그 말을 믿었습니다. 그리고 열일곱 해 동안, 그 '시간'을 기다렸지요."
+    }
+   ]
+  },
+  {
+   "title": "3 동창회 이후",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "작년 시월, 남편이 이십오 년 만에 고등학교 동창회에 다녀왔습니다.",
+     "shot": "TAEHO in a smart jacket leaving the apartment at night, looking excited, autumn"
+    },
+    {
+     "speaker": "narrator",
+     "text": "새벽 두 시가 넘어 들어와서는, 휴대폰을 붙잡고 한참을 웃더군요.",
+     "shot": "Dark bedroom at 2 a.m., TAEHO sitting on the bed edge, face lit by his smartphone screen, grinning"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"무슨 재밌는 일 있어?\" 제가 묻자, 남편은 화면을 얼른 껐습니다.",
+     "shot": "JISU in pajamas at the bedroom door asking, TAEHO quickly turning off his phone screen"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"아니, 그냥 애들 단톡방. 오랜만에 보니까 반갑더라고.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날부터 남편이 조금씩 달라졌어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "안 하던 운동을 시작했고, 새 셔츠를 몇 벌씩 사 들고 들어왔습니다.",
+     "shot": "TAEHO trying on a new slim-fit shirt in front of a mirror, shopping bags on the bed"
+    },
+    {
+     "speaker": "narrator",
+     "text": "휴대폰은 늘 화면을 아래로 엎어 두었고, 화장실에 갈 때도 들고 갔지요.",
+     "shot": "Close-up of a smartphone lying face down on a kitchen table"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 어느 날 저녁, 밥상 앞에서 남편이 저를 위아래로 훑어보며 말했습니다.",
+     "shot": "Dinner table at home, TAEHO looking JISU up and down with a dismissive expression"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"당신, 요즘 살 많이 쪘다. 예전 옷은 이제 하나도 안 맞지?\"",
+     "shot": "Close-up of TAEHO's cold, contemptuous face across the dinner table"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 숟가락을 든 채 굳어 버렸어요.",
+     "shot": "Close-up of JISU frozen with a spoon in her hand, shocked and hurt"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"밖에 나가 봐. 관리 잘하는 여자들이 얼마나 많은데.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "열일곱 해 동안, 남편 입에서 한 번도 들어 본 적 없는 말이었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "서윤이가 조용히 숟가락을 내려놓고 제 방으로 들어갔어요.",
+     "shot": "SEOYUN, 15, in a hoodie, quietly putting down her spoon and leaving the table, sad face"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 밤 저는 욕실 거울 앞에 오래 서 있었습니다. 내가 정말 그렇게 변했나, 하고요.",
+     "shot": "JISU alone in a dim bathroom staring at herself in the mirror, touching her face, tears welling"
+    }
+   ]
+  },
+  {
+   "title": "4 손목",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그 뒤로 남편과 저는 자주 부딪쳤습니다.",
+     "shot": "TAEHO and JISU arguing in the living room, tense body language"
+    },
+    {
+     "speaker": "narrator",
+     "text": "퇴근은 점점 늦어졌고, 주말이면 \"회사 일\"이라며 나갔어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "어느 토요일 밤, 저는 참다못해 남편 휴대폰을 보여 달라고 했습니다.",
+     "shot": "Saturday night living room, JISU holding out her hand demanding TAEHO's phone, TAEHO clutching it"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"왜 맨날 엎어 놔? 떳떳하면 보여 줘.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편 얼굴이 시뻘게졌어요. \"당신 지금 나 의심하는 거야?\"",
+     "shot": "TAEHO's face turning red with anger, shouting"
+    },
+    {
+     "speaker": "narrator",
+     "text": "제가 휴대폰을 잡으려는 순간, 남편이 제 어깨를 확 밀쳤습니다.",
+     "shot": "TAEHO roughly shoving JISU by the shoulder in a kitchen, motion blur, dramatic"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 식탁 모서리에 손목을 부딪치며 바닥에 넘어졌어요.",
+     "shot": "JISU fallen on the kitchen floor beside a dining table, holding her wrist in pain"
+    },
+    {
+     "speaker": "narrator",
+     "text": "뼈가 부러지진 않았지만, 손목이 금세 시퍼렇게 부어올랐습니다.",
+     "shot": "Close-up of JISU's bruised swollen wrist, blue and purple"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 저를 내려다보더니, 아무 말 없이 안방으로 들어가 가방을 쌌어요.",
+     "shot": "TAEHO stuffing clothes into a travel bag in the bedroom, cold face"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 현관문을 쾅 닫고 나가 버렸습니다.",
+     "shot": "An apartment front door slamming shut, empty hallway"
+    },
+    {
+     "speaker": "narrator",
+     "text": "나흘 동안 전화도 받지 않고, 문자에도 답이 없었지요.",
+     "shot": "JISU sitting on the sofa at night staring at her phone with unanswered calls, wrist bandaged"
+    },
+    {
+     "speaker": "narrator",
+     "text": "닷새째 되던 날, 딱 한 줄짜리 문자가 왔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "'우리 이혼하자. 더는 못 살겠다.'",
+     "shot": "Close-up of a smartphone screen in a dark room glowing with a short message (no readable text)"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 부은 손목을 감싸 쥐고, 그 문자를 몇 번이고 다시 읽었어요.",
+     "shot": "JISU holding her bandaged wrist, reading her phone over and over, tears falling"
+    },
+    {
+     "speaker": "narrator",
+     "text": "도대체 무엇이 못 살 만큼 힘들었던 건지, 저는 끝내 알 수가 없었습니다."
+    }
+   ]
+  },
+  {
+   "title": "5 딸이 본 것",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "남편이 집을 나간 지 일주일쯤 됐을 때였습니다.",
+     "shot": "JISU sitting alone at the dining table in the morning, an empty chair across from her"
+    },
+    {
+     "speaker": "narrator",
+     "text": "옷가지를 가지러 잠깐 들른 남편이 샤워하는 사이, 서윤이가 아빠 휴대폰을 들었어요.",
+     "shot": "SEOYUN, 15, secretly picking up her father's smartphone from a dresser while shower steam drifts from a bathroom door"
+    },
+    {
+     "speaker": "narrator",
+     "text": "서윤이는 어릴 때부터 아빠 휴대폰 잠금 패턴을 알고 있었거든요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "잠시 뒤, 서윤이가 휴대폰을 들고 제 방으로 왔습니다. 얼굴이 하얗게 질려 있었어요.",
+     "shot": "SEOYUN standing at JISU's bedroom door holding a phone, face pale"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"엄마. 아빠가 왜 이모랑 같은 옷을 입고 있어?\"",
+     "shot": "Close-up of SEOYUN's shocked teary face asking her mother a question"
+    },
+    {
+     "speaker": "narrator",
+     "text": "화면 속에는, 남편이 어떤 여자와 똑같은 커플 티셔츠를 입고 바닷가에서 웃고 있었습니다.",
+     "shot": "A phone screen showing a photo of TAEHO and NARAE in matching white couple T-shirts smiling on a beach (no readable text)"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 그 여자를 몰랐어요. 그런데 서윤이는 알고 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"이 이모, 나 전에 본 적 있어. 아빠가 친구라고 해서 셋이 같이 밥 먹었어.\"",
+     "shot": "Flashback: TAEHO, NARAE and SEOYUN sitting together at a family restaurant table, SEOYUN looking uncomfortable"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"엄마한테는 비밀이라고 했어. 엄마가 오해한다고.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 숨이 막혀서 아무 대답도 할 수 없었습니다.",
+     "shot": "JISU sitting on the bed, hand over her mouth, unable to breathe"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 우리 딸을 데리고, 그 여자를 만나러 갔던 거예요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "열다섯 살 아이에게, 엄마를 속이는 비밀을 지키게 하면서요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 밤 서윤이는 제 품에 안겨서 한참을 울었습니다.",
+     "shot": "JISU hugging crying SEOYUN tightly on a bed at night, lamp light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"엄마, 미안해. 내가 바보같이 아무 말도 안 해서.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"아니야, 서윤아. 네 잘못 하나도 없어. 하나도.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 아이 등을 쓸어 주면서, 이를 악물었습니다.",
+     "shot": "Close-up of JISU stroking her daughter's back, jaw clenched with resolve"
+    }
+   ]
+  },
+  {
+   "title": "6 시어머니의 대답",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "다음 날 아침, 저는 시어머니 댁으로 찾아갔습니다.",
+     "shot": "JISU walking into an older Korean apartment complex in the morning, determined"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그래도 시어머니라면, 아들을 혼내 주실 거라고 믿었어요. 열일곱 해를 모신 며느리니까요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"어머님, 아범이 바람을 피워요. 서윤이까지 데리고 그 여자를 만났대요.\"",
+     "shot": "MALSOON's living room: JISU kneeling formally on the floor pleading, MALSOON on the sofa"
+    },
+    {
+     "speaker": "narrator",
+     "text": "시어머니는 텔레비전을 끄지도 않고, 귤을 까며 저를 쳐다봤습니다.",
+     "shot": "MALSOON peeling a tangerine in front of a TV, glancing at JISU indifferently"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 이렇게 말했어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"그러게 네가 평소에 잘했어야지. 네가 언제 남편 밥 한 번 제대로 차려 준 적 있니?\"",
+     "shot": "MALSOON speaking coldly while holding a half-peeled tangerine"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 제 귀를 의심했습니다.",
+     "shot": "Close-up of JISU's stunned face, eyes wide"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"남편이 밖으로 돌면, 따뜻하게 보듬어서 정신 차리게 하는 게 아내 몫이야.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"어머님, 지금 그 말씀이 진심이세요?\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "시어머니는 귤껍질을 탁 내려놓더니, 정면으로 저를 봤습니다.",
+     "shot": "MALSOON slamming tangerine peel on the table and staring straight at JISU"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"그래, 이참에 말하마. 나는 너 처음부터 마음에 안 들었다.\"",
+     "shot": "Close-up of MALSOON's harsh face, sharp eyes, pearl earrings"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"그 아이는 얼마나 싹싹한지 아니? 지난달에 내 생일이라고 홍삼까지 사 들고 왔더라.\"",
+     "shot": "MALSOON smiling fondly while pointing at an expensive red ginseng gift box on a shelf"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 순간 저는 깨달았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "시어머니는 이미 다 알고 있었던 거예요. 그 여자가 누군지, 얼마나 오래됐는지까지.",
+     "shot": "JISU's face slowly realizing betrayal, tears forming"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저 혼자만, 아무것도 모르고 있었던 겁니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 시어머니 댁을 나서는데, 다리가 후들거려서 계단 난간을 붙잡고 한참을 서 있었습니다.",
+     "shot": "JISU gripping the stairwell railing of an apartment building, legs trembling"
+    }
+   ]
+  },
+  {
+   "title": "7 무너진 아이",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그 일이 있고 나서, 서윤이가 변했습니다.",
+     "shot": "SEOYUN sitting on her bed hugging her knees in a dim room, staring blankly"
+    },
+    {
+     "speaker": "narrator",
+     "text": "밥을 거의 먹지 않았고, 밤마다 악몽을 꾸다 깨서 울었어요.",
+     "shot": "SEOYUN waking up from a nightmare in a dark bedroom, crying"
+    },
+    {
+     "speaker": "narrator",
+     "text": "학교 담임 선생님에게서 전화가 왔습니다. \"서윤이가 요즘 수업 시간에 자꾸 멍하니 있어요.\"",
+     "shot": "JISU on the phone in the kitchen, worried face"
+    },
+    {
+     "speaker": "narrator",
+     "text": "어느 날 서윤이 방 쓰레기통에서, 찢어진 가족사진을 발견했어요.",
+     "shot": "JISU finding a torn family photo in a trash bin in a teenage girl's room"
+    },
+    {
+     "speaker": "narrator",
+     "text": "아빠 얼굴만, 손톱으로 긁어서 지워져 있었습니다.",
+     "shot": "Close-up of a torn family photo with the father's face scratched out"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 서윤이를 데리고 심리 상담 센터에 갔어요.",
+     "shot": "JISU and SEOYUN sitting in a calm child counseling center waiting room"
+    },
+    {
+     "speaker": "narrator",
+     "text": "상담 선생님은 서윤이가 아빠의 비밀을 지킨 걸 자기 잘못이라고 여기고 있다고 했습니다.",
+     "shot": "A kind female counselor talking gently to JISU in a counseling office"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"어머니, 지금 서윤이한테 제일 필요한 건, 엄마가 무너지지 않는 모습이에요.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 말을 듣고 저는 상담실 복도 화장실에 들어가서, 소리 죽여 울었습니다.",
+     "shot": "JISU crying silently in a public restroom stall, hand over mouth"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 세수를 하고 나와서, 서윤이 손을 잡고 떡볶이를 먹으러 갔어요.",
+     "shot": "JISU and SEOYUN eating tteokbokki at a small street food shop, SEOYUN smiling a little"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날부터 저는 결심했습니다. 울더라도 아이 앞에서는 울지 않기로요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "솔직히 이혼은 망설여졌습니다. 서윤이가 아빠 없는 아이가 되는 게 무서웠거든요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그런데 상담을 다녀온 날 밤, 서윤이가 먼저 말했어요.",
+     "shot": "SEOYUN in pajamas at JISU's door at night, speaking earnestly"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"엄마, 나 때문에 참지 마. 나는 엄마가 웃는 게 더 좋아.\"",
+     "shot": "Close-up of SEOYUN's determined, gentle face, holding her mother's hand"
+    }
+   ]
+  },
+  {
+   "title": "8 변호사 사무실",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "저는 대학 동기의 소개로 이혼 전문 변호사를 찾아갔습니다.",
+     "shot": "JISU entering a modern law office, nervous"
+    },
+    {
+     "speaker": "narrator",
+     "text": "변호사는 제 이야기를 끝까지 다 듣고 나서, 몇 가지를 물었어요.",
+     "shot": "LAWYER listening carefully to JISU across a desk, taking notes"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"남편분이 밀쳐서 다치신 손목, 진단서 끊어 두셨나요?\"",
+     "shot": "LAWYER asking questions, pen in hand, serious expression"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"딸이 본 커플 사진, 혹시 남아 있나요? 카드 내역은 확인해 보셨고요?\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 고개를 저었습니다. 그때는 너무 정신이 없었으니까요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"괜찮습니다. 지금부터 하나씩 모으시면 됩니다. 감정이 아니라 기록으로 싸우셔야 해요.\"",
+     "shot": "LAWYER leaning forward reassuringly, sliding a checklist across the desk"
+    },
+    {
+     "speaker": "narrator",
+     "text": "변호사는 그리고 한 가지를 더 짚었어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"신혼집에 시어머님 돈이 들어갔다고 하셨죠? 그 부분은 시댁에서 분명히 문제 삼을 겁니다.\"",
+     "shot": "LAWYER pointing at documents explaining property issues"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"하지만 열일곱 해 동안 함께 일구신 재산은, 지수 씨 몫이 분명히 있습니다.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 그날부터 매일 밤, 서윤이가 잠든 뒤 식탁에 앉아 노트를 썼습니다.",
+     "shot": "JISU writing in a notebook at the kitchen table late at night, small lamp, daughter's door closed"
+    },
+    {
+     "speaker": "narrator",
+     "text": "날짜, 남편이 한 말, 시어머니가 한 말, 다친 날의 사진까지."
+    },
+    {
+     "speaker": "narrator",
+     "text": "병원에 다시 가서 손목 진단서도 끊었어요.",
+     "shot": "JISU at a hospital clinic receiving a medical certificate, wrist bandaged"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편 명의 카드 명세서에는, 바닷가 펜션 결제가 석 달 동안 네 번이나 찍혀 있었습니다.",
+     "shot": "Close-up of a credit card statement with highlighted lines (no readable text)"
+    },
+    {
+     "speaker": "narrator",
+     "text": "커플 티셔츠를 산 날짜는, 제 생일 바로 다음 날이었어요.",
+     "shot": "JISU staring at receipts spread on a table, bitter expression"
+    }
+   ]
+  },
+  {
+   "title": "9 시어머니의 전화",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "이혼 이야기가 오가자, 시어머니에게서 전화가 왔습니다.",
+     "shot": "JISU's phone ringing on the kitchen counter with an incoming call, JISU hesitating"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"너 변호사 만났다며? 감히 우리 집안을 상대로 소송을 해?\"",
+     "shot": "MALSOON shouting into a phone in her living room, furious"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"어머님, 저는 우리 서윤이 지키려는 거예요.\"",
+     "shot": "JISU on the phone calm but firm, by a window"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"서윤이는 박씨 집안 핏줄이야. 양육권은 꿈도 꾸지 마라.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"그리고 그 아파트, 내 돈이 들어간 집이다. 너는 몸만 나가.\"",
+     "shot": "MALSOON pointing angrily while on the phone"
+    },
+    {
+     "speaker": "narrator",
+     "text": "시어머니는 그 말을 끝으로 전화를 뚝 끊었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "며칠 뒤에는 시누이까지 전화를 했어요.",
+     "shot": "JISU listening to a phone call, frowning"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"언니, 그냥 조용히 합의해요. 엄마가 그 여자를 얼마나 예뻐하는지 알아요?\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"요즘 엄마 집에 매일 와서 반찬도 해 놓고, 안마도 해 드린대요.\"",
+     "shot": "NARAE massaging MALSOON's shoulders in MALSOON's living room, side dishes on the table, both smiling"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 말을 듣는데, 이상하게 마음 한구석이 서늘해졌습니다.",
+     "shot": "JISU standing alone at night by a window, uneasy thoughtful face"
+    },
+    {
+     "speaker": "narrator",
+     "text": "열일곱 해 동안 제가 해 드린 반찬은 다 어디로 간 걸까요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 그 여자는, 왜 그렇게까지 시어머니한테 공을 들이는 걸까요."
+    }
+   ]
+  },
+  {
+   "title": "10 상간녀의 정체",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "변호사는 상간녀를 상대로도 소송을 내야 한다며, 그 여자의 신상을 확인했습니다.",
+     "shot": "LAWYER reviewing files at her desk with a laptop, evening office light"
+    },
+    {
+     "speaker": "narrator",
+     "text": "일주일 뒤, 변호사가 저를 사무실로 불렀어요. 표정이 묘했습니다.",
+     "shot": "LAWYER calling JISU into the office, holding a folder, strange expression"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"지수 씨, 김나래 씨에 대해 알게 된 게 있습니다.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"이분, 아직 혼인 신고가 살아 있는 유부녀입니다. 남편분과 별거 중이시고요.\"",
+     "shot": "LAWYER revealing a document to JISU, JISU leaning back in shock"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 너무 놀라서 의자에서 일어날 뻔했어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"그리고 이분 앞으로 카드빚과 사채가 꽤 있습니다. 확인된 것만 일억이 넘어요.\"",
+     "shot": "Close-up of a stack of debt documents and overdue notices on a desk (no readable text)"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 순간, 머릿속에 시누이 말이 떠올랐습니다. 매일 시어머니 집에 가서 반찬을 해 놓는다던 말이요.",
+     "shot": "Flash image: NARAE entering MALSOON's apartment with a side-dish container, sly smile"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"혹시… 시어머님 재산은 어떻게 되시나요?\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "변호사가 저를 가만히 봤습니다. \"그건 제가 알 수 없는 부분이지만, 조심하시라고는 전해 드려야겠네요.\"",
+     "shot": "LAWYER looking at JISU seriously, cautioning"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 그날 밤, 한참을 망설이다가 시어머니께 문자를 보냈어요.",
+     "shot": "JISU typing a message on her phone at night, hesitating"
+    },
+    {
+     "speaker": "narrator",
+     "text": "'어머님, 그 사람 빚이 많고 아직 혼인 중이랍니다. 돈 문제는 꼭 조심하세요.'"
+    },
+    {
+     "speaker": "narrator",
+     "text": "답장은 한 시간 뒤에 왔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "'질투가 나서 별소리를 다 하는구나. 그 아이 흉보지 마라.'",
+     "shot": "MALSOON reading a message on her phone with a contemptuous snort"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 휴대폰을 내려놓았습니다. 할 만큼은 했다고, 스스로에게 말하면서요.",
+     "shot": "JISU putting her phone down on the table, sighing"
+    }
+   ]
+  },
+  {
+   "title": "11 칠순 잔치 초대장",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "두 달 뒤, 친척들 단톡방에 시어머니 칠순 잔치 초대장이 올라왔습니다.",
+     "shot": "Close-up of a smartphone group chat showing an invitation card image of a banquet (no readable text)"
+    },
+    {
+     "speaker": "narrator",
+     "text": "호텔 연회장, 토요일 낮 열두 시."
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 그 단톡방에서 이미 빠진 사람이었어요. 사촌 동서가 몰래 캡처를 보내 주었지요.",
+     "shot": "A younger Korean woman secretly sending a screenshot on her phone, looking around"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"형님, 어머님이 그날 그 여자를 정식으로 소개하신대요. 새 며느리라고.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 한동안 말을 잇지 못했습니다.",
+     "shot": "JISU staring at her phone in disbelief in the kitchen"
+    },
+    {
+     "speaker": "narrator",
+     "text": "아직 법원에서 이혼 판결도 나지 않았는데, 새 며느리라니요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 저녁, 서윤이가 그 캡처를 보고 말했어요.",
+     "shot": "SEOYUN looking at the phone over her mother's shoulder"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"엄마, 우리 가자. 할머니 칠순인데, 손녀가 인사는 해야지.\"",
+     "shot": "SEOYUN speaking with firm resolve at the dining table"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"서윤아, 거기 가면 너 또 상처받을 수도 있어.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"괜찮아. 나 이제 안 숨을래. 아빠가 숨으라고 할 때 숨어서, 그게 제일 후회돼.\"",
+     "shot": "Close-up of SEOYUN's face, eyes wet but determined"
+    },
+    {
+     "speaker": "narrator",
+     "text": "열다섯 살 딸이, 저보다 더 단단해져 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 그 주 목요일, 낯선 번호로 전화가 한 통 왔어요.",
+     "shot": "JISU answering a call from an unknown number, puzzled"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"한지수 씨 되시죠? 저는 김나래 씨 남편 되는 사람입니다.\""
+    }
+   ]
+  },
+  {
+   "title": "12 또 한 명의 피해자",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그 남자의 이름은 정우석이었습니다. 저보다 두 살 많은 회사원이었어요.",
+     "shot": "WOOSEOK sitting in a quiet cafe, gray suit, glasses, tired serious face"
+    },
+    {
+     "speaker": "narrator",
+     "text": "카페에서 마주 앉은 우석 씨는, 커피에 손도 대지 않고 서류철을 꺼냈습니다.",
+     "shot": "WOOSEOK placing a thick document folder on the cafe table, untouched coffee"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"아내가 집을 나간 지 일 년이 넘었습니다. 중학생 아들이 하나 있어요.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"나간 뒤에 아내 앞으로 날아온 대출 독촉장이 우리 집으로 계속 오더군요.\"",
+     "shot": "Close-up of overdue loan notices piled on a doormat of an apartment"
+    },
+    {
+     "speaker": "narrator",
+     "text": "우석 씨는 흥신소를 통해 아내가 누구를 만나는지 알게 됐다고 했습니다.",
+     "shot": "WOOSEOK explaining earnestly, JISU listening"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"박태호 씨, 그리고 그 어머님 댁에 자주 드나든다는 것까지요.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 서류철에서 사진 몇 장을 꺼냈어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "은행 앞에서, 시어머니와 그 여자가 나란히 걸어 나오는 사진이었습니다.",
+     "shot": "Long-lens surveillance-style photo of MALSOON and NARAE walking out of a bank side by side"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"이게 지난주 사진입니다. 어머님 댁 담보로 대출을 받으신 것 같아요.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 사진을 든 손이 떨렸습니다.",
+     "shot": "Close-up of JISU's trembling hands holding photos"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"우석 씨, 이걸 왜 저한테 보여 주시는 거예요?\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "우석 씨는 한참 창밖을 보다가 말했어요.",
+     "shot": "WOOSEOK gazing out the cafe window, thinking of his son"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"제 아들도 지수 씨 딸이랑 똑같은 나이입니다. 더는 아이들이 거짓말 속에서 크면 안 될 것 같아서요.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"토요일, 그 칠순 잔치에 저도 가려고 합니다. 법원 서류를 들고요.\"",
+     "shot": "WOOSEOK firmly closing the folder, resolute"
+    }
+   ]
+  },
+  {
+   "title": "13 칠순 잔치",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "토요일, 저는 서윤이 손을 잡고 호텔 연회장에 들어섰습니다.",
+     "shot": "JISU and SEOYUN walking into the hotel banquet hall entrance hand in hand, nervous but brave"
+    },
+    {
+     "speaker": "narrator",
+     "text": "친척들이 수군거리는 소리가 등 뒤로 들렸어요. \"쟤가 왜 왔어?\"",
+     "shot": "Relatives at tables whispering and glancing back at them"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 맨 뒷자리에 조용히 앉았습니다. 서윤이는 할머니께 드릴 작은 꽃다발을 무릎에 올려놓고 있었지요.",
+     "shot": "SEOYUN at the back table holding a small bouquet of flowers on her lap"
+    },
+    {
+     "speaker": "narrator",
+     "text": "잔치가 무르익자, 시어머니가 한복 차림으로 무대에 올랐습니다.",
+     "shot": "MALSOON in the deep-red hanbok climbing onto the stage, applause"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 무대 옆에서 그 여자와 나란히 서 있었어요. 커플 티셔츠 대신, 커플 반지를 끼고 있었지요.",
+     "shot": "TAEHO and NARAE standing side by side next to the stage, matching rings on their hands"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"여러분, 인사하세요. 앞으로 우리 태호랑 같이 살 사람이에요. 얼마나 싹싹한지 몰라요.\"",
+     "shot": "MALSOON on stage presenting NARAE proudly, microphone in hand"
+    },
+    {
+     "speaker": "narrator",
+     "text": "친척 몇몇이 어색하게 박수를 쳤습니다.",
+     "shot": "A few relatives clapping awkwardly, uneasy faces"
+    },
+    {
+     "speaker": "narrator",
+     "text": "바로 그때, 연회장 뒷문이 쾅 열렸어요.",
+     "shot": "The banquet hall back doors bursting open with a bang"
+    },
+    {
+     "speaker": "narrator",
+     "text": "우석 씨가 서류 봉투를 들고 성큼성큼 무대로 걸어갔습니다.",
+     "shot": "WOOSEOK striding toward the stage with a brown document envelope"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"김나래 씨. 제 아내 맞으시죠? 우리 아직 이혼 안 했는데, 여기서 뭐 하는 겁니까?\"",
+     "shot": "WOOSEOK confronting NARAE in front of the stage, guests frozen"
+    },
+    {
+     "speaker": "narrator",
+     "text": "연회장이 순식간에 조용해졌어요. 숟가락 내려놓는 소리만 달그락 들렸지요.",
+     "shot": "Silent banquet hall, a spoon set down on a plate, shocked guests"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 여자의 얼굴이 하얗게 질렸습니다. \"여, 여보… 당신이 여길 어떻게…\"",
+     "shot": "NARAE's face going white, mouth open, stammering"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편이 그 여자를 돌아봤어요. \"여보? 너 이혼했다며. 오 년 전에 했다며!\"",
+     "shot": "TAEHO turning to NARAE in angry disbelief"
+    },
+    {
+     "speaker": "narrator",
+     "text": "우석 씨는 봉투에서 서류를 꺼내 시어머니 앞에 내밀었습니다.",
+     "shot": "WOOSEOK handing documents to MALSOON on stage"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"어머님, 이 사람 앞으로 빚이 일억이 넘습니다. 지난주 어머님 집 담보로 받으신 대출, 지금 어디 있는지 아십니까?\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "시어머니는 서류를 받아 든 채 그대로 굳어 버렸습니다.",
+     "shot": "MALSOON frozen holding documents, hanbok, devastated"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 떨리는 목소리로 그 여자를 불렀어요. \"나래야… 그 돈, 사업 자금이라며. 석 달이면 갚는다며.\"",
+     "shot": "MALSOON reaching out to NARAE with a trembling hand, pleading"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 여자는 대답 대신 가방을 낚아채더니, 뒷문으로 달아나 버렸습니다.",
+     "shot": "NARAE grabbing her handbag and fleeing through the back door, guests turning"
+    }
+   ]
+  },
+  {
+   "title": "14 무너진 잔칫상",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "잔치는 그대로 끝났습니다.",
+     "shot": "The banquet hall in disarray after the commotion, overturned glasses, guests standing up to leave"
+    },
+    {
+     "speaker": "narrator",
+     "text": "친척들은 하나둘 자리를 떴고, 무대 위 금색 글씨만 덩그러니 남아 있었어요.",
+     "shot": "Empty banquet hall with half-eaten dishes, guests leaving, golden backdrop on the stage"
+    },
+    {
+     "speaker": "narrator",
+     "text": "시어머니는 무대 계단에 털썩 주저앉아 있었습니다.",
+     "shot": "MALSOON in the red hanbok slumped on the stage steps, alone"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 여자에게 빌려준 돈은 오천만 원이었다고 했어요. 평생 시장에서 옷 장사를 해서 마련한 집을 담보로 잡고서요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 휴대폰을 붙잡고 그 여자에게 계속 전화를 걸었지만, 신호만 가다 끊겼습니다.",
+     "shot": "TAEHO pacing desperately calling on his phone, no answer"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그때 서윤이가 일어났어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "꽃다발을 들고 천천히 무대 앞으로 걸어가서, 할머니 앞에 섰습니다.",
+     "shot": "SEOYUN walking down the aisle toward the stage holding a small bouquet"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"할머니, 칠순 축하드려요.\"",
+     "shot": "SEOYUN offering the bouquet to her grandmother sitting on the stage steps"
+    },
+    {
+     "speaker": "narrator",
+     "text": "시어머니가 고개를 들어 서윤이를 봤어요. 그 눈에 눈물이 고였습니다.",
+     "shot": "MALSOON looking up at SEOYUN with tears welling"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"서윤아… 할미가…\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"할머니, 우리 엄마는 할머니 생신마다 새벽에 미역국 끓였어요. 저 다 봤어요.\"",
+     "shot": "SEOYUN speaking firmly to her grandmother, gentle but strong"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"그 이모는 홍삼 한 번 사 왔지만, 우리 엄마는 십칠 년 동안 끓였어요.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "서윤이는 꽃다발을 할머니 무릎에 올려놓고, 제게로 돌아왔습니다.",
+     "shot": "Bouquet resting on MALSOON's lap, SEOYUN walking back to her mother"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 아무 말 없이 딸의 손을 잡고 연회장을 나왔어요.",
+     "shot": "JISU and SEOYUN walking out of the banquet hall hand in hand, backs to camera"
+    },
+    {
+     "speaker": "narrator",
+     "text": "뒤에서 시어머니가 소리 내어 우는 소리가 들렸습니다. 저는 돌아보지 않았습니다.",
+     "shot": "MALSOON sobbing alone on the stage steps, out of focus in the background"
+    }
+   ]
+  },
+  {
+   "title": "15 판결",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그로부터 넉 달 뒤, 가정법원에서 판결이 나왔습니다.",
+     "shot": "Exterior of a Korean family court building, gray sky"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편의 외도와 폭행이 혼인 파탄의 원인이라는 판단이었어요.",
+     "shot": "A Korean courtroom with a judge reading a ruling, JISU and LAWYER at the table"
+    },
+    {
+     "speaker": "narrator",
+     "text": "양육권은 제게 왔고, 남편은 매달 양육비를 보내야 했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "재산 분할에서 시어머니가 보탠 신혼집 돈은 따로 계산됐지만, 열일곱 해 동안 함께 모은 재산의 절반이 제 몫으로 인정됐어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "상간녀 김나래에게도 위자료 판결이 났습니다. 우석 씨 쪽 소송까지 겹쳐서, 그 여자는 결국 행방을 감췄다고 들었어요.",
+     "shot": "An empty, abandoned small apartment with mail piled up at the door"
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 회사에도 소문이 나서, 지방 지점으로 발령이 났다고 했습니다.",
+     "shot": "TAEHO alone carrying a box out of an office, colleagues glancing"
+    },
+    {
+     "speaker": "narrator",
+     "text": "시어머니가 그 여자에게 빌려준 오천만 원은, 끝내 돌아오지 않았어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "담보로 잡힌 집은 경매로 넘어갈 위기에 처했다고 했습니다.",
+     "shot": "MALSOON alone in her apartment staring at an official notice letter (no readable text)"
+    },
+    {
+     "speaker": "narrator",
+     "text": "법원 복도에서 우석 씨를 마주쳤습니다. 우석 씨도 그날 이혼 판결을 받았다고 했어요.",
+     "shot": "JISU and WOOSEOK meeting in a court hallway, exchanging a small smile"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"지수 씨 덕분에 저도 용기를 냈습니다. 아들한테 처음으로 사실대로 다 말했어요.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"아들이 뭐라던가요?\" 제가 묻자, 우석 씨가 웃었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"아빠, 진작 말해 주지. 그러더라고요. 애들이 어른보다 낫습니다.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "우리는 짧게 고개를 숙여 인사하고, 각자의 길로 돌아섰어요.",
+     "shot": "JISU and WOOSEOK bowing slightly to each other and parting"
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 판결문을 받아 들고 법원 계단을 내려오면서, 이상하게 하나도 기쁘지 않았어요.",
+     "shot": "JISU walking down the courthouse steps holding a document, calm face"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그저 길고 긴 터널을 겨우 빠져나온 기분이었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 저녁, 서윤이와 저는 오랜만에 둘이 한강에 가서 김밥을 먹었어요.",
+     "shot": "JISU and SEOYUN eating gimbap on a mat by the Han River at sunset, peaceful"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"엄마, 우리 이제 둘이서도 잘 살 수 있지?\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"그럼. 둘이서도 충분히, 아주 잘 살 거야.\"",
+     "shot": "JISU hugging SEOYUN by the river at golden hour"
+    }
+   ]
+  },
+  {
+   "title": "16 시어머니가 찾아온 날",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "판결이 나고 반년쯤 지난 어느 겨울 저녁, 초인종이 울렸습니다.",
+     "shot": "Winter evening, snow outside, an apartment door with the doorbell glowing"
+    },
+    {
+     "speaker": "narrator",
+     "text": "문을 열자, 시어머니가 서 있었어요. 낡은 점퍼 차림에, 손에는 보자기를 들고 계셨지요.",
+     "shot": "MALSOON in an old worn padded jacket standing in a doorway holding a cloth-wrapped pot, aged and humble"
+    },
+    {
+     "speaker": "narrator",
+     "text": "일흔한 살 시어머니가, 그새 십 년은 더 늙어 보였습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"지수야… 들어가도 되겠니?\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 잠시 망설이다가, 문을 열어 드렸어요.",
+     "shot": "JISU opening the door wider, hesitant"
+    },
+    {
+     "speaker": "narrator",
+     "text": "시어머니는 식탁에 앉자마자 보자기를 풀었습니다. 미역국이 담긴 냄비였어요.",
+     "shot": "MALSOON unwrapping a cloth bundle at a dining table revealing a pot of seaweed soup"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"서윤이 생일이라길래… 내가 끓여 봤다. 너만큼은 못 하겠지만.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "시어머니는 집을 정리하고, 작은 원룸으로 옮기셨다고 했습니다. 남편은 지방에서 혼자 지낸다고 했고요.",
+     "shot": "MALSOON speaking quietly at the table, looking down"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 한참을 말없이 앉아 계시다가, 갑자기 의자에서 내려와 바닥에 무릎을 꿇으셨어요.",
+     "shot": "MALSOON kneeling on the kitchen floor before JISU, head bowed, crying"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"지수야, 미안하다. 너 처음부터 마음에 안 들었다고 한 말, 평생 후회한다.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"싹싹한 게 다가 아니더라. 십칠 년 동안 말없이 곁에 있던 사람을, 내가 못 알아봤다.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "저는 시어머니를 일으켜 드렸습니다. 그 손이 너무 가벼워서, 가슴이 철렁했어요.",
+     "shot": "JISU helping MALSOON up by the hands, emotional"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"어머님, 사과는 받을게요. 그런데 용서는… 아직 시간이 좀 필요해요.\"",
+     "shot": "JISU speaking gently but firmly, standing"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"서윤이를 만나시는 건, 서윤이가 정할 일이에요.\""
+    },
+    {
+     "speaker": "narrator",
+     "text": "시어머니는 고개를 끄덕이며 눈물을 닦으셨습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그때 서윤이 방문이 열렸어요. 서윤이가 문틀에 기대 서서, 할머니를 한참 바라봤습니다.",
+     "shot": "SEOYUN leaning in her bedroom doorway watching her grandmother"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 식탁으로 와서 숟가락을 들었어요. \"할머니, 미역국 간이… 조금 싱거워요.\"",
+     "shot": "SEOYUN sitting at the table tasting seaweed soup with a spoon, slight smile"
+    },
+    {
+     "speaker": "narrator",
+     "text": "시어머니가 울다가 웃었습니다. 저도 모르게, 같이 웃었어요.",
+     "shot": "MALSOON crying and laughing at once, JISU smiling with tears, warm kitchen light"
+    }
+   ]
+  },
+  {
+   "title": "17 마무리",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "지수 씨는 지금 작은 반찬 가게를 운영하며, 서윤이와 둘이 씩씩하게 살고 있습니다.",
+     "shot": "JISU in an apron at her small bright side-dish shop, smiling at a customer"
+    },
+    {
+     "speaker": "narrator",
+     "text": "서윤이는 상담을 마치고, 요즘은 친구들과 웃는 날이 더 많다고 해요.",
+     "shot": "SEOYUN laughing with school friends on a sunny street"
+    },
+    {
+     "speaker": "narrator",
+     "text": "가족의 배신은 남이 주는 상처보다 훨씬 깊습니다. 믿었던 만큼, 더 아프니까요.",
+     "shot": "Soft image of empty chairs around a family table at dusk"
+    },
+    {
+     "speaker": "narrator",
+     "text": "하지만 그 상처 앞에서 아이에게 거짓말 대신 진실을 보여 준 엄마가 있었기에, 이 가족은 다시 설 수 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "싹싹한 말 한마디보다, 묵묵히 곁을 지켜 온 세월이 더 귀하다는 걸 잊지 말아야겠습니다.",
+     "shot": "JISU and SEOYUN walking together on a tree-lined path in spring"
+    },
+    {
+     "speaker": "narrator",
+     "text": "여러분은 곁에 있는 가족에게, 그동안 고마웠다는 말 해 보셨나요?"
+    },
+    {
+     "speaker": "narrator",
+     "text": "이 이야기를 들으며 떠오른 분께 하고 싶은 한마디를, 댓글로 남겨 주세요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이야기가 마음에 남으셨다면, 구독하고 다음 사연도 함께해 주세요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "오늘 밤도 편안하고 따뜻하게 보내시길 바랍니다.",
+     "shot": "Peaceful night city view with warm lights, calm ending"
+    }
+   ]
+  }
+ ]
+}
