@@ -1,0 +1,22 @@
+{"name": "상품쇼츠_우주무드등_크리스마스",
+ "sources": {
+  "orn": {"file": "xmas_ornaments_moscow.webm", "credit": "영상: VladimirPF · CC BY 4.0"},
+  "house": {"file": "xmas_lights_stierch.webm", "credit": "Missvain · CC BY 4.0"},
+  "lamp": {"file": "../../1009.mov"}},
+ "shots": [
+  {"parts": [{"src": "orn", "ss": 0.5, "dur": 1, "zoom": [1.35, 1.5], "cx": 0.62, "cy": 0.45},
+             {"src": "house", "ss": 2, "dur": 1, "zoom": [1.0, 1.08], "cx": 0.15, "cy": 0.5}],
+   "caps": ["올해 {크리스마스 선물},", "아직 못 정하셨어요?"], "credit": true},
+  {"parts": [{"src": "lamp", "ss": 0.0, "zoom": [1.0, 1.08], "cx": 0.6, "cy": 0.4}],
+   "caps": ["{USB}만 꽂으면", "준비 끝이에요."]},
+  {"parts": [{"src": "lamp", "ss": 2.5, "zoom": [1.05, 1.15], "cx": 0.3, "cy": 0.35, "bright": true}],
+   "caps": ["그리고 {불을 끄는 순간},"]},
+  {"parts": [{"src": "lamp", "ss": 5.0, "zoom": [1.0, 1.12]}],
+   "caps": ["우리 방이 통째로", "{우주}가 돼요."]},
+  {"parts": [{"src": "lamp", "ss": 7.5, "zoom": [1.12, 1.0], "cx": 0.4}],
+   "caps": ["방에서도, 차 안에서도,", "{어디서든} 켤 수 있고요."]},
+  {"parts": [{"src": "lamp", "ss": 6.0, "zoom": [1.3, 1.45], "cx": 0.7, "cy": 0.6}],
+   "caps": ["필름만 바꾸면 분위기가", "{열두 가지}로 바뀌어요."], "sticker": "필름 12종"},
+  {"parts": [{"src": "lamp", "ss": 5.2, "zoom": [1.0, 1.1]}], "caps": []}],
+ "end": {"title": "키플릭 우주무드등", "sub": "아이 선물, 연인 선물로 딱!", "cta": "쿠팡에서 검색하세요"},
+ "music": {"file": "music/jingle_bells.mp3", "offset": 0, "db": -21}}
