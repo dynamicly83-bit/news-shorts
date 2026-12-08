@@ -1,0 +1,330 @@
+{
+ "name": "artemis2_longform_01",
+ "sources": {
+  "a": {
+   "file": "nasa_KSC-04012026-C4829.mp4",
+   "credit": "영상: NASA"
+  },
+  "b": {
+   "file": "nasa_KSC_ART_II_Cause_Way_Launch_low_angle.mp4",
+   "credit": "영상: NASA"
+  },
+  "s": {
+   "file": "nasa_KSC-20260410-MH-JBP01-0001-Artemis_II_Splashdown_GSS_Visual_60fps-M19183.mp4",
+   "credit": "영상: NASA"
+  },
+  "m": {
+   "file": "nasa_NHQ_2025_0307_Artemis_II_to_the_Moon_Launch_to_Splashdown_NASA_Mission_Animation.mp4",
+   "credit": "영상: NASA (애니메이션)"
+  },
+  "mo": {
+   "file": "nasa_jsc2026m000089_Artemis_II_Moments_Around_the_Moon_1080p_AVAIL.mp4",
+   "credit": "영상: NASA"
+  },
+  "wh": {
+   "file": "nasa_Welcome_Home_Artemis_II_Official_NASA_Recap.mp4",
+   "credit": "영상: NASA"
+  },
+  "rb": {
+   "file": "nasa_KSC-20260225-MH-FMX01-0001-Artemis_II_Rollback_To_VAB_Timelapse_WON_M19583.mp4",
+   "credit": "영상: NASA"
+  },
+  "lo": {
+   "file": "nasa_art002m1200912222_Liftoff_1.mp4",
+   "credit": "영상: NASA"
+  },
+  "vp": {
+   "file": "nasa_ARC-20191025-AAV3233-VIPERShareable-NASAWeb.mp4",
+   "credit": "영상: NASA (애니메이션)"
+  },
+  "ll": {
+   "file": "nasa_GSFC_20190513_m4714_Lee_Lincoln_Scarp_Moon_Flyover.mp4",
+   "credit": "영상: NASA (시각화)"
+  },
+  "i1": {
+   "file": "img/img_a13_damage.jpg",
+   "credit": "사진: NASA (아폴로 13호, 1970)",
+   "kind": "image"
+  },
+  "i2": {
+   "file": "img/img_a13_farside.jpg",
+   "credit": "사진: NASA (아폴로 13호, 1970)",
+   "kind": "image"
+  },
+  "i3": {
+   "file": "img/img_a13_splash.jpg",
+   "credit": "사진: NASA (아폴로 13호, 1970)",
+   "kind": "image"
+  },
+  "e1": {
+   "file": "img/img_earthset1.jpg",
+   "credit": "사진: NASA (아르테미스 2호 승무원 촬영)",
+   "kind": "image"
+  },
+  "e2": {
+   "file": "img/img_earthset2.jpg",
+   "credit": "사진: NASA (아르테미스 2호 승무원 촬영)",
+   "kind": "image"
+  },
+  "e3": {
+   "file": "img/img_moonlimb.jpg",
+   "credit": "사진: NASA (아르테미스 2호 승무원 촬영)",
+   "kind": "image"
+  }
+ },
+ "shots": [
+  {
+   "src": "i1",
+   "chapter": "기 · 56년 묵은 기록",
+   "zoom": "in",
+   "fade": "in"
+  },
+  {
+   "src": "i2",
+   "chapter": "기 · 56년 묵은 기록",
+   "zoom": "out"
+  },
+  {
+   "src": "i3",
+   "chapter": "기 · 56년 묵은 기록",
+   "zoom": "in"
+  },
+  {
+   "src": "mo",
+   "ss": 32,
+   "chapter": "기 · 56년 묵은 기록"
+  },
+  {
+   "src": "wh",
+   "ss": 52,
+   "fade": "out",
+   "chapter": "기 · 56년 묵은 기록"
+  },
+  {
+   "src": "e1",
+   "chapter": "기 · 56년 묵은 기록",
+   "zoom": "in",
+   "fade": "in"
+  },
+  {
+   "src": "mo",
+   "ss": 75,
+   "title": [
+    "반세기 만에 다시 달로",
+    "아르테미스 2호의 10일"
+   ]
+  },
+  {
+   "src": "ll",
+   "ss": 4,
+   "chapter": "기 · 왜 다시 달인가"
+  },
+  {
+   "src": "ll",
+   "ss": 17,
+   "chapter": "기 · 왜 다시 달인가"
+  },
+  {
+   "src": "m",
+   "ss": 298,
+   "chapter": "기 · 왜 다시 달인가"
+  },
+  {
+   "src": "vp",
+   "ss": 12.6,
+   "chapter": "기 · 왜 다시 달인가",
+   "crop_top": true
+  },
+  {
+   "src": "vp",
+   "ss": 36,
+   "chapter": "기 · 왜 다시 달인가",
+   "crop_top": true
+  },
+  {
+   "src": "vp",
+   "ss": 59.3,
+   "chapter": "기 · 왜 다시 달인가",
+   "crop_top": true
+  },
+  {
+   "src": "m",
+   "ss": 184,
+   "chapter": "기 · 왜 다시 달인가"
+  },
+  {
+   "src": "rb",
+   "ss": 9,
+   "chapter": "승 · 출발까지의 고비"
+  },
+  {
+   "src": "rb",
+   "ss": 5,
+   "chapter": "승 · 출발까지의 고비"
+  },
+  {
+   "src": "rb",
+   "ss": 118,
+   "chapter": "승 · 출발까지의 고비"
+  },
+  {
+   "src": "rb",
+   "ss": 20,
+   "chapter": "승 · 출발까지의 고비"
+  },
+  {
+   "src": "rb",
+   "ss": 31,
+   "chapter": "승 · 출발까지의 고비"
+  },
+  {
+   "src": "a",
+   "ss": 2,
+   "chapter": "승 · 출발까지의 고비"
+  },
+  {
+   "src": "wh",
+   "ss": 15,
+   "speed": 0.65,
+   "chapter": "승 · 출발까지의 고비"
+  },
+  {
+   "src": "mo",
+   "ss": 2,
+   "speed": 0.6,
+   "chapter": "승 · 출발까지의 고비"
+  },
+  {
+   "src": "a",
+   "ss": 48,
+   "chapter": "승 · 출발까지의 고비"
+  },
+  {
+   "src": "wh",
+   "ss": 29,
+   "speed": 0.6,
+   "chapter": "전 · 달 뒤편에서 생긴 일"
+  },
+  {
+   "src": "wh",
+   "ss": 34,
+   "speed": 0.6,
+   "fade": "out",
+   "chapter": "전 · 달 뒤편에서 생긴 일"
+  },
+  {
+   "src": "e2",
+   "chapter": "전 · 달 뒤편에서 생긴 일",
+   "zoom": "in",
+   "fade": "in"
+  },
+  {
+   "src": "wh",
+   "ss": 43,
+   "chapter": "전 · 달 뒤편에서 생긴 일"
+  },
+  {
+   "src": "wh",
+   "ss": 38,
+   "speed": 0.8,
+   "chapter": "전 · 달 뒤편에서 생긴 일"
+  },
+  {
+   "src": "wh",
+   "ss": 40.5,
+   "speed": 0.6,
+   "chapter": "전 · 달 뒤편에서 생긴 일"
+  },
+  {
+   "src": "mo",
+   "ss": 63.8,
+   "speed": 0.55,
+   "chapter": "전 · 달 뒤편에서 생긴 일"
+  },
+  {
+   "src": "wh",
+   "ss": 47,
+   "chapter": "전 · 달 뒤편에서 생긴 일"
+  },
+  {
+   "src": "wh",
+   "ss": 42,
+   "speed": 0.7,
+   "chapter": "전 · 달 뒤편에서 생긴 일"
+  },
+  {
+   "src": "mo",
+   "ss": 73,
+   "chapter": "전 · 달 뒤편에서 생긴 일"
+  },
+  {
+   "src": "mo",
+   "ss": 20,
+   "speed": 0.6,
+   "chapter": "결 · 가장 위험한 귀환"
+  },
+  {
+   "src": "m",
+   "ss": 377,
+   "speed": 0.9,
+   "chapter": "결 · 가장 위험한 귀환"
+  },
+  {
+   "src": "mo",
+   "ss": 79,
+   "speed": 0.5,
+   "chapter": "결 · 가장 위험한 귀환"
+  },
+  {
+   "src": "mo",
+   "ss": 38,
+   "speed": 0.6,
+   "chapter": "결 · 가장 위험한 귀환"
+  },
+  {
+   "src": "wh",
+   "ss": 76,
+   "speed": 0.5,
+   "chapter": "결 · 가장 위험한 귀환"
+  },
+  {
+   "src": "wh",
+   "ss": 84,
+   "chapter": "결 · 가장 위험한 귀환"
+  },
+  {
+   "src": "s",
+   "ss": 160,
+   "chapter": "결 · 그래서 다음은"
+  },
+  {
+   "src": "mo",
+   "ss": 27,
+   "speed": 0.5,
+   "chapter": "결 · 그래서 다음은"
+  },
+  {
+   "src": "vp",
+   "ss": 53.4,
+   "crop_top": true,
+   "chapter": "결 · 그래서 다음은"
+  },
+  {
+   "src": "a",
+   "ss": 318,
+   "chapter": "결 · 그래서 다음은"
+  },
+  {
+   "src": "mo",
+   "ss": 56.7,
+   "speed": 0.7,
+   "chapter": "결 · 그래서 다음은"
+  },
+  {
+   "src": "mo",
+   "ss": 40,
+   "fade": "out",
+   "chapter": "결 · 그래서 다음은"
+  }
+ ]
+}
