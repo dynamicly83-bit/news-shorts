@@ -1,0 +1,50 @@
+[
+ {
+  "track": "lightless_dawn",
+  "offset": 175,
+  "from": 0,
+  "to": 38.68
+ },
+ {
+  "track": "floating_cities",
+  "offset": 0,
+  "from": 38.68,
+  "to": 72.63
+ },
+ {
+  "track": "interloper",
+  "offset": 30,
+  "from": 72.63,
+  "to": 96.14
+ },
+ {
+  "track": "heroic_age",
+  "offset": 48,
+  "from": 96.14,
+  "to": 118.03
+ },
+ {
+  "track": "long_note_four",
+  "offset": 0,
+  "from": 118.03,
+  "to": 140.87
+ },
+ {
+  "track": "gymnopedie1",
+  "offset": 0,
+  "from": 140.87,
+  "to": 169.2
+ },
+ {
+  "track": "impact_prelude",
+  "offset": 75,
+  "from": 169.2,
+  "to": 213.57
+ },
+ {
+  "track": "inspired",
+  "offset": 0,
+  "from": 213.57,
+  "to": 239.26
+ }
+]
