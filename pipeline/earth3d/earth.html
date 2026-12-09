@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>
+// 실사풍 3D 지구 (WebGL, 외부 라이브러리 없음)
+// 텍스처: assets/earth/day.jpg (NASA 지표 합성), night2.jpg (NASA/NOAA DMSP 도시 불빛) — 퍼블릭 도메인
+// 실제 자전 반영: 북쪽이 위일 때 지표가 왼쪽→오른쪽(서→동)으로 지나감, 자전축 23.44° 기울기,
+//   태양 방향은 우주에 고정(낮/밤 경계선은 제자리, 지구가 그 아래로 돈다). 구름은 절차적 노이즈.
+const P = Object.assign({
+  w:1920, h:1080, lon0:127, latView:18, tilt:23.44, degPerSec:10,
+  stopAt:-1, stopDur:1.0,            // stopAt 초에 stopDur 동안 감속해서 멈춤 (-1 이면 계속 회전)
+  sunAz:-50, sunEl:10,                // 태양 방향 (화면 기준, 왼쪽 앞에서 비춤)
+  dist:3.0, cx:0.0, cy:0.0, clouds:0.7, night:1.0, stars:1.0, rim:1.0, exposure:1.0
+}, JSON.parse(decodeURIComponent(location.hash.slice(1) || "{}")));
+const cv = document.getElementById('c'); cv.width = P.w; cv.height = P.h;
+const gl = cv.getContext('webgl', {preserveDrawingBuffer:true, antialias:true});
+function sh(t, s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;}
+const VS = `attribute vec2 p; varying vec2 v; void main(){ v=p; gl_Position=vec4(p,0.,1.); }`;
+const FS = `precision highp float; varying vec2 v;
+uniform sampler2D dayT, nightT; uniform mat3 W2B; uniform vec3 sun; uniform vec2 ctr;
+uniform float asp, dist, cloudA, nightA, starA, rimA, cloudRot, expo;
+const float PI=3.14159265;
+float h3(vec3 p){ p=fract(p*0.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+float n3(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.-2.*f);
+  return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
+float fbm(vec3 p){ float a=.5, s=0.; for(int i=0;i<6;i++){ s+=a*n3(p); p=p*2.03+vec3(1.7,9.2,3.1); a*=.5; } return s; }
+vec2 uvOf(vec3 b){ float lon=atan(b.x,b.z), lat=asin(clamp(b.y,-1.,1.)); return vec2((lon+PI)/(2.*PI), .5-lat/PI); }
+void main(){
+  vec2 q = vec2((v.x-ctr.x)*asp, v.y-ctr.y);
+  vec3 ro = vec3(0,0,dist), rd = normalize(vec3(q*0.55, -1.));
+  float b = dot(ro,rd), c = dot(ro,ro)-1., d = b*b-c;
+  vec3 col = vec3(0.,0.003,0.01);
+  vec2 g = floor(gl_FragCoord.xy*0.5);
+  float st = h3(vec3(g,1.)); col += starA*step(0.9978,st)*(0.35+0.65*h3(vec3(g.yx,7.)))*vec3(0.9,0.95,1.);
+  vec3 pc = ro + rd*(-b); float rr = length(pc);
+  if (d < 0.) {                                   // 우주: 대기 빛 테두리
+    vec3 sp = normalize(pc); float lit = clamp(dot(sp,sun)*0.9+0.3,0.,1.);
+    col += rimA*vec3(0.28,0.55,1.0)*exp(-(rr-1.)*22.)*lit;
+    gl_FragColor = vec4(col,1.); return;
+  }
+  vec3 n = normalize(ro + rd*(-b-sqrt(d)));
+  vec3 bn = W2B * n;                               // 지구 몸체 좌표 (위도·경도)
+  vec2 uv = uvOf(bn);
+  vec3 day = texture2D(dayT, uv).rgb;
+  vec3 lights = texture2D(nightT, uv).rgb;
+  float ocean = smoothstep(0.02, 0.10, day.b - max(day.r, day.g)) * (1.-smoothstep(0.25,0.45,dot(day,vec3(.33))));
+  day = mix(day, day*vec3(0.55,0.85,1.25)+vec3(0.0,0.02,0.06), ocean);  // 바다 색 살짝 깊게
+  float nd = dot(n, sun);
+  float dayAmt = smoothstep(-0.12, 0.10, nd);
+  // 구름 (몸체 좌표, 조금 더 빠르게 흐름)
+  float ca = cloudRot; vec3 cb = vec3(cos(ca)*bn.x+sin(ca)*bn.z, bn.y, -sin(ca)*bn.x+cos(ca)*bn.z);
+  float cl = smoothstep(0.43, 0.70, fbm(cb*4.6)) * cloudA; cl *= 0.75 + 0.25*smoothstep(0.35,0.7,fbm(cb*13.0));
+  cl *= 0.6 + 0.4*smoothstep(0.0,0.5,abs(bn.y)+0.25);
+  vec3 lit = day * (0.02 + 1.0*pow(max(nd,0.),0.8));
+  // 바다 반사광
+  vec3 hv = normalize(sun - rd); float spec = pow(max(dot(n,hv),0.), 90.)*ocean*0.45*dayAmt;
+  lit += vec3(1.0,0.95,0.85)*spec;
+  lit = mix(lit, vec3(0.95,0.97,1.0)*(0.04+0.92*max(nd,0.)), cl);
+  // 밤 불빛
+  float nl = (1.-dayAmt)*nightA*(1.-cl*0.8);
+  vec3 city = pow(max(lights-vec3(0.08),0.), vec3(1.3))*vec3(1.7,1.3,0.8)*2.6;
+  lit += city*nl;
+  // 대기 (가장자리 푸른 빛)
+  float fr = pow(1.-max(dot(n,-rd),0.), 2.6);
+  lit = mix(lit, vec3(0.35,0.6,1.0)*(0.15+0.9*max(nd+0.15,0.)), fr*0.65*rimA);
+  // 낮밤 경계 붉은 기운
+  lit += vec3(0.30,0.10,0.02)*exp(-abs(nd+0.02)*40.)*0.18*(1.-cl);
+  col = 1.-exp(-lit*1.25*expo);
+  gl_FragColor = vec4(pow(col, vec3(0.95)),1.);
+}`;
+const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER,VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(pr); gl.useProgram(pr);
+const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(pr,'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const U = n => gl.getUniformLocation(pr, n);
+function tex(unit, url){ return new Promise(ok=>{ const im=new Image(); im.onload=()=>{ const t=gl.createTexture(); gl.activeTexture(gl.TEXTURE0+unit); gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE); ok(); }; im.src=url; }); }
+const R = Math.PI/180;
+function mul(a,b){ const r=[]; for(let i=0;i<3;i++)for(let j=0;j<3;j++){ r[i*3+j]=a[i*3]*b[j]+a[i*3+1]*b[3+j]+a[i*3+2]*b[6+j]; } return r; }
+const Rx=a=>[1,0,0, 0,Math.cos(a),-Math.sin(a), 0,Math.sin(a),Math.cos(a)];
+const Ry=a=>[Math.cos(a),0,Math.sin(a), 0,1,0, -Math.sin(a),0,Math.cos(a)];
+const Rz=a=>[Math.cos(a),-Math.sin(a),0, Math.sin(a),Math.cos(a),0, 0,0,1];
+// 감속 포함 회전각: stopAt 이후 stopDur 동안 속도가 0 으로 (적분)
+function lonAt(t){ const w=P.degPerSec; if(P.stopAt<0||t<=P.stopAt) return P.lon0 - w*t;
+  const s=Math.min(t-P.stopAt,P.stopDur); return P.lon0 - w*P.stopAt - w*(s - s*s/(2*P.stopDur)); }
+window.renderFrame = function(t){
+  const L = lonAt(t);
+  // 몸체→세계: 보는 위도(x축) · 자전축 기울기(z축) · 자전(y축)
+  const B2W = mul(mul(Rx(P.latView*R), Rz(-P.tilt*R)), Ry(-L*R));
+  const W2B = [B2W[0],B2W[3],B2W[6], B2W[1],B2W[4],B2W[7], B2W[2],B2W[5],B2W[8]];  // 전치 = 역회전
+  // GLSL mat3 는 열 우선 → 행 우선 배열 W2B 를 전치해서 넘김
+  gl.uniformMatrix3fv(U('W2B'), false, [W2B[0],W2B[3],W2B[6], W2B[1],W2B[4],W2B[7], W2B[2],W2B[5],W2B[8]]);
+  const az=P.sunAz*R, el=P.sunEl*R; gl.uniform3f(U('sun'), Math.sin(az)*Math.cos(el), Math.sin(el), Math.cos(az)*Math.cos(el));
+  gl.uniform2f(U('ctr'), P.cx, P.cy); gl.uniform1f(U('asp'), P.w/P.h); gl.uniform1f(U('dist'), P.dist);
+  gl.uniform1f(U('cloudA'), P.clouds); gl.uniform1f(U('nightA'), P.night); gl.uniform1f(U('starA'), P.stars); gl.uniform1f(U('rimA'), P.rim);
+  gl.uniform1f(U('cloudRot'), -t*0.004); gl.uniform1f(U('expo'), P.exposure);
+  gl.uniform1i(U('dayT'),0); gl.uniform1i(U('nightT'),1);
+  gl.viewport(0,0,P.w,P.h); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); gl.finish(); return L;
+};
+window.ready = Promise.all([tex(0, P.day || 'day.jpg'), tex(1, P.nightTex || 'night2.jpg')]).then(()=>{ window.renderFrame(0); return true; });
+</script></body></html>

@@ -22,3 +22,10 @@
 
 ## 썸네일
 `pipeline/science_thumb_style.py` 스타일 (왼쪽 어둡게 + 라벨 + 2단 제목 + 노란 숫자 박스).
+
+## 실사풍 3D 지구 (pipeline/earth3d)
+- `python3 pipeline/earth3d/render_earth.py <출력.mp4> <초> '{"lon0":127,"latView":22,"degPerSec":12,"stopAt":6,"stopDur":0.5}'`
+- 헤드리스 크롬 WebGL, 이 작업 공간에서 바로 렌더 (1초 영상 ≈ 4초). 세로는 `"w":1080,"h":1920`.
+- 실제 자전 반영: 북쪽 위 기준 지표가 왼쪽→오른쪽(서→동)으로 이동, 자전축 23.44°, 태양 방향 고정(낮밤 경계는 제자리).
+  화면용으로 빠르게 돌린다 (실제 속도는 0.0042°/초, 1바퀴 23시간 56분). 영상 설명에 "속도는 연출" 표기.
+- 텍스처: assets/earth/day.jpg(NASA 지표 합성), night2.jpg(NASA/NOAA DMSP 도시 불빛) — 퍼블릭 도메인. 구름은 절차적 노이즈.
