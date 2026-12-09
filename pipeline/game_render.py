@@ -21,6 +21,7 @@ ORG = COL["orange"]
 TAGC = COL[JOB.get("tag_color", "orange")]   # 게임별 배지 색 (GTA 주황, 와우 파랑)
 SRCS = {k: (os.path.join(SRC, v["file"]), v["credit"]) for k, v in JOB["sources"].items()}
 CR = {p: c for p, c in SRCS.values()}
+ANIM = {os.path.join(SRC, v["file"]) for v in JOB["sources"].values() if v.get("anim")}
 SHOTS = [(SRCS[s["src"]][0], s["ss"], s.get("cx", 656), s.get("bright", False), s["caps"],
           (s["sticker"][0], COL[s["sticker"][1]]) if s.get("sticker") else None) for s in JOB["shots"]]
 def dur(p):
@@ -98,6 +99,15 @@ def cap_png(text, path):
 
 def frame_png(src, sticker, path):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if src in ANIM:   # 설명 애니메이션: 제목·출처 없이 아래 자막 받침만
+        for y in range(1150, H):
+            d.line([(0, y), (W, y)], fill=(0, 0, 0, int(90 * ((y - 1150) / (H - 1150)) ** 1.2)))
+        im.save(path)
+        if sticker:
+            st = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            clean_label(st, SAFE_CX, 1150, sticker[0], size=44, dot=sticker[1], fill=(10, 14, 24, 165))
+            st.save(path.replace(".png", "_st.png"))
+        return
     if STYLE == "clean":
         for y in range(480):
             d.line([(0, y), (W, y)], fill=(0, 0, 0, int(110 * (1 - y / 480) ** 1.6)))
@@ -159,7 +169,12 @@ for i, (src, ss, cx, bright, caps, sticker) in enumerate(SHOTS):
     vf = (f"[0:v]trim=duration={D},setpts=PTS-STARTPTS,fps=30,scale=-2:1080,crop=608:1080:{cx}:0,scale=1080:1920{eq},"
           f"zoompan=z='1.0+0.10*on/{N}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30[v0];"
           f"[v0][1:v]overlay=0:0[v1]")
-    inputs = ["-ss", str(ss), "-t", str(D + 0.5), "-i", src, "-i", f"{OUT}/f{n}.png"]
+    if src in ANIM:
+        vf = (f"[0:v]fps=30,tpad=stop_mode=clone:stop_duration=60,trim=duration={D},setpts=PTS-STARTPTS,"
+              f"scale=1080:1920,setsar=1[v0];[v0][1:v]overlay=0:0[v1]")
+        inputs = ["-ss", str(ss), "-i", src, "-i", f"{OUT}/f{n}.png"]
+    else:
+        inputs = ["-ss", str(ss), "-t", str(D + 0.5), "-i", src, "-i", f"{OUT}/f{n}.png"]
     last, k = "v1", 2
     if sticker:
         inputs += ["-loop", "1", "-t", str(D), "-i", f"{OUT}/f{n}_st.png"]
@@ -186,7 +201,10 @@ print("total", TOTAL)
 # ---- 후킹 썸네일 (shots.json 의 "thumb") ----
 # "thumb": {"src":"키","ss":초,"cx":x,"bright":true,"lines":["큰 문구 {강조}","둘째 줄"],"sticker":["+$5,000","green"],"corner":"GTA 6"}
 TH = JOB.get("thumb")
-if TH:
+if TH and TH.get("image"):
+    tp = f"{OUT}/" + JOB["out"].replace(".mp4", "_thumb.jpg")
+    Image.open(os.path.join(JOBDIR, TH["image"])).convert("RGB").resize((W, H)).save(tp, quality=92)
+if TH and not TH.get("image"):
     p, _ = SRCS[TH["src"]]
     raw = f"{OUT}/thumb_raw.png"
     eq = ",eq=brightness=0.08:gamma=1.6:saturation=1.3:contrast=1.1" if TH.get("bright") else ",eq=saturation=1.25:contrast=1.08"
@@ -231,6 +249,8 @@ if TH:
     tp = f"{OUT}/" + JOB["out"].replace(".mp4", "_thumb.jpg")
     im.convert("RGB").save(tp, quality=92)
     print("thumb", tp)
+if TH:
+    tp = f"{OUT}/" + JOB["out"].replace(".mp4", "_thumb.jpg")
     # 썸네일 화면을 영상 맨 앞 0.5초에 넣기 (쇼츠 앱에서 썸네일로 고르기 쉽게)
     run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", "0.5", "-i", tp,
          "-f", "lavfi", "-t", "0.5", "-i", "anullsrc=r=48000:cl=stereo",
