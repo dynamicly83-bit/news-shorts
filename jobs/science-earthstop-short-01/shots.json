@@ -1,0 +1,227 @@
+{
+ "style": "clean",
+ "tag": "SCIENCE · 과학 호기심",
+ "tag_color": "blue",
+ "title": "지구가 {1초 만에} 멈추면?",
+ "out": "과학쇼츠_지구가_멈추면.mp4",
+ "sources": {
+  "EV": {
+   "file": "nasa_Earth_Views_from_the_International_Space_Station.mp4",
+   "credit": "영상: NASA",
+   "url": "https://images.nasa.gov/details/Earth_Views_from_the_International_Space_Station",
+   "license_checked": "2026-12-09"
+  },
+  "NL": {
+   "file": "nasa_GSFC_20170412_Lights_m12573_EarthAtNight.mp4",
+   "credit": "영상: NASA",
+   "url": "https://images.nasa.gov/details/GSFC_20170412_Lights_m12573_EarthAtNight",
+   "license_checked": "2026-12-09"
+  },
+  "HM": {
+   "file": "nasa_jsc2024m000173_International_Space_Station_Cameras_Capture_New_Views_Of_Hurrican.mp4",
+   "credit": "영상: NASA",
+   "url": "https://images.nasa.gov/details/jsc2024m000173_International_Space_Station_Cameras_Capture_New_Views_Of_Hurricane_Milton_241008",
+   "license_checked": "2026-12-09"
+  },
+  "SI": {
+   "file": "nasa_GSFC_20170322_SeaIce_m12537_Arctic.mp4",
+   "credit": "영상: NASA (시각화)",
+   "url": "https://images.nasa.gov/details/GSFC_20170322_SeaIce_m12537_Arctic",
+   "license_checked": "2026-12-09"
+  },
+  "HA": {
+   "file": "nasa_GSFC_20171113_Hurricanes_m12772_Aerosols.mp4",
+   "credit": "영상: NASA (시각화)",
+   "url": "https://images.nasa.gov/details/GSFC_20171113_Hurricanes_m12772_Aerosols",
+   "license_checked": "2026-12-09"
+  },
+  "EN": {
+   "file": "nasa_GSFC_20170526_ElNino_m12601_3D.mp4",
+   "credit": "영상: NASA (시각화)",
+   "url": "https://images.nasa.gov/details/GSFC_20170526_ElNino_m12601_3D",
+   "license_checked": "2026-12-09"
+  },
+  "GR": {
+   "file": "nasa_GSFC_20180516_GRACE_m12876_Trends.mp4",
+   "credit": "영상: NASA (시각화)",
+   "url": "https://images.nasa.gov/details/GSFC_20180516_GRACE_m12876_Trends",
+   "license_checked": "2026-12-09"
+  },
+  "AR": {
+   "file": "nasa_ART-SAW4_2022_325_1305_SHARED_art001m1203251305.mp4",
+   "credit": "영상: NASA",
+   "url": "https://images.nasa.gov/details/ART-SAW4_2022_325_1305_SHARED_art001m1203251305",
+   "license_checked": "2026-12-09"
+  },
+  "TD": {
+   "file": "nasa_GSFC_20161212_Tidal_m12450_Magnetic.mp4",
+   "credit": "영상: NASA (시각화)",
+   "url": "https://images.nasa.gov/details/GSFC_20161212_Tidal_m12450_Magnetic",
+   "license_checked": "2026-12-09"
+  }
+ },
+ "thumb": {
+  "src": "EV",
+  "ss": 46,
+  "cx": 656,
+  "corner": "과학 호기심",
+  "lines": [
+   "지구가 1초 만에 {멈추면}?!",
+   "서울은 {시속 1,320km}"
+  ],
+  "sticker": [
+   "1초 만에 STOP",
+   "red"
+  ]
+ },
+ "shots": [
+  {
+   "src": "EV",
+   "ss": 21,
+   "cx": 656,
+   "caps": [
+    "지금 이 영상을 보고 계신 여러분은,",
+    "사실 {엄청난 속도}로 움직이고 있습니다."
+   ]
+  },
+  {
+   "src": "NL",
+   "ss": 33,
+   "cx": 656,
+   "caps": [
+    "가만히 앉아 있는데도,",
+    "서울에 계시다면 {시속 약 1,320킬로미터}예요.",
+    "{여객기보다 빠른} 속도죠."
+   ],
+   "sticker": [
+    "시속 1,320km",
+    "red"
+   ]
+  },
+  {
+   "src": "EV",
+   "ss": 46,
+   "cx": 656,
+   "caps": [
+    "그런데 만약, 지구가 {단 1초 만에}",
+    "'딱' 하고 멈춰 버린다면",
+    "어떻게 될까요?"
+   ]
+  },
+  {
+   "src": "HM",
+   "ss": 45,
+   "cx": 656,
+   "caps": [
+    "땅은 멈췄지만, 그 위에 서 있던",
+    "여러분의 몸은 {원래 속도 그대로}",
+    "{동쪽으로} 계속 나아갑니다."
+   ]
+  },
+  {
+   "src": "SI",
+   "ss": 33,
+   "cx": 656,
+   "caps": [
+    "유일하게 비교적 안전한 곳은 어디일까요?",
+    "바로 {극지방}입니다."
+   ]
+  },
+  {
+   "src": "HA",
+   "ss": 36,
+   "cx": 656,
+   "caps": [
+    "적도 부근의 바람은",
+    "{시속 1,600킬로미터}가 넘습니다."
+   ],
+   "sticker": [
+    "시속 1,600km+",
+    "orange"
+   ]
+  },
+  {
+   "src": "HA",
+   "ss": 52,
+   "cx": 900,
+   "caps": [
+    "지금까지 지구에서 기록된 가장 빠른 바람이",
+    "시속 약 408킬로미터니까,",
+    "그보다 {네 배쯤} 빠른 바람이에요."
+   ]
+  },
+  {
+   "src": "EN",
+   "ss": 48,
+   "cx": 656,
+   "caps": [
+    "태평양과 대서양의 바닷물이 한꺼번에",
+    "대륙의 {서쪽 해안}을 향해",
+    "쏟아지는 거예요."
+   ]
+  },
+  {
+   "src": "EV",
+   "ss": 163,
+   "cx": 946,
+   "caps": [
+    "그래서 해가 하늘을 한 바퀴 돌아",
+    "같은 자리로 오는 데,",
+    "무려 {1년, 365일}이 걸리게 됩니다."
+   ]
+  },
+  {
+   "src": "EV",
+   "ss": 180,
+   "cx": 656,
+   "caps": [
+    "{하루가 1년}이 되는 거예요."
+   ],
+   "sticker": [
+    "하루 = 1년",
+    "green"
+   ]
+  },
+  {
+   "src": "GR",
+   "ss": 5,
+   "cx": 180,
+   "caps": [
+    "그리고 적도를 따라, 지구를 한 바퀴 두르는",
+    "하나의 {거대한 초대륙}이",
+    "바다 위로 드러나죠."
+   ]
+  },
+  {
+   "src": "AR",
+   "ss": 104,
+   "cx": 750,
+   "caps": [
+    "그런데 놀라운 사실이 하나 있어요.",
+    "지구는 {실제로},",
+    "아주 천천히 {느려지고} 있습니다."
+   ],
+   "sticker": [
+    "반전",
+    "green"
+   ]
+  },
+  {
+   "src": "TD",
+   "ss": 3,
+   "cx": 850,
+   "caps": [
+    "범인은 바로 {달}입니다."
+   ]
+  },
+  {
+   "src": "EV",
+   "ss": 146,
+   "cx": 656,
+   "caps": [
+    "구독하고,",
+    "더 신기한 과학 이야기 함께 만나 보세요."
+   ]
+  }
+ ]
+}
