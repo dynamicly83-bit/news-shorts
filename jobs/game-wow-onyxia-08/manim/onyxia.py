@@ -2,9 +2,9 @@
 import sys; sys.path.insert(0, "pipeline")
 from manim_theme import *
 
-# 세로 쇼츠 (1080x1920). 1단위 = 120px. 안전 영역: x -4.0~2.6, y -1.2~5.8 (아래는 자막, 오른쪽은 버튼)
+# 세로 쇼츠 (1080x1920). 1단위 ≈ 107px. 안전 영역: x -4.6~2.6, y -2.5~6.5 (아래는 자막, 오른쪽은 버튼)
 config.pixel_width, config.pixel_height = 1080, 1920
-config.frame_height, config.frame_width = 16, 9
+config.frame_height, config.frame_width = 18, 10.125
 CX, CY = -0.7, 2.2          # 둥지 평면도 중심
 FIRE = "#FF7A2F"; GREEN = "#4BD37B"; TANK = "#5AA0FF"
 
@@ -16,10 +16,10 @@ def lair():
     door = Rectangle(width=1.1, height=0.35, fill_color=BG, fill_opacity=1, stroke_width=0).move_to(room.get_bottom())
     eggs = VGroup()
     for sx in (-1, 1):
-        cave = Ellipse(width=1.3, height=2.4, stroke_color="#8A6B55", stroke_width=4, fill_color="#20140F", fill_opacity=1)
-        cave.move_to([CX + sx * 3.45, CY + 0.2, 0])
-        dots = VGroup(*[Dot([CX + sx * 3.45 + dx, CY + 0.2 + dy, 0], radius=0.07, color="#D9C59A")
-                        for dx in (-0.25, 0.2) for dy in (-0.7, -0.2, 0.3, 0.8)])
+        cave = Ellipse(width=1.1, height=2.4, stroke_color="#8A6B55", stroke_width=4, fill_color="#20140F", fill_opacity=1)
+        cave.move_to([CX + sx * 3.3, CY + 0.2, 0])
+        dots = VGroup(*[Dot([CX + sx * 3.3 + dx, CY + 0.2 + dy, 0], radius=0.07, color="#D9C59A")
+                        for dx in (-0.2, 0.15) for dy in (-0.7, -0.2, 0.3, 0.8)])
         eggs.add(VGroup(cave, dots))
     return VGroup(eggs, room, door, wall)
 
@@ -142,7 +142,7 @@ class S06Whelps(Scene):
         whelps = VGroup()
         for s in (-1, 1):
             for k in range(7):
-                d = Dot([CX + s * 3.45, CY + 0.2 + (k - 3) * 0.3, 0], radius=0.1, color="#FF9A6A"); whelps.add(d)
+                d = Dot([CX + s * 3.3, CY + 0.2 + (k - 3) * 0.3, 0], radius=0.1, color="#FF9A6A"); whelps.add(d)
         self.play(LaggedStart(*[FadeIn(w, scale=2) for w in whelps], lag_ratio=0.05), run_time=0.8)
         tgt = [[CX + s * 1.3 + np.random.uniform(-0.3, 0.3), CY - 0.6 + np.random.uniform(-0.4, 0.4), 0] for s in (-1, 1) for _ in range(7)]
         self.play(*[w.animate.move_to(p) for w, p in zip(whelps, tgt)], run_time=1.0)
@@ -219,8 +219,8 @@ class S10Check(Scene):
     def construct(self):
         head = T("3단계 필수", 48, WHITE).move_to([CX, 5.6, 0])
         rows = VGroup(
-            VGroup(Square(0.55, stroke_color=WHITE), T("주술사: 진동 토템", 40, WHITE)).arrange(RIGHT, buff=0.35),
-            VGroup(Square(0.55, stroke_color=WHITE), T("사제: 탱커에게 공포 보호", 40, WHITE)).arrange(RIGHT, buff=0.35),
+            VGroup(Square(0.55, stroke_color=WHITE), T("주술사: 진동 토템", 36, WHITE)).arrange(RIGHT, buff=0.35),
+            VGroup(Square(0.55, stroke_color=WHITE), T("사제: 탱커에게 공포 보호", 36, WHITE)).arrange(RIGHT, buff=0.35),
         ).arrange(DOWN, buff=0.7, aligned_edge=LEFT).move_to([CX, 3.3, 0])
         self.play(FadeIn(head), FadeIn(rows), run_time=0.6)
         for r in rows:
