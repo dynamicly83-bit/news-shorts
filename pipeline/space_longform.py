@@ -118,7 +118,7 @@ for i, (s, line) in enumerate(zip(SHOTS, LINES)):
         vin = ["-ss", str(s.get("ss", 0)), "-t", f"{D * sp + 0.2:.3f}", "-i", path]
         top = "crop=iw/1.4:ih/1.4:(iw-ow)/2:0," if s.get("crop_top") else ""   # 원본 아래 글자(영문 자막) 잘라내기
         base = (f"[0:v]setpts=PTS/{sp},{top}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1"
-                + (",eq=brightness=0.06:saturation=1.05" if s.get("bright") else "") + "[v0]")
+                + (",eq=brightness=0.06:saturation=1.05" if s.get("bright") else "") + ",tpad=stop_mode=clone:stop_duration=30[v0]")  # 짧은 클립(설명 애니메이션)은 마지막 화면 유지
     fc = [base, "[v0][1:v]overlay=0:0[v1]"]; last = "v1"
     for k, (a, b) in enumerate(filt):
         fc.append(f"[{last}][{k + 2}:v]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[w{k}]"); last = f"w{k}"

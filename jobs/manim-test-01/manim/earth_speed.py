@@ -5,14 +5,14 @@ from manim_theme import *
 class EarthSpeed(Scene):
     """시험 장면: 위도별 자전 속도 (적도 1,670 / 서울 1,320 / 극점 0 km/h)."""
     def construct(self):
-        R = 2.4
+        R = 2.1
         head = title_card("위도에 따라 다른 자전 속도", "지구는 하루에 한 바퀴")
-        e = earth(R).shift(LEFT * 2.6 + DOWN * 0.2)
+        e = earth(R).shift(LEFT * 3.0 + DOWN * 0.45)
         self.play(FadeIn(head, shift=DOWN * 0.2), DrawBorderThenFill(e[0]), run_time=1.2)
         self.play(Create(e[1]), Create(e[2]), run_time=0.8)
         # 자전 방향 화살표
-        spin = CurvedArrow(e.get_center() + [-0.9, R + 0.35, 0], e.get_center() + [0.9, R + 0.35, 0],
-                           angle=-PI / 3, color=ACC)
+        spin = CurvedArrow(e.get_center() + [-1.2, -R - 0.25, 0], e.get_center() + [1.2, -R - 0.25, 0],
+                           angle=PI / 4, color=ACC)
         self.play(Create(spin), run_time=0.6)
         rows = [(0, "적도", "1,670", WARN), (37.5, "서울", "1,320", NUM), (90, "극점", "0", ACC)]
         c = e.get_center()
@@ -30,6 +30,6 @@ class EarthSpeed(Scene):
                 anims.append(GrowArrow(arr))
             self.play(*anims, run_time=0.9)
             self.wait(0.4)
-        note = T("극지방으로 갈수록 느려집니다", 30, DIM, weight=NORMAL).to_edge(DOWN, buff=1.6)
+        note = T("극지방으로 갈수록 느려집니다", 30, DIM, weight=NORMAL).move_to([2.9, -1.9, 0])
         self.play(FadeIn(note), run_time=0.6)
         self.wait(1.5)
