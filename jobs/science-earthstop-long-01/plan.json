@@ -1,0 +1,465 @@
+{
+ "name": "과학롱폼_지구가_멈추면",
+ "sources": {
+  "EV": {
+   "file": "nasa_Earth_Views_from_the_International_Space_Station.mp4",
+   "credit": "영상: NASA (국제우주정거장)"
+  },
+  "HM": {
+   "file": "nasa_jsc2024m000173_International_Space_Station_Cameras_Capture_New_Views_Of_Hurrican.mp4",
+   "credit": "영상: NASA (허리케인 밀턴, 2024)"
+  },
+  "NL": {
+   "file": "nasa_GSFC_20170412_Lights_m12573_EarthAtNight.mp4",
+   "credit": "영상: NASA (밤의 지구)"
+  },
+  "TD": {
+   "file": "nasa_GSFC_20161212_Tidal_m12450_Magnetic.mp4",
+   "credit": "영상: NASA (애니메이션)"
+  },
+  "SI": {
+   "file": "nasa_GSFC_20170322_SeaIce_m12537_Arctic.mp4",
+   "credit": "영상: NASA (위성 자료 시각화)"
+  },
+  "ICE": {
+   "file": "nasa_GSFC_20180330_ICESat2_m12905_Traverse_Selects_1.mp4",
+   "credit": "영상: NASA (남극)"
+  },
+  "GR": {
+   "file": "nasa_GSFC_20180516_GRACE_m12876_Trends.mp4",
+   "credit": "영상: NASA (위성 자료 시각화)"
+  },
+  "AR": {
+   "file": "nasa_ART-SAW4_2022_325_1305_SHARED_art001m1203251305.mp4",
+   "credit": "영상: NASA (아르테미스 1호에서 본 지구)"
+  },
+  "EN": {
+   "file": "nasa_GSFC_20170526_ElNino_m12601_3D.mp4",
+   "credit": "영상: NASA (바다 흐름 시각화)"
+  },
+  "RI": {
+   "file": "nasa_GSFC_20171004_m12738_RapidIntensification.mp4",
+   "credit": "영상: NASA (위성 자료)"
+  },
+  "HA": {
+   "file": "nasa_GSFC_20171113_Hurricanes_m12772_Aerosols.mp4",
+   "credit": "영상: NASA (대기 흐름 시뮬레이션)"
+  },
+  "GE": {
+   "file": "img/img_galileo_earthmoon.jpg",
+   "credit": "사진: NASA (갈릴레오 탐사선, 1992)",
+   "kind": "image"
+  },
+  "EM": {
+   "file": "img/img_earthmoon2.jpg",
+   "credit": "사진: NASA/JPL",
+   "kind": "image"
+  }
+ },
+ "shots": [
+  {
+   "src": "EV",
+   "ss": 21,
+   "chapter": "프롤로그",
+   "fade": "in",
+   "title": [
+    "지구가 1초 만에",
+    "멈춘다면?"
+   ]
+  },
+  {
+   "src": "NL",
+   "ss": 33,
+   "chapter": "프롤로그"
+  },
+  {
+   "src": "EV",
+   "ss": 46,
+   "chapter": "프롤로그"
+  },
+  {
+   "src": "EV",
+   "ss": 113,
+   "chapter": "프롤로그"
+  },
+  {
+   "src": "HM",
+   "ss": 19,
+   "chapter": "프롤로그"
+  },
+  {
+   "src": "HA",
+   "ss": 8,
+   "chapter": "프롤로그"
+  },
+  {
+   "src": "EV",
+   "ss": 163,
+   "chapter": "프롤로그"
+  },
+  {
+   "src": "GR",
+   "ss": 5,
+   "chapter": "1 · 우리는 왜 못 느낄까",
+   "fade": "in"
+  },
+  {
+   "src": "EV",
+   "ss": 54,
+   "chapter": "1 · 우리는 왜 못 느낄까"
+  },
+  {
+   "src": "SI",
+   "ss": 33,
+   "chapter": "1 · 우리는 왜 못 느낄까"
+  },
+  {
+   "src": "NL",
+   "ss": 34,
+   "chapter": "1 · 우리는 왜 못 느낄까"
+  },
+  {
+   "src": "NL",
+   "ss": 57,
+   "chapter": "1 · 우리는 왜 못 느낄까"
+  },
+  {
+   "src": "EV",
+   "ss": 29,
+   "chapter": "1 · 우리는 왜 못 느낄까"
+  },
+  {
+   "src": "EV",
+   "ss": 63,
+   "chapter": "1 · 우리는 왜 못 느낄까"
+  },
+  {
+   "src": "EV",
+   "ss": 79,
+   "chapter": "1 · 우리는 왜 못 느낄까"
+  },
+  {
+   "src": "EV",
+   "ss": 138,
+   "chapter": "1 · 우리는 왜 못 느낄까"
+  },
+  {
+   "src": "ICE",
+   "ss": 146,
+   "chapter": "1 · 우리는 왜 못 느낄까"
+  },
+  {
+   "src": "HA",
+   "ss": 14,
+   "chapter": "2 · 멈춘 직후 1초",
+   "fade": "in"
+  },
+  {
+   "src": "HA",
+   "ss": 25,
+   "chapter": "2 · 멈춘 직후 1초"
+  },
+  {
+   "src": "HM",
+   "ss": 45,
+   "chapter": "2 · 멈춘 직후 1초"
+  },
+  {
+   "src": "HM",
+   "ss": 83,
+   "chapter": "2 · 멈춘 직후 1초"
+  },
+  {
+   "src": "HM",
+   "ss": 122,
+   "chapter": "2 · 멈춘 직후 1초"
+  },
+  {
+   "src": "EV",
+   "ss": 96,
+   "chapter": "2 · 멈춘 직후 1초"
+  },
+  {
+   "src": "RI",
+   "ss": 74,
+   "chapter": "2 · 멈춘 직후 1초"
+  },
+  {
+   "src": "SI",
+   "ss": 1,
+   "chapter": "2 · 멈춘 직후 1초"
+  },
+  {
+   "src": "ICE",
+   "ss": 26,
+   "chapter": "2 · 멈춘 직후 1초"
+  },
+  {
+   "src": "HA",
+   "ss": 36,
+   "chapter": "3 · 1분 뒤, 하늘이 무기가 된다",
+   "fade": "in"
+  },
+  {
+   "src": "HA",
+   "ss": 52,
+   "chapter": "3 · 1분 뒤, 하늘이 무기가 된다"
+  },
+  {
+   "src": "HA",
+   "ss": 69,
+   "chapter": "3 · 1분 뒤, 하늘이 무기가 된다"
+  },
+  {
+   "src": "HM",
+   "ss": 173,
+   "chapter": "3 · 1분 뒤, 하늘이 무기가 된다"
+  },
+  {
+   "src": "HM",
+   "ss": 199,
+   "chapter": "3 · 1분 뒤, 하늘이 무기가 된다"
+  },
+  {
+   "src": "RI",
+   "ss": 106,
+   "chapter": "3 · 1분 뒤, 하늘이 무기가 된다"
+  },
+  {
+   "src": "HA",
+   "ss": 85,
+   "chapter": "3 · 1분 뒤, 하늘이 무기가 된다"
+  },
+  {
+   "src": "EN",
+   "ss": 42,
+   "chapter": "4 · 1시간 뒤, 바다가 덮친다",
+   "fade": "in"
+  },
+  {
+   "src": "EN",
+   "ss": 48,
+   "chapter": "4 · 1시간 뒤, 바다가 덮친다"
+  },
+  {
+   "src": "EN",
+   "ss": 55,
+   "chapter": "4 · 1시간 뒤, 바다가 덮친다"
+  },
+  {
+   "src": "RI",
+   "ss": 16,
+   "chapter": "4 · 1시간 뒤, 바다가 덮친다"
+  },
+  {
+   "src": "RI",
+   "ss": 42,
+   "chapter": "4 · 1시간 뒤, 바다가 덮친다"
+  },
+  {
+   "src": "HM",
+   "ss": 237,
+   "chapter": "4 · 1시간 뒤, 바다가 덮친다"
+  },
+  {
+   "src": "EV",
+   "ss": 163,
+   "chapter": "5 · 하루가 1년이 된다",
+   "fade": "in"
+  },
+  {
+   "src": "EV",
+   "ss": 171,
+   "chapter": "5 · 하루가 1년이 된다"
+  },
+  {
+   "src": "EV",
+   "ss": 180,
+   "chapter": "5 · 하루가 1년이 된다"
+  },
+  {
+   "src": "EV",
+   "ss": 113,
+   "chapter": "5 · 하루가 1년이 된다"
+  },
+  {
+   "src": "NL",
+   "ss": 61,
+   "chapter": "5 · 하루가 1년이 된다"
+  },
+  {
+   "src": "NL",
+   "ss": 68,
+   "chapter": "5 · 하루가 1년이 된다"
+  },
+  {
+   "src": "ICE",
+   "ss": 56,
+   "chapter": "5 · 하루가 1년이 된다"
+  },
+  {
+   "src": "EV",
+   "ss": 29,
+   "chapter": "5 · 하루가 1년이 된다"
+  },
+  {
+   "src": "GR",
+   "ss": 5,
+   "chapter": "6 · 바다의 대이동",
+   "fade": "in"
+  },
+  {
+   "src": "GR",
+   "ss": 32,
+   "chapter": "6 · 바다의 대이동"
+  },
+  {
+   "src": "TD",
+   "ss": 3,
+   "chapter": "6 · 바다의 대이동"
+  },
+  {
+   "src": "TD",
+   "ss": 8,
+   "chapter": "6 · 바다의 대이동"
+  },
+  {
+   "src": "EV",
+   "ss": 21,
+   "chapter": "6 · 바다의 대이동"
+  },
+  {
+   "src": "SI",
+   "ss": 33,
+   "chapter": "6 · 바다의 대이동"
+  },
+  {
+   "src": "SI",
+   "ss": 8,
+   "chapter": "6 · 바다의 대이동"
+  },
+  {
+   "src": "EN",
+   "ss": 62,
+   "chapter": "6 · 바다의 대이동"
+  },
+  {
+   "src": "ICE",
+   "ss": 4,
+   "chapter": "6 · 바다의 대이동"
+  },
+  {
+   "src": "GR",
+   "ss": 203,
+   "chapter": "6 · 바다의 대이동"
+  },
+  {
+   "src": "NL",
+   "ss": 78,
+   "chapter": "6 · 바다의 대이동"
+  },
+  {
+   "src": "GR",
+   "ss": 14,
+   "chapter": "6 · 바다의 대이동"
+  },
+  {
+   "src": "GR",
+   "ss": 194,
+   "chapter": "6 · 바다의 대이동"
+  },
+  {
+   "src": "GE",
+   "chapter": "7 · 반전, 지구는 느려지고 있다",
+   "zoom": "in",
+   "fade": "in"
+  },
+  {
+   "src": "TD",
+   "ss": 28,
+   "chapter": "7 · 반전, 지구는 느려지고 있다"
+  },
+  {
+   "src": "TD",
+   "ss": 35,
+   "chapter": "7 · 반전, 지구는 느려지고 있다"
+  },
+  {
+   "src": "TD",
+   "ss": 41,
+   "chapter": "7 · 반전, 지구는 느려지고 있다"
+  },
+  {
+   "src": "AR",
+   "ss": 104,
+   "chapter": "7 · 반전, 지구는 느려지고 있다"
+  },
+  {
+   "src": "EM",
+   "chapter": "7 · 반전, 지구는 느려지고 있다",
+   "zoom": "out"
+  },
+  {
+   "src": "EV",
+   "ss": 171,
+   "chapter": "7 · 반전, 지구는 느려지고 있다"
+  },
+  {
+   "src": "ICE",
+   "ss": 101,
+   "chapter": "7 · 반전, 지구는 느려지고 있다"
+  },
+  {
+   "src": "GR",
+   "ss": 194,
+   "chapter": "7 · 반전, 지구는 느려지고 있다"
+  },
+  {
+   "src": "EV",
+   "ss": 54,
+   "chapter": "7 · 반전, 지구는 느려지고 있다"
+  },
+  {
+   "src": "EV",
+   "ss": 21,
+   "chapter": "에필로그",
+   "fade": "in"
+  },
+  {
+   "src": "HA",
+   "ss": 96,
+   "chapter": "에필로그"
+  },
+  {
+   "src": "HM",
+   "ss": 250,
+   "chapter": "에필로그"
+  },
+  {
+   "src": "SI",
+   "ss": 25,
+   "chapter": "에필로그"
+  },
+  {
+   "src": "EM",
+   "chapter": "에필로그",
+   "zoom": "in"
+  },
+  {
+   "src": "EV",
+   "ss": 146,
+   "chapter": "에필로그"
+  },
+  {
+   "src": "EV",
+   "ss": 163,
+   "chapter": "에필로그"
+  },
+  {
+   "src": "EV",
+   "ss": 180,
+   "chapter": "에필로그",
+   "fade": "out"
+  }
+ ]
+}

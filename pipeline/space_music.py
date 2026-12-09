@@ -2,8 +2,9 @@
 사용: python3 /tmp/mix.py <음악 평균 dB, 예: -23> build <출력.mp4>   (check 로 목소리/음악 크기 비교)
 음원: music/tracks.json (Kevin MacLeod, CC BY 4.0 — 설명란에 출처 표기 필수)"""
 import subprocess,json,sys,numpy as np
-cues=json.load(open('jobs/space-artemis2-long-01/music.json'))
-SRC="/tmp/lf/artemis2_longform_01.mp4"
+import os
+cues=json.load(open(os.environ.get('MUSIC_JSON','jobs/space-artemis2-long-01/music.json')))
+SRC=os.environ.get("MUSIC_SRC","/tmp/lf/artemis2_longform_01.mp4")
 T=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',SRC]))
 def rms(f,off,dur):
     raw=subprocess.run(["ffmpeg","-v","error","-ss",str(off),"-t",str(dur),"-i",f"music/{f}.mp3","-ac","1","-ar","8000","-f","s16le","-"],capture_output=True).stdout

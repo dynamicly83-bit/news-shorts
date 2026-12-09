@@ -16,6 +16,11 @@ PLAN = sys.argv[1]; CLIPS = sys.argv[2]; OUT = sys.argv[3]
 JOBDIR = os.path.dirname(PLAN)
 J = json.load(open(PLAN, encoding="utf-8"))
 LINES = json.load(open(os.path.join(JOBDIR, "voice.json"), encoding="utf-8"))["lines"]
+_SJ = os.path.join(JOBDIR, "captions.json")  # 숫자 표기용 자막(목소리는 한글 읽기, 자막은 숫자)
+if os.path.exists(_SJ):
+    _C = json.load(open(_SJ, encoding="utf-8"))["lines"]
+    assert len(_C) == len(LINES), "captions.json 문장 수가 voice.json 과 다름"
+    LINES = _C
 SHOTS = J["shots"]
 assert len(SHOTS) == len(LINES), f"샷 {len(SHOTS)}개, 문장 {len(LINES)}개 — 1:1 이어야 함"
 W, H, FPS = 1920, 1080, 30
