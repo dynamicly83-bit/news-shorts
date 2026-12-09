@@ -37,10 +37,11 @@ jobs:
           print(" ".join(c.name for c in t.body if isinstance(c, ast.ClassDef)))
           PY
           )
+            res=$(grep -oP '^# RES: \K[0-9]+,[0-9]+' "$f" || echo 1920,1080)
             for s in $scenes; do
               if [ -f "$out/$s.mp4" ] && [ "$(cat "$out/$s.src" 2>/dev/null)" = "$h" ]; then echo "건너뜀 $s"; continue; fi
               echo "만드는 중 $job $s"
-              manim render -q h --fps 30 -r 1920,1080 --media_dir /tmp/media --disable_caching "$f" "$s" > /tmp/m.log 2>&1 || { tail -40 /tmp/m.log; exit 1; }
+              manim render -q h --fps 30 -r "$res" --media_dir /tmp/media --disable_caching "$f" "$s" > /tmp/m.log 2>&1 || { tail -40 /tmp/m.log; exit 1; }
               mp4=$(find /tmp/media/videos -name "$s.mp4" | head -1)
               cp "$mp4" "$out/$s.mp4"; echo "$h" > "$out/$s.src"
             done
