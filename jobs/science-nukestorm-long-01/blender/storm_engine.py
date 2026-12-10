@@ -10,6 +10,7 @@ SRC = [a for a in sys.argv if a.endswith(".py")][-1]
 PREVIEW = "# PREVIEW: 1" in open(SRC, encoding="utf-8").read().splitlines()[:3]
 FRAMES = 90  # 15fps × 6초
 random.seed(7)
+ZS = 1.7   # 높이 과장 (단면도가 잘 보이게)
 
 # ---------- 초기화 ----------
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -68,8 +69,8 @@ o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(b.outputs[0], o.input
 sea.data.materials.append(mat)
 
 # ---------- 구름 (부피) ----------
-bpy.ops.mesh.primitive_cube_add(location=(0, 0, 4.8))
-dom = bpy.context.object; dom.scale = (12.5, 12.5, 5.0)
+bpy.ops.mesh.primitive_cube_add(location=(0, 0, 4.8 * ZS))
+dom = bpy.context.object; dom.scale = (12.5, 12.5, 5.0 * ZS)
 mat = bpy.data.materials.new("cloud"); nt = node_tree(mat); N = nt.nodes; L = nt.links
 X = 0
 def math_(op, a, b=None, c=None):
@@ -110,8 +111,8 @@ vec = N.new("ShaderNodeCombineXYZ"); L.new(x, vec.inputs[0]); L.new(y, vec.input
 L.new(vec.outputs[0], nz.inputs["Vector"])
 grain = rng(nz.outputs["Fac"], 0.38, 0.72)
 dens = math_("MULTIPLY", math_("MULTIPLY", tot, grain), 18.0)
-# 앞쪽 절반(y<0) 잘라 내기 — 단면이 보이게
-dens = math_("MULTIPLY", dens, rng(y, -0.15, 0.15))
+# 가운데 얇은 판만 남기기 — 단면도처럼 눈과 눈벽이 보이게
+dens = math_("MULTIPLY", dens, rng(math_("ABSOLUTE", y), 1.3, 2.1, 1, 0))
 vol = N.new("ShaderNodeVolumePrincipled")
 vol.inputs["Color"].default_value = (0.92, 0.93, 0.95, 1); vol.inputs["Anisotropy"].default_value = 0.35
 vol.inputs["Absorption Color"].default_value = (0.55, 0.56, 0.6, 1)
@@ -132,12 +133,12 @@ LIFE = 75
 def path(u, r0, th0):
     """u: 0..1 — 0~0.4 빨려 들어옴, 0.4~0.8 눈벽 타고 상승, 0.8~1 꼭대기에서 퍼짐"""
     if u < 0.4:
-        k = u / 0.4; rr = r0 + (3.4 - r0) * (k ** 1.4); th = th0 + 1.6 * k; zz = 0.25 + 0.4 * k
+        k = u / 0.4; rr = r0 + (3.4 - r0) * (k ** 1.4); th = th0; zz = 0.25 + 0.4 * k
     elif u < 0.8:
-        k = (u - 0.4) / 0.4; zz = 0.65 + 7.7 * k; rr = 2.9 + 0.26 * zz + 0.1; th = th0 + 1.6 + 1.2 * k
+        k = (u - 0.4) / 0.4; zz = 0.65 + 7.7 * k; rr = 2.9 + 0.26 * zz + 0.1; th = th0
     else:
-        k = (u - 0.8) / 0.2; zz = 8.35 + 0.3 * k; rr = 3.0 + 0.26 * 8.35 + 5.5 * k; th = th0 + 2.8 - 0.6 * k
-    return Vector((rr * math.cos(th), rr * math.sin(th), zz))
+        k = (u - 0.8) / 0.2; zz = 8.35 + 0.3 * k; rr = 3.0 + 0.26 * 8.35 + 5.5 * k; th = th0
+    return Vector((rr * math.cos(th), 0, zz * ZS))
 
 def color(u):
     if u < 0.45: return BLUE
@@ -148,12 +149,12 @@ def color(u):
 
 for i in range(170):
     ob = bpy.data.objects.new(f"p{i}", proto.data); sc.collection.objects.link(ob)
-    r0 = random.uniform(6.5, 11.5); th0 = random.uniform(0, 2 * math.pi); start = random.randint(-LIFE, FRAMES - 5)
+    r0 = random.uniform(6.5, 11.5); th0 = random.choice((0.0, math.pi)); yo = random.uniform(-1.3, 1.3); start = random.randint(-LIFE, FRAMES - 5)
     for f in range(1, FRAMES + 1, 3):
         u = (f - start) / LIFE
         alive = 0 <= u <= 1
         uu = min(max(u, 0), 1)
-        ob.location = path(uu, r0, th0); ob.keyframe_insert("location", frame=f)
+        ob.location = path(uu, r0, th0) + Vector((0, yo, 0)); ob.keyframe_insert("location", frame=f)
         s = 1.0 if alive else 0.0
         ob.scale = (s, s, s); ob.keyframe_insert("scale", frame=f)
         ob.color = color(uu); ob.keyframe_insert("color", frame=f)
@@ -162,19 +163,19 @@ for i in range(170):
             for kp in fc.keyframe_points: kp.interpolation = "CONSTANT"
 
 # 눈벽 속 열기 (주황 빛)
-for zz in (3.0, 5.5):
-    for ang in (0.5, 2.6):
+for zz in (2.5, 4.5, 6.5):
+    for ang in (0.0, math.pi):
         pl = bpy.data.lights.new("heat", "POINT"); pl.color = (1.0, 0.45, 0.12); pl.energy = 250; pl.shadow_soft_size = 1.5
         po = bpy.data.objects.new("heat", pl); sc.collection.objects.link(po)
-        po.location = (3.6 * math.cos(ang), 3.6 * math.sin(ang) + 0.6, zz)
+        po.location = (3.8 * math.cos(ang), 0.0, zz * ZS)
 
 # ---------- 카메라 ----------
-tgt = bpy.data.objects.new("tgt", None); sc.collection.objects.link(tgt); tgt.location = (0, 1.5, 4.6)
+tgt = bpy.data.objects.new("tgt", None); sc.collection.objects.link(tgt); tgt.location = (0, 0, 7.6)
 cam = bpy.data.cameras.new("cam"); cam.lens = 20
 co = bpy.data.objects.new("cam", cam); sc.collection.objects.link(co); sc.camera = co
 tr = co.constraints.new("TRACK_TO"); tr.target = tgt; tr.track_axis = "TRACK_NEGATIVE_Z"; tr.up_axis = "UP_Y"
-co.location = (-3.0, -15.5, 4.2); co.keyframe_insert("location", frame=1)
-co.location = (2.5, -13.0, 5.0); co.keyframe_insert("location", frame=FRAMES)
+co.location = (-2.0, -25, 8.5); co.keyframe_insert("location", frame=1)
+co.location = (1.5, -22, 8.0); co.keyframe_insert("location", frame=FRAMES)
 
 # ---------- 렌더 ----------
 if PREVIEW:
