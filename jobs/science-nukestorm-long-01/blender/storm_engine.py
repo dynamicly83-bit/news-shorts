@@ -18,13 +18,13 @@ sc = bpy.context.scene
 sc.frame_start, sc.frame_end = 1, FRAMES
 sc.render.engine = "CYCLES"
 sc.cycles.device = "CPU"
-sc.cycles.samples = 12 if PREVIEW else 20
+sc.cycles.samples = 16 if PREVIEW else 32
 sc.cycles.use_denoising = True
 sc.cycles.max_bounces = 4
 sc.cycles.volume_bounces = 1
 sc.cycles.volume_step_rate = 3.0
 sc.cycles.volume_max_steps = 256
-sc.render.resolution_x, sc.render.resolution_y = (432, 768) if PREVIEW else (540, 960)
+sc.render.resolution_x, sc.render.resolution_y = (432, 768) if PREVIEW else (720, 1280)
 sc.render.image_settings.file_format = "PNG"
 sc.view_settings.view_transform = "AgX"
 sc.view_settings.look = "AgX - High Contrast"
@@ -68,60 +68,46 @@ nt.links.new(wv.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.output
 o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(b.outputs[0], o.inputs[0])
 sea.data.materials.append(mat)
 
-# ---------- 구름 (부피) ----------
-bpy.ops.mesh.primitive_cube_add(location=(0, 0, 4.8 * ZS))
-dom = bpy.context.object; dom.scale = (12.5, 12.5, 5.0 * ZS)
-mat = bpy.data.materials.new("cloud"); nt = node_tree(mat); N = nt.nodes; L = nt.links
-X = 0
-def math_(op, a, b=None, c=None):
-    global X
-    n = N.new("ShaderNodeMath"); n.operation = op; n.location = (X, 0); X += 160
-    for i, v in enumerate((a, b, c)):
-        if v is None: continue
-        if isinstance(v, (int, float)): n.inputs[i].default_value = v
-        else: L.new(v, n.inputs[i])
-    return n.outputs[0]
-def rng(v, a, b, c=0.0, d=1.0):
-    n = N.new("ShaderNodeMapRange"); n.interpolation_type = "SMOOTHSTEP"; n.clamp = True
-    L.new(v, n.inputs[0])
-    n.inputs[1].default_value, n.inputs[2].default_value, n.inputs[3].default_value, n.inputs[4].default_value = a, b, c, d
-    return n.outputs[0]
-tc = N.new("ShaderNodeTexCoord")
-sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sep.inputs[0])
-# 객체 좌표(-1..1)를 실제 크기로
-x = math_("MULTIPLY", sep.outputs[0], 12.5); y = math_("MULTIPLY", sep.outputs[1], 12.5)
-z = math_("MULTIPLY_ADD", sep.outputs[2], 5.0, 4.8)
-r = math_("SQRT", math_("ADD", math_("MULTIPLY", x, x), math_("MULTIPLY", y, y)))
-# 눈벽: 위로 갈수록 바깥으로 벌어지는 벽
-rw = math_("MULTIPLY_ADD", z, 0.26, 2.9)
-d = math_("DIVIDE", math_("SUBTRACT", r, rw), 1.1)
-wall = math_("EXPONENT", math_("MULTIPLY", math_("MULTIPLY", d, d), -1.0))
-wall = math_("MULTIPLY", wall, math_("MULTIPLY", rng(z, 0.4, 1.3), rng(z, 8.0, 8.9, 1, 0)))
-# 위쪽 모루구름
-anv = math_("MULTIPLY", math_("MULTIPLY", rng(z, 7.3, 8.0), rng(z, 8.7, 9.5, 1, 0)), math_("MULTIPLY", rng(r, 9.0, 11.8, 1, 0), rng(r, 3.4, 4.6)))
-# 바깥 나선 비구름 띠
-ang = math_("ARCTAN2", y, x)
-spiral = math_("MULTIPLY_ADD", math_("SINE", math_("ADD", math_("MULTIPLY", ang, 2.0), math_("MULTIPLY", r, 0.85))), 0.5, 0.5)
-bands = math_("MULTIPLY", math_("MULTIPLY", rng(r, 4.5, 5.6), rng(r, 8.5, 11.0, 1, 0)), math_("MULTIPLY", rng(z, 0.5, 1.0), rng(z, 2.8, 5.0, 1, 0)))
-bands = math_("MULTIPLY", bands, math_("MULTIPLY", spiral, 0.75))
-tot = math_("MAXIMUM", math_("MAXIMUM", wall, anv), bands)
-# 구름 결
-nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.32; nz.inputs["Detail"].default_value = 14; nz.inputs["Roughness"].default_value = 0.58
-vec = N.new("ShaderNodeCombineXYZ"); L.new(x, vec.inputs[0]); L.new(y, vec.inputs[1]); L.new(z, vec.inputs[2])
-L.new(vec.outputs[0], nz.inputs["Vector"])
-nz2 = N.new("ShaderNodeTexNoise"); nz2.inputs["Scale"].default_value = 0.07; nz2.inputs["Detail"].default_value = 3
-L.new(vec.outputs[0], nz2.inputs["Vector"])
-fb = math_("MULTIPLY_ADD", nz2.outputs["Fac"], 0.5, math_("MULTIPLY", nz.outputs["Fac"], 0.75))
-grain = rng(fb, 0.5, 0.66)
-dens = math_("MULTIPLY", math_("MULTIPLY", tot, grain), 32.0)
-# 가운데 얇은 판만 남기기 — 단면도처럼 눈과 눈벽이 보이게
-dens = math_("MULTIPLY", dens, rng(math_("MULTIPLY_ADD", nz.outputs["Fac"], 1.4, math_("ABSOLUTE", y)), 1.6, 2.9, 1, 0))
-vol = N.new("ShaderNodeVolumePrincipled")
-vol.inputs["Color"].default_value = (0.92, 0.93, 0.95, 1); vol.inputs["Anisotropy"].default_value = 0.35
-vol.inputs["Absorption Color"].default_value = (0.55, 0.56, 0.6, 1)
-L.new(dens, vol.inputs["Density"])
-o = N.new("ShaderNodeOutputMaterial"); L.new(vol.outputs[0], o.inputs["Volume"])
-dom.data.materials.append(mat)
+# ---------- 구름 (메타볼: 뭉게구름 덩어리) ----------
+mb = bpy.data.metaballs.new("cloud"); mb.resolution = 0.18; mb.render_resolution = 0.07; mb.threshold = 0.6
+cob = bpy.data.objects.new("cloud", mb); sc.collection.objects.link(cob)
+def puff(x, y, z, r):
+    e = mb.elements.new(); e.co = (x, y, z * ZS); e.radius = r
+for side in (-1, 1):
+    # 눈벽: 위로 갈수록 바깥으로 벌어지는 구름 기둥
+    zz = 0.5
+    while zz < 8.6:
+        rw = 2.9 + 0.26 * zz
+        for _ in range(3):
+            puff(side * (rw + random.uniform(-0.3, 0.6)), random.uniform(-1.1, 1.1), zz + random.uniform(-0.2, 0.2), random.uniform(1.0, 1.45))
+        zz += 0.55
+    # 꼭대기 모루구름 (바깥으로 퍼짐)
+    xx = 4.6
+    while xx < 11.5:
+        for _ in range(2):
+            puff(side * xx, random.uniform(-1.2, 1.2), 8.6 + random.uniform(-0.35, 0.35) - 0.05 * (xx - 4.6), random.uniform(1.0, 1.4) * (1.1 - 0.04 * (xx - 4.6)))
+        xx += 0.8
+    # 바깥 나선 비구름 (띄엄띄엄 솟은 탑)
+    for cx, top in ((6.3, 3.6), (8.4, 2.6), (10.3, 1.9)):
+        zz = 0.6
+        while zz < top:
+            puff(side * (cx + random.uniform(-0.4, 0.4)), random.uniform(-1.0, 1.0), zz, random.uniform(0.8, 1.15))
+            zz += 0.6
+mat = bpy.data.materials.new("cloud"); nt = node_tree(mat)
+bs = nt.nodes.new("ShaderNodeBsdfPrincipled")
+bs.inputs["Roughness"].default_value = 0.95
+bs.inputs["Subsurface Weight"].default_value = 0.6; bs.inputs["Subsurface Radius"].default_value = (1.0, 1.0, 1.0); bs.inputs["Subsurface Scale"].default_value = 0.6
+geo = nt.nodes.new("ShaderNodeNewGeometry"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(geo.outputs["Position"], sp.inputs[0])
+mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs[1].default_value = 0.0; mr.inputs[2].default_value = 9.0 * ZS
+nt.links.new(sp.outputs[2], mr.inputs[0])
+cr = nt.nodes.new("ShaderNodeValToRGB")
+cr.color_ramp.elements[0].color = (0.42, 0.44, 0.48, 1); cr.color_ramp.elements[1].color = (0.97, 0.97, 0.98, 1)
+nt.links.new(mr.outputs[0], cr.inputs[0]); nt.links.new(cr.outputs[0], bs.inputs["Base Color"]); nt.links.new(cr.outputs[0], bs.inputs["Subsurface Radius"])
+nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.5; nz.inputs["Detail"].default_value = 10
+bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.45
+nt.links.new(nz.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs[0], bs.inputs["Normal"])
+o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(bs.outputs[0], o.inputs[0])
+mb.materials.append(mat)
 
 # ---------- 수증기 → 열 알갱이 ----------
 pm = bpy.data.materials.new("vapor"); nt = node_tree(pm)
@@ -152,7 +138,7 @@ def color(u):
 
 for i in range(170):
     ob = bpy.data.objects.new(f"p{i}", proto.data); sc.collection.objects.link(ob)
-    r0 = random.uniform(6.5, 11.5); th0 = random.choice((0.0, math.pi)); yo = random.uniform(-1.3, 1.3); start = random.randint(-LIFE, FRAMES - 5)
+    r0 = random.uniform(6.5, 11.5); th0 = random.choice((0.0, math.pi)); yo = random.uniform(-2.4, -1.7); start = random.randint(-LIFE, FRAMES - 5)
     for f in range(1, FRAMES + 1, 3):
         u = (f - start) / LIFE
         alive = 0 <= u <= 1
@@ -168,9 +154,9 @@ for i in range(170):
 # 눈벽 속 열기 (주황 빛)
 for zz in (2.5, 4.5, 6.5):
     for ang in (0.0, math.pi):
-        pl = bpy.data.lights.new("heat", "POINT"); pl.color = (1.0, 0.45, 0.12); pl.energy = 250; pl.shadow_soft_size = 1.5
+        pl = bpy.data.lights.new("heat", "POINT"); pl.color = (1.0, 0.45, 0.12); pl.energy = 120; pl.shadow_soft_size = 1.5
         po = bpy.data.objects.new("heat", pl); sc.collection.objects.link(po)
-        po.location = (3.8 * math.cos(ang), 0.0, zz * ZS)
+        po.location = (3.6 * math.cos(ang), -2.6, zz * ZS)
 
 # ---------- 카메라 ----------
 tgt = bpy.data.objects.new("tgt", None); sc.collection.objects.link(tgt); tgt.location = (0, 0, 7.6)
