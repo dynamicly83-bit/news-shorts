@@ -94,21 +94,23 @@ for side in (-1, 1):
             for _ in range(2):
                 puff(side * (cx + random.uniform(-0.5, 0.5)), random.uniform(-1.4, 1.4), zz, random.uniform(1.3, 1.8))
             zz += 0.6
+# 메타볼 → 메시 → 부피(구름)로 변환하고, 구름 결 노이즈로 가장자리를 부풀림
+bpy.context.view_layer.objects.active = cob; cob.select_set(True)
+bpy.ops.object.convert(target="MESH")
+cob = bpy.context.view_layer.objects.active
+m2v = cob.modifiers.new("vol", "MESH_TO_VOLUME"); m2v.resolution_mode = "VOXEL_SIZE"; m2v.voxel_size = 0.12; m2v.interior_band_width = 0.3
+m2v.density = 1.0
+tex = bpy.data.textures.new("cl", "CLOUDS"); tex.noise_scale = 0.9; tex.noise_depth = 4; tex.noise_basis = "BLENDER_ORIGINAL"
+vd = cob.modifiers.new("disp", "VOLUME_DISPLACE"); vd.texture = tex; vd.strength = 0.9; vd.texture_mid_level = (0.5, 0.5, 0.5)
 mat = bpy.data.materials.new("cloud"); nt = node_tree(mat)
-bs = nt.nodes.new("ShaderNodeBsdfPrincipled")
-bs.inputs["Roughness"].default_value = 0.95
-bs.inputs["Subsurface Weight"].default_value = 0.6; bs.inputs["Subsurface Radius"].default_value = (1.0, 1.0, 1.0); bs.inputs["Subsurface Scale"].default_value = 0.6
-geo = nt.nodes.new("ShaderNodeNewGeometry"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(geo.outputs["Position"], sp.inputs[0])
-mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs[1].default_value = 0.0; mr.inputs[2].default_value = 9.0 * ZS
-nt.links.new(sp.outputs[2], mr.inputs[0])
-cr = nt.nodes.new("ShaderNodeValToRGB")
-cr.color_ramp.elements[0].color = (0.42, 0.44, 0.48, 1); cr.color_ramp.elements[1].color = (0.97, 0.97, 0.98, 1)
-nt.links.new(mr.outputs[0], cr.inputs[0]); nt.links.new(cr.outputs[0], bs.inputs["Base Color"]); nt.links.new(cr.outputs[0], bs.inputs["Subsurface Radius"])
-nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.5; nz.inputs["Detail"].default_value = 10
-bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.45
-nt.links.new(nz.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs[0], bs.inputs["Normal"])
-o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(bs.outputs[0], o.inputs[0])
-mb.materials.append(mat)
+vol = nt.nodes.new("ShaderNodeVolumePrincipled")
+vol.inputs["Color"].default_value = (0.95, 0.95, 0.97, 1); vol.inputs["Anisotropy"].default_value = 0.4
+vol.inputs["Absorption Color"].default_value = (0.5, 0.52, 0.56, 1)
+att = nt.nodes.new("ShaderNodeAttribute"); att.attribute_name = "density"
+mul = nt.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = 7.0
+nt.links.new(att.outputs["Fac"], mul.inputs[0]); nt.links.new(mul.outputs[0], vol.inputs["Density"])
+o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(vol.outputs[0], o.inputs["Volume"])
+cob.data.materials.clear(); cob.data.materials.append(mat)
 
 # ---------- 수증기 → 열 알갱이 ----------
 pm = bpy.data.materials.new("vapor"); nt = node_tree(pm)
