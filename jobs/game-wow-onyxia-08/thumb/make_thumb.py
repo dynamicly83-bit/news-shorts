@@ -6,16 +6,16 @@ src = open("pipeline/science_thumb_style.py", encoding="utf-8").read().split("# 
 ns = {}; exec(src, ns)
 f, shadow_text, pill, AM, CY = ns["f"], ns["shadow_text"], ns["pill"], ns["AM"], ns["CY"]
 bg, out = sys.argv[1], sys.argv[2]
-im = Image.open(bg).convert("RGB").resize((1080, 1920))
-# 배경 장면을 아래쪽으로 키워 배치
-crop = im.crop((60, 250, 1020, 1110)).resize((1200, 1075))
-base = Image.new("RGB", (1080, 1920), (11, 20, 38)); base.paste(crop, (-60, 790))
-base = ImageEnhance.Brightness(base).enhance(0.9).convert("RGBA")
-d = ImageDraw.Draw(base)
-for y in range(0, 1000):
-    a = 230 if y < 700 else int(230 * (1 - (y - 700) / 300) ** 1.5)
-    d.line([(0, y), (1080, y)], fill=(6, 10, 22, a))
-base = Image.alpha_composite(Image.new("RGBA", base.size), base)
+im = Image.open(bg).convert("RGB")   # 실제 오닉시아 장면 (1280x720)
+crop = im.crop((470, 60, 1230, 720)).resize((1150, 999))
+crop = ImageEnhance.Contrast(ImageEnhance.Color(crop).enhance(1.15)).enhance(1.1)
+base = Image.new("RGB", (1080, 1920), (11, 8, 6)); base.paste(crop, (-35, 921))
+base = base.convert("RGBA")
+ov = Image.new("RGBA", base.size); d = ImageDraw.Draw(ov)
+for y in range(0, 1160):
+    a = 235 if y < 900 else int(235 * (1 - (y - 900) / 260) ** 1.4)
+    d.line([(0, y), (1080, y)], fill=(10, 7, 6, a))
+base = Image.alpha_composite(base, ov)
 pill(base, 300, 300, "WOW FOREVER · 레이드 공략", 32)
 shadow_text(base, (540, 430), "오닉시아", f("Black", 210), (255, 255, 255, 255), anchor="ma")
 # 1분 공략 칩

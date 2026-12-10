@@ -184,7 +184,7 @@ for i, (src, ss, cx, bright, caps, sticker) in enumerate(SHOTS):
             bsrc = SRCS[bg["src"]][0]
             inputs += ["-ss", str(bg["ss"]), "-t", str(D + 0.5), "-i", bsrc]
             vf = (f"[2:v]trim=duration={D},setpts=PTS-STARTPTS,fps=30,scale=-2:1920,crop=1080:1920:{bg.get('cx', 'iw/2-540')}:0,"
-                  f"gblur=sigma={bg.get('blur', 6)},eq=brightness=-0.22:saturation=1.05[bgv];"
+                  f"gblur=sigma={bg.get("blur", 2.5)},eq=brightness=-0.16:saturation=1.1[bgv];"
                   f"[0:v]fps=30,tpad=stop_mode=clone:stop_duration=60,trim=duration={D},setpts=PTS-STARTPTS,"
                   f"scale=1080:1920,setsar=1,format=rgba,colorkey=0x0B1426:0.07:0.04[fg];"
                   f"[bgv][fg]overlay=0:0,format=yuv420p[v0];[v0][1:v]overlay=0:0[v1]")
