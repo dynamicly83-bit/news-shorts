@@ -97,8 +97,9 @@ for side in (-1, 1):
 # 메타볼 → 메시 → 부피(구름)로 변환하고, 구름 결 노이즈로 가장자리를 부풀림
 bpy.context.view_layer.objects.active = cob; cob.select_set(True)
 bpy.ops.object.convert(target="MESH")
-cob = bpy.context.view_layer.objects.active
-m2v = cob.modifiers.new("vol", "MESH_TO_VOLUME"); m2v.resolution_mode = "VOXEL_SIZE"; m2v.voxel_size = 0.12; m2v.interior_band_width = 0.3
+src = bpy.context.view_layer.objects.active; src.hide_render = True
+vdata = bpy.data.volumes.new("cloudvol"); cob = bpy.data.objects.new("cloudvol", vdata); sc.collection.objects.link(cob)
+m2v = cob.modifiers.new("vol", "MESH_TO_VOLUME"); m2v.object = src; m2v.resolution_mode = "VOXEL_SIZE"; m2v.voxel_size = 0.12; m2v.interior_band_width = 0.3
 m2v.density = 1.0
 tex = bpy.data.textures.new("cl", "CLOUDS"); tex.noise_scale = 0.9; tex.noise_depth = 4; tex.noise_basis = "BLENDER_ORIGINAL"
 vd = cob.modifiers.new("disp", "VOLUME_DISPLACE"); vd.texture = tex; vd.strength = 0.9; vd.texture_mid_level = (0.5, 0.5, 0.5)
@@ -110,7 +111,7 @@ att = nt.nodes.new("ShaderNodeAttribute"); att.attribute_name = "density"
 mul = nt.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = 7.0
 nt.links.new(att.outputs["Fac"], mul.inputs[0]); nt.links.new(mul.outputs[0], vol.inputs["Density"])
 o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(vol.outputs[0], o.inputs["Volume"])
-cob.data.materials.clear(); cob.data.materials.append(mat)
+vdata.materials.append(mat)
 
 # ---------- 수증기 → 열 알갱이 ----------
 pm = bpy.data.materials.new("vapor"); nt = node_tree(pm)
