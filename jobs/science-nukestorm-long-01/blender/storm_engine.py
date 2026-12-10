@@ -43,13 +43,13 @@ w = bpy.data.worlds.new("sky"); sc.world = w
 nt = node_tree(w)
 sky = nt.nodes.new("ShaderNodeTexSky"); sky.sky_type = "NISHITA"
 sky.sun_elevation = math.radians(9); sky.sun_rotation = math.radians(150); sky.altitude = 1000
-bg = nt.nodes.new("ShaderNodeBackground"); bg.inputs[1].default_value = 0.22
+bg = nt.nodes.new("ShaderNodeBackground"); bg.inputs[1].default_value = 0.16
 o = nt.nodes.new("ShaderNodeOutputWorld")
 nt.links.new(sky.outputs[0], bg.inputs[0]); nt.links.new(bg.outputs[0], o.inputs[0])
 
-sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 4.5; sun.angle = math.radians(2)
+sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 6.5; sun.angle = math.radians(2)
 so = bpy.data.objects.new("sun", sun); sc.collection.objects.link(so)
-so.rotation_euler = (math.radians(78), 0, math.radians(150 + 180))
+so.rotation_euler = (math.radians(66), 0, math.radians(-38))
 
 # ---------- 바다 (평면 + 물결 굴곡) ----------
 bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, 0))
@@ -106,13 +106,16 @@ bands = math_("MULTIPLY", math_("MULTIPLY", rng(r, 4.5, 5.6), rng(r, 8.5, 11.0, 
 bands = math_("MULTIPLY", bands, math_("MULTIPLY", spiral, 0.75))
 tot = math_("MAXIMUM", math_("MAXIMUM", wall, anv), bands)
 # 구름 결
-nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.09; nz.inputs["Detail"].default_value = 9; nz.inputs["Roughness"].default_value = 0.62
+nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.32; nz.inputs["Detail"].default_value = 14; nz.inputs["Roughness"].default_value = 0.58
 vec = N.new("ShaderNodeCombineXYZ"); L.new(x, vec.inputs[0]); L.new(y, vec.inputs[1]); L.new(z, vec.inputs[2])
 L.new(vec.outputs[0], nz.inputs["Vector"])
-grain = rng(nz.outputs["Fac"], 0.38, 0.72)
-dens = math_("MULTIPLY", math_("MULTIPLY", tot, grain), 18.0)
+nz2 = N.new("ShaderNodeTexNoise"); nz2.inputs["Scale"].default_value = 0.07; nz2.inputs["Detail"].default_value = 3
+L.new(vec.outputs[0], nz2.inputs["Vector"])
+fb = math_("MULTIPLY_ADD", nz2.outputs["Fac"], 0.5, math_("MULTIPLY", nz.outputs["Fac"], 0.75))
+grain = rng(fb, 0.5, 0.66)
+dens = math_("MULTIPLY", math_("MULTIPLY", tot, grain), 32.0)
 # 가운데 얇은 판만 남기기 — 단면도처럼 눈과 눈벽이 보이게
-dens = math_("MULTIPLY", dens, rng(math_("ABSOLUTE", y), 1.3, 2.1, 1, 0))
+dens = math_("MULTIPLY", dens, rng(math_("MULTIPLY_ADD", nz.outputs["Fac"], 1.4, math_("ABSOLUTE", y)), 1.6, 2.9, 1, 0))
 vol = N.new("ShaderNodeVolumePrincipled")
 vol.inputs["Color"].default_value = (0.92, 0.93, 0.95, 1); vol.inputs["Anisotropy"].default_value = 0.35
 vol.inputs["Absorption Color"].default_value = (0.55, 0.56, 0.6, 1)
@@ -122,10 +125,10 @@ dom.data.materials.append(mat)
 
 # ---------- 수증기 → 열 알갱이 ----------
 pm = bpy.data.materials.new("vapor"); nt = node_tree(pm)
-oi = nt.nodes.new("ShaderNodeObjectInfo"); em = nt.nodes.new("ShaderNodeEmission"); em.inputs[1].default_value = 4.5
+oi = nt.nodes.new("ShaderNodeObjectInfo"); em = nt.nodes.new("ShaderNodeEmission"); em.inputs[1].default_value = 6.0
 o = nt.nodes.new("ShaderNodeOutputMaterial")
 nt.links.new(oi.outputs["Color"], em.inputs[0]); nt.links.new(em.outputs[0], o.inputs[0])
-bpy.ops.mesh.primitive_uv_sphere_add(radius=0.12, segments=12, ring_count=8)
+bpy.ops.mesh.primitive_uv_sphere_add(radius=0.17, segments=12, ring_count=8)
 proto = bpy.context.object; proto.data.materials.append(pm); proto.hide_render = True; proto.hide_viewport = True
 BLUE, ORANGE, WHITE = (0.05, 0.45, 1.0, 1), (1.0, 0.25, 0.02, 1), (1.0, 0.75, 0.45, 1)
 LIFE = 75
