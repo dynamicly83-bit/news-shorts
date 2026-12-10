@@ -1,0 +1,54 @@
+# 3D 장면 만들기 (블렌더)
+# jobs/<작업>/blender/<장면>.py 를 올리면 jobs/<작업>/blender_out/<장면>.mp4 로 만든다.
+# 장면 파일 첫 줄 근처에 "# PREVIEW: 1" 이 있으면 미리보기 사진 3장(<장면>_preview.jpg)만 만든다.
+name: 3D 장면 만들기
+on:
+  push:
+    paths:
+      - "jobs/**/blender/*.py"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: blender
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: 블렌더 받기
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxkbcommon0 libxrender1 libgl1 libsm6 > /dev/null
+          curl -sL https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz -o /tmp/b.tar.xz
+          mkdir -p /opt/blender && tar -xf /tmp/b.tar.xz -C /opt/blender --strip-components=1
+          /opt/blender/blender --version | head -1
+      - name: 장면 렌더
+        run: |
+          set -e
+          for f in jobs/*/blender/*.py; do
+            [ -f "$f" ] || continue
+            job=$(dirname "$(dirname "$f")"); out="$job/blender_out"; mkdir -p "$out"
+            name=$(basename "$f" .py)
+            h=$(sha1sum "$f" | cut -c1-12)
+            if [ "$(cat "$out/$name.src" 2>/dev/null)" = "$h" ]; then echo "건너뜀 $name"; continue; fi
+            rm -rf /tmp/fr && mkdir -p /tmp/fr
+            echo "만드는 중 $f"
+            /opt/blender/blender -b --factory-startup -P "$f" -- /tmp/fr > /tmp/b.log 2>&1 || { tail -60 /tmp/b.log; exit 1; }
+            grep -E "Fra:|Time:" /tmp/b.log | tail -3 || true
+            if grep -q "^# PREVIEW: 1" "$f"; then
+              ffmpeg -v error -y -pattern_type glob -i '/tmp/fr/*.png' -vf "scale=360:-1,tile=3x1" -frames:v 1 "$out/${name}_preview.jpg"
+            else
+              fps=$(grep -oP '^# FPS: \K[0-9]+' "$f" || echo 30)
+              mi=""; [ "$fps" -lt 30 ] && mi="minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1,"
+              ffmpeg -v error -y -framerate $fps -pattern_type glob -i '/tmp/fr/*.png' -vf "${mi}scale=1080:1920:flags=lanczos,format=yuv420p" -c:v libx264 -crf 18 -preset medium "$out/$name.mp4"
+            fi
+            echo "$h" > "$out/$name.src"
+          done
+      - name: 올리기
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add jobs/*/blender_out || true
+          git diff --cached --quiet && exit 0
+          git commit -m "3D 장면 렌더 결과" && git pull --rebase && git push
