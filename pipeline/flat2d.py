@@ -143,3 +143,64 @@ def counter(pos, size=100, color=NUM, start=0):
     vt = ValueTracker(start)
     mob = always_redraw(lambda: T(f"{int(round(vt.get_value()))}", size, color).move_to(pos))
     return vt, mob
+
+
+# ---------------- 실제 지도 (Natural Earth, 퍼블릭 도메인) ----------------
+# 지도 장면은 손으로 그린 모양 대신 이것을 쓴다. pipeline/geo/ 의 데이터(지도 데이터 받기 워크플로).
+_GEO = {}
+
+
+def _geo(name):
+    if name not in _GEO:
+        import json as _j
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "geo", name + ".json")
+        _GEO[name] = _j.load(open(p, encoding="utf-8"))["countries"]
+    return _GEO[name]
+
+
+def geo_map(lon0, lon1, lat0, lat1, width=14.4, center=(0, 0), data=None, fill=LANDC, stroke="#BFE3C9",
+            stroke_width=1.5, highlight=None, tol=0.02, sea=None):
+    """경도 lon0~lon1, 위도 lat0~lat1 범위를 width(화면 단위) 폭으로 그린 지도.
+    돌려주는 값: (지도 VGroup, P) — P(lon, lat) 는 그 지점의 화면 좌표.
+    highlight={"KOR": "#FF5A3C", ...} 나라 코드(ISO3)별 색. data 생략 시 범위가 좁으면 동아시아 10m, 아니면 세계 50m.
+    sea 를 주면 그 색 바다 사각형을 깐다(지도 범위 크기)."""
+    import numpy as _np
+    highlight = highlight or {}
+    if data is None:
+        data = "east_asia_10m" if (lon0 >= 100 and lon1 <= 160 and lat0 >= 15 and lat1 <= 60) else "world_50m"
+    # 등장방형 투영: 가운데 위도에서 가로·세로 비율이 맞도록 경도 쪽을 cos(위도)로 줄인다
+    latm = _np.radians((lat0 + lat1) / 2)
+    sx = max(_np.cos(latm), 0.3)
+    k = width / ((lon1 - lon0) * sx)
+    cx0, cy0 = (lon0 + lon1) / 2, (lat0 + lat1) / 2
+
+    def P(lon, lat):
+        return _np.array([center[0] + (lon - cx0) * sx * k, center[1] + (lat - cy0) * k, 0])
+
+    grp = VGroup()
+    if sea:
+        a, b = P(lon0, lat0), P(lon1, lat1)
+        grp.add(Rectangle(width=abs(b[0] - a[0]), height=abs(b[1] - a[1]), stroke_width=0, fill_color=sea, fill_opacity=1).move_to((a + b) / 2))
+    pad = 3
+    for c in _geo(data):
+        col = highlight.get(c["iso"], fill)
+        for ring in c["rings"]:
+            xs = [p[0] for p in ring]; ys = [p[1] for p in ring]
+            if max(xs) < lon0 - pad or min(xs) > lon1 + pad or max(ys) < lat0 - pad or min(ys) > lat1 + pad:
+                continue
+            pts, last = [], None
+            for lon, lat in ring:
+                q = P(lon, lat)
+                if last is None or abs(q[0] - last[0]) + abs(q[1] - last[1]) > tol:
+                    pts.append(q); last = q
+            if len(pts) < 3:
+                continue
+            poly = Polygon(*pts, fill_color=col, fill_opacity=1, stroke_color=stroke, stroke_width=stroke_width)
+            poly.iso = c["iso"]
+            grp.add(poly)
+    return grp, P
+
+
+def geo_country(map_grp, iso):
+    """지도에서 한 나라(ISO3)의 조각들만 모은 VGroup (색 바꾸기·깜빡이기용)."""
+    return VGroup(*[m for m in map_grp if getattr(m, "iso", None) == iso])
