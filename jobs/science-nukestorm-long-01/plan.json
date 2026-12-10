@@ -1,0 +1,553 @@
+{
+ "name": "과학롱폼_태풍에_핵폭탄",
+ "sources": {
+  "HM": {
+   "file": "nasa_jsc2024m000173_International_Space_Station_Cameras_Capture_New_Views_Of_Hurrican.mp4",
+   "credit": "영상: NASA (허리케인 밀턴, 2024)"
+  },
+  "RI": {
+   "file": "nasa_GSFC_20171004_m12738_RapidIntensification.mp4",
+   "credit": "영상: NASA 고다드 우주비행센터"
+  },
+  "BR": {
+   "file": "nuke_bravo.webm",
+   "credit": "영상: 미국 정부 공개 (캐슬 브라보 핵실험, 1954)"
+  },
+  "IV": {
+   "file": "ivymike.ogv",
+   "credit": "영상: 미국 정부 공개 (아이비 마이크 핵실험, 1952)"
+  },
+  "BK": {
+   "file": "baker.ogv",
+   "credit": "영상: 미국 정부 공개 (크로스로드 베이커 핵실험, 1946)"
+  },
+  "NL": {
+   "file": "nasa_GSFC_20170412_Lights_m12573_EarthAtNight.mp4",
+   "credit": "영상: NASA (밤의 지구)"
+  },
+  "SI": {
+   "file": "nasa_GSFC_20170322_SeaIce_m12537_Arctic.mp4",
+   "credit": "영상: NASA (극지방 바다 얼음)"
+  },
+  "A_Reed": {
+   "file": "Reed.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Letters": {
+   "file": "Letters.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Engine": {
+   "file": "Engine.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Eye": {
+   "file": "Eye.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Watts": {
+   "file": "Watts.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Bombs": {
+   "file": "Bombs.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Snack": {
+   "file": "Snack.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Shock": {
+   "file": "Shock.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Refill": {
+   "file": "Refill.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Fallout": {
+   "file": "Fallout.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Treaty": {
+   "file": "Treaty.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Babies": {
+   "file": "Babies.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Stormfury": {
+   "file": "Stormfury.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_EyewallSwap": {
+   "file": "EyewallSwap.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Pumps": {
+   "file": "Pumps.mp4",
+   "credit": "그림: 자체 제작"
+  }
+ },
+ "shots": [
+  {
+   "src": "HM",
+   "ss": 20,
+   "bright": true,
+   "chapter": "프롤로그",
+   "fade": "in"
+  },
+  {
+   "src": "RI",
+   "ss": 39,
+   "chapter": "프롤로그"
+  },
+  {
+   "src": "HM",
+   "ss": 50,
+   "bright": true,
+   "chapter": "프롤로그"
+  },
+  {
+   "src": "BR",
+   "ss": 8,
+   "crop_top": true,
+   "chapter": "프롤로그"
+  },
+  {
+   "src": "IV",
+   "ss": 23,
+   "chapter": "프롤로그"
+  },
+  {
+   "src": "HM",
+   "ss": 85,
+   "bright": true,
+   "chapter": "프롤로그",
+   "title": [
+    "태풍에 핵폭탄을 쏘면",
+    "사라질까?"
+   ]
+  },
+  {
+   "src": "BK",
+   "ss": 0,
+   "chapter": "이 질문의 역사"
+  },
+  {
+   "src": "IV",
+   "ss": 2,
+   "chapter": "이 질문의 역사"
+  },
+  {
+   "src": "A_Reed",
+   "ss": 0,
+   "chapter": "이 질문의 역사"
+  },
+  {
+   "src": "A_Reed",
+   "ss": 4.962,
+   "chapter": "이 질문의 역사"
+  },
+  {
+   "src": "A_Reed",
+   "ss": 11.608,
+   "chapter": "이 질문의 역사"
+  },
+  {
+   "src": "A_Reed",
+   "ss": 14.907,
+   "chapter": "이 질문의 역사"
+  },
+  {
+   "src": "A_Reed",
+   "ss": 21.088,
+   "chapter": "이 질문의 역사"
+  },
+  {
+   "src": "RI",
+   "ss": 42,
+   "chapter": "이 질문의 역사"
+  },
+  {
+   "src": "RI",
+   "ss": 45,
+   "chapter": "이 질문의 역사"
+  },
+  {
+   "src": "A_Letters",
+   "ss": 0,
+   "chapter": "이 질문의 역사"
+  },
+  {
+   "src": "A_Letters",
+   "ss": 5.403,
+   "chapter": "이 질문의 역사"
+  },
+  {
+   "src": "BR",
+   "ss": 30,
+   "crop_top": true,
+   "chapter": "이 질문의 역사"
+  },
+  {
+   "src": "HM",
+   "ss": 15,
+   "bright": true,
+   "chapter": "이 질문의 역사"
+  },
+  {
+   "src": "HM",
+   "ss": 205,
+   "bright": true,
+   "chapter": "태풍이라는 엔진"
+  },
+  {
+   "src": "A_Engine",
+   "ss": 0,
+   "chapter": "태풍이라는 엔진"
+  },
+  {
+   "src": "A_Engine",
+   "ss": 4.881,
+   "chapter": "태풍이라는 엔진"
+  },
+  {
+   "src": "A_Engine",
+   "ss": 9.762,
+   "chapter": "태풍이라는 엔진"
+  },
+  {
+   "src": "A_Engine",
+   "ss": 14.167,
+   "chapter": "태풍이라는 엔진"
+  },
+  {
+   "src": "A_Engine",
+   "ss": 17.444,
+   "chapter": "태풍이라는 엔진"
+  },
+  {
+   "src": "A_Engine",
+   "ss": 21.408,
+   "chapter": "태풍이라는 엔진"
+  },
+  {
+   "src": "A_Engine",
+   "ss": 26.161,
+   "chapter": "태풍이라는 엔진"
+  },
+  {
+   "src": "RI",
+   "ss": 13,
+   "chapter": "태풍이라는 엔진"
+  },
+  {
+   "src": "HM",
+   "ss": 88,
+   "bright": true,
+   "chapter": "태풍이라는 엔진"
+  },
+  {
+   "src": "A_Eye",
+   "ss": 0,
+   "chapter": "태풍이라는 엔진"
+  },
+  {
+   "src": "A_Eye",
+   "ss": 3.964,
+   "chapter": "태풍이라는 엔진"
+  },
+  {
+   "src": "HM",
+   "ss": 123,
+   "bright": true,
+   "chapter": "태풍 vs 핵폭탄"
+  },
+  {
+   "src": "A_Watts",
+   "ss": 0,
+   "chapter": "태풍 vs 핵폭탄"
+  },
+  {
+   "src": "IV",
+   "ss": 9,
+   "chapter": "태풍 vs 핵폭탄"
+  },
+  {
+   "src": "A_Bombs",
+   "ss": 0,
+   "chapter": "태풍 vs 핵폭탄"
+  },
+  {
+   "src": "A_Bombs",
+   "ss": 4.533,
+   "chapter": "태풍 vs 핵폭탄"
+  },
+  {
+   "src": "A_Bombs",
+   "ss": 8.497,
+   "chapter": "태풍 vs 핵폭탄"
+  },
+  {
+   "src": "A_Bombs",
+   "ss": 11.324,
+   "chapter": "태풍 vs 핵폭탄"
+  },
+  {
+   "src": "NL",
+   "ss": 30,
+   "chapter": "태풍 vs 핵폭탄"
+  },
+  {
+   "src": "A_Snack",
+   "ss": 0,
+   "chapter": "태풍 vs 핵폭탄"
+  },
+  {
+   "src": "BR",
+   "ss": 2,
+   "crop_top": true,
+   "chapter": "폭발하면 생기는 일"
+  },
+  {
+   "src": "A_Shock",
+   "ss": 0,
+   "chapter": "폭발하면 생기는 일"
+  },
+  {
+   "src": "A_Shock",
+   "ss": 3.592,
+   "chapter": "폭발하면 생기는 일"
+  },
+  {
+   "src": "A_Shock",
+   "ss": 7.04,
+   "chapter": "폭발하면 생기는 일"
+  },
+  {
+   "src": "A_Shock",
+   "ss": 10.125,
+   "chapter": "폭발하면 생기는 일"
+  },
+  {
+   "src": "A_Shock",
+   "ss": 14.17,
+   "chapter": "폭발하면 생기는 일"
+  },
+  {
+   "src": "A_Shock",
+   "ss": 18.134,
+   "chapter": "폭발하면 생기는 일"
+  },
+  {
+   "src": "A_Shock",
+   "ss": 22.423,
+   "chapter": "폭발하면 생기는 일"
+  },
+  {
+   "src": "A_Shock",
+   "ss": 26.306,
+   "chapter": "폭발하면 생기는 일"
+  },
+  {
+   "src": "A_Shock",
+   "ss": 29.462,
+   "chapter": "폭발하면 생기는 일"
+  },
+  {
+   "src": "A_Shock",
+   "ss": 35.922,
+   "chapter": "폭발하면 생기는 일"
+  },
+  {
+   "src": "HM",
+   "ss": 168,
+   "bright": true,
+   "chapter": "폭발하면 생기는 일"
+  },
+  {
+   "src": "A_Refill",
+   "ss": 0,
+   "chapter": "폭발하면 생기는 일"
+  },
+  {
+   "src": "A_Refill",
+   "ss": 3.176,
+   "chapter": "폭발하면 생기는 일"
+  },
+  {
+   "src": "BK",
+   "ss": 1,
+   "chapter": "방사능 태풍"
+  },
+  {
+   "src": "BK",
+   "ss": 7,
+   "chapter": "방사능 태풍"
+  },
+  {
+   "src": "A_Fallout",
+   "ss": 0,
+   "chapter": "방사능 태풍"
+  },
+  {
+   "src": "A_Fallout",
+   "ss": 2.834,
+   "chapter": "방사능 태풍"
+  },
+  {
+   "src": "A_Fallout",
+   "ss": 6.833,
+   "chapter": "방사능 태풍"
+  },
+  {
+   "src": "RI",
+   "ss": 27,
+   "chapter": "방사능 태풍"
+  },
+  {
+   "src": "HM",
+   "ss": 25,
+   "bright": true,
+   "chapter": "방사능 태풍"
+  },
+  {
+   "src": "A_Treaty",
+   "ss": 0,
+   "chapter": "방사능 태풍"
+  },
+  {
+   "src": "A_Treaty",
+   "ss": 7.017,
+   "chapter": "방사능 태풍"
+  },
+  {
+   "src": "RI",
+   "ss": 48,
+   "chapter": "아기 태풍일 때?"
+  },
+  {
+   "src": "A_Babies",
+   "ss": 0,
+   "chapter": "아기 태풍일 때?"
+  },
+  {
+   "src": "A_Babies",
+   "ss": 3.755,
+   "chapter": "아기 태풍일 때?"
+  },
+  {
+   "src": "A_Babies",
+   "ss": 7.09,
+   "chapter": "아기 태풍일 때?"
+  },
+  {
+   "src": "A_Babies",
+   "ss": 11.054,
+   "chapter": "아기 태풍일 때?"
+  },
+  {
+   "src": "NL",
+   "ss": 50,
+   "chapter": "아기 태풍일 때?"
+  },
+  {
+   "src": "RI",
+   "ss": 116,
+   "chapter": "인류가 시도한 방법"
+  },
+  {
+   "src": "A_Stormfury",
+   "ss": 0,
+   "chapter": "인류가 시도한 방법"
+  },
+  {
+   "src": "A_Stormfury",
+   "ss": 5.775,
+   "chapter": "인류가 시도한 방법"
+  },
+  {
+   "src": "A_Stormfury",
+   "ss": 11.062,
+   "chapter": "인류가 시도한 방법"
+  },
+  {
+   "src": "A_Stormfury",
+   "ss": 15.142,
+   "chapter": "인류가 시도한 방법"
+  },
+  {
+   "src": "HM",
+   "ss": 100,
+   "bright": true,
+   "chapter": "인류가 시도한 방법"
+  },
+  {
+   "src": "A_EyewallSwap",
+   "ss": 0,
+   "chapter": "인류가 시도한 방법"
+  },
+  {
+   "src": "A_EyewallSwap",
+   "ss": 5.694,
+   "chapter": "인류가 시도한 방법"
+  },
+  {
+   "src": "HM",
+   "ss": 225,
+   "bright": true,
+   "chapter": "인류가 시도한 방법"
+  },
+  {
+   "src": "A_Pumps",
+   "ss": 0,
+   "chapter": "인류가 시도한 방법"
+  },
+  {
+   "src": "A_Pumps",
+   "ss": 5.938,
+   "chapter": "인류가 시도한 방법"
+  },
+  {
+   "src": "A_Pumps",
+   "ss": 10.529,
+   "chapter": "인류가 시도한 방법"
+  },
+  {
+   "src": "SI",
+   "ss": 5,
+   "chapter": "인류가 시도한 방법"
+  },
+  {
+   "src": "HM",
+   "ss": 195,
+   "bright": true,
+   "chapter": "마무리"
+  },
+  {
+   "src": "RI",
+   "ss": 129,
+   "chapter": "마무리"
+  },
+  {
+   "src": "RI",
+   "ss": 132,
+   "chapter": "마무리"
+  },
+  {
+   "src": "HM",
+   "ss": 30,
+   "bright": true,
+   "chapter": "마무리"
+  },
+  {
+   "src": "HM",
+   "ss": 250,
+   "bright": true,
+   "chapter": "마무리",
+   "fade": "out"
+  }
+ ]
+}

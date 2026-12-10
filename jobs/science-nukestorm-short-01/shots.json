@@ -1,0 +1,178 @@
+{
+ "tag": "SCIENCE · 과학 호기심",
+ "title": "태풍에 {핵을 쏘면?}",
+ "style": "clean",
+ "accent": [
+  90,
+  210,
+  255
+ ],
+ "out": "science_nukestorm_short.mp4",
+ "sources": {
+  "HM": {
+   "file": "nasa_jsc2024m000173_International_Space_Station_Cameras_Capture_New_Views_Of_Hurrican.mp4",
+   "credit": "영상: NASA"
+  },
+  "RI": {
+   "file": "nasa_GSFC_20171004_m12738_RapidIntensification.mp4",
+   "credit": "영상: NASA"
+  },
+  "BR": {
+   "file": "nuke_bravo.webm",
+   "credit": "영상: 미국 정부 공개 (1954)"
+  },
+  "IV": {
+   "file": "ivymike.ogv",
+   "credit": "영상: 미국 정부 공개 (1952)"
+  },
+  "SBombs": {
+   "file": "SBombs.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "Storm2D": {
+   "file": "Storm2D.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "SShock": {
+   "file": "SShock.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "SFill": {
+   "file": "SFill.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "SFallout": {
+   "file": "SFallout.mp4",
+   "credit": "",
+   "anim": true
+  }
+ },
+ "shots": [
+  {
+   "src": "HM",
+   "ss": 20,
+   "caps": [
+    "태풍의 눈에 핵폭탄을 떨어뜨리면,",
+    "태풍이 {사라질까요?}"
+   ],
+   "cx": 656,
+   "bright": true
+  },
+  {
+   "src": "RI",
+   "ss": 39,
+   "caps": [
+    "이 질문이 너무 많이 와서,",
+    "미국 해양대기청은",
+    "{공식 답변}까지 만들어 뒀어요."
+   ],
+   "cx": 560,
+   "bright": false,
+   "sticker": [
+    "미국 정부 공식 답변",
+    "orange"
+   ]
+  },
+  {
+   "src": "BR",
+   "ss": 8,
+   "caps": [
+    "결론부터 말하면, {안 사라집니다.}",
+    "오히려 {더 끔찍해져요.}"
+   ],
+   "cx": 656,
+   "bright": false,
+   "sticker": [
+    "결론: 안 사라짐",
+    "red"
+   ]
+  },
+  {
+   "src": "SBombs",
+   "ss": 0,
+   "caps": [
+    "태풍이 내뿜는 열은,",
+    "{10메가톤} 핵폭탄이",
+    "{20분마다} 하나씩 터지는 수준이거든요."
+   ]
+  },
+  {
+   "src": "IV",
+   "ss": 23,
+   "caps": [
+    "10메가톤은 히로시마 원폭의",
+    "{600배}가 넘어요."
+   ],
+   "cx": 656,
+   "bright": false,
+   "sticker": [
+    "히로시마 × 600배+",
+    "red"
+   ]
+  },
+  {
+   "src": "Storm2D",
+   "ss": 0,
+   "caps": [
+    "태풍은 따뜻한 바다가 연료를 계속 넣는",
+    "{거대한 엔진}이라,",
+    "폭탄 한 발로는 {꺼지지 않아요.}"
+   ]
+  },
+  {
+   "src": "SShock",
+   "ss": 0,
+   "caps": [
+    "폭발 충격파도 순식간에 지나갈 뿐,",
+    "태풍의 낮은 기압은 {그대로예요.}"
+   ]
+  },
+  {
+   "src": "SFill",
+   "ss": 0,
+   "caps": [
+    "5등급 태풍을 2등급으로 낮추려면,",
+    "태풍의 눈에 공기 {5억 톤}을",
+    "채워 넣어야 하거든요."
+   ]
+  },
+  {
+   "src": "SFallout",
+   "ss": 0,
+   "caps": [
+    "결국 태풍은 멀쩡하고,",
+    "{방사능 낙진}만 바람을 타고",
+    "육지로 날아옵니다."
+   ]
+  },
+  {
+   "src": "RI",
+   "ss": 13,
+   "caps": [
+    "그래서 과학자들은 폭탄 대신,",
+    "태풍의 연료인 {바다를 식히는}",
+    "방법을 연구하고 있어요."
+   ],
+   "cx": 700,
+   "bright": false
+  },
+  {
+   "src": "HM",
+   "ss": 85,
+   "caps": [
+    "여러분이라면 태풍을",
+    "{어떻게 막겠어요?}",
+    "댓글로 알려 주세요."
+   ],
+   "cx": 656,
+   "bright": true
+  }
+ ],
+ "thumb": {
+  "image": "thumb/thumb_short.jpg"
+ }
+}
