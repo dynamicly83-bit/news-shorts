@@ -1,0 +1,47 @@
+name: 지도 데이터 받기 (Natural Earth, 퍼블릭 도메인)
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/geo-data.yml"]
+permissions:
+  contents: write
+jobs:
+  geo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 받기
+        run: |
+          set -e
+          mkdir -p pipeline/geo
+          B=https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson
+          curl -fsSL -o /tmp/c50.geojson $B/ne_50m_admin_0_countries.geojson
+          curl -fsSL -o /tmp/c10.geojson $B/ne_10m_admin_0_countries.geojson
+          python3 - <<'PY'
+          import json
+          def slim(src, dst, keep=None, nd=3):
+              d = json.load(open(src))
+              out = []
+              for f in d["features"]:
+                  p = f["properties"]
+                  g = f["geometry"]
+                  polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+                  if keep:
+                      xs = [pt[0] for poly in polys for pt in poly[0]]; ys = [pt[1] for poly in polys for pt in poly[0]]
+                      if max(xs) < keep[0] or min(xs) > keep[2] or max(ys) < keep[1] or min(ys) > keep[3]:
+                          continue
+                  rings = [[[round(x, nd), round(y, nd)] for x, y in poly[0]] for poly in polys]
+                  out.append({"iso": p.get("ISO_A3") if p.get("ISO_A3") not in (None, "-99") else p.get("ADM0_A3"),
+                              "name": p.get("NAME"), "name_ko": p.get("NAME_KO"), "rings": rings})
+              json.dump({"source": "Natural Earth (public domain)", "countries": out}, open(dst, "w"), ensure_ascii=False, separators=(",", ":"))
+              print(dst, len(out))
+          slim("/tmp/c50.geojson", "pipeline/geo/world_50m.json", nd=2)
+          slim("/tmp/c10.geojson", "pipeline/geo/east_asia_10m.json", keep=(100, 15, 160, 60), nd=3)
+          PY
+          ls -la pipeline/geo
+      - name: 저장
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add pipeline/geo
+          git commit -m "지도 데이터 (Natural Earth, 퍼블릭 도메인)" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
