@@ -226,11 +226,14 @@ if TH and TH.get("image"):
     tp = f"{OUT}/" + JOB["out"].replace(".mp4", "_thumb.jpg")
     Image.open(os.path.join(JOBDIR, TH["image"])).convert("RGB").resize((W, H)).save(tp, quality=92)
 if TH and not TH.get("image"):
-    p, _ = SRCS[TH["src"]]
     raw = f"{OUT}/thumb_raw.png"
-    eq = ",eq=brightness=0.08:gamma=1.6:saturation=1.3:contrast=1.1" if TH.get("bright") else ",eq=saturation=1.25:contrast=1.08"
-    run(["ffmpeg", "-v", "error", "-y", "-ss", str(TH["ss"]), "-i", p, "-frames:v", "1",
-         "-vf", f"scale=-2:1080,crop=608:1080:{TH.get('cx', 656)}:0,scale=1080:1920{eq}", raw])
+    if TH.get("bg_image"):   # 직접 만든 배경 그림(1080x1920) 위에 글씨만 얹기
+        Image.open(os.path.join(JOBDIR, TH["bg_image"])).convert("RGB").resize((W, H)).save(raw)
+    else:
+        p, _ = SRCS[TH["src"]]
+        eq = ",eq=brightness=0.08:gamma=1.6:saturation=1.3:contrast=1.1" if TH.get("bright") else ",eq=saturation=1.25:contrast=1.08"
+        run(["ffmpeg", "-v", "error", "-y", "-ss", str(TH["ss"]), "-i", p, "-frames:v", "1",
+             "-vf", f"scale=-2:1080,crop=608:1080:{TH.get('cx', 656)}:0,scale=1080:1920{eq}", raw])
     im = Image.open(raw).convert("RGBA")
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
     for y in range(950):

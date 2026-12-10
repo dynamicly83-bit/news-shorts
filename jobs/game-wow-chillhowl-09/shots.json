@@ -1,0 +1,207 @@
+{
+ "tag": "WOW FOREVER",
+ "title": "칠하울 {1분 공략}",
+ "style": "clean",
+ "accent": [
+  159,
+  227,
+  255
+ ],
+ "out": "wow_chillhowl_guide.mp4",
+ "sources": {
+  "S02Comp": {
+   "file": "S02Comp.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "S03Tank": {
+   "file": "S03Tank.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "S04Snow": {
+   "file": "S04Snow.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "S05Stalag": {
+   "file": "S05Stalag.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "S07Smash": {
+   "file": "S07Smash.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "S08Puddle": {
+   "file": "S08Puddle.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "S10End": {
+   "file": "S10End.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "ca": {
+   "file": "chill_a.mp4",
+   "credit": "영상: Belaris888 · CC BY",
+   "url": "https://youtu.be/6YCNvD6BJ6w",
+   "license_checked": "2026-12-10"
+  },
+  "cb": {
+   "file": "chill_b.mp4",
+   "credit": "영상: Belaris888 · CC BY",
+   "url": "https://youtu.be/6YCNvD6BJ6w",
+   "license_checked": "2026-12-10"
+  }
+ },
+ "shots": [
+  {
+   "src": "cb",
+   "ss": 10,
+   "cx": 596,
+   "bright": true,
+   "caps": [
+    "와우 포에버 지하 심굴 첫 보스 칠하울,",
+    "모르고 들어가면 {공대 절반이 눕습니다}."
+   ],
+   "sticker": [
+    "1넴 칠하울",
+    "red"
+   ]
+  },
+  {
+   "src": "S02Comp",
+   "ss": 0,
+   "caps": [
+    "구성은 {탱커 둘, 힐러 둘, 딜러 여섯}.",
+    "전투는 {3~5분}이면 끝나요."
+   ],
+   "bg": {
+    "src": "cb",
+    "ss": 14
+   }
+  },
+  {
+   "src": "S03Tank",
+   "ss": 0,
+   "caps": [
+    "탱커는 서리 강타를 맞을 때마다",
+    "받는 피해가 {2%씩} 계속 쌓입니다.",
+    "두 탱커가 {번갈아} 맡으세요."
+   ],
+   "bg": {
+    "src": "cb",
+    "ss": 20
+   }
+  },
+  {
+   "src": "S04Snow",
+   "ss": 0,
+   "caps": [
+    "머리 위로 {눈덩이}가 노리면,",
+    "떨어지기 전에 {5m 이상} 빠지세요.",
+    "근처에 있으면 크게 맞고 날아갑니다."
+   ],
+   "bg": {
+    "src": "cb",
+    "ss": 22
+   }
+  },
+  {
+   "src": "S05Stalag",
+   "ss": 0,
+   "caps": [
+    "땅속으로 {석순}이 달려와 터져요.",
+    "평소에 서로 {5m씩} 떨어져 서면",
+    "피해가 번지지 않습니다."
+   ],
+   "bg": {
+    "src": "ca",
+    "ss": 10
+   }
+  },
+  {
+   "src": "ca",
+   "ss": 28,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "{핵심}은 이거예요.",
+    "눈보라가 깔리고,",
+    "{10초} 동안 보스 쪽으로 끌려갑니다."
+   ],
+   "sticker": [
+    "핵심",
+    "red"
+   ]
+  },
+  {
+   "src": "S07Smash",
+   "ss": 0,
+   "caps": [
+    "끌어당김이 끝나는 순간 {20m} 안에 있으면",
+    "분노의 강타에 크게 맞아요.",
+    "바로 {20m 밖으로} 달리세요."
+   ],
+   "bg": {
+    "src": "ca",
+    "ss": 32
+   }
+  },
+  {
+   "src": "S08Puddle",
+   "ss": 0,
+   "caps": [
+    "강타 자리엔 {얼음 웅덩이}가 남아요.",
+    "탱커는 보스를 {방 가장자리}로 끌고 가",
+    "가운데를 비워 두세요."
+   ],
+   "bg": {
+    "src": "cb",
+    "ss": 63
+   }
+  },
+  {
+   "src": "ca",
+   "ss": 36,
+   "cx": 656,
+   "bright": true,
+   "caps": [
+    "스택과 웅덩이가 쌓이면 이렇게 {공대가 눕습니다}.",
+    "결국 {시간 싸움},",
+    "빨리 잡는 게 최고의 공략이에요."
+   ],
+   "sticker": [
+    "딜 싸움",
+    "red"
+   ]
+  },
+  {
+   "src": "S10End",
+   "ss": 0,
+   "caps": [
+    "팔로우하고,",
+    "더 다양한 게임 소식 만나 보세요."
+   ],
+   "bg": {
+    "src": "cb",
+    "ss": 70
+   }
+  }
+ ],
+ "thumb": {
+  "src": "cb",
+  "ss": 16,
+  "cx": 596,
+  "bright": true,
+  "corner": "WOW FOREVER",
+  "lines": [
+   "첫 넴에서 {공대 전멸}?!",
+   "이거 모르면 {다 눕는다}"
+  ],
+  "bg_image": "thumb/thumb_bg.jpg"
+ }
+}
