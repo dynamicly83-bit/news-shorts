@@ -11,12 +11,12 @@ FIRE = "#FF7A2F"; GREEN = "#4BD37B"; TANK = "#5AA0FF"
 
 def lair():
     """오닉시아 둥지 평면도 (위가 북쪽 벽, 아래가 입구). 양옆 동굴에 알."""
-    room = Ellipse(width=6.2, height=6.6, stroke_color="#8A6B55", stroke_width=6, fill_color="#2A1C18", fill_opacity=1).move_to([CX, CY, 0])
+    room = Ellipse(width=6.2, height=6.6, stroke_color="#C9A27E", stroke_width=7, fill_color="#2A1C18", fill_opacity=0).move_to([CX, CY, 0])
     wall = Text("북쪽 벽", font=FONT, font_size=26, color=DIM).next_to(room, UP, buff=0.12)
     door = Rectangle(width=1.1, height=0.35, fill_color=BG, fill_opacity=1, stroke_width=0).move_to(room.get_bottom())
     eggs = VGroup()
     for sx in (-1, 1):
-        cave = Ellipse(width=1.1, height=2.4, stroke_color="#8A6B55", stroke_width=4, fill_color="#20140F", fill_opacity=1)
+        cave = Ellipse(width=1.1, height=2.4, stroke_color="#C9A27E", stroke_width=5, fill_color="#20140F", fill_opacity=0)
         cave.move_to([CX + sx * 3.3, CY + 0.2, 0])
         dots = VGroup(*[Dot([CX + sx * 3.3 + dx, CY + 0.2 + dy, 0], radius=0.07, color="#D9C59A")
                         for dx in (-0.2, 0.15) for dy in (-0.7, -0.2, 0.3, 0.8)])

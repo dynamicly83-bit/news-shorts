@@ -97,11 +97,15 @@ def cap_png(text, path):
     rich(d, 1060, text, f)
     im.save(path)
 
+CUR_CREDIT = ""
 def frame_png(src, sticker, path):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     if src in ANIM:   # 설명 애니메이션: 제목·출처 없이 아래 자막 받침만
         for y in range(1150, H):
             d.line([(0, y), (W, y)], fill=(0, 0, 0, int(90 * ((y - 1150) / (H - 1150)) ** 1.2)))
+        if CUR_CREDIT:
+            fc = font("Regular", 24); w = d.textlength(CUR_CREDIT, font=fc)
+            d.text((SAFE_CX - w / 2, CREDIT_Y), CUR_CREDIT, font=fc, fill=(255, 255, 255, 200), stroke_width=1, stroke_fill=(0, 0, 0, 120))
         im.save(path)
         if sticker:
             st = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -155,6 +159,7 @@ durs = [v + 0.25 for v in voice_d]
 TOTAL = sum(durs); off = 0.0
 for i, (src, ss, cx, bright, caps, sticker) in enumerate(SHOTS):
     n = i + 1; D = durs[i]; vd = voice_d[i]
+    _bg = JOB["shots"][i].get("bg"); CUR_CREDIT = SRCS[_bg["src"]][1] if _bg else ""
     frame_png(src, sticker, f"{OUT}/f{n}.png")
     # 자막 묶음 시간: 글자 수 비례
     lens = [len(re.sub(r"[{}\s]", "", c)) for c in caps]; tot = sum(lens); t0 = 0.05
@@ -169,13 +174,24 @@ for i, (src, ss, cx, bright, caps, sticker) in enumerate(SHOTS):
     vf = (f"[0:v]trim=duration={D},setpts=PTS-STARTPTS,fps=30,scale=-2:1080,crop=608:1080:{cx}:0,scale=1080:1920{eq},"
           f"zoompan=z='1.0+0.10*on/{N}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30[v0];"
           f"[v0][1:v]overlay=0:0[v1]")
+    k0 = 2
     if src in ANIM:
         vf = (f"[0:v]fps=30,tpad=stop_mode=clone:stop_duration=60,trim=duration={D},setpts=PTS-STARTPTS,"
               f"scale=1080:1920,setsar=1[v0];[v0][1:v]overlay=0:0[v1]")
         inputs = ["-ss", str(ss), "-i", src, "-i", f"{OUT}/f{n}.png"]
+        bg = JOB["shots"][i].get("bg")
+        if bg:   # 설명 애니메이션 뒤에 실제 플레이 영상 깔기 (애니메이션 배경색을 투명 처리)
+            bsrc = SRCS[bg["src"]][0]
+            inputs += ["-ss", str(bg["ss"]), "-t", str(D + 0.5), "-i", bsrc]
+            vf = (f"[2:v]trim=duration={D},setpts=PTS-STARTPTS,fps=30,scale=-2:1920,crop=1080:1920:{bg.get('cx', 'iw/2-540')}:0,"
+                  f"gblur=sigma={bg.get('blur', 6)},eq=brightness=-0.22:saturation=1.05[bgv];"
+                  f"[0:v]fps=30,tpad=stop_mode=clone:stop_duration=60,trim=duration={D},setpts=PTS-STARTPTS,"
+                  f"scale=1080:1920,setsar=1,format=rgba,colorkey=0x0B1426:0.07:0.04[fg];"
+                  f"[bgv][fg]overlay=0:0,format=yuv420p[v0];[v0][1:v]overlay=0:0[v1]")
+            k0 = 3
     else:
         inputs = ["-ss", str(ss), "-t", str(D + 0.5), "-i", src, "-i", f"{OUT}/f{n}.png"]
-    last, k = "v1", 2
+    last, k = "v1", k0
     if sticker:
         inputs += ["-loop", "1", "-t", str(D), "-i", f"{OUT}/f{n}_st.png"]
         vf += f";[{k}:v]format=rgba,fade=t=in:st=0.15:d=0.12:alpha=1[st];[{last}][st]overlay=0:0:enable='gte(t,0.15)'[v{k}]"
