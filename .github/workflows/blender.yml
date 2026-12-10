@@ -18,11 +18,20 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: /opt/blender
+          key: blender-4.2.3
       - name: 블렌더 받기
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxkbcommon0 libxrender1 libgl1 libsm6 > /dev/null
-          curl -sL https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz -o /tmp/b.tar.xz
-          mkdir -p /opt/blender && tar -xf /tmp/b.tar.xz -C /opt/blender --strip-components=1
+          if [ ! -x /opt/blender/blender ]; then
+            F=Blender4.2/blender-4.2.3-linux-x64.tar.xz
+            for u in https://download.blender.org/release/$F https://mirrors.ocf.berkeley.edu/blender/release/$F https://ftp.nluug.nl/pub/graphics/blender/release/$F; do
+              curl -sfL --retry 3 "$u" -o /tmp/b.tar.xz && xz -t /tmp/b.tar.xz && break
+            done
+            mkdir -p /opt/blender && tar -xf /tmp/b.tar.xz -C /opt/blender --strip-components=1
+          fi
           /opt/blender/blender --version | head -1
       - name: 장면 렌더
         run: |
