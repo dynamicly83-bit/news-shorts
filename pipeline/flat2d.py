@@ -136,3 +136,10 @@ def card(text, sub=None, color=NUM, size=44):
     box = RoundedRectangle(corner_radius=0.25, width=g.width + 0.9, height=g.height + 0.6, stroke_color=color, stroke_width=3,
                            fill_color="#08101F", fill_opacity=0.88)
     return VGroup(box, g)
+
+
+def counter(pos, size=100, color=NUM, start=0):
+    """LaTeX 없이 쓰는 숫자 카운터. (tracker, mobject) 반환. tracker.animate.set_value(n) 로 올림."""
+    vt = ValueTracker(start)
+    mob = always_redraw(lambda: T(f"{int(round(vt.get_value()))}", size, color).move_to(pos))
+    return vt, mob

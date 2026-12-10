@@ -66,10 +66,10 @@ class SFill(Timed):
                      Ellipse(width=4.4, height=1.0, stroke_color=WHITE, stroke_width=5).move_to([cx, topy, 0]))
         el = T("태풍의 눈", 34, DIM).move_to([cx, topy + 0.85, 0])
         fill = Rectangle(width=4.4, height=0.05, stroke_width=0, fill_color=NUM, fill_opacity=0.55).move_to([cx, bot, 0], aligned_edge=DOWN)
-        num = DecimalNumber(0, num_decimal_places=0, font_size=120, color=NUM).move_to([cx - 0.7, 1.3, 0])
-        ul = T("억 톤", 60, NUM).next_to(num, RIGHT, buff=0.2)
+        vt, num = counter([cx - 0.8, 1.3, 0], 120)
+        ul = T("억 톤", 60, NUM).move_to([cx + 0.6, 1.3, 0])
         self.play(FadeIn(out), FadeIn(el), FadeIn(num), FadeIn(ul), run_time=0.5)
-        self.play(fill.animate.stretch_to_fit_height(topy - bot, about_edge=DOWN), ChangeDecimalToValue(num, 5), run_time=2.0)
+        self.play(fill.animate.stretch_to_fit_height(topy - bot, about_edge=DOWN), vt.animate.set_value(5), run_time=2.0)
         self.finish()
 
 

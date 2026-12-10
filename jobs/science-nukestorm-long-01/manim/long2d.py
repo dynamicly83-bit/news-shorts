@@ -193,12 +193,12 @@ class Watts(Timed):
         self.add(sky_bg())
         top = storm_top(2.0, center=[-3.8, 0.4, 0]); top.add_updater(lambda m, dt: m.rotate(0.6 * dt, about_point=[-3.8, 0.4, 0]))
         self.add(top)
-        num = DecimalNumber(0, num_decimal_places=0, font_size=110, color=NUM).move_to([2.2, 0.9, 0])
-        unit = T("조 와트 / 1초", 40, WHITE).next_to(num, DOWN, buff=0.3)
+        vt, num = counter([2.2, 0.9, 0], 110)
+        unit = T("조 와트 / 1초", 40, WHITE).move_to([2.2, -0.1, 0])
         self.add(num, unit)
-        self.play(ChangeDecimalToValue(num, 50), run_time=1.2)
+        self.play(vt.animate.set_value(50), run_time=1.2)
         rng = T("50조 ~ 200조 W", 54, HEAT).move_to([2.2, -1.2, 0])
-        self.play(ChangeDecimalToValue(num, 200), FadeIn(rng), run_time=1.4)
+        self.play(vt.animate.set_value(200), FadeIn(rng), run_time=1.4)
         self.finish()
 
 
@@ -335,10 +335,10 @@ class Shock(Timed):
         cyl_t = Ellipse(width=4.6, height=1.0, stroke_color=WHITE, stroke_width=4).move_to([-1.5, 2.0, 0])
         rl = T("반지름 20km 태풍의 눈", 30, DIM).next_to(cyl_t, UP, buff=0.2)
         fill = Rectangle(width=4.6, height=0.05, stroke_width=0, fill_color=NUM, fill_opacity=0.55).move_to([-1.5, -1.6, 0], aligned_edge=DOWN)
-        num = DecimalNumber(0, num_decimal_places=0, font_size=96, color=NUM).move_to([3.8, 0.6, 0])
-        ul = T("억 톤", 48, NUM).next_to(num, RIGHT, buff=0.2)
+        vt, num = counter([3.6, 0.6, 0], 96)
+        ul = T("억 톤", 48, NUM).move_to([4.6, 0.6, 0])
         self.play(FadeIn(VGroup(cyl_out, cyl_l, cyl_r, cyl_t, rl)), FadeIn(num), FadeIn(ul), run_time=0.5)
-        self.play(fill.animate.stretch_to_fit_height(3.6, about_edge=DOWN), ChangeDecimalToValue(num, 5), run_time=2.0)
+        self.play(fill.animate.stretch_to_fit_height(3.6, about_edge=DOWN), vt.animate.set_value(5), run_time=2.0)
         self.finish()
 
 
