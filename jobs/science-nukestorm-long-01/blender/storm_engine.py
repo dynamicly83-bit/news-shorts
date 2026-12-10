@@ -41,14 +41,14 @@ def node_tree(mat):
 w = bpy.data.worlds.new("sky"); sc.world = w
 nt = node_tree(w)
 sky = nt.nodes.new("ShaderNodeTexSky"); sky.sky_type = "NISHITA"
-sky.sun_elevation = math.radians(9); sky.sun_rotation = math.radians(-60); sky.altitude = 1000
+sky.sun_elevation = math.radians(9); sky.sun_rotation = math.radians(150); sky.altitude = 1000
 bg = nt.nodes.new("ShaderNodeBackground"); bg.inputs[1].default_value = 0.22
 o = nt.nodes.new("ShaderNodeOutputWorld")
 nt.links.new(sky.outputs[0], bg.inputs[0]); nt.links.new(bg.outputs[0], o.inputs[0])
 
 sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 4.5; sun.angle = math.radians(2)
 so = bpy.data.objects.new("sun", sun); sc.collection.objects.link(so)
-so.rotation_euler = (math.radians(80), 0, math.radians(-60 + 180))
+so.rotation_euler = (math.radians(78), 0, math.radians(150 + 180))
 
 # ---------- 바다 (평면 + 물결 굴곡) ----------
 bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, 0))
@@ -92,16 +92,16 @@ x = math_("MULTIPLY", sep.outputs[0], 12.5); y = math_("MULTIPLY", sep.outputs[1
 z = math_("MULTIPLY_ADD", sep.outputs[2], 5.0, 4.8)
 r = math_("SQRT", math_("ADD", math_("MULTIPLY", x, x), math_("MULTIPLY", y, y)))
 # 눈벽: 위로 갈수록 바깥으로 벌어지는 벽
-rw = math_("MULTIPLY_ADD", z, 0.24, 1.8)
-d = math_("DIVIDE", math_("SUBTRACT", r, rw), 1.25)
+rw = math_("MULTIPLY_ADD", z, 0.26, 2.9)
+d = math_("DIVIDE", math_("SUBTRACT", r, rw), 1.1)
 wall = math_("EXPONENT", math_("MULTIPLY", math_("MULTIPLY", d, d), -1.0))
 wall = math_("MULTIPLY", wall, math_("MULTIPLY", rng(z, 0.4, 1.3), rng(z, 8.0, 8.9, 1, 0)))
 # 위쪽 모루구름
-anv = math_("MULTIPLY", math_("MULTIPLY", rng(z, 7.3, 8.0), rng(z, 8.7, 9.5, 1, 0)), math_("MULTIPLY", rng(r, 9.0, 11.8, 1, 0), rng(r, 2.2, 3.4)))
+anv = math_("MULTIPLY", math_("MULTIPLY", rng(z, 7.3, 8.0), rng(z, 8.7, 9.5, 1, 0)), math_("MULTIPLY", rng(r, 9.0, 11.8, 1, 0), rng(r, 3.4, 4.6)))
 # 바깥 나선 비구름 띠
 ang = math_("ARCTAN2", y, x)
 spiral = math_("MULTIPLY_ADD", math_("SINE", math_("ADD", math_("MULTIPLY", ang, 2.0), math_("MULTIPLY", r, 0.85))), 0.5, 0.5)
-bands = math_("MULTIPLY", math_("MULTIPLY", rng(r, 3.0, 4.2), rng(r, 8.5, 11.0, 1, 0)), math_("MULTIPLY", rng(z, 0.5, 1.0), rng(z, 2.8, 5.0, 1, 0)))
+bands = math_("MULTIPLY", math_("MULTIPLY", rng(r, 4.5, 5.6), rng(r, 8.5, 11.0, 1, 0)), math_("MULTIPLY", rng(z, 0.5, 1.0), rng(z, 2.8, 5.0, 1, 0)))
 bands = math_("MULTIPLY", bands, math_("MULTIPLY", spiral, 0.75))
 tot = math_("MAXIMUM", math_("MAXIMUM", wall, anv), bands)
 # 구름 결
@@ -109,34 +109,34 @@ nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.09; nz.in
 vec = N.new("ShaderNodeCombineXYZ"); L.new(x, vec.inputs[0]); L.new(y, vec.inputs[1]); L.new(z, vec.inputs[2])
 L.new(vec.outputs[0], nz.inputs["Vector"])
 grain = rng(nz.outputs["Fac"], 0.38, 0.72)
-dens = math_("MULTIPLY", math_("MULTIPLY", tot, grain), 11.0)
+dens = math_("MULTIPLY", math_("MULTIPLY", tot, grain), 18.0)
 # 앞쪽 절반(y<0) 잘라 내기 — 단면이 보이게
 dens = math_("MULTIPLY", dens, rng(y, -0.15, 0.15))
 vol = N.new("ShaderNodeVolumePrincipled")
 vol.inputs["Color"].default_value = (0.92, 0.93, 0.95, 1); vol.inputs["Anisotropy"].default_value = 0.35
-vol.inputs["Absorption Color"].default_value = (0.35, 0.36, 0.4, 1)
+vol.inputs["Absorption Color"].default_value = (0.55, 0.56, 0.6, 1)
 L.new(dens, vol.inputs["Density"])
 o = N.new("ShaderNodeOutputMaterial"); L.new(vol.outputs[0], o.inputs["Volume"])
 dom.data.materials.append(mat)
 
 # ---------- 수증기 → 열 알갱이 ----------
 pm = bpy.data.materials.new("vapor"); nt = node_tree(pm)
-oi = nt.nodes.new("ShaderNodeObjectInfo"); em = nt.nodes.new("ShaderNodeEmission"); em.inputs[1].default_value = 16.0
+oi = nt.nodes.new("ShaderNodeObjectInfo"); em = nt.nodes.new("ShaderNodeEmission"); em.inputs[1].default_value = 4.5
 o = nt.nodes.new("ShaderNodeOutputMaterial")
 nt.links.new(oi.outputs["Color"], em.inputs[0]); nt.links.new(em.outputs[0], o.inputs[0])
-bpy.ops.mesh.primitive_uv_sphere_add(radius=0.15, segments=12, ring_count=8)
+bpy.ops.mesh.primitive_uv_sphere_add(radius=0.12, segments=12, ring_count=8)
 proto = bpy.context.object; proto.data.materials.append(pm); proto.hide_render = True; proto.hide_viewport = True
-BLUE, ORANGE, WHITE = (0.25, 0.65, 1.0, 1), (1.0, 0.42, 0.08, 1), (1.0, 0.9, 0.75, 1)
+BLUE, ORANGE, WHITE = (0.05, 0.45, 1.0, 1), (1.0, 0.25, 0.02, 1), (1.0, 0.75, 0.45, 1)
 LIFE = 75
 
 def path(u, r0, th0):
     """u: 0..1 — 0~0.4 빨려 들어옴, 0.4~0.8 눈벽 타고 상승, 0.8~1 꼭대기에서 퍼짐"""
     if u < 0.4:
-        k = u / 0.4; rr = r0 + (2.3 - r0) * (k ** 1.4); th = th0 + 1.6 * k; zz = 0.25 + 0.4 * k
+        k = u / 0.4; rr = r0 + (3.4 - r0) * (k ** 1.4); th = th0 + 1.6 * k; zz = 0.25 + 0.4 * k
     elif u < 0.8:
-        k = (u - 0.4) / 0.4; zz = 0.65 + 7.7 * k; rr = 1.8 + 0.24 * zz + 0.4; th = th0 + 1.6 + 1.2 * k
+        k = (u - 0.4) / 0.4; zz = 0.65 + 7.7 * k; rr = 2.9 + 0.26 * zz + 0.1; th = th0 + 1.6 + 1.2 * k
     else:
-        k = (u - 0.8) / 0.2; zz = 8.35 + 0.3 * k; rr = 2.5 + 0.24 * 8.35 + 6.5 * k; th = th0 + 2.8 - 0.6 * k
+        k = (u - 0.8) / 0.2; zz = 8.35 + 0.3 * k; rr = 3.0 + 0.26 * 8.35 + 5.5 * k; th = th0 + 2.8 - 0.6 * k
     return Vector((rr * math.cos(th), rr * math.sin(th), zz))
 
 def color(u):
@@ -164,17 +164,17 @@ for i in range(170):
 # 눈벽 속 열기 (주황 빛)
 for zz in (3.0, 5.5):
     for ang in (0.5, 2.6):
-        pl = bpy.data.lights.new("heat", "POINT"); pl.color = (1.0, 0.45, 0.12); pl.energy = 350; pl.shadow_soft_size = 1.5
+        pl = bpy.data.lights.new("heat", "POINT"); pl.color = (1.0, 0.45, 0.12); pl.energy = 250; pl.shadow_soft_size = 1.5
         po = bpy.data.objects.new("heat", pl); sc.collection.objects.link(po)
-        po.location = (2.7 * math.cos(ang), 2.7 * math.sin(ang) + 0.6, zz)
+        po.location = (3.6 * math.cos(ang), 3.6 * math.sin(ang) + 0.6, zz)
 
 # ---------- 카메라 ----------
-tgt = bpy.data.objects.new("tgt", None); sc.collection.objects.link(tgt); tgt.location = (0, 0, 3.6)
-cam = bpy.data.cameras.new("cam"); cam.lens = 22
+tgt = bpy.data.objects.new("tgt", None); sc.collection.objects.link(tgt); tgt.location = (0, 1.5, 4.6)
+cam = bpy.data.cameras.new("cam"); cam.lens = 20
 co = bpy.data.objects.new("cam", cam); sc.collection.objects.link(co); sc.camera = co
 tr = co.constraints.new("TRACK_TO"); tr.target = tgt; tr.track_axis = "TRACK_NEGATIVE_Z"; tr.up_axis = "UP_Y"
-co.location = (-5.0, -30, 12.5); co.keyframe_insert("location", frame=1)
-co.location = (3.5, -25, 11.0); co.keyframe_insert("location", frame=FRAMES)
+co.location = (-3.0, -15.5, 4.2); co.keyframe_insert("location", frame=1)
+co.location = (2.5, -13.0, 5.0); co.keyframe_insert("location", frame=FRAMES)
 
 # ---------- 렌더 ----------
 if PREVIEW:
