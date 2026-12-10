@@ -1,0 +1,230 @@
+{
+ "tag": "SCIENCE · 과학 호기심",
+ "title": "12월에 {25도}?",
+ "style": "clean",
+ "accent": [
+  255,
+  120,
+  80
+ ],
+ "out": "science_elnino_short.mp4",
+ "sources": {
+  "IS": {
+   "file": "nasa_Earth_Views_from_the_International_Space_Station.mp4",
+   "credit": "영상: NASA"
+  },
+  "BD": {
+   "file": "69N494UIlS8.mp4",
+   "credit": "영상: NASA Earth · CC BY"
+  },
+  "E3": {
+   "file": "nasa_GSFC_20170526_ElNino_m12601_3D.mp4",
+   "credit": "영상: NASA"
+  },
+  "WM": {
+   "file": "AcwpLNi70ts.mp4",
+   "credit": "영상: 세계기상기구 · CC BY"
+  },
+  "CH": {
+   "file": "jhB8qkeWaQY.mp4",
+   "credit": "영상: Curiosi · CC BY"
+  },
+  "SJeju": {
+   "file": "SJeju.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "SName": {
+   "file": "SName.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "SFamine": {
+   "file": "SFamine.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "SRecord": {
+   "file": "SRecord.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "SHigh": {
+   "file": "SHigh.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "SWind": {
+   "file": "SWind.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "SCold": {
+   "file": "SCold.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "SSnow": {
+   "file": "SSnow.mp4",
+   "credit": "",
+   "anim": true
+  }
+ },
+ "shots": [
+  {
+   "src": "SJeju",
+   "ss": 0,
+   "caps": [
+    "12월에 {25도}?",
+    "제주가 {90년 만에}",
+    "12월 기록을 깼습니다."
+   ],
+   "bg": {
+    "src": "IS",
+    "ss": 13
+   }
+  },
+  {
+   "src": "SName",
+   "ss": 0,
+   "caps": [
+    "범인은 {엘니뇨}.",
+    "스페인어로 {아기 예수}라는 뜻이에요."
+   ],
+   "bg": {
+    "src": "BD",
+    "ss": 8
+   }
+  },
+  {
+   "src": "BD",
+   "ss": 3,
+   "cx": 900,
+   "bright": false,
+   "caps": [
+    "크리스마스 무렵 페루 앞바다에",
+    "{따뜻한 물}이 밀려오는 걸 보고,",
+    "어부들이 붙인 이름이죠."
+   ],
+   "sticker": [
+    "페루 앞바다",
+    "orange"
+   ]
+  },
+  {
+   "src": "SFamine",
+   "ss": 0,
+   "caps": [
+    "이 엘니뇨는 {1877년},",
+    "세계 대기근으로 {5,000만 명}을",
+    "앗아 간 적도 있습니다."
+   ],
+   "bg": {
+    "src": "WM",
+    "ss": 48
+   }
+  },
+  {
+   "src": "E3",
+   "ss": 20,
+   "cx": 600,
+   "bright": false,
+   "caps": [
+    "그런데 올해 엘니뇨는",
+    "{차원이 다릅니다}."
+   ],
+   "sticker": [
+    "2026 슈퍼 엘니뇨",
+    "red"
+   ]
+  },
+  {
+   "src": "SRecord",
+   "ss": 0,
+   "caps": [
+    "적도 태평양 바다가 평소보다",
+    "{3.11도}나 뜨거워져,",
+    "{역대 기록}을 갈아치웠어요."
+   ],
+   "bg": {
+    "src": "E3",
+    "ss": 25
+   }
+  },
+  {
+   "src": "SHigh",
+   "ss": 0,
+   "caps": [
+    "이 바다가 우리나라 동쪽에",
+    "{고기압}을 키우고,"
+   ],
+   "bg": {
+    "src": "IS",
+    "ss": 26
+   }
+  },
+  {
+   "src": "SWind",
+   "ss": 0,
+   "caps": [
+    "그 고기압을 따라 남쪽의",
+    "{따뜻하고 습한 바람}이",
+    "한반도로 올라온 겁니다."
+   ],
+   "bg": {
+    "src": "IS",
+    "ss": 30
+   }
+  },
+  {
+   "src": "SCold",
+   "ss": 0,
+   "caps": [
+    "하지만 방심은 금물.",
+    "{1월엔 북극 한파}가",
+    "내려올 수 있어요."
+   ],
+   "bg": {
+    "src": "IS",
+    "ss": 60
+   }
+  },
+  {
+   "src": "SSnow",
+   "ss": 0,
+   "caps": [
+    "따뜻해진 바다는",
+    "{폭설의 연료}가 되기도 하거든요."
+   ],
+   "bg": {
+    "src": "CH",
+    "ss": 30
+   }
+  },
+  {
+   "src": "IS",
+   "ss": 161,
+   "cx": 1000,
+   "bright": false,
+   "caps": [
+    "팔로우하고,",
+    "더 신기한 지구 이야기 만나 보세요."
+   ]
+  }
+ ],
+ "thumb": {
+  "src": "E3",
+  "ss": 22,
+  "cx": 600,
+  "bright": false,
+  "corner": "과학 쇼츠",
+  "lines": [
+   "12월에 {25도}?!",
+   "범인은 {아기 예수}"
+  ],
+  "sticker": [
+   "2026 슈퍼 엘니뇨",
+   "red"
+  ]
+ }
+}

@@ -1,0 +1,396 @@
+{
+ "name": "과학롱폼_엘니뇨",
+ "sources": {
+  "IS": {
+   "file": "nasa_Earth_Views_from_the_International_Space_Station.mp4",
+   "credit": "영상: NASA (국제우주정거장에서 본 지구)"
+  },
+  "BD": {
+   "file": "69N494UIlS8.mp4",
+   "credit": "영상: NASA Earth · CC BY"
+  },
+  "E3": {
+   "file": "nasa_GSFC_20170526_ElNino_m12601_3D.mp4",
+   "credit": "영상: NASA 고다드 우주비행센터"
+  },
+  "DU1": {
+   "file": "7vIjhe5D6cM.mp4",
+   "credit": "영상: Penn State Dutton Institute · CC BY"
+  },
+  "CH": {
+   "file": "jhB8qkeWaQY.mp4",
+   "credit": "영상: Curiosi · CC BY (2017 페루 치클라요)"
+  },
+  "TG": {
+   "file": "nasa_GSFC_20160120_Temp_m12133_Graph.mp4",
+   "credit": "영상: NASA (지구 평균기온 변화)"
+  },
+  "WM": {
+   "file": "AcwpLNi70ts.mp4",
+   "credit": "영상: 세계기상기구(WMO) · CC BY"
+  },
+  "A_Jeju": {
+   "file": "Jeju.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Mystery": {
+   "file": "Mystery.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Name": {
+   "file": "Name.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Peru": {
+   "file": "Peru.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_PeruWarm": {
+   "file": "PeruWarm.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_History": {
+   "file": "History.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Famine": {
+   "file": "Famine.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Watch": {
+   "file": "Watch.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Island": {
+   "file": "Island.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Peru97": {
+   "file": "Peru97.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Record": {
+   "file": "Record.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Korea": {
+   "file": "Korea.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Winter": {
+   "file": "Winter.mp4",
+   "credit": "그림: 자체 제작"
+  },
+  "A_Boat": {
+   "file": "Boat.mp4",
+   "credit": "그림: 자체 제작"
+  }
+ },
+ "shots": [
+  {
+   "src": "A_Jeju",
+   "ss": 0,
+   "chapter": "프롤로그",
+   "fade": "in"
+  },
+  {
+   "src": "A_Jeju",
+   "ss": 4.242,
+   "chapter": "프롤로그"
+  },
+  {
+   "src": "A_Jeju",
+   "ss": 9.158,
+   "chapter": "프롤로그"
+  },
+  {
+   "src": "A_Jeju",
+   "ss": 16.86,
+   "chapter": "프롤로그"
+  },
+  {
+   "src": "IS",
+   "ss": 13,
+   "chapter": "프롤로그"
+  },
+  {
+   "src": "A_Mystery",
+   "ss": 0,
+   "chapter": "프롤로그"
+  },
+  {
+   "src": "IS",
+   "ss": 50,
+   "chapter": "프롤로그",
+   "title": [
+    "범인의 이름은",
+    "아기 예수"
+   ]
+  },
+  {
+   "src": "A_Name",
+   "ss": 0,
+   "chapter": "이름의 비밀"
+  },
+  {
+   "src": "A_Name",
+   "ss": 2.277,
+   "chapter": "이름의 비밀"
+  },
+  {
+   "src": "A_Peru",
+   "ss": 0,
+   "chapter": "이름의 비밀"
+  },
+  {
+   "src": "A_Peru",
+   "ss": 4.719,
+   "chapter": "이름의 비밀"
+  },
+  {
+   "src": "BD",
+   "ss": 3,
+   "chapter": "이름의 비밀"
+  },
+  {
+   "src": "A_PeruWarm",
+   "ss": 0,
+   "chapter": "이름의 비밀"
+  },
+  {
+   "src": "A_PeruWarm",
+   "ss": 5.125,
+   "chapter": "이름의 비밀"
+  },
+  {
+   "src": "A_PeruWarm",
+   "ss": 10.006,
+   "chapter": "이름의 비밀"
+  },
+  {
+   "src": "A_History",
+   "ss": 0,
+   "chapter": "500년 전의 엘니뇨"
+  },
+  {
+   "src": "A_History",
+   "ss": 3.619,
+   "chapter": "500년 전의 엘니뇨"
+  },
+  {
+   "src": "A_History",
+   "ss": 9.8,
+   "chapter": "500년 전의 엘니뇨"
+  },
+  {
+   "src": "A_History",
+   "ss": 18.419,
+   "chapter": "500년 전의 엘니뇨"
+  },
+  {
+   "src": "A_History",
+   "ss": 22.58,
+   "chapter": "500년 전의 엘니뇨"
+  },
+  {
+   "src": "A_Famine",
+   "ss": 0,
+   "chapter": "1877년 대기근"
+  },
+  {
+   "src": "A_Famine",
+   "ss": 2.975,
+   "chapter": "1877년 대기근"
+  },
+  {
+   "src": "A_Famine",
+   "ss": 9.481,
+   "chapter": "1877년 대기근"
+  },
+  {
+   "src": "A_Famine",
+   "ss": 16.742,
+   "chapter": "1877년 대기근"
+  },
+  {
+   "src": "A_Famine",
+   "ss": 19.226,
+   "chapter": "1877년 대기근"
+  },
+  {
+   "src": "A_Famine",
+   "ss": 24.711,
+   "chapter": "1877년 대기근"
+  },
+  {
+   "src": "E3",
+   "ss": 18,
+   "chapter": "1877년 대기근"
+  },
+  {
+   "src": "A_Watch",
+   "ss": 0,
+   "chapter": "감시의 시작"
+  },
+  {
+   "src": "IS",
+   "ss": 26,
+   "chapter": "감시의 시작"
+  },
+  {
+   "src": "A_Island",
+   "ss": 0,
+   "chapter": "감시의 시작"
+  },
+  {
+   "src": "A_Island",
+   "ss": 6.46,
+   "chapter": "감시의 시작"
+  },
+  {
+   "src": "A_Island",
+   "ss": 9.59,
+   "chapter": "감시의 시작"
+  },
+  {
+   "src": "DU1",
+   "ss": 5,
+   "chapter": "감시의 시작"
+  },
+  {
+   "src": "CH",
+   "ss": 22,
+   "chapter": "감시의 시작"
+  },
+  {
+   "src": "A_Peru97",
+   "ss": 0,
+   "chapter": "감시의 시작"
+  },
+  {
+   "src": "A_Peru97",
+   "ss": 4.8,
+   "chapter": "감시의 시작"
+  },
+  {
+   "src": "A_Record",
+   "ss": 0,
+   "chapter": "2026년, 기록이 깨졌다"
+  },
+  {
+   "src": "A_Record",
+   "ss": 2.341,
+   "chapter": "2026년, 기록이 깨졌다"
+  },
+  {
+   "src": "A_Record",
+   "ss": 7.791,
+   "chapter": "2026년, 기록이 깨졌다"
+  },
+  {
+   "src": "A_Record",
+   "ss": 14.402,
+   "chapter": "2026년, 기록이 깨졌다"
+  },
+  {
+   "src": "A_Record",
+   "ss": 19.608,
+   "chapter": "2026년, 기록이 깨졌다"
+  },
+  {
+   "src": "A_Record",
+   "ss": 25.22,
+   "chapter": "2026년, 기록이 깨졌다"
+  },
+  {
+   "src": "A_Record",
+   "ss": 31.68,
+   "chapter": "2026년, 기록이 깨졌다"
+  },
+  {
+   "src": "TG",
+   "ss": 4,
+   "chapter": "2026년, 기록이 깨졌다"
+  },
+  {
+   "src": "A_Korea",
+   "ss": 0,
+   "chapter": "우리나라는 왜 따뜻했나"
+  },
+  {
+   "src": "A_Korea",
+   "ss": 4.324,
+   "chapter": "우리나라는 왜 따뜻했나"
+  },
+  {
+   "src": "A_Korea",
+   "ss": 8.729,
+   "chapter": "우리나라는 왜 따뜻했나"
+  },
+  {
+   "src": "A_Korea",
+   "ss": 13.018,
+   "chapter": "우리나라는 왜 따뜻했나"
+  },
+  {
+   "src": "A_Korea",
+   "ss": 17.655,
+   "chapter": "우리나라는 왜 따뜻했나"
+  },
+  {
+   "src": "A_Korea",
+   "ss": 21.619,
+   "chapter": "우리나라는 왜 따뜻했나"
+  },
+  {
+   "src": "A_Korea",
+   "ss": 26.988,
+   "chapter": "우리나라는 왜 따뜻했나"
+  },
+  {
+   "src": "A_Winter",
+   "ss": 0,
+   "chapter": "겨울은 끝나지 않았다"
+  },
+  {
+   "src": "A_Winter",
+   "ss": 2.773,
+   "chapter": "겨울은 끝나지 않았다"
+  },
+  {
+   "src": "A_Winter",
+   "ss": 8.792,
+   "chapter": "겨울은 끝나지 않았다"
+  },
+  {
+   "src": "A_Winter",
+   "ss": 13.592,
+   "chapter": "겨울은 끝나지 않았다"
+  },
+  {
+   "src": "WM",
+   "ss": 16,
+   "chapter": "겨울은 끝나지 않았다"
+  },
+  {
+   "src": "A_Boat",
+   "ss": 0,
+   "chapter": "마무리"
+  },
+  {
+   "src": "IS",
+   "ss": 62,
+   "chapter": "마무리"
+  },
+  {
+   "src": "IS",
+   "ss": 40,
+   "chapter": "마무리"
+  },
+  {
+   "src": "IS",
+   "ss": 160,
+   "chapter": "마무리"
+  }
+ ]
+}

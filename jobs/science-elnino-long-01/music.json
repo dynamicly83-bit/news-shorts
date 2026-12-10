@@ -1,0 +1,44 @@
+[
+ {
+  "track": "floating_cities",
+  "offset": 0,
+  "from": 0,
+  "to": 72.7
+ },
+ {
+  "track": "dark_fog",
+  "offset": 0,
+  "from": 72.7,
+  "to": 135.88
+ },
+ {
+  "track": "interloper",
+  "offset": 0,
+  "from": 135.88,
+  "to": 180.82
+ },
+ {
+  "track": "volatile_reaction",
+  "offset": 0,
+  "from": 180.82,
+  "to": 223.6
+ },
+ {
+  "track": "inspired",
+  "offset": 0,
+  "from": 223.6,
+  "to": 256.36
+ },
+ {
+  "track": "lightless_dawn",
+  "offset": 0,
+  "from": 256.36,
+  "to": 282.23
+ },
+ {
+  "track": "heartwarming",
+  "offset": 0,
+  "from": 282.23,
+  "to": 302.05
+ }
+]
