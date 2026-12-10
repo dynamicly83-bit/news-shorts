@@ -30,7 +30,8 @@ jobs:
           for f in jobs/*/manim/*.py; do
             [ -f "$f" ] || continue
             job=$(dirname "$(dirname "$f")"); out="$job/manim_out"; mkdir -p "$out"
-            h=$( (cat "$f" pipeline/manim_theme.py) | sha1sum | cut -c1-12)
+            extra=""; grep -q "flat2d" "$f" && extra="pipeline/flat2d.py $(dirname "$f")/durs.json"
+            h=$( (cat "$f" pipeline/manim_theme.py $extra 2>/dev/null) | sha1sum | cut -c1-12)
             scenes=$(python3 - "$f" <<'PY'
           import ast, sys
           t = ast.parse(open(sys.argv[1], encoding="utf-8").read())
