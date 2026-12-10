@@ -72,36 +72,35 @@ class SRecord(Scene):
 
 
 def east(scene):
-    bg = Rectangle(width=10.2, height=9.0, stroke_width=0, fill_color="#0E3557", fill_opacity=0.9).move_to([CX, CY, 0])
-    china = poly([(-5.1, 6.8), (-2.6, 6.6), (-2.8, 4.6), (-3.6, 2.6), (-4.2, 0.6), (-5.1, -2.0)])
-    k = korea(1.2, (-1.6, 4.2))
-    jp = poly([(-0.4, 1.8), (0.4, 2.6), (1.2, 3.6), (1.6, 4.8), (1.3, 5.0), (0.7, 3.9), (-0.1, 2.9), (-0.7, 2.1)])
-    scene.add(bg, china, k, jp)
-    return k
+    m, P = geo_map(112, 152, 22, 47, width=9.6, center=(CX + 0.3, CY), sea="#0E3557", highlight={"KOR": "#5FB37F"})
+    scene.add(m)
+    return geo_country(m, "KOR"), P
 
 
 class SHigh(Scene):
     def construct(self):
-        k = east(self)
-        clouds = VGroup(*[puff(x, -0.6, 0.4) for x in (-3.0, -1.8, -0.6)])
+        k, P = east(self)
+        clouds = VGroup(*[puff(P(lo, 23.5)[0], P(lo, 23.5)[1], 0.4) for lo in (128, 135, 142)])
         self.add(clouds)
         self.play(*[c.animate.scale(0.4).set_opacity(0.4) for c in clouds], run_time=0.8)
-        ring = Circle(radius=0.6, stroke_color=WARMC, stroke_width=7, fill_color=WARMC, fill_opacity=0.2).move_to([1.6, 2.2, 0])
-        h = T("H", 90, WARMC).move_to(ring)
+        c = P(142, 35)
+        ring = Circle(radius=0.6, stroke_color=WARMC, stroke_width=7, fill_color=WARMC, fill_opacity=0.2).move_to(c)
+        h = T("H", 90, WARMC).move_to(c)
         self.play(GrowFromCenter(ring), FadeIn(h), run_time=0.5)
-        self.play(ring.animate.scale(2.6), run_time=1.0)
-        self.play(FadeIn(card("고기압", color=WARMC, size=44).move_to([1.0, 5.9, 0])), run_time=0.3)
+        self.play(ring.animate.scale(2.4), run_time=1.0)
+        self.play(FadeIn(card("고기압", color=WARMC, size=44).move_to(c + UP * 2.2)), run_time=0.3)
         self.wait(1.2)
 
 
 class SWind(Scene):
     def construct(self):
-        k = east(self)
-        ring = Circle(radius=1.56, stroke_color=WARMC, stroke_width=7, fill_color=WARMC, fill_opacity=0.2).move_to([1.6, 2.2, 0])
-        self.add(ring, T("H", 90, WARMC).move_to(ring))
-        rot = VGroup(*[Arc(radius=1.9, start_angle=a, angle=-1.2, stroke_color=WARMC, stroke_width=8).add_tip(tip_length=0.3).move_arc_center_to([1.6, 2.2, 0]) for a in (PI / 2, PI / 2 - 2.1, PI / 2 - 4.2)])
+        k, P = east(self)
+        c = P(142, 35)
+        ring = Circle(radius=1.44, stroke_color=WARMC, stroke_width=7, fill_color=WARMC, fill_opacity=0.2).move_to(c)
+        self.add(ring, T("H", 90, WARMC).move_to(c))
+        rot = VGroup(*[Arc(radius=1.8, start_angle=a, angle=-1.2, stroke_color=WARMC, stroke_width=8).add_tip(tip_length=0.3).move_arc_center_to(c) for a in (PI / 2, PI / 2 - 2.1, PI / 2 - 4.2)])
         self.play(Create(rot), run_time=0.7)
-        sw = Arrow([-0.6, -0.8, 0], [-1.5, 3.6, 0], color=WARMC, stroke_width=18, buff=0)
+        sw = Arrow(P(124, 24), P(127.5, 36), color=WARMC, stroke_width=18, buff=0)
         self.play(GrowArrow(sw), run_time=0.9)
         self.play(FadeIn(card("따뜻하고 습한 바람", color=NUM, size=40).move_to([CX, 6.0, 0])), k.animate.set_fill(HEAT), run_time=0.5)
         self.wait(1.2)

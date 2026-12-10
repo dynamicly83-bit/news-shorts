@@ -160,6 +160,7 @@ def _geo(name):
 
 def geo_map(lon0, lon1, lat0, lat1, width=14.4, center=(0, 0), data=None, fill=LANDC, stroke="#BFE3C9",
             stroke_width=1.5, highlight=None, tol=0.02, sea=None):
+    # 태평양 가운데 지도: lon1 을 180 보다 크게 주면(예: 100~300) 서경 쪽 땅을 +360 으로 옮겨 그린다.
     """경도 lon0~lon1, 위도 lat0~lat1 범위를 width(화면 단위) 폭으로 그린 지도.
     돌려주는 값: (지도 VGroup, P) — P(lon, lat) 는 그 지점의 화면 좌표.
     highlight={"KOR": "#FF5A3C", ...} 나라 코드(ISO3)별 색. data 생략 시 범위가 좁으면 동아시아 10m, 아니면 세계 50m.
@@ -168,6 +169,8 @@ def geo_map(lon0, lon1, lat0, lat1, width=14.4, center=(0, 0), data=None, fill=L
     highlight = highlight or {}
     if data is None:
         data = "east_asia_10m" if (lon0 >= 100 and lon1 <= 160 and lat0 >= 15 and lat1 <= 60) else "world_50m"
+    if lon1 > 180 and lon0 < 180:
+        pass
     # 등장방형 투영: 가운데 위도에서 가로·세로 비율이 맞도록 경도 쪽을 cos(위도)로 줄인다
     latm = _np.radians((lat0 + lat1) / 2)
     sx = max(_np.cos(latm), 0.3)
@@ -185,6 +188,8 @@ def geo_map(lon0, lon1, lat0, lat1, width=14.4, center=(0, 0), data=None, fill=L
     for c in _geo(data):
         col = highlight.get(c["iso"], fill)
         for ring in c["rings"]:
+            if lon1 > 180 and max(p[0] for p in ring) < lon0:
+                ring = [[x + 360, y] for x, y in ring]
             xs = [p[0] for p in ring]; ys = [p[1] for p in ring]
             if max(xs) < lon0 - pad or min(xs) > lon1 + pad or max(ys) < lat0 - pad or min(ys) > lat1 + pad:
                 continue

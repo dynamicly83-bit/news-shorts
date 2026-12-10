@@ -68,54 +68,6 @@ def timeline(y=1.6):
 
 
 # ---------------- 0. 이상한 12월 (1~4) ----------------
-class Jeju(Timed):
-    LINES = [1, 2, 3, 4]; DURS_FILE = DF
-    def construct(self):
-        th = thermo([-4.2, 0.6, 0]); fill = Rectangle(width=0.3, height=0.05, stroke_width=0, fill_color=WARMC, fill_opacity=1).move_to([-4.2, -0.95, 0], aligned_edge=DOWN)
-        vt, num = fcount([0.6, 1.2, 0], 140, NUM)
-        tag = card("12월 5일 · 제주", color=WHITE, size=36).move_to([0.6, -0.6, 0])
-        self.play(FadeIn(th), FadeIn(fill), FadeIn(num), FadeIn(tag), run_time=0.5)
-        self.play(vt.animate.set_value(25.2), fill.animate.stretch_to_fit_height(2.8, about_edge=DOWN), run_time=2.0)
-        self.go(2)
-        self.play(FadeOut(VGroup(th, fill, tag)), run_time=0.3)
-        self.remove(num)
-        base = Line([-3.5, -2.3, 0], [3.5, -2.3, 0], color=DIM, stroke_width=3)
-        b1 = bar(23.3, 26, h=3.6, w=1.4, color=DIM, base_y=-2.3, x=-1.6); b2 = bar(25.2, 26, h=3.6, w=1.4, color=WARMC, base_y=-2.3, x=1.6)
-        l1 = VGroup(T("23.3℃", 40, WHITE).next_to(b1, UP, buff=0.15), T("1936년", 30, DIM).next_to(base, DOWN, buff=0.15).set_x(-1.6))
-        l2 = VGroup(T("25.2℃", 46, NUM).next_to(b2, UP, buff=0.15), T("2026년", 30, WHITE).next_to(base, DOWN, buff=0.15).set_x(1.6))
-        self.play(Create(base), GrowFromEdge(b1, DOWN), FadeIn(l1), run_time=0.8)
-        self.play(GrowFromEdge(b2, DOWN), FadeIn(l2), run_time=0.9)
-        tag2 = card("90년 만의 새 기록", color=NUM, size=40).move_to([4.6, 2.6, 0])
-        self.play(FadeIn(tag2, shift=LEFT * 0.3), run_time=0.4)
-        self.go(3)
-        self.play(FadeOut(VGroup(base, b1, b2, l1, l2, tag2)), run_time=0.3)
-        k = korea(2.0, (-1.2, 0.3)); jj = Ellipse(width=0.6, height=0.28, fill_color=LANDC, fill_opacity=1, stroke_color="#BFE3C9", stroke_width=2).move_to([-1.7, -2.3, 0])
-        self.play(FadeIn(k), FadeIn(jj), run_time=0.5)
-        pins = [((-1.7, -2.2), "제주 25.2℃"), ((-1.45, -2.35), "성산 25.4℃"), ((0.3, -1.0), "울산 25.3℃")]
-        labs = VGroup()
-        for i, ((x, y), s) in enumerate(pins):
-            p = Dot([x, y, 0], radius=0.13, color=WARN)
-            l = card(s, color=WARMC, size=28).move_to([2.9, 1.4 - i * 1.0, 0])
-            ln = Line([x, y, 0], l.get_left(), stroke_width=2, color=WARMC)
-            self.play(GrowFromCenter(p), Create(ln), FadeIn(l), run_time=0.45); labs.add(p, ln, l)
-        first = card("12월 25℃ 돌파, 관측 이래 처음", color=NUM, size=34).move_to([-1.0, 3.2, 0])
-        self.play(FadeIn(first, shift=DOWN * 0.2), run_time=0.4)
-        self.go(4)
-        self.play(FadeOut(VGroup(k, jj, labs, first)), run_time=0.3)
-        ax = Line([-4.5, -2.2, 0], [4.5, -2.2, 0], color=DIM, stroke_width=3)
-        pad = VGroup(RoundedRectangle(corner_radius=0.2, width=1.3, height=1.5, fill_color=COLD, fill_opacity=1, stroke_width=0),
-                     T("패딩", 30, WHITE)).arrange(DOWN, buff=0.15).move_to([-3.0, 0.6, 0])
-        shorts = VGroup(RoundedRectangle(corner_radius=0.15, width=1.2, height=0.9, fill_color=HEAT, fill_opacity=1, stroke_width=0),
-                        T("반바지", 30, WHITE)).arrange(DOWN, buff=0.15).move_to([0.2, -0.6, 0])
-        bowl = VGroup(Arc(radius=0.6, start_angle=PI, angle=PI, stroke_color=WHITE, stroke_width=8),
-                      T("냉면", 30, WHITE)).arrange(DOWN, buff=0.15).move_to([3.2, -0.6, 0])
-        self.play(Create(ax), FadeIn(pad), FadeIn(shorts), FadeIn(bowl), run_time=0.5)
-        dn = Arrow([-3.0, 1.8, 0], [-3.0, 0.9, 0], color=COLD, stroke_width=10, buff=0)
-        self.play(pad.animate.shift(DOWN * 1.6), shorts.animate.shift(UP * 2.0), bowl.animate.shift(UP * 2.0), run_time=1.2)
-        self.play(FadeIn(T("겨울인데?", 54, NUM).move_to([0, 3.0, 0]), scale=1.3), run_time=0.4)
-        self.finish()
-
-
 class Mystery(Timed):
     LINES = [6]; DURS_FILE = DF
     def construct(self):
@@ -153,31 +105,6 @@ def peru_section():
     return VGroup(sky, sea, deep, coast)
 
 
-class Peru(Timed):
-    LINES = [10, 11]; DURS_FILE = DF
-    def construct(self):
-        bg = ocean_bg(); sa = samerica(1.35, (2.2, 0.4)); self.add(bg)
-        self.play(FadeIn(sa), run_time=0.5)
-        dot = Dot([1.15, 0.6, 0], radius=0.16, color=WARN)
-        lab = card("페루", color=WHITE, size=38).move_to([-1.4, 1.2, 0])
-        boat = VGroup(poly([(-0.5, 0), (0.5, 0), (0.35, -0.22), (-0.35, -0.22)], "#8B5A3C", 1), Line([0, 0, 0], [0, 0.55, 0], color=WHITE, stroke_width=4),
-                      Triangle(fill_color=WHITE, fill_opacity=1, stroke_width=0).scale(0.22).rotate(-PI / 2).move_to([0.17, 0.33, 0])).move_to([-1.4, -0.4, 0])
-        self.play(GrowFromCenter(dot), FadeIn(lab), FadeIn(boat), run_time=0.6)
-        fish_t = card("이름을 붙인 사람: 어부들", color=NUM, size=34).move_to([-2.8, 3.0, 0])
-        self.play(FadeIn(fish_t), run_time=0.4)
-        self.go(11)
-        self.play(FadeOut(VGroup(bg, sa, dot, lab, boat, fish_t)), run_time=0.3)
-        sec = peru_section(); self.add(sec)
-        ups = VGroup(*[Arrow([x, -2.7, 0], [x + 0.4, 0.4, 0], color=COLD, stroke_width=8, buff=0) for x in (-3.5, -1.5, 0.5, 2.5)])
-        self.play(LaggedStart(*[GrowArrow(a) for a in ups], lag_ratio=0.2), run_time=1.0)
-        lab2 = card("차갑고 영양 많은 물이 위로", color=COLD, size=34).move_to([-2.4, 2.6, 0])
-        self.play(FadeIn(lab2), run_time=0.4)
-        fs = VGroup(*[fish([x, y, 0]) for x, y in ((-3.0, 0.1), (-2.2, -0.3), (-1.0, 0.2), (0.2, -0.2), (1.3, 0.15), (-0.4, -0.6), (2.2, -0.4))])
-        self.play(LaggedStart(*[FadeIn(f, shift=RIGHT * 0.4) for f in fs], lag_ratio=0.1), run_time=0.9)
-        self.play(fs.animate.shift(RIGHT * 0.5), run_time=1.0)
-        self.finish()
-
-
 class PeruWarm(Timed):
     LINES = [13, 14, 15]; DURS_FILE = DF
     def construct(self):
@@ -211,44 +138,6 @@ class PeruWarm(Timed):
 
 
 # ---------------- 2. 500년 전의 엘니뇨 (16~20) ----------------
-class History(Timed):
-    LINES = [16, 17, 18, 19, 20]; DURS_FILE = DF
-    def construct(self):
-        tl = timeline(2.6); self.add(tl)
-        marks = VGroup(*[VGroup(Line([x, 2.45, 0], [x, 2.75, 0], color=WHITE, stroke_width=3), T(s, 26, DIM).move_to([x, 3.1, 0]))
-                         for x, s in ((-5.5, "1500"), (-2.75, "1700"), (0, "1800"), (2.75, "1900"), (5.5, "2026"))])
-        cur = Triangle(fill_color=NUM, fill_opacity=1, stroke_width=0).scale(0.22).rotate(PI).move_to([5.5, 2.2, 0])
-        self.play(FadeIn(marks), FadeIn(cur), run_time=0.5)
-        no = T("요즘 생긴 현상? NO", 56, WARN).move_to([0, 0.6, 0])
-        self.play(cur.animate.move_to([-1.0, 2.2, 0]), FadeIn(no), run_time=1.2)
-        self.go(17)
-        self.play(cur.animate.move_to([-5.5, 2.2, 0]), FadeOut(no), run_time=0.8)
-        ship = VGroup(poly([(-0.9, 0), (0.9, 0), (0.6, -0.4), (-0.6, -0.4)], "#8B5A3C", 1),
-                      Line([0, 0, 0], [0, 1.3, 0], color=WHITE, stroke_width=5),
-                      poly([(0.05, 1.2), (0.9, 0.7), (0.05, 0.25)], CLOUD_L, 1), poly([(-0.05, 1.1), (-0.8, 0.6), (-0.05, 0.3)], CLOUD_L, 1)).move_to([-3.0, 0.2, 0])
-        lab = card("1500년대, 유럽인의 아메리카 도착", color=NUM, size=34).move_to([2.4, 0.4, 0])
-        self.play(FadeIn(ship, shift=RIGHT * 0.5), FadeIn(lab), run_time=0.7)
-        self.go(18)
-        self.play(FadeOut(VGroup(lab, ship, tl, marks, cur)), run_time=0.3)
-        bg = ocean_bg(); sa = samerica(1.3, (3.2, 0.3)); self.add(bg, sa)
-        ship.scale(0.55).move_to([1.2, 2.8, 0]); self.play(FadeIn(ship), run_time=0.3)
-        winds = VGroup(*[Arrow([x, 3.4, 0], [x - 0.9, 1.6, 0], color=ACC, stroke_width=8, buff=0) for x in (-1.6, -0.2, 0.9)])
-        self.play(LaggedStart(*[GrowArrow(w) for w in winds], lag_ratio=0.2), run_time=0.6)
-        path = VMobject(stroke_color=NUM, stroke_width=5).set_points_smoothly([[1.2, 2.8, 0], [1.4, 1.2, 0], [1.6, -0.6, 0], [2.0, -2.2, 0]])
-        tag = card("1525 피사로 원정", color=WHITE, size=32).move_to([-3.4, 0.6, 0])
-        self.play(FadeIn(tag), MoveAlongPath(ship, path), Create(path), run_time=2.2)
-        self.go(19)
-        q = card("엘니뇨의 해?", color=WARMC, size=44).move_to([-3.4, -1.0, 0])
-        self.play(FadeIn(q, scale=1.2), winds.animate.set_color(WARMC), run_time=0.6)
-        self.go(20)
-        self.play(FadeOut(VGroup(bg, sa, ship, winds, path, tag, q)), run_time=0.3)
-        wave = FunctionGraph(lambda x: 0.8 * np.sin(1.6 * x) * (0.6 + 0.4 * np.sin(0.37 * x + 1)), x_range=[-6.5, 6.5], color=WARMC, stroke_width=6).shift(UP * 0.4)
-        base = Line([-6.5, 0.4, 0], [6.5, 0.4, 0], color=DIM, stroke_width=2)
-        lab3 = card("몇 년마다 돌아오는 지구의 리듬", color=NUM, size=38).move_to([0, 2.8, 0])
-        self.play(Create(base), Create(wave), run_time=2.0); self.play(FadeIn(lab3), run_time=0.4)
-        self.finish()
-
-
 # ---------------- 3. 1877년 대기근 (21~26) ----------------
 def world_blobs():
     land = VGroup(
@@ -260,46 +149,6 @@ def world_blobs():
         poly([(2.4, 1.7), (3.4, 1.7), (3.3, 0.9), (2.5, 0.9)], LANDC, 1),                                        # 중국
         poly([(3.6, -1.0), (4.8, -0.9), (4.9, -1.8), (3.8, -1.9)], LANDC, 1))                                    # 호주
     return land
-
-
-class Famine(Timed):
-    LINES = [21, 22, 23, 24, 25, 26]; DURS_FILE = DF
-    def construct(self):
-        wave = FunctionGraph(lambda x: 0.6 * np.sin(1.6 * x), x_range=[-6.5, 6.5], color=DIM, stroke_width=5).shift(UP * 0.4)
-        self.add(wave)
-        peak = FunctionGraph(lambda x: 2.4 * np.exp(-((x - 0.98) ** 2) / 0.18), x_range=[0.2, 1.8], color=WARN, stroke_width=9).shift(UP * 0.4)
-        self.play(Create(peak), run_time=0.8)
-        self.play(FadeIn(card("재앙", color=WARN, size=48).move_to([1.0, 3.3, 0]), scale=1.3), run_time=0.4)
-        self.go(22)
-        self.clear()
-        bg = ocean_bg(); land = world_blobs(); self.add(bg, land)
-        pac = Ellipse(width=4.0, height=1.4, fill_color=WARMC, fill_opacity=0.0, stroke_width=0).move_to([-5.6, -0.6, 0])
-        yr = card("1876 ~ 1878", color=NUM, size=48).move_to([0, 3.4, 0])
-        self.play(FadeIn(yr), pac.animate.set_fill(opacity=0.7), run_time=1.0)
-        self.go(23)
-        targets = [(4, "인도"), (5, "중국"), (1, "브라질"), (3, "아프리카")]
-        for idx, name in targets:
-            self.play(land[idx].animate.set_fill(DRY), FadeIn(T(name, 28, WHITE).move_to(land[idx].get_center())), run_time=0.45)
-        self.go(24)
-        self.clear()
-        ground = Rectangle(width=15, height=3.2, stroke_width=0, fill_color=DRY, fill_opacity=1).move_to([0, -1.6, 0])
-        cracks = VGroup(*[VMobject(stroke_color="#4A2E14", stroke_width=5).set_points_as_corners([[x, -0.2, 0], [x + 0.4, -0.9, 0], [x - 0.1, -1.5, 0], [x + 0.3, -2.4, 0]]) for x in np.linspace(-6, 6, 9)])
-        sun = Circle(radius=0.9, fill_color=NUM, fill_opacity=1, stroke_width=0).move_to([4.6, 2.4, 0])
-        self.add(sky_bg(c1="#7A4A2A", c2="#D9A65A"))
-        self.play(FadeIn(ground), GrowFromCenter(sun), run_time=0.5); self.play(Create(cracks), run_time=1.0)
-        self.play(FadeIn(card("흉작 → 기근", color=WHITE, size=46).move_to([-2.0, 2.4, 0])), run_time=0.4)
-        self.go(25)
-        self.clear(); self.add(ocean_bg())
-        india = card("인도", "1,200만 ~ 2,900만 명", color=WARMC, size=54).move_to([-3.3, 0.6, 0])
-        china = card("중국", "1,900만 ~ 3,000만 명", color=WARMC, size=54).move_to([3.3, 0.6, 0])
-        self.play(FadeIn(india, shift=UP * 0.3), run_time=0.6); self.play(FadeIn(china, shift=UP * 0.3), run_time=0.6)
-        self.go(26)
-        self.clear()
-        grid = VGroup(*[person(WHITE, 0.9) for _ in range(100)]).arrange_in_grid(5, 20, buff=(0.22, 0.2)).move_to([0, 0.4, 0])
-        self.play(FadeIn(grid), run_time=0.5)
-        self.play(*[grid[i].animate.set_color(WARN) for i in (0, 1, 2)], run_time=0.6)
-        self.play(FadeIn(card("5,000만 명 이상 · 세계 인구의 약 3%", color=WARN, size=44).move_to([0, 3.0, 0])), run_time=0.5)
-        self.finish()
 
 
 # ---------------- 4. 감시의 시작 (28) / 크리스마스섬 (30~32) / 1997 (35~36) ----------------
@@ -316,54 +165,6 @@ class Watch(Timed):
         self.finish()
 
 
-class Island(Timed):
-    LINES = [30, 31, 32]; DURS_FILE = DF
-    def construct(self):
-        bg = ocean_bg(); isl = Ellipse(width=3.6, height=1.2, fill_color=SAND, fill_opacity=1, stroke_width=0).move_to([0, -0.8, 0])
-        palm = VGroup(Line([0.6, -0.5, 0], [0.9, 0.9, 0], color="#6B4A2B", stroke_width=10), *[Arc(radius=0.6, start_angle=a, angle=0.9, stroke_color=LANDC, stroke_width=10).move_arc_center_to([0.9, 0.9, 0]) for a in (0.2, 1.6, 2.6)])
-        lab = card("크리스마스섬 (태평양 한가운데)", color=WHITE, size=34).move_to([0, 3.2, 0])
-        nests = VGroup(*[Ellipse(width=0.4, height=0.15, fill_color="#7A5A3A", fill_opacity=1, stroke_width=0).move_to([x, -0.7, 0]) for x in (-1.1, -0.5, 0.1)])
-        birds = VGroup(*[VMobject(stroke_color=WHITE, stroke_width=5).set_points_smoothly([[x - 0.2, -0.45, 0], [x, -0.55, 0], [x + 0.2, -0.45, 0]]) for x in (-1.1, -0.5, 0.1, -0.8)])
-        self.add(bg); self.play(FadeIn(isl), FadeIn(palm), FadeIn(nests), FadeIn(birds), FadeIn(lab), run_time=0.6)
-        self.play(*[b.animate.shift(np.array([dx, 2.6, 0])).scale(1.5) for b, dx in zip(birds, (-4, -2, 3, 5))], run_time=1.6)
-        self.play(FadeIn(card("새끼를 버리고 바다로", color=NUM, size=36).move_to([3.8, -2.0, 0])), run_time=0.4)
-        self.go(31)
-        fs = VGroup(*[fish([x, y, 0]) for x, y in ((-4.5, -2.0), (-3.2, -1.6), (3.0, -1.0), (4.4, -1.7), (-5.0, 0.4))])
-        self.play(FadeIn(fs), run_time=0.3)
-        self.play(bg.animate.set_fill(WARMC, opacity=0.75), fs.animate.set_opacity(0), run_time=1.2)
-        self.go(32)
-        self.clear()
-        bg2 = ocean_bg(); self.add(bg2)
-        eq = DashedLine([-6.4, 0.4, 0], [6.4, 0.4, 0], color=DIM, dash_length=0.2)
-        self.play(Create(eq), FadeIn(T("적도", 28, DIM).move_to([-6.0, 0.8, 0])), run_time=0.4)
-        buoys = VGroup(*[Dot([x, y, 0], radius=0.09, color=NUM) for x in np.linspace(-5.5, 5.5, 12) for y in (-0.8, 0.4, 1.6)])
-        self.play(LaggedStart(*[GrowFromCenter(b) for b in buoys], lag_ratio=0.02), run_time=1.6)
-        self.play(FadeIn(card("관측 부표를 줄줄이", color=NUM, size=40).move_to([0, 3.0, 0])), run_time=0.4)
-        self.finish()
-
-
-class Peru97(Timed):
-    LINES = [35, 36]; DURS_FILE = DF
-    def construct(self):
-        bg = ocean_bg(); sa = samerica(1.35, (2.2, 0.4)); self.add(bg, sa)
-        num = card("450명 이상 사망", "페루 · 에콰도르 (1997~98)", color=WARN, size=50).move_to([-2.8, 1.0, 0])
-        drops = VGroup(*[Line([x, 3.8, 0], [x - 0.15, 3.2, 0], color=VAPOR, stroke_width=4) for x in np.linspace(0.5, 4.5, 12)])
-        self.play(FadeIn(drops), run_time=0.3)
-        self.play(drops.animate.shift(DOWN * 2.6).set_opacity(0.2), FadeIn(num, shift=UP * 0.3), run_time=1.0)
-        self.go(36)
-        self.clear()
-        ring = Square(4.4, stroke_color=WHITE, stroke_width=6).move_to([0, 0.2, 0])
-        ropes = VGroup(*[ring.copy().scale(0.9 - 0.08 * i).set_stroke(color=WARN if i % 2 else WHITE, width=3) for i in range(2)])
-        hero = VGroup(Circle(radius=0.35, fill_color=WHITE, fill_opacity=1, stroke_width=0),
-                      poly([(-0.9, 0.0), (0.9, 0.0), (0.7, -1.6), (-0.7, -1.6)], WARN, 1)).arrange(DOWN, buff=0.02).move_to([0, 0.4, 0])
-        cape = T("EL NIÑO", 40, NUM).move_to([0, -0.4, 0])
-        self.play(Create(ring), Create(ropes), run_time=0.6)
-        self.play(FadeIn(hero, shift=UP * 0.3), FadeIn(cape), run_time=0.5)
-        self.play(hero.animate.scale(1.1), rate_func=there_and_back, run_time=0.6)
-        self.play(FadeIn(card("코미디 쇼의 프로레슬러 캐릭터", color=WHITE, size=34).move_to([0, 3.2, 0])), run_time=0.4)
-        self.finish()
-
-
 # ---------------- 5. 2026년 기록 (37~43) ----------------
 class Record(Timed):
     LINES = [37, 38, 39, 40, 41, 42, 43]; DURS_FILE = DF
@@ -373,13 +174,13 @@ class Record(Timed):
         self.play(Create(tl), FadeIn(cur), run_time=0.3); self.play(cur.animate.move_to([5.0, 0.15, 0]), FadeIn(y, scale=0.6), run_time=0.9)
         self.go(38)
         self.clear()
-        bg = ocean_bg(); self.add(bg)
-        sa = samerica(0.9, (5.6, -0.4)); asia = poly([(-7.2, 3.0), (-5.0, 3.2), (-4.6, 1.2), (-5.6, -0.4), (-7.2, -0.6)], LANDC, 1)
-        aus = poly([(-6.6, -1.8), (-4.8, -1.7), (-4.6, -3.0), (-6.4, -3.0)], LANDC, 1)
-        eq = DashedLine([-7, 0.0, 0], [7, 0.0, 0], color=DIM, dash_length=0.2)
-        box = Rectangle(width=4.6, height=1.3, stroke_color=NUM, stroke_width=6, fill_color=WARMC, fill_opacity=0.35).move_to([0.4, 0.0, 0])
-        lab = card("적도 태평양 한가운데", "평소보다 몇 ℃ 뜨거운가?", color=NUM, size=38).move_to([0.4, 2.4, 0])
-        self.play(FadeIn(sa), FadeIn(asia), FadeIn(aus), Create(eq), run_time=0.5)
+        m, P = geo_map(100, 300, -30, 40, width=14.6, center=(0, 0.0), sea="#0E3557", stroke_width=0.8)
+        self.add(m)
+        eq = DashedLine(P(100, 0), P(300, 0), color=DIM, dash_length=0.2)
+        box = Rectangle(width=abs(P(240, 0)[0] - P(190, 0)[0]), height=abs(P(0, 5)[1] - P(0, -5)[1]), stroke_color=NUM, stroke_width=6,
+                        fill_color=WARMC, fill_opacity=0.35).move_to(P(215, 0))
+        lab = card("적도 태평양 한가운데", "평소보다 몇 ℃ 뜨거운가?", color=NUM, size=36).move_to(P(215, 0) + UP * 2.0)
+        self.play(Create(eq), run_time=0.4)
         self.play(Create(box), FadeIn(lab), run_time=0.8)
         self.go(39)
         self.clear()
@@ -432,53 +233,6 @@ def east_asia():
     return VGroup(bg, siberia, china, k, j)
 
 
-class Korea(Timed):
-    LINES = [45, 46, 47, 48, 49, 50, 51]; DURS_FILE = DF
-    def construct(self):
-        bg = ocean_bg(); sa = samerica(0.8, (6.0, -1.0)); kk = korea(0.7, (-5.2, 1.6))
-        self.add(bg); self.play(FadeIn(sa), FadeIn(kk), run_time=0.4)
-        pac = Ellipse(width=4.0, height=1.2, fill_color=WARMC, fill_opacity=0.6, stroke_width=0).move_to([2.0, -1.2, 0])
-        path = DashedVMobject(VMobject(stroke_color=NUM, stroke_width=6).set_points_smoothly([[2.0, -1.2, 0], [-1.0, 0.6, 0], [-4.6, 1.6, 0]]), num_dashes=20)
-        self.play(FadeIn(pac), run_time=0.4); self.play(Create(path), run_time=1.2)
-        self.play(FadeIn(T("?", 120, NUM).move_to([-1.0, 2.4, 0])), run_time=0.3)
-        self.go(46)
-        self.clear()
-        m = east_asia(); self.add(m)
-        hs = H([-3.5, 3.4, 0], 70, COLD)
-        nw = Arrow([-3.0, 3.0, 0], [-0.4, 1.2, 0], color=COLD, stroke_width=14, buff=0)
-        self.play(FadeIn(hs), run_time=0.3); self.play(GrowArrow(nw), run_time=0.8)
-        self.play(FadeIn(card("시베리아 찬 북서풍", color=COLD, size=34).move_to([-4.0, 0.6, 0])), run_time=0.4)
-        self.go(47)
-        clouds = VGroup(*[puff(x, y, 0.45) for x, y in ((-2.6, -1.8), (-1.6, -2.1), (-0.6, -1.7), (0.4, -2.2))])
-        lab = card("열대 서태평양 구름", color=WHITE, size=30).move_to([4.2, -1.9, 0])
-        self.play(FadeIn(clouds), FadeIn(lab), run_time=0.4)
-        self.play(*[c.animate.scale(0.35).set_opacity(0.4) for c in clouds], run_time=1.2)
-        self.go(48)
-        hh = H([3.8, 1.2, 0], 90, WARMC)
-        self.play(FadeOut(lab), GrowFromCenter(hh), run_time=0.6)
-        self.play(hh[0].animate.scale(2.2), run_time=1.0)
-        self.go(49)
-        rot = VGroup(*[Arc(radius=1.7, start_angle=a, angle=-1.2, stroke_color=WARMC, stroke_width=8).add_tip(tip_length=0.3).move_arc_center_to([3.8, 1.2, 0]) for a in (PI / 2, PI / 2 - 2.1, PI / 2 - 4.2)])
-        self.play(Create(rot), run_time=0.9)
-        self.play(Rotate(rot, angle=-PI / 3, about_point=[3.8, 1.2, 0]), run_time=1.0)
-        self.go(50)
-        sw = Arrow([1.6, -2.4, 0], [-0.1, 0.9, 0], color=WARMC, stroke_width=16, buff=0)
-        x = Cross(nw, stroke_color=WARN, stroke_width=8).scale(0.4)
-        self.play(GrowArrow(sw), run_time=0.8)
-        self.play(Create(x), nw.animate.set_opacity(0.4), FadeIn(card("따뜻하고 습한 남서풍", color=WARMC, size=34).move_to([4.4, -1.8, 0])), run_time=0.6)
-        self.go(51)
-        self.clear()
-        sky = sky_bg(c1="#050B18", c2="#0E1A33"); ground = Rectangle(width=15, height=2.0, stroke_width=0, fill_color="#2C3B2F", fill_opacity=1).move_to([0, -2.4, 0])
-        self.add(sky, ground)
-        blanket = VGroup(*[puff(x, 1.8, 0.75, shade=True) for x in np.linspace(-6, 6, 10)])
-        self.play(FadeIn(blanket, shift=DOWN * 0.3), run_time=0.6)
-        ups = VGroup(*[Arrow([x, -1.3, 0], [x, 1.0, 0], color=HEAT, stroke_width=8, buff=0) for x in (-4, -1.5, 1, 3.5)])
-        self.play(LaggedStart(*[GrowArrow(a) for a in ups], lag_ratio=0.15), run_time=0.8)
-        self.play(*[a.animate.rotate(PI).shift(DOWN * 0.3) for a in ups], run_time=0.7)
-        self.play(FadeIn(card("구름 이불 → 밤에도 따뜻", "서귀포 최저 18.3℃", color=NUM, size=40).move_to([0, -0.2, 0])), run_time=0.5)
-        self.finish()
-
-
 # ---------------- 7. 반전 (52~55) ----------------
 class Winter(Timed):
     LINES = [52, 53, 54, 55]; DURS_FILE = DF
@@ -518,14 +272,179 @@ class Winter(Timed):
 
 
 # ---------------- 8. 마무리 (57) ----------------
-class Boat(Timed):
-    LINES = [57]; DURS_FILE = DF
+
+LAND = LANDC; SEA = "#0E3557"
+
+
+# ---------------- 0. 12월 기록 (2~4): 1행은 제주 사진 ----------------
+class Jeju(Timed):
+    LINES = [2, 3, 4]; DURS_FILE = DF
+    def construct(self):
+        base = Line([-3.5, -2.3, 0], [3.5, -2.3, 0], color=DIM, stroke_width=3)
+        b1 = bar(23.3, 26, h=3.6, w=1.4, color=DIM, base_y=-2.3, x=-1.6); b2 = bar(25.2, 26, h=3.6, w=1.4, color=WARMC, base_y=-2.3, x=1.6)
+        l1 = VGroup(T("23.3℃", 40, WHITE).next_to(b1, UP, buff=0.15), T("1936년", 30, DIM).next_to(base, DOWN, buff=0.15).set_x(-1.6))
+        l2 = VGroup(T("25.2℃", 46, NUM).next_to(b2, UP, buff=0.15), T("2026년", 30, WHITE).next_to(base, DOWN, buff=0.15).set_x(1.6))
+        self.play(Create(base), GrowFromEdge(b1, DOWN), FadeIn(l1), run_time=0.8)
+        self.play(GrowFromEdge(b2, DOWN), FadeIn(l2), run_time=0.9)
+        tag2 = card("12월 최고기온 · 제주", "90년 만의 새 기록", color=NUM, size=38).move_to([4.6, 2.4, 0])
+        self.play(FadeIn(tag2, shift=LEFT * 0.3), run_time=0.4)
+        self.go(3)
+        self.play(FadeOut(VGroup(base, b1, b2, l1, l2, tag2)), run_time=0.3)
+        m, P = geo_map(124.0, 131.6, 32.6, 39.0, width=7.2, center=(-2.6, 0.4), sea=SEA, highlight={"KOR": "#5FB37F"})
+        self.play(FadeIn(m), run_time=0.6)
+        pins = [((126.53, 33.50), "제주 25.2℃"), ((126.93, 33.46), "성산 25.4℃"), ((129.38, 35.50), "울산 장생포 25.3℃")]
+        for i, ((lo, la), txt) in enumerate(pins):
+            p = Dot(P(lo, la), radius=0.12, color=WARN)
+            l = card(txt, color=WARMC, size=30).move_to([4.2, 1.6 - i * 1.1, 0])
+            ln = Line(P(lo, la), l.get_left(), stroke_width=2, color=WARMC)
+            self.play(GrowFromCenter(p), Create(ln), FadeIn(l), run_time=0.45)
+        self.play(FadeIn(card("12월 25℃ 돌파, 관측 이래 처음", color=NUM, size=34).move_to([3.6, -1.9, 0])), run_time=0.4)
+        self.go(4)
+        self.clear()
+        ax = Line([-4.5, -2.2, 0], [4.5, -2.2, 0], color=DIM, stroke_width=3)
+        pad = VGroup(RoundedRectangle(corner_radius=0.2, width=1.3, height=1.5, fill_color=COLD, fill_opacity=1, stroke_width=0), T("패딩", 30, WHITE)).arrange(DOWN, buff=0.15).move_to([-3.0, 0.6, 0])
+        shorts = VGroup(RoundedRectangle(corner_radius=0.15, width=1.2, height=0.9, fill_color=HEAT, fill_opacity=1, stroke_width=0), T("반바지", 30, WHITE)).arrange(DOWN, buff=0.15).move_to([0.2, -0.6, 0])
+        bowl = VGroup(Arc(radius=0.6, start_angle=PI, angle=PI, stroke_color=WHITE, stroke_width=8), T("냉면", 30, WHITE)).arrange(DOWN, buff=0.15).move_to([3.2, -0.6, 0])
+        self.play(Create(ax), FadeIn(pad), FadeIn(shorts), FadeIn(bowl), run_time=0.5)
+        self.play(pad.animate.shift(DOWN * 1.6), shorts.animate.shift(UP * 2.0), bowl.animate.shift(UP * 2.0), run_time=1.2)
+        self.play(FadeIn(T("겨울인데?", 54, NUM).move_to([0, 3.0, 0]), scale=1.3), run_time=0.4)
+        self.finish()
+
+
+# ---------------- 페루 앞바다 원리 (11) : 10행은 어부 사진 ----------------
+class Peru(Timed):
+    LINES = [11]; DURS_FILE = DF
     def construct(self):
         sec = peru_section(); self.add(sec)
-        boat = VGroup(poly([(-0.9, 0), (0.9, 0), (0.6, -0.4), (-0.6, -0.4)], "#8B5A3C", 1), Line([0, 0, 0], [0, 1.1, 0], color=WHITE, stroke_width=5),
-                      poly([(0.05, 1.0), (0.8, 0.5), (0.05, 0.2)], CLOUD_L, 1)).move_to([-2.0, 1.3, 0])
-        star = Star(n=5, outer_radius=0.5, inner_radius=0.2, fill_color=NUM, fill_opacity=1, stroke_width=0).move_to([3.0, 3.0, 0])
-        self.play(FadeIn(boat), GrowFromCenter(star), run_time=0.6)
-        warm = Rectangle(width=15, height=0.1, stroke_width=0, fill_color=WARMC, fill_opacity=0.7).move_to([-7.5, 0.95, 0], aligned_edge=LEFT + UP)
-        self.play(warm.animate.stretch_to_fit_height(1.3, about_edge=UP), boat.animate.shift(RIGHT * 1.5), run_time=1.6)
+        ups = VGroup(*[Arrow([x, -2.7, 0], [x + 0.4, 0.4, 0], color=COLD, stroke_width=8, buff=0) for x in (-3.5, -1.5, 0.5, 2.5)])
+        self.play(LaggedStart(*[GrowArrow(a) for a in ups], lag_ratio=0.2), run_time=1.0)
+        self.play(FadeIn(card("차갑고 영양 많은 물이 위로", color=COLD, size=34).move_to([-2.4, 2.6, 0])), run_time=0.4)
+        fs = VGroup(*[fish([x, y, 0]) for x, y in ((-3.0, 0.1), (-2.2, -0.3), (-1.0, 0.2), (0.2, -0.2), (1.3, 0.15), (-0.4, -0.6), (2.2, -0.4))])
+        self.play(LaggedStart(*[FadeIn(f, shift=RIGHT * 0.4) for f in fs], lag_ratio=0.1), run_time=0.9)
+        self.play(fs.animate.shift(RIGHT * 0.5), run_time=1.0)
+        self.finish()
+
+
+# ---------------- 2. 500년 전 (16~17) : 18행은 피사로 초상화 ----------------
+class History(Timed):
+    LINES = [16, 17]; DURS_FILE = DF
+    def construct(self):
+        tl = timeline(2.6); self.add(tl)
+        marks = VGroup(*[VGroup(Line([x, 2.45, 0], [x, 2.75, 0], color=WHITE, stroke_width=3), T(s, 26, DIM).move_to([x, 3.1, 0]))
+                         for x, s in ((-5.5, "1500"), (-2.75, "1700"), (0, "1800"), (2.75, "1900"), (5.5, "2026"))])
+        cur = Triangle(fill_color=NUM, fill_opacity=1, stroke_width=0).scale(0.22).rotate(PI).move_to([5.5, 2.2, 0])
+        self.play(FadeIn(marks), FadeIn(cur), run_time=0.5)
+        no = T("요즘 생긴 현상? NO", 56, WARN).move_to([0, 0.6, 0])
+        self.play(cur.animate.move_to([-1.0, 2.2, 0]), FadeIn(no), run_time=1.2)
+        self.go(17)
+        self.play(cur.animate.move_to([-5.5, 2.2, 0]), FadeOut(no), run_time=0.8)
+        self.play(FadeIn(card("1500년대", "유럽인이 아메리카에 처음 도착", color=NUM, size=40).move_to([0, 0.2, 0]), shift=UP * 0.3), run_time=0.6)
+        self.finish()
+
+
+# ---------------- 피사로 항로 지도 + 리듬 (19~20) ----------------
+class HistMap(Timed):
+    LINES = [19, 20]; DURS_FILE = DF
+    def construct(self):
+        m, P = geo_map(-100, -55, -22, 14, width=8.0, center=(1.6, 0.3), sea=SEA, highlight={"PER": "#C98A4B"})
+        self.add(m)
+        route = VMobject(stroke_color=NUM, stroke_width=6).set_points_smoothly([P(-79.5, 8.8), P(-80.5, 4.0), P(-81.2, 0.0), P(-80.5, -3.6), P(-79.8, -7.5)])
+        winds = VGroup(*[Arrow(P(lo + 3, la + 3), P(lo, la), color=WARMC, stroke_width=8, buff=0) for lo, la in ((-84, 5), (-85, 0), (-84, -5))])
+        lab = card("1525년 피사로 원정", "엘니뇨 해의 바람을 타고 남쪽으로", color=WHITE, size=32).move_to([-4.2, 1.6, 0])
+        self.play(FadeIn(lab), Create(route), run_time=1.4)
+        self.play(LaggedStart(*[GrowArrow(w) for w in winds], lag_ratio=0.2), run_time=0.8)
+        self.play(FadeIn(card("페루", color="#C98A4B", size=32).move_to(P(-74, -9))), run_time=0.3)
+        self.go(20)
+        self.clear()
+        wave = FunctionGraph(lambda x: 0.8 * np.sin(1.6 * x) * (0.6 + 0.4 * np.sin(0.37 * x + 1)), x_range=[-6.5, 6.5], color=WARMC, stroke_width=6).shift(UP * 0.4)
+        base = Line([-6.5, 0.4, 0], [6.5, 0.4, 0], color=DIM, stroke_width=2)
+        self.play(Create(base), Create(wave), run_time=2.0)
+        self.play(FadeIn(card("몇 년마다 돌아오는 지구의 리듬", color=NUM, size=38).move_to([0, 2.8, 0])), run_time=0.4)
+        self.finish()
+
+
+# ---------------- 3. 1877 대기근 (21~23) : 24·25행은 당시 기록 그림 ----------------
+class Famine(Timed):
+    LINES = [21, 22, 23]; DURS_FILE = DF
+    def construct(self):
+        wave = FunctionGraph(lambda x: 0.6 * np.sin(1.6 * x), x_range=[-6.5, 6.5], color=DIM, stroke_width=5).shift(UP * 0.4)
+        self.add(wave)
+        peak = FunctionGraph(lambda x: 2.4 * np.exp(-((x - 0.98) ** 2) / 0.18), x_range=[0.2, 1.8], color=WARN, stroke_width=9).shift(UP * 0.4)
+        self.play(Create(peak), run_time=0.8)
+        self.play(FadeIn(card("재앙", color=WARN, size=48).move_to([1.0, 3.3, 0]), scale=1.3), run_time=0.4)
+        self.go(22)
+        self.clear()
+        m, P = geo_map(-20, 340, -50, 62, width=14.6, center=(0, 0.1), sea=SEA, stroke_width=0.8)
+        self.add(m)
+        pac = Ellipse(width=3.6, height=1.0, fill_color=WARMC, fill_opacity=0.0, stroke_width=0).move_to(P(235, -2))
+        self.play(FadeIn(card("1876 ~ 1878", color=NUM, size=46).move_to([0, 3.35, 0])), pac.animate.set_fill(opacity=0.75), run_time=1.0)
+        self.go(23)
+        groups = [("IND", "인도", (78, 22)), ("CHN", "중국", (112, 36)), ("BRA", "브라질", (312, -10)), ("ETH", "아프리카", (39, 9))]
+        for iso, name, (lo, la) in groups:
+            part = geo_country(m, iso)
+            extra = VGroup()
+            if iso == "ETH":
+                for x in ("ZAF", "SDN", "SOM", "KEN", "MOZ", "ZWE"):
+                    extra.add(*geo_country(m, x))
+            self.play(VGroup(part, extra).animate.set_fill(DRY), FadeIn(card(name, color=WHITE, size=28).move_to(P(lo, la) + UP * 0.45)), run_time=0.45)
+        self.finish()
+
+
+class Famine2(Timed):
+    LINES = [26]; DURS_FILE = DF
+    def construct(self):
+        grid = VGroup(*[person(WHITE, 0.9) for _ in range(100)]).arrange_in_grid(5, 20, buff=(0.22, 0.2)).move_to([0, 0.4, 0])
+        self.play(FadeIn(grid), run_time=0.5)
+        self.play(*[grid[i].animate.set_color(WARN) for i in (0, 1, 2)], run_time=0.6)
+        self.play(FadeIn(card("5,000만 명 이상 · 세계 인구의 약 3%", color=WARN, size=44).move_to([0, 3.0, 0])), run_time=0.5)
+        self.finish()
+
+
+# ---------------- 6. 우리나라는 왜 따뜻했나 (45~51) : 실제 지도 ----------------
+class Korea(Timed):
+    LINES = [45, 46, 47, 48, 49, 50, 51]; DURS_FILE = DF
+    def construct(self):
+        m, P = geo_map(100, 300, -28, 52, width=14.6, center=(0, 0.2), sea=SEA, highlight={"KOR": WARMC}, stroke_width=0.8)
+        self.add(m)
+        box = Rectangle(width=abs(P(240, 0)[0] - P(190, 0)[0]), height=abs(P(0, 5)[1] - P(0, -5)[1]), stroke_color=NUM, stroke_width=5,
+                        fill_color=WARMC, fill_opacity=0.55).move_to(P(215, 0))
+        path = DashedVMobject(VMobject(stroke_color=NUM, stroke_width=6).set_points_smoothly([P(215, 0), P(170, 22), P(128, 36)]), num_dashes=24)
+        self.play(FadeIn(box), run_time=0.4); self.play(Create(path), run_time=1.2)
+        self.play(FadeIn(T("?", 110, NUM).move_to(P(165, 32))), run_time=0.3)
+        self.go(46)
+        self.clear()
+        m2, Q = geo_map(100, 160, 23, 51, width=14.6, center=(0, 0.2), sea=SEA, highlight={"KOR": "#5FB37F"})
+        self.add(m2)
+        hs = H(Q(108, 47), 70, COLD)
+        nw = Arrow(Q(113, 46), Q(126, 37.5), color=COLD, stroke_width=14, buff=0)
+        self.play(FadeIn(hs), run_time=0.3); self.play(GrowArrow(nw), run_time=0.8)
+        self.play(FadeIn(card("시베리아 찬 북서풍", color=COLD, size=34).move_to(Q(110, 41))), run_time=0.4)
+        self.go(47)
+        down = card("남쪽 열대 서태평양 구름 ↓ 약해짐", color=WHITE, size=30).move_to(Q(143, 25))
+        clouds = VGroup(*[puff(Q(lo, 24.5)[0], Q(lo, 24.5)[1], 0.4) for lo in (132, 137, 142, 147)])
+        self.play(FadeIn(clouds), run_time=0.4)
+        self.play(*[c.animate.scale(0.35).set_opacity(0.4) for c in clouds], FadeIn(down), run_time=1.2)
+        self.go(48)
+        hh = H(Q(144, 36), 90, WARMC)
+        self.play(FadeOut(down), GrowFromCenter(hh), run_time=0.6)
+        self.play(hh[0].animate.scale(2.2), run_time=1.0)
+        self.go(49)
+        rot = VGroup(*[Arc(radius=1.7, start_angle=a, angle=-1.2, stroke_color=WARMC, stroke_width=8).add_tip(tip_length=0.3).move_arc_center_to(Q(144, 36)) for a in (PI / 2, PI / 2 - 2.1, PI / 2 - 4.2)])
+        self.play(Create(rot), run_time=0.9)
+        self.play(Rotate(rot, angle=-PI / 3, about_point=Q(144, 36)), run_time=1.0)
+        self.go(50)
+        sw = Arrow(Q(124, 25), Q(127.5, 36), color=WARMC, stroke_width=16, buff=0)
+        x = Cross(nw, stroke_color=WARN, stroke_width=8).scale(0.4)
+        self.play(GrowArrow(sw), run_time=0.8)
+        self.play(Create(x), nw.animate.set_opacity(0.4), FadeIn(card("따뜻하고 습한 남서풍", color=WARMC, size=34).move_to(Q(116, 29))), run_time=0.6)
+        self.go(51)
+        self.clear()
+        sky = sky_bg(c1="#050B18", c2="#0E1A33"); ground = Rectangle(width=15, height=2.0, stroke_width=0, fill_color="#2C3B2F", fill_opacity=1).move_to([0, -2.4, 0])
+        self.add(sky, ground)
+        blanket = VGroup(*[puff(x, 1.8, 0.75, shade=True) for x in np.linspace(-6, 6, 10)])
+        self.play(FadeIn(blanket, shift=DOWN * 0.3), run_time=0.6)
+        ups = VGroup(*[Arrow([x, -1.3, 0], [x, 1.0, 0], color=HEAT, stroke_width=8, buff=0) for x in (-4, -1.5, 1, 3.5)])
+        self.play(LaggedStart(*[GrowArrow(a) for a in ups], lag_ratio=0.15), run_time=0.8)
+        self.play(*[a.animate.rotate(PI).shift(DOWN * 0.3) for a in ups], run_time=0.7)
+        self.play(FadeIn(card("구름 이불 → 밤에도 따뜻", color=NUM, size=40).move_to([0, -0.2, 0])), run_time=0.5)
         self.finish()
