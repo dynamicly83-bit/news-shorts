@@ -26,7 +26,7 @@ sc.cycles.volume_max_steps = 256
 sc.render.resolution_x, sc.render.resolution_y = (432, 768) if PREVIEW else (540, 960)
 sc.render.image_settings.file_format = "PNG"
 sc.view_settings.view_transform = "AgX"
-sc.view_settings.look = "AgX - Medium High Contrast"
+sc.view_settings.look = "AgX - High Contrast"
 
 
 def node_tree(mat):
@@ -41,29 +41,31 @@ def node_tree(mat):
 w = bpy.data.worlds.new("sky"); sc.world = w
 nt = node_tree(w)
 sky = nt.nodes.new("ShaderNodeTexSky"); sky.sky_type = "NISHITA"
-sky.sun_elevation = math.radians(18); sky.sun_rotation = math.radians(-60); sky.altitude = 1000
-bg = nt.nodes.new("ShaderNodeBackground"); bg.inputs[1].default_value = 0.55
+sky.sun_elevation = math.radians(9); sky.sun_rotation = math.radians(-60); sky.altitude = 1000
+bg = nt.nodes.new("ShaderNodeBackground"); bg.inputs[1].default_value = 0.22
 o = nt.nodes.new("ShaderNodeOutputWorld")
 nt.links.new(sky.outputs[0], bg.inputs[0]); nt.links.new(bg.outputs[0], o.inputs[0])
 
-sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 3.5; sun.angle = math.radians(2)
+sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 4.5; sun.angle = math.radians(2)
 so = bpy.data.objects.new("sun", sun); sc.collection.objects.link(so)
-so.rotation_euler = (math.radians(72), 0, math.radians(-60 + 180))
+so.rotation_euler = (math.radians(80), 0, math.radians(-60 + 180))
 
-# ---------- 바다 ----------
-bpy.ops.mesh.primitive_plane_add(size=120, location=(0, 0, 0))
+# ---------- 바다 (평면 + 물결 굴곡) ----------
+bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, 0))
 sea = bpy.context.object
-m = sea.modifiers.new("ocean", "OCEAN"); m.resolution = 9; m.spatial_size = 60; m.wave_scale = 0.6; m.wind_velocity = 18
-m.geometry_mode = "GENERATE"; m.size = 1; m.repeat_x = m.repeat_y = 2
-m.time = 1.0
-m.keyframe_insert("time", frame=1); m.time = 2.5; m.keyframe_insert("time", frame=FRAMES)
 mat = bpy.data.materials.new("sea"); nt = node_tree(mat)
 b = nt.nodes.new("ShaderNodeBsdfPrincipled")
-b.inputs["Base Color"].default_value = (0.01, 0.045, 0.07, 1); b.inputs["Roughness"].default_value = 0.08
+b.inputs["Base Color"].default_value = (0.004, 0.02, 0.035, 1); b.inputs["Roughness"].default_value = 0.12
 b.inputs["IOR"].default_value = 1.33
+wv = nt.nodes.new("ShaderNodeTexNoise"); wv.inputs["Scale"].default_value = 1.2; wv.inputs["Detail"].default_value = 8
+mp = nt.nodes.new("ShaderNodeMapping"); tc2 = nt.nodes.new("ShaderNodeTexCoord")
+nt.links.new(tc2.outputs["Object"], mp.inputs[0]); nt.links.new(mp.outputs[0], wv.inputs["Vector"])
+mp.inputs["Location"].default_value = (0, 0, 0); mp.inputs["Location"].keyframe_insert("default_value", frame=1)
+mp.inputs["Location"].default_value = (0.8, 0.5, 0.6); mp.inputs["Location"].keyframe_insert("default_value", frame=FRAMES)
+bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.35; bump.inputs["Distance"].default_value = 0.4
+nt.links.new(wv.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs[0], b.inputs["Normal"])
 o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(b.outputs[0], o.inputs[0])
 sea.data.materials.append(mat)
-sea.location = (0, 0, 0)
 
 # ---------- 구름 (부피) ----------
 bpy.ops.mesh.primitive_cube_add(location=(0, 0, 4.8))
@@ -107,22 +109,22 @@ nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.09; nz.in
 vec = N.new("ShaderNodeCombineXYZ"); L.new(x, vec.inputs[0]); L.new(y, vec.inputs[1]); L.new(z, vec.inputs[2])
 L.new(vec.outputs[0], nz.inputs["Vector"])
 grain = rng(nz.outputs["Fac"], 0.38, 0.72)
-dens = math_("MULTIPLY", math_("MULTIPLY", tot, grain), 7.0)
+dens = math_("MULTIPLY", math_("MULTIPLY", tot, grain), 11.0)
 # 앞쪽 절반(y<0) 잘라 내기 — 단면이 보이게
 dens = math_("MULTIPLY", dens, rng(y, -0.15, 0.15))
 vol = N.new("ShaderNodeVolumePrincipled")
 vol.inputs["Color"].default_value = (0.92, 0.93, 0.95, 1); vol.inputs["Anisotropy"].default_value = 0.35
-vol.inputs["Absorption Color"].default_value = (0.15, 0.15, 0.17, 1)
+vol.inputs["Absorption Color"].default_value = (0.35, 0.36, 0.4, 1)
 L.new(dens, vol.inputs["Density"])
 o = N.new("ShaderNodeOutputMaterial"); L.new(vol.outputs[0], o.inputs["Volume"])
 dom.data.materials.append(mat)
 
 # ---------- 수증기 → 열 알갱이 ----------
 pm = bpy.data.materials.new("vapor"); nt = node_tree(pm)
-oi = nt.nodes.new("ShaderNodeObjectInfo"); em = nt.nodes.new("ShaderNodeEmission"); em.inputs[1].default_value = 9.0
+oi = nt.nodes.new("ShaderNodeObjectInfo"); em = nt.nodes.new("ShaderNodeEmission"); em.inputs[1].default_value = 16.0
 o = nt.nodes.new("ShaderNodeOutputMaterial")
 nt.links.new(oi.outputs["Color"], em.inputs[0]); nt.links.new(em.outputs[0], o.inputs[0])
-bpy.ops.mesh.primitive_uv_sphere_add(radius=0.09, segments=12, ring_count=8)
+bpy.ops.mesh.primitive_uv_sphere_add(radius=0.15, segments=12, ring_count=8)
 proto = bpy.context.object; proto.data.materials.append(pm); proto.hide_render = True; proto.hide_viewport = True
 BLUE, ORANGE, WHITE = (0.25, 0.65, 1.0, 1), (1.0, 0.42, 0.08, 1), (1.0, 0.9, 0.75, 1)
 LIFE = 75
@@ -162,17 +164,17 @@ for i in range(170):
 # 눈벽 속 열기 (주황 빛)
 for zz in (3.0, 5.5):
     for ang in (0.5, 2.6):
-        pl = bpy.data.lights.new("heat", "POINT"); pl.color = (1.0, 0.45, 0.12); pl.energy = 900; pl.shadow_soft_size = 1.5
+        pl = bpy.data.lights.new("heat", "POINT"); pl.color = (1.0, 0.45, 0.12); pl.energy = 350; pl.shadow_soft_size = 1.5
         po = bpy.data.objects.new("heat", pl); sc.collection.objects.link(po)
         po.location = (2.7 * math.cos(ang), 2.7 * math.sin(ang) + 0.6, zz)
 
 # ---------- 카메라 ----------
-tgt = bpy.data.objects.new("tgt", None); sc.collection.objects.link(tgt); tgt.location = (0, 0, 4.3)
-cam = bpy.data.cameras.new("cam"); cam.lens = 24
+tgt = bpy.data.objects.new("tgt", None); sc.collection.objects.link(tgt); tgt.location = (0, 0, 3.6)
+cam = bpy.data.cameras.new("cam"); cam.lens = 22
 co = bpy.data.objects.new("cam", cam); sc.collection.objects.link(co); sc.camera = co
 tr = co.constraints.new("TRACK_TO"); tr.target = tgt; tr.track_axis = "TRACK_NEGATIVE_Z"; tr.up_axis = "UP_Y"
-co.location = (-4.0, -31, 5.0); co.keyframe_insert("location", frame=1)
-co.location = (3.0, -25, 6.0); co.keyframe_insert("location", frame=FRAMES)
+co.location = (-5.0, -30, 12.5); co.keyframe_insert("location", frame=1)
+co.location = (3.5, -25, 11.0); co.keyframe_insert("location", frame=FRAMES)
 
 # ---------- 렌더 ----------
 if PREVIEW:
