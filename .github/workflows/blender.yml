@@ -1,6 +1,8 @@
 # 3D 장면 만들기 (블렌더)
 # jobs/<작업>/blender/<장면>.py 를 올리면 jobs/<작업>/blender_out/<장면>.mp4 로 만든다.
-# 장면 파일 첫 줄 근처에 "# PREVIEW: 1" 이 있으면 미리보기 사진 3장(<장면>_preview.jpg)만 만든다.
+# 장면 파일 맨 위에 "# PREVIEW: 1" 이 있으면 미리보기 사진 3장(<장면>_preview.jpg)만 만든다.
+# "# FPS: 15" 처럼 적으면 그 속도로 렌더하고 30fps 로 보간한다.
+# 프레임을 4대에 나눠 동시에 렌더한다 (장면 스크립트는 환경변수 CHUNK, NCHUNK 를 읽어 자기 몫만 렌더).
 name: 3D 장면 만들기
 on:
   push:
@@ -13,9 +15,31 @@ concurrency:
   group: blender
   cancel-in-progress: false
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      todo: ${{ steps.p.outputs.todo }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          todo=""
+          for f in jobs/*/blender/*.py; do
+            [ -f "$f" ] || continue
+            out="$(dirname "$(dirname "$f")")/blender_out"; name=$(basename "$f" .py)
+            h=$(sha1sum "$f" | cut -c1-12)
+            [ "$(cat "$out/$name.src" 2>/dev/null)" = "$h" ] && continue
+            todo="$todo $f"
+          done
+          echo "할 일:$todo"; echo "todo=${todo# }" >> "$GITHUB_OUTPUT"
   render:
+    needs: plan
+    if: needs.plan.outputs.todo != ''
     runs-on: ubuntu-latest
     timeout-minutes: 300
+    strategy:
+      matrix:
+        chunk: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
@@ -24,41 +48,58 @@ jobs:
           key: blender-4.2.3
       - name: 블렌더 받기
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxkbcommon0 libxrender1 libgl1 libsm6 > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libxrender1 libgl1 libsm6 > /dev/null
           if [ ! -x /opt/blender/blender ]; then
             F=Blender4.2/blender-4.2.3-linux-x64.tar.xz
             for u in https://download.blender.org/release/$F https://mirrors.ocf.berkeley.edu/blender/release/$F https://ftp.nluug.nl/pub/graphics/blender/release/$F; do
               curl -sfL --retry 3 "$u" -o /tmp/b.tar.xz && xz -t /tmp/b.tar.xz && break
             done
-            mkdir -p /opt/blender && tar -xf /tmp/b.tar.xz -C /opt/blender --strip-components=1
+            sudo mkdir -p /opt/blender && sudo chown $USER /opt/blender && tar -xf /tmp/b.tar.xz -C /opt/blender --strip-components=1
           fi
-          /opt/blender/blender --version | head -1
       - name: 장면 렌더
+        env:
+          CHUNK: ${{ matrix.chunk }}
+          NCHUNK: 4
         run: |
           set -e
-          for f in jobs/*/blender/*.py; do
-            [ -f "$f" ] || continue
-            job=$(dirname "$(dirname "$f")"); out="$job/blender_out"; mkdir -p "$out"
-            name=$(basename "$f" .py)
-            h=$(sha1sum "$f" | cut -c1-12)
-            if [ "$(cat "$out/$name.src" 2>/dev/null)" = "$h" ]; then echo "건너뜀 $name"; continue; fi
-            rm -rf /tmp/fr && mkdir -p /tmp/fr
-            echo "만드는 중 $f"
-            /opt/blender/blender -b --factory-startup -P "$f" -- /tmp/fr > /tmp/b.log 2>&1 || { tail -60 /tmp/b.log; exit 1; }
-            ls /tmp/fr/*.png > /dev/null 2>&1 || { grep -iE "error|traceback" -A6 /tmp/b.log | head -40; exit 1; }
-            grep -E "Fra:|Time:" /tmp/b.log | tail -3 || true
+          for f in ${{ needs.plan.outputs.todo }}; do
+            name=$(basename "$f" .py); d=/tmp/fr/$name; mkdir -p $d
+            echo "만드는 중 $f (몫 $CHUNK)"
+            /opt/blender/blender -b --factory-startup -P "$f" -- $d > /tmp/b.log 2>&1 || true
+            if grep -qE "^Traceback|^Error:" /tmp/b.log; then grep -E "Error|Traceback" -A8 /tmp/b.log | head -40; exit 1; fi
+            grep -E "Time:" /tmp/b.log | tail -2 || true
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.chunk }}
+          path: /tmp/fr
+          if-no-files-found: ignore
+  combine:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/art
+      - name: 영상으로 묶기
+        run: |
+          set -e
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          for f in ${{ needs.plan.outputs.todo }}; do
+            job=$(dirname "$(dirname "$f")"); out="$job/blender_out"; mkdir -p "$out"; name=$(basename "$f" .py)
+            mkdir -p /tmp/all/$name; cp /tmp/art/frames-*/$name/*.png /tmp/all/$name/
+            echo "$name 프레임 $(ls /tmp/all/$name | wc -l)장"
             if grep -q "^# PREVIEW: 1" "$f"; then
-              ffmpeg -v error -y -pattern_type glob -i '/tmp/fr/*.png' -vf "scale=360:-1,tile=3x1" -frames:v 1 "$out/${name}_preview.jpg"
+              ffmpeg -v error -y -pattern_type glob -i "/tmp/all/$name/*.png" -vf "scale=360:-1,tile=3x1" -frames:v 1 "$out/${name}_preview.jpg"
             else
               fps=$(grep -oP '^# FPS: \K[0-9]+' "$f" || echo 30)
               mi=""; [ "$fps" -lt 30 ] && mi="minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1,"
-              ffmpeg -v error -y -framerate $fps -pattern_type glob -i '/tmp/fr/*.png' -vf "${mi}scale=1080:1920:flags=lanczos,format=yuv420p" -c:v libx264 -crf 18 -preset medium "$out/$name.mp4"
+              ffmpeg -v error -y -framerate $fps -pattern_type glob -i "/tmp/all/$name/*.png" -vf "${mi}scale=1080:1920:flags=lanczos,format=yuv420p" -c:v libx264 -crf 18 -preset medium "$out/$name.mp4"
             fi
-            echo "$h" > "$out/$name.src"
+            sha1sum "$f" | cut -c1-12 > "$out/$name.src"
           done
-      - name: 올리기
-        run: |
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add jobs/*/blender_out || true
+          git add jobs/*/blender_out
           git diff --cached --quiet && exit 0
           git commit -m "3D 장면 렌더 결과" && git pull --rebase && git push

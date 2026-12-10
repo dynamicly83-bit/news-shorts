@@ -1,4 +1,3 @@
-# PREVIEW: 1
 # FPS: 15
 # 태풍 엔진 원리 (롱폼 21~27줄): 바다 위 태풍 단면(앞쪽 절반을 잘라 속을 보여 줌)
 # 파란 수증기 알갱이가 바다에서 빨려 들어와 눈벽을 타고 솟으며 주황색(열)으로 바뀌고, 꼭대기에서 퍼져 나감.
@@ -18,13 +17,13 @@ sc = bpy.context.scene
 sc.frame_start, sc.frame_end = 1, FRAMES
 sc.render.engine = "CYCLES"
 sc.cycles.device = "CPU"
-sc.cycles.samples = 16 if PREVIEW else 32
+sc.cycles.samples = 16 if PREVIEW else 20
 sc.cycles.use_denoising = True
 sc.cycles.max_bounces = 4
 sc.cycles.volume_bounces = 1
 sc.cycles.volume_step_rate = 3.0
 sc.cycles.volume_max_steps = 256
-sc.render.resolution_x, sc.render.resolution_y = (432, 768) if PREVIEW else (720, 1280)
+sc.render.resolution_x, sc.render.resolution_y = (432, 768) if PREVIEW else (540, 960)
 sc.render.image_settings.file_format = "PNG"
 sc.view_settings.view_transform = "AgX"
 sc.view_settings.look = "AgX - High Contrast"
@@ -164,17 +163,17 @@ for zz in (2.5, 4.5, 6.5):
 
 # ---------- 카메라 ----------
 tgt = bpy.data.objects.new("tgt", None); sc.collection.objects.link(tgt); tgt.location = (0, 0, 7.6)
-cam = bpy.data.cameras.new("cam"); cam.lens = 20
+cam = bpy.data.cameras.new("cam"); cam.lens = 25
 co = bpy.data.objects.new("cam", cam); sc.collection.objects.link(co); sc.camera = co
 tr = co.constraints.new("TRACK_TO"); tr.target = tgt; tr.track_axis = "TRACK_NEGATIVE_Z"; tr.up_axis = "UP_Y"
-co.location = (-2.5, -33, 8.5); co.keyframe_insert("location", frame=1)
-co.location = (1.5, -29, 8.0); co.keyframe_insert("location", frame=FRAMES)
+co.location = (-2.5, -31, 8.2); co.keyframe_insert("location", frame=1)
+co.location = (1.5, -27.5, 7.8); co.keyframe_insert("location", frame=FRAMES)
 
-# ---------- 렌더 ----------
-if PREVIEW:
-    for f in (1, FRAMES // 2, FRAMES):
-        sc.frame_set(f); sc.render.filepath = f"{OUT}/{f:04d}.png"
-        bpy.ops.render.render(write_still=True)
-else:
-    sc.render.filepath = f"{OUT}/"
-    bpy.ops.render.render(animation=True)
+# ---------- 렌더 (여러 대에 나눠서) ----------
+import os
+C, NC = int(os.environ.get("CHUNK", 0)), int(os.environ.get("NCHUNK", 1))
+frames = (1, FRAMES // 2, FRAMES) if PREVIEW else range(1, FRAMES + 1)
+for i, f in enumerate(frames):
+    if i % NC != C: continue
+    sc.frame_set(f); sc.render.filepath = f"{OUT}/{f:04d}.png"
+    bpy.ops.render.render(write_still=True)
