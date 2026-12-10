@@ -11,8 +11,8 @@ FIRE = "#FF7A2F"; GREEN = "#4BD37B"; TANK = "#5AA0FF"
 
 def lair():
     """오닉시아 둥지 평면도 (위가 북쪽 벽, 아래가 입구). 양옆 동굴에 알."""
-    room = Ellipse(width=6.2, height=6.6, stroke_color="#C9A27E", stroke_width=7, fill_color="#2A1C18", fill_opacity=0).move_to([CX, CY, 0])
-    wall = Text("북쪽 벽", font=FONT, font_size=26, color=DIM).next_to(room, UP, buff=0.12)
+    room = Ellipse(width=6.2, height=6.6, stroke_color="#C9A27E", stroke_width=9, fill_color="#2A1C18", fill_opacity=0).move_to([CX, CY, 0])
+    wall = Text("북쪽 벽", font=FONT, font_size=30, color="#C9A27E").next_to(room, UP, buff=0.12)
     door = Rectangle(width=1.1, height=0.35, fill_color=BG, fill_opacity=1, stroke_width=0).move_to(room.get_bottom())
     eggs = VGroup()
     for sx in (-1, 1):
@@ -34,7 +34,7 @@ def hp_bar(val, y=6.3):
     frame = RoundedRectangle(width=6.4, height=0.42, corner_radius=0.2, stroke_color=WHITE, stroke_width=2).move_to([CX, y, 0])
     fill = Rectangle(width=6.3 * val, height=0.34, fill_color=WARN, fill_opacity=1, stroke_width=0)
     fill.align_to(frame, LEFT).shift(RIGHT * 0.05).set_y(y)
-    txt = T(f"{int(val*100)}%", 26, WHITE).next_to(frame, RIGHT, buff=0.15)
+    txt = T(f"{int(val*100)}%", 32, WHITE).next_to(frame, RIGHT, buff=0.15)
     return VGroup(frame, fill, txt)
 
 
@@ -76,8 +76,8 @@ class S03Positions(Scene):
     def construct(self):
         L = lair(); hp = hp_bar(1.0)
         self.play(FadeIn(L), FadeIn(hp), run_time=0.6)
-        b = boss([CX, CY - 1.2, 0], angle=-PI / 2); tk = Dot([CX, CY - 2.2, 0], radius=0.16, color=TANK)
-        raid = VGroup(*[Dot([CX + x, CY - 2.5 + y, 0], radius=0.11, color=GREEN) for x in (-0.6, -0.3, 0, 0.3, 0.6) for y in (0, -0.3)])
+        b = boss([CX, CY - 1.2, 0], angle=-PI / 2); tk = Dot([CX, CY - 2.2, 0], radius=0.2, color=TANK)
+        raid = VGroup(*[Dot([CX + x, CY - 2.5 + y, 0], radius=0.15, color=GREEN) for x in (-0.6, -0.3, 0, 0.3, 0.6) for y in (0, -0.3)])
         self.play(FadeIn(b), FadeIn(tk), FadeIn(raid), run_time=0.4)
         # 탱커가 북쪽 벽으로 끌고 감
         self.play(b.animate.move_to([CX, CY + 1.9, 0]).rotate(PI), tk.animate.move_to([CX, CY + 0.95, 0]), run_time=1.2)
@@ -85,20 +85,20 @@ class S03Positions(Scene):
         tgtL = [[CX - 1.9 + 0.25 * (i % 2), CY + 2.2 - 0.35 * i, 0] for i in range(5)]
         tgtR = [[CX + 1.9 - 0.25 * (i % 2), CY + 2.2 - 0.35 * i, 0] for i in range(5)]
         self.play(*[d.animate.move_to(p) for d, p in zip(lt, tgtL)], *[d.animate.move_to(p) for d, p in zip(rt, tgtR)], run_time=1.0)
-        tag = VGroup(T("탱커", 28, TANK).next_to(tk, DOWN, buff=0.12), T("양옆", 30, GREEN).move_to([CX - 2.0, CY + 0.2, 0]), T("양옆", 30, GREEN).move_to([CX + 2.0, CY + 0.2, 0]))
+        tag = VGroup(T("탱커", 34, TANK).next_to(tk, DOWN, buff=0.12), T("양옆", 36, GREEN).move_to([CX - 2.0, CY + 0.2, 0]), T("양옆", 36, GREEN).move_to([CX + 2.0, CY + 0.2, 0]))
         self.play(FadeIn(tag), run_time=0.4)
-        self.play(hp[1].animate.stretch_to_fit_width(6.3 * 0.65).align_to(hp[0], LEFT).shift(RIGHT * 0.05), Transform(hp[2], T("65%", 26, WHITE).move_to(hp[2])), run_time=1.0)
+        self.play(hp[1].animate.stretch_to_fit_width(6.3 * 0.65).align_to(hp[0], LEFT).shift(RIGHT * 0.05), Transform(hp[2], T("65%", 32, WHITE).move_to(hp[2])), run_time=1.0)
         self.wait(1.0)
 
 
 class S04Cones(Scene):
     def construct(self):
-        L = lair(); b = boss([CX, CY + 1.9, 0], angle=-PI / 2); tk = Dot([CX, CY + 0.95, 0], radius=0.16, color=TANK)
-        side = VGroup(*[Dot([CX + s * (1.9 - 0.25 * (i % 2)), CY + 2.2 - 0.35 * i, 0], radius=0.11, color=GREEN) for s in (-1, 1) for i in range(5)])
+        L = lair(); b = boss([CX, CY + 1.9, 0], angle=-PI / 2); tk = Dot([CX, CY + 0.95, 0], radius=0.2, color=TANK)
+        side = VGroup(*[Dot([CX + s * (1.9 - 0.25 * (i % 2)), CY + 2.2 - 0.35 * i, 0], radius=0.15, color=GREEN) for s in (-1, 1) for i in range(5)])
         self.add(L, b, tk, side)
         front = Sector(radius=2.3, angle=PI / 2, start_angle=-3 * PI / 4, fill_color=FIRE, fill_opacity=0.55, stroke_width=0).move_arc_center_to(b.get_center())
         back = Sector(radius=1.4, angle=PI / 2, start_angle=PI / 4, fill_color=WARN, fill_opacity=0.55, stroke_width=0).move_arc_center_to(b.get_center())
-        l1 = T("화염 숨결·날개치기", 30, FIRE).move_to([CX, CY - 1.8, 0]); l2 = T("꼬리치기", 30, WARN).move_to([CX + 1.3, CY + 3.05, 0])
+        l1 = T("화염 숨결·날개치기", 36, FIRE).move_to([CX, CY - 1.8, 0]); l2 = T("꼬리치기", 36, WARN).move_to([CX + 1.3, CY + 3.05, 0])
         self.play(FadeIn(front), FadeIn(l1), run_time=0.6)
         self.play(front.animate.set_opacity(0.85), rate_func=there_and_back, run_time=0.6)
         self.play(FadeIn(back), FadeIn(l2), run_time=0.6)
@@ -133,7 +133,7 @@ class S06Whelps(Scene):
         L = lair(); hp = hp_bar(0.65)
         b = boss([CX, CY + 1.9, 0], angle=-PI / 2)
         self.add(L, hp, b)
-        self.play(Transform(hp[2], T("65%", 26, NUM).move_to(hp[2])), hp[1].animate.set_color(NUM), run_time=0.3)
+        self.play(Transform(hp[2], T("65%", 32, NUM).move_to(hp[2])), hp[1].animate.set_color(NUM), run_time=0.3)
         shadow = Ellipse(width=0.9, height=0.35, fill_color=BLACK, fill_opacity=0.5, stroke_width=0).move_to(b)
         self.add_foreground_mobject(b)
         self.play(FadeIn(shadow), b.animate.scale(1.5).shift(UP * 0.3), run_time=0.8)
@@ -142,7 +142,7 @@ class S06Whelps(Scene):
         whelps = VGroup()
         for s in (-1, 1):
             for k in range(7):
-                d = Dot([CX + s * 3.3, CY + 0.2 + (k - 3) * 0.3, 0], radius=0.1, color="#FF9A6A"); whelps.add(d)
+                d = Dot([CX + s * 3.3, CY + 0.2 + (k - 3) * 0.3, 0], radius=0.14, color="#FF9A6A"); whelps.add(d)
         self.play(LaggedStart(*[FadeIn(w, scale=2) for w in whelps], lag_ratio=0.05), run_time=0.8)
         tgt = [[CX + s * 1.3 + np.random.uniform(-0.3, 0.3), CY - 0.6 + np.random.uniform(-0.4, 0.4), 0] for s in (-1, 1) for _ in range(7)]
         self.play(*[w.animate.move_to(p) for w, p in zip(whelps, tgt)], run_time=1.0)
@@ -155,7 +155,7 @@ class S06Whelps(Scene):
 class S07Breath(Scene):
     def construct(self):
         L = lair(); b = boss([CX - 2.0, CY + 2.0, 0], angle=-PI / 4, scale=1.5)
-        raid = VGroup(*[Dot(p, radius=0.11, color=GREEN) for p in
+        raid = VGroup(*[Dot(p, radius=0.15, color=GREEN) for p in
                         [[CX - 0.6, CY + 0.6, 0], [CX, CY + 0.1, 0], [CX + 0.6, CY - 0.4, 0], [CX - 1.6, CY - 0.6, 0], [CX + 1.6, CY + 1.0, 0], [CX - 0.2, CY - 1.6, 0], [CX + 1.0, CY + 1.9, 0]]])
         self.add(L, raid, b)
         msg = label_box("“깊게 숨을 들이쉽니다…”", 34, NUM).move_to([CX, 6.0, 0])
@@ -196,9 +196,9 @@ class S08Death(Scene):
 class S09Phase3(Scene):
     def construct(self):
         L = lair(); hp = hp_bar(0.65)
-        b = boss([CX, CY + 1.9, 0], angle=-PI / 2); tk = Dot([CX, CY + 0.95, 0], radius=0.16, color=TANK)
+        b = boss([CX, CY + 1.9, 0], angle=-PI / 2); tk = Dot([CX, CY + 0.95, 0], radius=0.2, color=TANK)
         self.add(L, hp, b, tk)
-        self.play(hp[1].animate.stretch_to_fit_width(6.3 * 0.4).align_to(hp[0], LEFT).shift(RIGHT * 0.05), Transform(hp[2], T("40%", 26, WHITE).move_to(hp[2])), run_time=0.7)
+        self.play(hp[1].animate.stretch_to_fit_width(6.3 * 0.4).align_to(hp[0], LEFT).shift(RIGHT * 0.05), Transform(hp[2], T("40%", 32, WHITE).move_to(hp[2])), run_time=0.7)
         cracks = VGroup()
         for i, x in enumerate((-1.8, -0.6, 0.6, 1.8)):
             pts = [[CX + x + 0.25 * np.sin(k * 1.7 + i), CY - 2.6 + k * 0.65, 0] for k in range(8)]

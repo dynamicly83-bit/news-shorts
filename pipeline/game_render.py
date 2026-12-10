@@ -182,13 +182,18 @@ for i, (src, ss, cx, bright, caps, sticker) in enumerate(SHOTS):
         bg = JOB["shots"][i].get("bg")
         if bg:   # 설명 애니메이션 뒤에 실제 플레이 영상 깔기 (애니메이션 배경색을 투명 처리)
             bsrc = SRCS[bg["src"]][0]
-            inputs += ["-ss", str(bg["ss"]), "-t", str(D + 0.5), "-i", bsrc]
+            panel = f"{OUT}/panel.png"
+            if not os.path.exists(panel):   # 설명 그림 뒤 어두운 판 (가장자리 흐리게)
+                pm = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                ImageDraw.Draw(pm).rounded_rectangle((28, 190, W - 28, 1250), radius=48, fill=(6, 9, 18, 200))
+                pm.filter(ImageFilter.GaussianBlur(14)).save(panel)
+            inputs += ["-ss", str(bg["ss"]), "-t", str(D + 0.5), "-i", bsrc, "-i", panel]
             vf = (f"[2:v]trim=duration={D},setpts=PTS-STARTPTS,fps=30,scale=-2:1920,crop=1080:1920:{bg.get('cx', 'iw/2-540')}:0,"
-                  f"gblur=sigma={bg.get("blur", 2.5)},eq=brightness=-0.16:saturation=1.1[bgv];"
+                  f"gblur=sigma={bg.get("blur", 3)},eq=brightness=-0.2:saturation=1.0[bgv];"
                   f"[0:v]fps=30,tpad=stop_mode=clone:stop_duration=60,trim=duration={D},setpts=PTS-STARTPTS,"
-                  f"scale=1080:1920,setsar=1,format=rgba,colorkey=0x0B1426:0.07:0.04[fg];"
-                  f"[bgv][fg]overlay=0:0,format=yuv420p[v0];[v0][1:v]overlay=0:0[v1]")
-            k0 = 3
+                  f"scale=1080:1920,setsar=1,format=rgba,colorkey=0x0B1426:0.07:0.02[fg];"
+                  f"[bgv][3:v]overlay=0:0[bgp];[bgp][fg]overlay=0:0,format=yuv420p[v0];[v0][1:v]overlay=0:0[v1]")
+            k0 = 4
     else:
         inputs = ["-ss", str(ss), "-t", str(D + 0.5), "-i", src, "-i", f"{OUT}/f{n}.png"]
     last, k = "v1", k0
