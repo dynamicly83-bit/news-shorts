@@ -77,21 +77,22 @@ for side in (-1, 1):
     # 눈벽: 위로 갈수록 바깥으로 벌어지는 구름 기둥
     zz = 0.5
     while zz < 8.6:
-        rw = 2.9 + 0.26 * zz
-        for _ in range(3):
-            puff(side * (rw + random.uniform(-0.3, 0.6)), random.uniform(-1.1, 1.1), zz + random.uniform(-0.2, 0.2), random.uniform(1.0, 1.45))
+        rw = 3.2 + 0.30 * zz
+        for _ in range(4):
+            puff(side * (rw + random.uniform(-0.2, 1.2)), random.uniform(-1.6, 1.6), zz + random.uniform(-0.25, 0.25), random.uniform(1.6, 2.3))
         zz += 0.55
     # 꼭대기 모루구름 (바깥으로 퍼짐)
     xx = 4.6
     while xx < 11.5:
-        for _ in range(2):
-            puff(side * xx, random.uniform(-1.2, 1.2), 8.6 + random.uniform(-0.35, 0.35) - 0.05 * (xx - 4.6), random.uniform(1.0, 1.4) * (1.1 - 0.04 * (xx - 4.6)))
+        for _ in range(3):
+            puff(side * xx, random.uniform(-1.6, 1.6), 8.5 + random.uniform(-0.3, 0.3) - 0.06 * (xx - 4.6), random.uniform(1.5, 2.1) * (1.1 - 0.035 * (xx - 4.6)))
         xx += 0.8
     # 바깥 나선 비구름 (띄엄띄엄 솟은 탑)
-    for cx, top in ((6.3, 3.6), (8.4, 2.6), (10.3, 1.9)):
+    for cx, top in ((7.4, 4.2), (10.2, 3.0), (12.6, 2.2)):
         zz = 0.6
         while zz < top:
-            puff(side * (cx + random.uniform(-0.4, 0.4)), random.uniform(-1.0, 1.0), zz, random.uniform(0.8, 1.15))
+            for _ in range(2):
+                puff(side * (cx + random.uniform(-0.5, 0.5)), random.uniform(-1.4, 1.4), zz, random.uniform(1.3, 1.8))
             zz += 0.6
 mat = bpy.data.materials.new("cloud"); nt = node_tree(mat)
 bs = nt.nodes.new("ShaderNodeBsdfPrincipled")
@@ -122,11 +123,11 @@ LIFE = 75
 def path(u, r0, th0):
     """u: 0..1 — 0~0.4 빨려 들어옴, 0.4~0.8 눈벽 타고 상승, 0.8~1 꼭대기에서 퍼짐"""
     if u < 0.4:
-        k = u / 0.4; rr = r0 + (3.4 - r0) * (k ** 1.4); th = th0; zz = 0.25 + 0.4 * k
+        k = u / 0.4; rr = r0 + (2.6 - r0) * (k ** 1.4); th = th0; zz = 0.25 + 0.4 * k
     elif u < 0.8:
-        k = (u - 0.4) / 0.4; zz = 0.65 + 7.7 * k; rr = 2.9 + 0.26 * zz + 0.1; th = th0
+        k = (u - 0.4) / 0.4; zz = 0.65 + 7.7 * k; rr = 2.6 + 0.30 * zz; th = th0
     else:
-        k = (u - 0.8) / 0.2; zz = 8.35 + 0.3 * k; rr = 3.0 + 0.26 * 8.35 + 5.5 * k; th = th0
+        k = (u - 0.8) / 0.2; zz = 8.35 + 0.3 * k; rr = 2.6 + 0.30 * 8.35 + 7.0 * k; th = th0
     return Vector((rr * math.cos(th), 0, zz * ZS))
 
 def color(u):
@@ -138,7 +139,7 @@ def color(u):
 
 for i in range(170):
     ob = bpy.data.objects.new(f"p{i}", proto.data); sc.collection.objects.link(ob)
-    r0 = random.uniform(6.5, 11.5); th0 = random.choice((0.0, math.pi)); yo = random.uniform(-2.4, -1.7); start = random.randint(-LIFE, FRAMES - 5)
+    r0 = random.uniform(6.5, 11.5); th0 = random.choice((0.0, math.pi)); yo = random.uniform(-4.4, -3.8); start = random.randint(-LIFE, FRAMES - 5)
     for f in range(1, FRAMES + 1, 3):
         u = (f - start) / LIFE
         alive = 0 <= u <= 1
@@ -156,15 +157,15 @@ for zz in (2.5, 4.5, 6.5):
     for ang in (0.0, math.pi):
         pl = bpy.data.lights.new("heat", "POINT"); pl.color = (1.0, 0.45, 0.12); pl.energy = 120; pl.shadow_soft_size = 1.5
         po = bpy.data.objects.new("heat", pl); sc.collection.objects.link(po)
-        po.location = (3.6 * math.cos(ang), -2.6, zz * ZS)
+        po.location = (4.2 * math.cos(ang), -5.0, zz * ZS)
 
 # ---------- 카메라 ----------
 tgt = bpy.data.objects.new("tgt", None); sc.collection.objects.link(tgt); tgt.location = (0, 0, 7.6)
 cam = bpy.data.cameras.new("cam"); cam.lens = 20
 co = bpy.data.objects.new("cam", cam); sc.collection.objects.link(co); sc.camera = co
 tr = co.constraints.new("TRACK_TO"); tr.target = tgt; tr.track_axis = "TRACK_NEGATIVE_Z"; tr.up_axis = "UP_Y"
-co.location = (-2.0, -25, 8.5); co.keyframe_insert("location", frame=1)
-co.location = (1.5, -22, 8.0); co.keyframe_insert("location", frame=FRAMES)
+co.location = (-2.5, -33, 8.5); co.keyframe_insert("location", frame=1)
+co.location = (1.5, -29, 8.0); co.keyframe_insert("location", frame=FRAMES)
 
 # ---------- 렌더 ----------
 if PREVIEW:
