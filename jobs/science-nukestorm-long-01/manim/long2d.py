@@ -124,7 +124,7 @@ class Engine(Timed):
         # 25: 위에서 보면 — 공기가 빈자리로 빨려 들어옴
         self.go(25)
         self.play(FadeOut(VGroup(L, R, ups, g, lowl, warm)), run_time=0.4)
-        top = storm_top(2.3, center=[0.6, 0.3, 0]).set_opacity(0.0)
+        top = storm_top(2.3, center=[0.6, 0.3, 0])
         ins = VGroup(*[Arrow(np.array([0.6, 0.3, 0]) + 3.4 * np.array([np.cos(a), np.sin(a), 0]),
                              np.array([0.6, 0.3, 0]) + 1.2 * np.array([np.cos(a), np.sin(a), 0]), color=VAPOR, stroke_width=9, buff=0)
                        for a in np.linspace(0, TAU, 8, endpoint=False)])
@@ -132,7 +132,7 @@ class Engine(Timed):
         self.play(FadeIn(vtl), LaggedStart(*[GrowArrow(a) for a in ins], lag_ratio=0.08), run_time=1.0)
         # 26: 북반구는 시계 반대 방향
         self.go(26)
-        self.play(top.animate.set_opacity(1), FadeOut(ins), run_time=0.6)
+        self.play(FadeIn(top), FadeOut(ins), run_time=0.6)
         top.add_updater(lambda m, dt: m.rotate(0.9 * dt, about_point=[0.6, 0.3, 0]))
         spin = VGroup(*[CurvedArrow(np.array([0.6, 0.3, 0]) + 3.0 * np.array([np.cos(a), np.sin(a), 0]),
                                     np.array([0.6, 0.3, 0]) + 3.0 * np.array([np.cos(a + 1.0), np.sin(a + 1.0), 0]), color=NUM, stroke_width=8, angle=0.9)
@@ -223,8 +223,8 @@ class Bombs(Timed):
         self.go(36)
         self.play(FadeOut(VGroup(clock, hand, cl, icons, tag)), run_time=0.3)
         one = Dot([-4.6, 0.3, 0], radius=0.12, color=VAPOR); ol = T("히로시마 원폭", 30, VAPOR).next_to(one, DOWN, buff=0.3)
-        grid = VGroup(*[Dot([-1.8 + (i % 30) * 0.23, 2.2 - (i // 30) * 0.23, 0], radius=0.075, color=HEAT) for i in range(600)])
-        gl = T("10메가톤 = 600배 이상", 40, HEAT).move_to([1.6, -2.4, 0])
+        grid = VGroup(*[Dot([-2.4 + (i % 40) * 0.2, 2.6 - (i // 40) * 0.2, 0], radius=0.065, color=HEAT) for i in range(600)])
+        gl = T("10메가톤 = 히로시마 600배 이상", 40, HEAT).move_to([1.5, -1.2, 0])
         self.play(FadeIn(one), FadeIn(ol), run_time=0.3)
         self.play(LaggedStart(*[FadeIn(d) for d in grid], lag_ratio=0.002), FadeIn(gl), run_time=1.5)
         # 37: 한 시간에 3발, 하루 72발
@@ -326,10 +326,10 @@ class Shock(Timed):
         self.play(FadeIn(cats), FadeIn(cl5), Create(ar), FadeIn(cl), run_time=0.8)
         add = Rectangle(width=2.2, height=0.6, stroke_width=0, fill_color=NUM, fill_opacity=0.95).move_to([2.6, wt2.get_top()[1] + 0.3, 0])
         al = T("+0.5톤 / 1㎡", 34, SEA1).move_to(add)
-        self.play(FadeIn(add, shift=DOWN * 0.8), FadeIn(al), run_time=0.7)
+        self.play(FadeOut(eyel), FadeIn(add, shift=DOWN * 0.8), FadeIn(al), run_time=0.7)
         # 51: 눈 전체 = 5억 톤
         self.go(51)
-        self.play(FadeOut(VGroup(cats, cl5, ar, cl, sq2, sql2, wt2, wl2, eyel, diff, add, al)), run_time=0.4)
+        self.play(FadeOut(VGroup(cats, cl5, ar, cl, sq2, sql2, wt2, wl2, diff, add, al)), run_time=0.4)
         cyl_out = Ellipse(width=4.6, height=1.0, stroke_color=WHITE, stroke_width=4).move_to([-1.5, -1.6, 0])
         cyl_l = Line([-3.8, -1.6, 0], [-3.8, 2.0, 0], color=WHITE, stroke_width=4); cyl_r = Line([0.8, -1.6, 0], [0.8, 2.0, 0], color=WHITE, stroke_width=4)
         cyl_t = Ellipse(width=4.6, height=1.0, stroke_color=WHITE, stroke_width=4).move_to([-1.5, 2.0, 0])
@@ -421,21 +421,21 @@ class Babies(Timed):
     LINES = [65, 66, 67, 68]; DURS_FILE = DF
     def construct(self):
         self.add(Rectangle(width=15, height=8.2, stroke_width=0, fill_color=SEA1, fill_opacity=1))
-        ttl = T("대서양 · 해마다", 32, DIM).move_to([0, 3.3, 0]); self.add(ttl)
+        ttl = T("대서양 · 해마다", 30, DIM).move_to([5.0, 3.35, 0]); self.add(ttl)
         rnd = random.Random(8); sw = VGroup()
         for i in range(80):
             c = VGroup(Circle(radius=0.16, stroke_color=CLOUD_L, stroke_width=4), Arc(radius=0.26, angle=PI * 0.9, stroke_color=CLOUD_L, stroke_width=4))
-            c.move_to([rnd.uniform(-6.3, 6.3), rnd.uniform(-2.4, 2.8), 0]); sw.add(c)
-        num = T("열대 요란 80개", 44, NUM).move_to([0, -2.9, 0])
+            c.move_to([rnd.uniform(-6.3, 6.3), rnd.uniform(-2.2, 2.5), 0]); sw.add(c)
+        num = T("열대 요란 80개", 44, NUM).move_to([0, 3.3, 0])
         self.play(LaggedStart(*[FadeIn(c, scale=0.3) for c in sw], lag_ratio=0.02), FadeIn(num), run_time=1.6)
         # 66: 그중 5개만 태풍
         self.go(66)
         big = [sw[i] for i in (7, 19, 33, 52, 70)]
-        self.play(*[c.animate.scale(2.4).set_color(WARN) for c in big], sw.animate.set_opacity(0.5), Transform(num, T("태풍으로 자라는 건 5개", 44, WARN).move_to([0, -2.9, 0])), run_time=0.9)
+        self.play(*[c.animate.scale(2.4).set_color(WARN) for c in big], sw.animate.set_opacity(0.5), Transform(num, T("태풍으로 자라는 건 5개", 44, WARN).move_to([0, 3.3, 0])), run_time=0.9)
         # 67: 어느 게 자랄지 모름 → 전부 과녁
         self.go(67)
         tg = VGroup(*[Circle(radius=0.3, stroke_color=NUM, stroke_width=3).move_to(c) for c in sw])
-        self.play(LaggedStart(*[Create(t) for t in tg], lag_ratio=0.01), Transform(num, T("미리 알 수 없으니 전부 공격?", 44, NUM).move_to([0, -2.9, 0])), run_time=1.2)
+        self.play(LaggedStart(*[Create(t) for t in tg], lag_ratio=0.01), Transform(num, T("미리 알 수 없으니 전부 공격?", 44, NUM).move_to([0, 3.3, 0])), run_time=1.2)
         # 68: 10%라 해도
         self.go(68)
         self.play(FadeOut(VGroup(sw, tg, ttl)), run_time=0.4)
