@@ -57,10 +57,11 @@ def clip(job, tmp, n, img, voice, total, lead, draw, zoom_in=True):
 def img_for(job, key):
     """그 대사의 컷 그림, 없으면 같은 장면의 앞 컷 그림"""
     si, li = key[1:].split("_l")
-    for k in range(int(li), 0, -1):
-        p = os.path.join(job, "images", f"s{si}_l{k}.png")
-        if os.path.exists(p):
-            return p
+    for k in list(range(int(li), 0, -1)) + list(range(int(li) + 1, int(li) + 6)):
+        for ext in (".png", ".jpg"):
+            p = os.path.join(job, "images", f"s{si}_l{k}{ext}")
+            if os.path.exists(p):
+                return p
     return os.path.join(job, "images", f"s{si}.jpg")
 
 
