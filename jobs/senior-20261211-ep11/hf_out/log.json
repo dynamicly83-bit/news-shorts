@@ -30,9 +30,367 @@
   "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a264d1-bc63-7c99-bd38-7cc9be57a860/e6550f3d-5bb4-4910-a6ff-f459794e6355.png"
  },
  "10.3": {
-  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a264d2-0323-7c89-869e-1410ff335a0a/83c2c5fe-9e82-4b13-8f6c-663fb72fbec7.png"
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a264d2-0323-7c89-869e-1410ff335a0a/83c2c5fe-9e82-4b13-8f6c-663fb72fbec7.png",
+  "video_model": "/lightricks/ltx-2.5/image-to-video/fast",
+  "video": true
  },
  "18.3": {
   "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a264d2-49d8-7ece-9940-4ab63f9d507e/d51a5a78-00e5-417a-bab7-632c6bd0bde9.png"
+ },
+ "1.5": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26506-ce58-710b-8fab-15422308736e/63e6ef66-a0d9-4d23-853c-5a831d487c6f.png"
+ },
+ "1.7": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26507-00d8-7480-a5ac-b83201d3aeba/d0c31ad0-8bc5-4f02-9153-aced961e05de.png"
+ },
+ "1.8": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26507-48f6-713b-9277-61b0fdc062d2/9f02109a-243b-476e-8d15-d48723a5ac07.png"
+ },
+ "1.14": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26507-8007-7ef8-bd5d-006c0039bd62/413d9674-3c00-4c9b-ae46-fe2d5fb8c346.png"
+ },
+ "1.16": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26507-b6f4-79a1-a062-4f942a114c3a/b2c14050-3dd1-439f-bc05-2b437594d1b7.png"
+ },
+ "2.1": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26507-ed39-7e1b-b77b-11d291ef6363/0a371b93-ea09-43ea-aa72-ca50ba08cb38.png"
+ },
+ "2.2": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26508-338d-7d83-866d-ef819db07129/6abbeead-a55e-4ece-ae9f-c29ac7489990.png"
+ },
+ "2.3": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26508-7a88-7713-a6c4-f2303e1af25d/4dee28cd-335b-404c-aa57-cf48e2e98230.png"
+ },
+ "2.5": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26508-e23e-701e-bb5e-d3907f8911d6/384a6a3f-8272-49ad-8ac9-f1c4ec118fdf.png"
+ },
+ "2.6": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26509-18a2-71e0-9de0-98a317a1c5a6/c57621e7-d187-4281-813b-aa109cb24c4c.png"
+ },
+ "2.7": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26509-4f76-7451-af1c-820d316b1263/a7909bb8-aaba-4640-93dd-15b828146f99.png"
+ },
+ "2.10": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26509-8578-74fc-81f8-7aaf0a972455/7f3ac6a1-00d6-4fa4-a458-8aea99807310.png"
+ },
+ "2.11": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26509-bbd5-75de-b6a5-cd00d5e27d6b/cf78f572-38d8-4830-9135-19f083bf4001.png"
+ },
+ "2.12": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26509-f228-7382-ae98-c4783460b1aa/b54cedc3-6342-4960-a7cd-4eb209776f56.png"
+ },
+ "2.14": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2650a-352b-70c6-b10b-820c10d1b062/405487d1-fd88-444a-9cd0-a5920d09166f.png"
+ },
+ "3.2": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2650a-6b5a-7a64-adc2-4cc9a0b1df31/ad1b50f0-6ee6-4998-a541-3e7f1a1532c0.png"
+ },
+ "3.4": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2650a-a22a-7ac0-a620-6f2844da3ef1/6f234996-7708-4272-943f-5fdd5e4066e8.png"
+ },
+ "3.5": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2650a-d85a-7ef1-ac15-87bfd20c1827/4f3814dd-da3c-4b35-9944-654cac215228.png"
+ },
+ "3.7": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2650b-1ede-7068-8ba5-50e8b1d60436/b86bb06b-067f-408a-8256-f51f192c2c44.png"
+ },
+ "3.8": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2650b-651d-7be8-958a-1b9319a80026/78828a91-21e4-4aab-8ebf-8372563003f3.png"
+ },
+ "3.10": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2650b-ab89-7263-8db1-aa41f336408f/ff0a8b03-c79d-47b4-96a0-7eb8af6f8c54.png"
+ },
+ "3.12": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2650c-0245-7495-8cb3-1fd951114410/ec60c1d5-8925-4154-a8ea-b5df0dd8afd2.png"
+ },
+ "3.13": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2650c-385b-7b14-8dae-c2fef10afb14/3e7da7e7-34fe-4c65-b170-a2f7bfd65820.png"
+ },
+ "4.1": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2650c-6f5a-7c80-b3a1-fbc1bd9f4c63/ef7db472-ba39-4c50-9d3e-c19a854be645.png"
+ },
+ "4.2": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2650c-b77b-7425-840e-8fb642dd88e0/b315a0f8-beff-4f6d-9f9e-70cba8fec93b.png"
+ },
+ "4.4": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2650d-60bd-703b-a82e-62cdb2454078/d0bab63e-7dec-4a0b-b69c-d3bfbc4dbd19.png"
+ },
+ "4.5": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2650e-1ae5-77be-9c73-b6130a24d149/cc32f661-53ce-4302-8f84-3f7f93e95255.png"
+ },
+ "4.7": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2650e-7129-7be6-ba75-82a7dad1cf75/70120b47-ae64-4d08-977c-5f93a7f1d134.png"
+ },
+ "4.9": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2650e-a840-7efd-97b8-1d8e4624b28c/97c21de1-9138-4450-bbf7-012f5b544610.png"
+ },
+ "4.10": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2650e-df68-7f0f-9aae-d10c64953945/ce3063da-9e12-42cf-a7d5-8f5b46a121d9.png"
+ },
+ "4.11": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26510-1b61-71f5-9836-5abb3d7176ed/138e5d88-eb24-4416-821d-c97db63df328.png"
+ },
+ "4.13": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26510-72d0-7cfb-b8d9-d66f32ab2ea3/00f12629-0fb7-435f-bbb3-a5cfadbbfac7.png"
+ },
+ "5.3": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26510-aadf-7255-8c04-1ce40f12165e/6e8481e5-6088-456b-a493-bdc320287a29.png"
+ },
+ "5.7": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26510-e0fd-7738-bd6f-c7db3acf5211/deaabdf0-1b10-4b3c-a7e8-cb70f9783d70.png"
+ },
+ "5.8": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26511-173e-72e3-94ea-f209c39a9ba1/5ed9796b-dc9d-4062-82a4-185ad40a4bb7.png"
+ },
+ "5.11": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26511-5d70-72cf-b4a7-83a6f296c5fc/69d20fef-6c36-444e-b234-aeda0762be7a.png"
+ },
+ "5.13": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26511-945b-7050-93bc-154c456ced8d/7e4b8ee2-033a-4b14-8398-b04a0b855306.png"
+ },
+ "6.1": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26511-eb09-7a6b-b152-95ccc3244a84/13d2e35d-0f2e-4fe0-877b-4f1f3a97d3eb.png"
+ },
+ "6.3": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26512-323f-7e9c-a17a-3d4deaa60892/47d2b0b0-b8a4-4fe6-a883-8725bcb5254e.png"
+ },
+ "6.8": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26512-7971-7588-82ed-622cd511a927/81dde698-00ee-47b6-9b36-72bfd37c2508.png"
+ },
+ "6.10": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26512-bfe2-7bc9-9e59-1175bde348c7/7a4060a8-6b41-4695-890a-07996cfcdc85.png"
+ },
+ "7.2": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26512-f6d5-7fbc-ae46-b84249b45986/0517d280-85e1-4d92-a5c8-02403e67e28b.png"
+ },
+ "7.4": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26513-2dc4-7997-be62-f69345e256d1/81e96a2f-e95b-47d6-a99b-f2c580ab1aa8.png"
+ },
+ "7.7": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26513-63e9-7be7-9906-e22d3b0f6f45/e2011a47-6ba7-479b-9225-496b53ef73cb.png"
+ },
+ "7.9": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26513-9aa7-778f-bb46-4e62e63eabd9/6b992369-61c5-4292-934d-7bea0f0e7cbf.png"
+ },
+ "7.10": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26513-d0b2-7c07-9381-4b6f909b6e86/402d4177-de7b-4fb2-afed-818334e0cdeb.png"
+ },
+ "7.13": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26514-1711-79e0-831e-6013bdcb0b8b/27aab5a5-2f70-48b8-a156-1d3203fc7afb.png"
+ },
+ "8.1": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26514-4e09-763c-8f7f-c617e47332f1/485e28c1-cfac-4647-86c5-440b8e91f32b.png"
+ },
+ "8.4": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26514-84ed-7898-b379-d2b5ece67af8/a08c8016-b2ef-4e60-875a-23cce696cbc3.png"
+ },
+ "8.6": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26514-bbf8-748c-994c-68d02eae765b/b9be5dc2-a47a-4cbf-8337-fb91433a8b2f.png"
+ },
+ "8.9": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26515-33bb-719d-bb89-e659a99f800d/cbc9e275-3aba-414d-9552-93ffcbb89b17.png"
+ },
+ "8.12": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26515-7a19-74e4-b7b6-50f45e3c81ec/fb903add-11ea-42ab-89bf-bad12b7e9cbb.png"
+ },
+ "9.3": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26515-c09f-7c17-939a-4ddcf0cf717d/227c18ea-00e1-4b12-b9a6-02ec019a9682.png"
+ },
+ "9.9": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26515-f704-7457-9b24-a1abb20869b1/a6983382-9574-4415-8052-fb9f641c7506.png"
+ },
+ "9.12": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26516-2d64-7552-88a5-16bc72d58c79/e1dd672d-f11f-49e6-b676-5d0c5a58103e.png"
+ },
+ "9.13": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26516-6428-7ecd-9491-a5a1f3354d20/adb7873a-25c5-4302-bca5-e2a334b5544e.png"
+ },
+ "10.2": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26516-aa84-7242-80d4-3d5c8a16c0ed/9bb23d8a-d5fd-455a-9a6b-b40c329afdb4.png"
+ },
+ "10.4": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26516-e0cb-71bf-8159-6e56b8975abf/d252f249-cab2-4788-895f-ec10797e5ae4.png"
+ },
+ "10.5": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26517-1712-7c2c-97b4-b8e55f399c94/efc98294-a1e7-4ed1-97ac-4f5e8434d69f.png"
+ },
+ "10.6": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26517-4a88-7636-8f84-eb0ca5b0e5cc/38e9a23a-5d8c-4e49-99d6-278f89a5e834.png"
+ },
+ "10.8": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26517-90b1-71db-9eed-eae86e9e4a0e/4ee844d4-40e4-4933-82b3-f5b552b6799b.png"
+ },
+ "10.11": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26517-c728-77a2-82d6-266eb9421594/d445e30a-021d-4fcd-a38f-0e45d5bb207b.png"
+ },
+ "10.14": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26517-fe4a-723e-a0f9-cf1b204647b5/66ac86d4-54ea-49af-b46d-e6b683a8ee53.png"
+ },
+ "10.15": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26518-345d-7459-83d5-571c2b974453/ac7cbab6-5753-45ed-baaf-249103d26343.png"
+ },
+ "11.3": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26518-6b41-7258-9cb6-b5fe8d49686d/f32721a7-7737-46a8-89e7-c50250dd8621.png"
+ },
+ "11.7": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26518-a176-7c30-8cae-2e55305fd54e/0320b93e-e531-4ea7-85c4-cb5a17a2789c.png"
+ },
+ "11.8": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26518-e7d7-7ab6-a3ea-82745e010e54/0c8ad3e2-d0fd-474a-b2dc-5e42d02d1a0f.png"
+ },
+ "11.11": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26519-1df7-7b5e-bdbb-91b6e357f373/bc35bb7c-6f85-4bc3-a5d5-09dd801285bc.png"
+ },
+ "11.13": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26519-6428-79e2-a99e-eff24de58486/b1d3976b-665a-45af-b26d-715df283486c.png"
+ },
+ "12.1": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26519-ab47-7cf8-8954-27f515915cef/eb88422f-15a3-436f-8d03-d621a391c6da.png"
+ },
+ "12.4": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26519-e16b-7dd5-a7ad-6a1415b7b6ca/50e33f4e-fdc8-49f8-be38-e3886f7f43e2.png"
+ },
+ "12.5": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651a-18a4-7f05-847b-b76f57fa24ba/52b6529f-1d39-4e18-9052-48c605fec545.png"
+ },
+ "12.8": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651a-5ed6-7f84-b36d-ab7ae1c01a91/1e78a740-5106-42fc-8cc9-dbe146892891.png"
+ },
+ "12.13": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651a-a52e-71af-acd3-bfd85b5d4d83/4994e294-65d4-4333-bc6b-f9da65fd2ae6.png"
+ },
+ "13.1": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651a-db67-7e73-ad0e-1df43e0c96d7/2914f88f-dd6e-4890-9cfa-b3aca1039f34.png"
+ },
+ "13.2": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651b-11b5-760b-bf9c-19285757c736/cef01764-f276-4c88-b507-f6d451fc9f4d.png"
+ },
+ "13.6": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651b-5817-76ad-9d98-8686159c3f77/d385dbed-b8a2-4c08-9f08-8c06bcea250c.png"
+ },
+ "13.8": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651b-9f6c-754c-87fb-fe3d4790d8c5/2479b1f8-a394-466c-9c84-f356beab2713.png"
+ },
+ "13.10": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651b-d675-7cea-997d-682f708d157c/b677ca61-9644-4448-848a-afb2e4dab441.png"
+ },
+ "13.12": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651c-0daf-780e-8312-1b88d14fd1e4/c7c036c6-95ce-4c4a-ace2-7e9117269a07.png"
+ },
+ "14.1": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651c-448e-7a0a-8790-550d3f1795cf/fe5a0d7c-17d8-4da0-9da3-da51166ce700.png"
+ },
+ "14.3": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651c-7b9c-7f3b-9086-ff09426c3ca3/09859c56-1aec-49ea-a9e4-508a2bf61e4f.png"
+ },
+ "14.6": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651c-bf73-77e0-b309-98c1b730a8f3/8ca92db6-0824-476f-a4c5-afa04a32cec0.png"
+ },
+ "14.9": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651c-f681-7dcf-8f75-974f6bb9202f/69b0e29d-b960-4e00-9165-e369fc7e9523.png"
+ },
+ "14.13": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651d-2c83-7f7d-8694-9ac2a74116c7/0a46dbc4-4080-47df-b4d2-2cf57196ca3a.png"
+ },
+ "15.2": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651d-636f-755f-a267-516bbc540ecd/f68616d0-00da-4f1f-90bf-be217e406c85.png"
+ },
+ "15.3": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651d-a9d3-795b-adda-b26a193b1227/ffb9a163-e41a-4815-af62-9755aa1bc90a.png"
+ },
+ "15.4": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651d-f04a-7fdb-aa4f-437e5a16d379/d58029fa-5459-4836-98b8-4811995891dc.png"
+ },
+ "15.5": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651e-3755-712c-918f-6e8a06e18d0c/4062cd0b-3716-4f55-90db-6a52041f314b.png"
+ },
+ "15.8": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651e-7dc9-71d5-9a19-c4ac65fb702a/6648ba76-9eca-4843-a8f7-aa2755c3096a.png"
+ },
+ "15.11": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651e-b433-74ea-9ebb-b208da762aea/c1564cf9-2a7a-42dc-a966-77b5603a023d.png"
+ },
+ "15.12": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651e-ea43-7fe3-9067-9ec87b2ccbd6/f1f0bf98-9489-4cee-a09b-fb7f07585ec0.png"
+ },
+ "16.1": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651f-2036-72d0-a345-7220fae7bbbd/21fd6b07-574c-4e44-a63e-4475213b2a0c.png"
+ },
+ "16.5": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651f-57c7-7e0c-9f25-50162f925bbd/28eab574-113e-4cdc-9908-40fad8e453b5.png"
+ },
+ "16.9": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651f-8efd-7960-a40d-ddc8c2d93a85/22fee7ee-af8f-4084-b674-1149d41664be.png"
+ },
+ "16.12": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a2651f-d55e-7c64-a8ff-e2c99f7cdb08/19e50970-828c-4e4c-8aec-7d9d46b31df0.png"
+ },
+ "16.14": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26520-0b73-7e4e-835d-7744294b67be/dbbe7a78-d01f-4301-8abb-8beff0905f41.png"
+ },
+ "17.1": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26520-417a-7ce8-9a24-b58c6077f8af/518dbfd2-cc07-46f7-91f9-e067370f3f8f.png"
+ },
+ "17.3": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26520-77b5-7fb0-ace2-cf518b22ae8e/62481c87-2302-4955-a79b-db64a1b195bb.png"
+ },
+ "17.4": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26520-ae0a-735d-beef-84501a14a749/cb7577cb-afd4-4e6c-90e0-13f1855b5327.png"
+ },
+ "17.9": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26520-e549-7da3-a43d-ae269332e4ea/efc9084e-7025-45e2-9f73-d4d04214a6a2.png"
+ },
+ "17.10": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26521-2c10-7228-8939-f72f34de4ff7/700770da-93c1-42b2-92ee-b4f0a37c14a9.png"
+ },
+ "17.12": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26521-6236-74ff-b69d-2d8427cac785/902c9f14-7be4-43b0-98c1-c8feb803a5a2.png"
+ },
+ "17.13": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26521-98ac-7488-b1f5-0f0fd4a05d65/c0c625e8-2618-4546-ae29-222b99a477ab.png"
+ },
+ "18.1": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26522-00f9-727d-9c62-f371eb16cbf3/4b5a5dec-e03a-43b6-807c-41954dece3f7.png"
+ },
+ "18.5": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26522-67cd-74ef-acb8-3e1f4ea2ed4e/bbcc1459-ca21-46c7-9f5e-d0b4d3afdeb1.png"
+ },
+ "18.10": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26522-9e11-7dd9-8816-1e3bedbd1c53/6ab7e40c-1855-4c9b-9853-5a855b6a944a.png",
+  "video_model": "/lightricks/ltx-2.5/image-to-video/fast",
+  "video": true
+ },
+ "18.12": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26524-2f1e-7d62-8d98-23c7da11d94a/15c53998-217e-4dfe-931e-945f40c40db3.png"
+ },
+ "18.13": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26524-6632-77b7-94bd-85370387123d/d565cd3e-9a8b-48b1-b742-82e92cdf77a7.png"
+ },
+ "19.2": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26524-9c42-7664-9fa0-908b74acd7cd/bc87ad15-f85e-43bf-bc15-c46b50609ebb.png"
+ },
+ "19.3": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26524-e2ab-7fbf-b637-f0333204e99f/03735f1b-206c-4d31-8483-03ae39962dab.png"
+ },
+ "19.4": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26525-3930-7f0e-acc2-11d07af40431/0b85b84f-a27c-40ff-85ca-870ff5cc0d17.png"
+ },
+ "19.5": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26525-6f6c-7d12-8ddd-161c262e5b31/3a354a1a-75c6-4e8a-a62f-bf19f91ac2e9.png"
+ },
+ "19.9": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26525-b658-751d-8b64-c4b7fe92873a/7402f39c-039b-4dbe-a953-c1e982c9299e.png"
+ },
+ "19.10": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26525-ed43-763e-912b-938cc094173b/580739c8-d92c-4b9f-a1ba-b3aec5ee67a8.png"
+ },
+ "19.11": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26526-2464-7432-8340-4bdfe2f94543/22adc0e3-bcab-4aec-8d63-c763437c6091.png"
+ },
+ "19.12": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26526-5a89-76a0-b305-81adbd82abe4/bc28993d-66e6-4e4d-aa28-d8668afb34d4.png"
+ },
+ "19.14": {
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a26526-916d-7bf4-803d-b174e5879625/398d8b33-63e8-4321-a498-ea25d0902daf.png"
  }
 }
