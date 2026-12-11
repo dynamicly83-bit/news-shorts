@@ -1,0 +1,24 @@
+{
+ "image_model": "soul/cinema",
+ "resolution": "1080p",
+ "style": "Photorealistic cinematic film still from a Korean TV drama, real Korean people, natural skin texture, 35mm lens, shallow depth of field, soft natural cinematic lighting, contemporary South Korea, no text, no letters, no subtitles, no logos, no watermark",
+ "chars": {
+  "SEOYOUNG": "46-year-old Korean woman, shoulder-length straight black hair tied back, gentle tired face, minimal makeup, beige knit cardigan",
+  "MALSUN": "70-year-old Korean grandmother, short permed gray-brown hair, sharp narrow eyes, thin lips, small gold earrings",
+  "JUNGMI": "44-year-old Korean woman, long wavy dyed brown hair, heavy makeup, flashy designer clothes, arrogant expression",
+  "JUNGHOON": "48-year-old Korean man, short neat black hair, kind but weak-looking face, thin glasses, navy suit",
+  "HAJUN": "11-year-old Korean boy, short black hair, round cheeks, yellow hoodie"
+ },
+ "items": [
+  {"id": "1.2", "prompt": "Wide shot of a Korean traditional restaurant banquet hall for a 70th birthday party, about thirty relatives in formal clothes at long low tables full of Korean dishes, a large screen at the front, warm lighting"},
+  {"id": "1.3", "prompt": "MALSUN wearing an elegant pastel hanbok sitting at the head seat of a birthday banquet, staring blankly into the air with unfocused eyes, relatives blurred behind", "video": {"prompt": "slow camera push-in toward the grandmother's blank face, she blinks slowly, guests move softly in the blurred background", "duration": 5}},
+  {"id": "1.4", "prompt": "JUNGMI standing at a banquet holding a microphone in one hand and waving a brown document envelope with the other, smug smile, relatives looking at her"},
+  {"id": "1.11", "prompt": "A large presentation screen at the front of a banquet hall showing home camera footage of MALSUN sitting on a living room sofa, laughing while watching dramas on her smartphone, guests silhouetted in the foreground", "video": {"prompt": "on the big screen the grandmother laughs and scrolls her phone, the audience in the foreground slowly turns their heads toward the screen in shock, subtle camera dolly forward", "duration": 5}},
+  {"id": "1.12", "prompt": "Korean relatives at a banquet table frozen in shock, mouths open, chopsticks stopped mid-air, staring toward the front screen"},
+  {"id": "4.12", "prompt": "SEOYOUNG sitting alone by the window of a city bus at dusk, silently crying, wiping tears with her hand, city lights passing outside"},
+  {"id": "5.4", "prompt": "HAJUN whispering into SEOYOUNG's ear in a small apartment kitchen, she holds a soup ladle and freezes with a surprised face, pot steaming on the stove"},
+  {"id": "9.6", "prompt": "A tiny white home security camera hidden between green potted plants on top of a wooden living room cabinet, close-up, soft daylight"},
+  {"id": "10.3", "prompt": "MALSUN alone on a living room sofa at home, peeling a tangerine and laughing brightly while watching a drama on her smartphone, completely alert and healthy"},
+  {"id": "18.3", "prompt": "Close-up of a neatly folded floral cotton apron placed on a banquet table in front of an elderly woman's trembling hands resting on a hanbok skirt"}
+ ]
+}

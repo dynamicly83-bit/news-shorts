@@ -1,0 +1,33 @@
+name: 힉스필드 그림 만들기
+
+on:
+  push:
+    paths:
+      - "jobs/**/hf.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: 그림 만들기
+        env:
+          HF_KEY: ${{ secrets.HF_KEY }}
+          HF_API_KEY_ID: ${{ secrets.HF_API_KEY_ID }}
+          HF_API_KEY_SECRET: ${{ secrets.HF_API_KEY_SECRET }}
+        run: |
+          for d in jobs/*/; do
+            [ -f "$d/hf.json" ] || continue
+            python3 pipeline/hf_gen.py "$d"
+          done
+      - name: 기록 올리기
+        run: |
+          git config user.name "news-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add jobs/*/hf_out/ 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "힉스필드 그림" && git pull --rebase && git push)
