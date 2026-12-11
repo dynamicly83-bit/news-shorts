@@ -80,12 +80,15 @@ def main():
             run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", alist, "-c:a", "pcm_s16le", aud])
 
             # 2) 그림: 컷 그림 → 장면 사진 → 어두운 배경
-            img = next((os.path.join(job, "images", f) for f in (f"s{si}_l{li}.png", f"s{si}_l{li}.jpg")
+            img = next((os.path.join(job, "images", f) for f in (f"s{si}_l{li}.mp4", f"s{si}_l{li}.png", f"s{si}_l{li}.jpg")
                         if os.path.exists(os.path.join(job, "images", f))), None)
-            if img is None and li > 1 and last_img:      # 그림이 없는 대사는 앞 컷 그림을 다른 카메라 움직임으로
+            if img is None and li > 1 and last_img and not last_img.endswith(".mp4"):      # 그림이 없는 대사는 앞 컷 그림을 다른 카메라 움직임으로
                 img = last_img
             if img is None and os.path.exists(os.path.join(job, "images", f"s{si}.jpg")):
                 img = os.path.join(job, "images", f"s{si}.jpg")
+            if img is None and li > 1 and last_img and last_img.endswith(".mp4"):
+                still = last_img[:-4] + ".jpg"      # 영상 컷 다음 대사는 그 영상의 원본 그림으로
+                img = still if os.path.exists(still) else None
             last_img = img
             vin = ["-framerate", str(FPS), "-i", img] if img else ["-f", "lavfi", "-i", f"color=c=0x2a2620:s={W}x{H}:r={FPS}"]
             frames = int(round(total * FPS))
@@ -93,8 +96,14 @@ def main():
             z = f"({z0}+({z1}-{z0})*on/{frames})"
             x = f"(iw-iw/zoom)/2+{dx}*(iw-iw/zoom)/2*(on/{frames}-0.5)"
             y = f"(ih-ih/zoom)/2+{dy}*(ih-ih/zoom)/2*(on/{frames}-0.5)"
-            vf = [f"scale={W*2}:{H*2}:force_original_aspect_ratio=increase,crop={W*2}:{H*2}",
-                  f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={W}x{H}:fps={FPS}",
+            if img and img.endswith(".mp4"):    # 움직이는 영상 컷: 한 번 재생 후 마지막 장면 정지
+                vin = ["-i", img]
+                vf = [f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},"
+                      f"tpad=stop_mode=clone:stop_duration=120,setpts=PTS-STARTPTS"]
+            else:
+                vf = [f"scale={W*2}:{H*2}:force_original_aspect_ratio=increase,crop={W*2}:{H*2}",
+                      f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={W}x{H}:fps={FPS}"]
+            vf += [
                   f"drawbox=x=0:y={H-260}:w={W}:h=260:color=black@0.5:t=fill"]
             # 자막 (대화면 이름 표시)
             en = f"enable='between(t,{pre:.2f},{pre+vd+min(post,0.4):.2f})'"
