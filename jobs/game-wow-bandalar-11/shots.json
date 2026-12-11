@@ -1,0 +1,181 @@
+{
+ "tag": "와우 포에버",
+ "tag_color": "blue",
+ "title": "하이잘 1넴 {반달라} 공략",
+ "out": "wow_bandalar_11.mp4",
+ "sources": {
+  "e": {
+   "file": "O5vzOHxUlOQ_00210_00755.mp4",
+   "credit": "영상: Esfand · CC BY",
+   "url": "https://www.youtube.com/watch?v=O5vzOHxUlOQ",
+   "license_checked": "2026-12-11"
+  },
+  "Z02HP": {
+   "file": "Z02HP.mp4",
+   "credit": "영상: Esfand · CC BY",
+   "anim": true
+  },
+  "S03Thorns": {
+   "file": "S03Thorns.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "S04Slash": {
+   "file": "S04Slash.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "S05Wrath": {
+   "file": "S05Wrath.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "S08Roles": {
+   "file": "S08Roles.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "S10End": {
+   "file": "S10End.mp4",
+   "credit": "",
+   "anim": true
+  }
+ },
+ "shots": [
+  {
+   "src": "e",
+   "ss": 240,
+   "cx": 656,
+   "caps": [
+    "하이잘 정상 첫 보스 {반달라},",
+    "{나무정령} 쫓아가면 {전멸}합니다."
+   ],
+   "sticker": [
+    "하이잘 1넴",
+    "orange"
+   ]
+  },
+  {
+   "src": "Z02HP",
+   "ss": 0,
+   "caps": [
+    "체력은 약 {190만}.",
+    "몇 초마다 {나무정령}이 계속 소환!"
+   ]
+  },
+  {
+   "src": "S03Thorns",
+   "ss": 0,
+   "bg": {
+    "src": "e",
+    "ss": 108
+   },
+   "caps": [
+    "첫째, {가시 오라}. 칠 때마다 가시 피해,",
+    "공대 피해의 {절반 가까이}가 여기서!"
+   ]
+  },
+  {
+   "src": "S04Slash",
+   "ss": 0,
+   "bg": {
+    "src": "e",
+    "ss": 160
+   },
+   "caps": [
+    "둘째, {거친 베기}. 약 20초마다 앞쪽 부채꼴.",
+    "탱커는 보스를 {공대 반대쪽}으로!"
+   ]
+  },
+  {
+   "src": "S05Wrath",
+   "ss": 0,
+   "bg": {
+    "src": "e",
+    "ss": 188
+   },
+   "caps": [
+    "셋째, {천상의 분노}. 5초 뒤 폭발,",
+    "바로 {10야드 밖}으로!"
+   ]
+  },
+  {
+   "src": "e",
+   "ss": 28,
+   "cx": 506,
+   "caps": [
+    "넷째, 나무정령은 {쫓지 말고},",
+    "보스 위로 모아 {광역 한 번에}!"
+   ],
+   "sticker": [
+    "모아서 광역!",
+    "green"
+   ]
+  },
+  {
+   "src": "e",
+   "ss": 100,
+   "cx": 656,
+   "caps": [
+    "{뿌리}에 묶이면",
+    "{해제}로 바로 풀기!"
+   ],
+   "sticker": [
+    "9초 묶임 → 해제",
+    "red"
+   ]
+  },
+  {
+   "src": "S08Roles",
+   "ss": 0,
+   "bg": {
+    "src": "e",
+    "ss": 250
+   },
+   "caps": [
+    "탱 {돌리기·모으기}, 힐 {근접 관리},",
+    "딜러는 {분노 걸리면 빠지기}."
+   ]
+  },
+  {
+   "src": "e",
+   "ss": 130,
+   "cx": 656,
+   "caps": [
+    "{자연 저항 물약}과 {폭탄},",
+    "챙기면 훨씬 쉬워집니다."
+   ],
+   "sticker": [
+    "자연 저항",
+    "green"
+   ]
+  },
+  {
+   "src": "S10End",
+   "ss": 0,
+   "bg": {
+    "src": "e",
+    "ss": 292
+   },
+   "caps": [
+    "팔로우하고, 더 다양한",
+    "{게임 소식} 만나 보세요."
+   ]
+  }
+ ],
+ "thumb": {
+  "src": "e",
+  "ss": 246,
+  "cx": 656,
+  "bright": true,
+  "corner": "WOW FOREVER",
+  "lines": [
+   "나무정령 쫓으면 {전멸}?!",
+   "하이잘 {1넴 반달라}"
+  ],
+  "sticker": [
+   "1분 공략",
+   "orange"
+  ]
+ }
+}
