@@ -1,0 +1,219 @@
+{
+ "tag": "와우 포에버",
+ "tag_color": "blue",
+ "title": "와우는 {아저씨}가 한다?",
+ "out": "wow_ajussi_10.mp4",
+ "sources": {
+  "u": {
+   "file": "Cmsadg6WpIg.mp4",
+   "credit": "영상: Uncas · CC BY",
+   "url": "https://www.youtube.com/watch?v=Cmsadg6WpIg",
+   "license_checked": "2026-12-06"
+  },
+  "g": {
+   "file": "gDh0I6hpdHw.mp4",
+   "credit": "영상: Gillee · CC BY",
+   "url": "https://youtu.be/gDh0I6hpdHw",
+   "license_checked": "2026-12-05"
+  },
+  "cb": {
+   "file": "chill_b.mp4",
+   "credit": "영상: Belaris888 · CC BY",
+   "url": "https://youtu.be/6YCNvD6BJ6w",
+   "license_checked": "2026-12-10"
+  },
+  "S02Age": {
+   "file": "S02Age.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "S03Grow": {
+   "file": "S03Grow.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "S04Rank": {
+   "file": "S04Rank.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "S06Max": {
+   "file": "S06Max.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "S07Login": {
+   "file": "S07Login.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "S08PvP": {
+   "file": "S08PvP.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "S09Clock": {
+   "file": "S09Clock.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "S11End": {
+   "file": "S11End.mp4",
+   "credit": "",
+   "anim": true
+  }
+ },
+ "shots": [
+  {
+   "src": "u",
+   "ss": 522,
+   "bright": true,
+   "caps": [
+    "와우 한국 서버,",
+    "지금 {누가} 하고 있을까요?",
+    "바로 {돌아온 아저씨들}입니다."
+   ],
+   "sticker": [
+    "아저씨들의 힘",
+    "orange"
+   ]
+  },
+  {
+   "src": "S02Age",
+   "ss": 0,
+   "bg": {
+    "src": "u",
+    "ss": 62
+   },
+   "caps": [
+    "2005년 와우 유저 {평균 28살}.",
+    "21년이 지난 지금은 {49살}이죠."
+   ]
+  },
+  {
+   "src": "S03Grow",
+   "ss": 0,
+   "bg": {
+    "src": "u",
+    "ss": 82
+   },
+   "caps": [
+    "한 달 전 {15만 개}였던 한국 캐릭터가,",
+    "지금은 {32만 개}. 두 배 넘게 늘었어요."
+   ]
+  },
+  {
+   "src": "S04Rank",
+   "ss": 0,
+   "bg": {
+    "src": "u",
+    "ss": 505
+   },
+   "caps": [
+    "블리자드도 {복귀 유저 역대 최고}.",
+    "국내 순위는 {약 6년 만에 10위 안}."
+   ]
+  },
+  {
+   "src": "u",
+   "ss": 458,
+   "bright": true,
+   "caps": [
+    "아저씨들은 {시간이 없다}고요?",
+    "{숫자}를 보세요."
+   ],
+   "sticker": [
+    "시간 없다고?",
+    "red"
+   ]
+  },
+  {
+   "src": "S06Max",
+   "ss": 0,
+   "bg": {
+    "src": "u",
+    "ss": 362
+   },
+   "caps": [
+    "만렙 60 비율, 미국 {5.8%},",
+    "한국은 {11.4%}. 약 {두 배}입니다."
+   ]
+  },
+  {
+   "src": "S07Login",
+   "ss": 0,
+   "bg": {
+    "src": "u",
+    "ss": 381
+   },
+   "caps": [
+    "하루 접속률도 한국이 {45.7%}로,",
+    "미국·유럽보다 {높습니다}."
+   ]
+  },
+  {
+   "src": "S08PvP",
+   "ss": 0,
+   "bg": {
+    "src": "u",
+    "ss": 302
+   },
+   "caps": [
+    "한국 캐릭터 {10개 중 8개}는 PvP 서버.",
+    "유럽은 {10개 중 4개}뿐이에요."
+   ]
+  },
+  {
+   "src": "S09Clock",
+   "ss": 0,
+   "bg": {
+    "src": "g",
+    "ss": 425
+   },
+   "caps": [
+    "가장 붐비는 시간은 {밤 10시}.",
+    "{애들 재우고} 들어오는 시간일까요?"
+   ]
+  },
+  {
+   "src": "cb",
+   "ss": 30,
+   "bright": true,
+   "caps": [
+    "진짜 몇 살인지 {댓글로 나이 인증}!",
+    "결과는 {다음 편}에서 공개합니다."
+   ],
+   "sticker": [
+    "나이 인증",
+    "green"
+   ]
+  },
+  {
+   "src": "S11End",
+   "ss": 0,
+   "bg": {
+    "src": "u",
+    "ss": 282
+   },
+   "caps": [
+    "팔로우하고, 더 다양한",
+    "{게임 소식} 만나 보세요."
+   ]
+  }
+ ],
+ "thumb": {
+  "src": "u",
+  "ss": 384,
+  "cx": 656,
+  "bright": true,
+  "corner": "WOW FOREVER",
+  "lines": [
+   "한국 와우 {진짜 주인}?!",
+   "{돌아온 아저씨}들"
+  ],
+  "sticker": [
+   "만렙 비율 2배",
+   "orange"
+  ]
+ }
+}
