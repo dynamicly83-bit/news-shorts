@@ -182,8 +182,7 @@ def geo_map(lon0, lon1, lat0, lat1, width=14.4, center=(0, 0), data=None, fill=L
 
     grp = VGroup()
     if sea:
-        a, b = P(lon0, lat0), P(lon1, lat1)
-        grp.add(Rectangle(width=abs(b[0] - a[0]), height=abs(b[1] - a[1]), stroke_width=0, fill_color=sea, fill_opacity=1).move_to((a + b) / 2))
+        grp.add(Rectangle(width=40, height=40, stroke_width=0, fill_color=sea, fill_opacity=1).move_to([center[0], center[1], 0]))
     pad = 3
     for c in _geo(data):
         col = highlight.get(c["iso"], fill)

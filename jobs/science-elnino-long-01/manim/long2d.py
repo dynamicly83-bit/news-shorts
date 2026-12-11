@@ -379,7 +379,7 @@ class Famine(Timed):
         pac = Ellipse(width=3.6, height=1.0, fill_color=WARMC, fill_opacity=0.0, stroke_width=0).move_to(P(235, -2))
         self.play(FadeIn(card("1876 ~ 1878", color=NUM, size=46).move_to([0, 3.35, 0])), pac.animate.set_fill(opacity=0.75), run_time=1.0)
         self.go(23)
-        groups = [("IND", "인도", (78, 22)), ("CHN", "중국", (112, 36)), ("BRA", "브라질", (312, -10)), ("ETH", "아프리카", (39, 9))]
+        groups = [("IND", "인도", (78, 22)), ("CHN", "중국", (112, 36)), ("BRA", "브라질", (312, -10)), ("ETH", "아프리카", (18, -8))]
         for iso, name, (lo, la) in groups:
             part = geo_country(m, iso)
             extra = VGroup()
