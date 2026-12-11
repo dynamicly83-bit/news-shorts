@@ -4,14 +4,18 @@
  },
  "1.3": {
   "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a264d0-2093-738c-98f5-8322a092f997/ab6cad60-862d-42ba-b855-b8875a4c8e4b.png",
-  "error": "영상 실패: failed"
+  "error": "영상 실패: failed",
+  "video_model": "/lightricks/ltx-2.5/image-to-video/fast",
+  "video": true
  },
  "1.4": {
   "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a264d0-78ef-7502-b3ba-25bb11e788ba/b4938204-b8f5-4249-8ce7-958b7c9d2df7.png"
  },
  "1.11": {
   "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a264d0-afc5-758e-b060-c04e9ae2a732/bb1f85a7-2649-491a-a747-9a630f81f761.png",
-  "error": "영상 실패: failed"
+  "error": "영상 실패: failed",
+  "video_model": "/lightricks/ltx-2.5/image-to-video/fast",
+  "video": true
  },
  "1.12": {
   "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a264d1-087a-7d0b-9fa9-6f67cf871845/6a669224-0748-40a1-96d1-3f123412127d.png"
