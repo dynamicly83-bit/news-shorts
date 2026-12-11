@@ -68,6 +68,18 @@
    "file": "SSnow.mp4",
    "credit": "",
    "anim": true
+  },
+  "PF": {
+   "file": "kb_peru_fisher.mp4",
+   "credit": "사진: 위키미디어 커먼즈 (CC BY 2.0)"
+  },
+  "FB": {
+   "file": "kb_famine_bellary.mp4",
+   "credit": "그림: 1877 인도 대기근 · 퍼블릭 도메인"
+  },
+  "JJ": {
+   "file": "kb_jeju_seongsan.mp4",
+   "credit": "사진: 제주 성산일출봉 · CC0"
   }
  },
  "shots": [
@@ -80,8 +92,8 @@
     "12월 기록을 깼습니다."
    ],
    "bg": {
-    "src": "IS",
-    "ss": 13
+    "src": "JJ",
+    "ss": 0
    }
   },
   {
@@ -97,9 +109,9 @@
    }
   },
   {
-   "src": "BD",
-   "ss": 3,
-   "cx": 900,
+   "src": "PF",
+   "ss": 0,
+   "cx": 560,
    "bright": false,
    "caps": [
     "크리스마스 무렵 페루 앞바다에",
@@ -107,22 +119,24 @@
     "어부들이 붙인 이름이죠."
    ],
    "sticker": [
-    "페루 앞바다",
+    "페루 어부들",
     "orange"
    ]
   },
   {
-   "src": "SFamine",
+   "src": "FB",
    "ss": 0,
+   "cx": 620,
+   "bright": false,
    "caps": [
     "이 엘니뇨는 {1877년},",
     "세계 대기근으로 {5,000만 명}을",
     "앗아 간 적도 있습니다."
    ],
-   "bg": {
-    "src": "WM",
-    "ss": 48
-   }
+   "sticker": [
+    "1877 대기근",
+    "red"
+   ]
   },
   {
    "src": "E3",
