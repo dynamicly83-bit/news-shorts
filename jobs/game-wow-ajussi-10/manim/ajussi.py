@@ -65,7 +65,7 @@ class S03Grow(Scene):
         v1 = T("15만", 46, WHITE).next_to(b1, UP, buff=0.15); v2 = T("32만", 56, NUM).next_to(b2, UP, buff=0.15)
         d1 = T("11월 11일", 32, WHITE, weight=NORMAL).next_to(b1, DOWN, buff=0.15)
         d2 = T("12월 11일", 32, WHITE, weight=NORMAL).next_to(b2, DOWN, buff=0.15)
-        x2 = label_box("×2.1", 54, NUM).move_to([CX - 1.4, 3.5, 0])
+        x2 = label_box("×2.1", 54, NUM).move_to([CX - 1.4, 4.15, 0])
         s = src("자료: Wythic 서버 집계").move_to([CX, -0.25, 0])
         self.play(FadeIn(head), FadeIn(sub), run_time=0.4)
         self.play(GrowFromEdge(b1, DOWN), FadeIn(d1), run_time=0.5)
