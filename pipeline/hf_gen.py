@@ -82,12 +82,25 @@ for it in cfg["items"]:
                 req = urllib.request.Request(u["upload_url"], data=open(img, "rb").read(), method="PUT",
                                              headers=u.get("upload_headers", {"Content-Type": "image/jpeg"}))
                 urllib.request.urlopen(req, timeout=120).read(); src = u["public_url"]
-            body = {"prompt": v["prompt"], "image_url": src, "duration": v.get("duration", 5),
-                    "resolution": v.get("resolution", "720p"), "generate_audio": False,
-                    "negative_prompt": "text, subtitles, watermark, distorted face, extra fingers, morphing"}
-            s = run(v.get("model", "/pixverse/v6/image-to-video"), body, 1500)
+            models = [v["model"]] if v.get("model") else ["/pixverse/v6/image-to-video", "/lightricks/ltx-2.5/image-to-video/fast"]
+            s = {}
+            for m in models:
+                if "ltx" in m:
+                    body = {"prompt": v["prompt"], "image_url": src, "duration": 6, "resolution": "720p",
+                            "aspect_ratio": "16:9", "generate_audio": False, "camera_movement": v.get("camera", "dolly_in")}
+                else:
+                    body = {"prompt": v["prompt"], "image_url": src, "duration": v.get("duration", 5),
+                            "resolution": v.get("resolution", "720p"), "generate_audio": False}
+                try:
+                    s = run(m, body, 1500)
+                except Exception as e:
+                    s = {"status": "error", "detail": str(e)}
+                print("영상 응답", i, m, json.dumps(s, ensure_ascii=False)[:600], flush=True)
+                if s.get("status") == "completed":
+                    log.setdefault(i, {})["video_model"] = m
+                    break
             if s.get("status") != "completed":
-                raise RuntimeError("영상 실패: " + s.get("status", "?"))
+                raise RuntimeError("영상 실패: " + json.dumps(s, ensure_ascii=False)[:300])
             fetch(s["video"]["url"], vid)
             log.setdefault(i, {})["video"] = True
             print("영상", i, flush=True)
