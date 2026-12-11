@@ -3,8 +3,8 @@
  "resolution": "1080p",
  "style": "Photorealistic cinematic film still from a Korean TV drama, real Korean people, natural skin texture, 35mm lens, shallow depth of field, soft natural cinematic lighting, contemporary South Korea, no text, no letters, no subtitles, no logos, no watermark",
  "chars": {
-  "SEOYOUNG": "46-year-old Korean woman, shoulder-length straight black hair tied back, gentle tired face, minimal makeup, beige knit cardigan",
-  "MALSUN": "70-year-old Korean grandmother, short permed gray-brown hair, sharp narrow eyes, thin lips, small gold earrings",
+  "SEOYOUNG": "46-year-old Korean woman with a gentle oval face, shoulder-length straight black hair tied in a low ponytail, small mole under left eye, minimal makeup, beige knit cardigan",
+  "MALSUN": "70-year-old Korean grandmother with short curly permed gray hair, sharp narrow eyes, thin lips, small gold earrings",
   "JUNGMI": "44-year-old Korean woman, long wavy dyed brown hair, heavy makeup, flashy designer clothes, arrogant expression",
   "JUNGHOON": "48-year-old Korean man, short neat black hair, kind but weak-looking face, thin glasses, navy suit",
   "HAJUN": "11-year-old Korean boy, short black hair, round cheeks, yellow hoodie"
@@ -16,11 +16,7 @@
   },
   {
    "id": "1.3",
-   "prompt": "MALSUN wearing an elegant pastel hanbok sitting at the head seat of a birthday banquet, staring blankly into the air with unfocused eyes, relatives blurred behind",
-   "video": {
-    "prompt": "slow camera push-in toward the grandmother's blank face, she blinks slowly, guests move softly in the blurred background",
-    "duration": 5
-   }
+   "prompt": "MALSUN wearing an elegant pastel hanbok sitting at the head seat of a birthday banquet, staring blankly into the air with unfocused eyes, relatives blurred behind"
   },
   {
    "id": "1.4",
@@ -28,11 +24,7 @@
   },
   {
    "id": "1.11",
-   "prompt": "A large presentation screen at the front of a banquet hall showing home camera footage of MALSUN sitting on a living room sofa, laughing while watching dramas on her smartphone, guests silhouetted in the foreground",
-   "video": {
-    "prompt": "on the big screen the grandmother laughs and scrolls her phone, the audience in the foreground slowly turns their heads toward the screen in shock, subtle camera dolly forward",
-    "duration": 5
-   }
+   "prompt": "A large presentation screen at the front of a banquet hall showing home camera footage of MALSUN sitting on a living room sofa, laughing while watching dramas on her smartphone, guests silhouetted in the foreground"
   },
   {
    "id": "1.12",
@@ -52,12 +44,493 @@
   },
   {
    "id": "10.3",
-   "prompt": "MALSUN alone on a living room sofa at home, peeling a tangerine and laughing brightly while watching a drama on her smartphone, completely alert and healthy"
+   "prompt": "MALSUN alone on a living room sofa at home, peeling a tangerine and laughing brightly while watching a drama on her smartphone, completely alert and healthy",
+   "video": {
+    "prompt": "she laughs while watching the drama on her phone and peels the tangerine, natural movements, subtle camera push-in",
+    "model": "/lightricks/ltx-2.5/image-to-video/fast",
+    "camera": "dolly_in"
+   }
   },
   {
    "id": "18.3",
    "prompt": "Close-up of a neatly folded floral cotton apron placed on a banquet table in front of an elderly woman's trembling hands resting on a hanbok skirt"
+  },
+  {
+   "id": "1.5",
+   "prompt": "Close-up of JUNGMI's hand waving a brown legal document envelope, blurred relatives behind"
+  },
+  {
+   "id": "1.7",
+   "prompt": "JUNGHOON sitting at the banquet table with his head bowed, avoiding eyes, silent"
+  },
+  {
+   "id": "1.8",
+   "prompt": "SEOYOUNG quietly standing up from the banquet table and handing a small memory card to a restaurant staff member near the big screen"
+  },
+  {
+   "id": "1.14",
+   "prompt": "Extreme close-up of MALSUN in hanbok, her face turning pale white in shock, eyes wide"
+  },
+  {
+   "id": "1.16",
+   "prompt": "A warm quiet Korean apartment living room at night with a cup of barley tea and a small radio on a low table"
+  },
+  {
+   "id": "2.1",
+   "prompt": "SEOYOUNG in her apartment kitchen in the morning, packing school lunches, soft daylight"
+  },
+  {
+   "id": "2.2",
+   "prompt": "Family photo moment: SEOYOUNG with her 15-year-old daughter in school uniform and HAJUN at breakfast table"
+  },
+  {
+   "id": "2.3",
+   "prompt": "JUNGHOON in a navy suit standing nervously and small before his stern mother MALSUN in her living room"
+  },
+  {
+   "id": "2.5",
+   "prompt": "A framed black-and-white memorial portrait of an elderly Korean man with a white chrysanthemum beside it"
+  },
+  {
+   "id": "2.6",
+   "prompt": "A modest three-story old commercial building at the end of a Korean traditional market alley, small shop signs without readable text"
+  },
+  {
+   "id": "2.7",
+   "prompt": "An old closed hardware store on the ground floor with dusty tools hanging on the walls, nostalgic light"
+  },
+  {
+   "id": "2.10",
+   "prompt": "MALSUN at age 40 in a flashback, sepia tone, working hard at a busy traditional market stall"
+  },
+  {
+   "id": "2.11",
+   "prompt": "MALSUN sitting at a dining table, coldly looking sideways at young SEOYOUNG serving food, tense atmosphere"
+  },
+  {
+   "id": "2.12",
+   "prompt": "JUNGMI in a small Seoul clothing boutique looking at an empty shop with worried face"
+  },
+  {
+   "id": "2.14",
+   "prompt": "Korean holiday: SEOYOUNG alone in a kitchen surrounded by piles of dishes and food, while JUNGMI relaxes on a sofa in the background"
+  },
+  {
+   "id": "3.2",
+   "prompt": "MALSUN on a landline phone at home, looking confused and lost"
+  },
+  {
+   "id": "3.4",
+   "prompt": "A kitchen table with three identical bowls of rice and side dishes set out, nobody eating"
+  },
+  {
+   "id": "3.5",
+   "prompt": "JUNGHOON in his mother's kitchen staring at the three rice bowls, shocked and pale"
+  },
+  {
+   "id": "3.7",
+   "prompt": "A big Korean university hospital corridor, JUNGHOON and SEOYOUNG walking with MALSUN between them"
+  },
+  {
+   "id": "3.8",
+   "prompt": "A doctor in a white coat explaining brain scan images on a monitor to the family in a consultation room"
+  },
+  {
+   "id": "3.10",
+   "prompt": "MALSUN outside the hospital entrance looking around with a blank, confused face"
+  },
+  {
+   "id": "3.12",
+   "prompt": "JUNGHOON tightly holding his mother's hand in a taxi at dusk"
+  },
+  {
+   "id": "3.13",
+   "prompt": "JUNGMI on a smartphone call in her boutique at night, speaking smoothly with a confident face"
+  },
+  {
+   "id": "4.1",
+   "prompt": "SEOYOUNG transferring buses at a busy bus stop in the morning with a bag of groceries"
+  },
+  {
+   "id": "4.2",
+   "prompt": "SEOYOUNG cooking side dishes in MALSUN's small old apartment kitchen"
+  },
+  {
+   "id": "4.4",
+   "prompt": "Close-up of a weekly pill organizer box with days of the week compartments on a kitchen counter"
+  },
+  {
+   "id": "4.5",
+   "prompt": "SEOYOUNG photographing a gas stove left on with her smartphone, worried face"
+  },
+  {
+   "id": "4.7",
+   "prompt": "MALSUN glaring suspiciously at SEOYOUNG from her armchair"
+  },
+  {
+   "id": "4.9",
+   "prompt": "MALSUN shouting and pointing angrily at SEOYOUNG next to an open drawer"
+  },
+  {
+   "id": "4.10",
+   "prompt": "A bankbook hidden under folded blankets inside an old wooden wardrobe"
+  },
+  {
+   "id": "4.11",
+   "prompt": "SEOYOUNG forcing a gentle smile, holding out the bankbook to MALSUN"
+  },
+  {
+   "id": "4.13",
+   "prompt": "JUNGHOON apologizing to SEOYOUNG at their dining table at night, tired faces"
+  },
+  {
+   "id": "5.3",
+   "prompt": "HAJUN playing quietly on the floor in MALSUN's bedroom, toys around him"
+  },
+  {
+   "id": "5.7",
+   "prompt": "SEOYOUNG peeking through a slightly open bedroom door, MALSUN lying on a blanket with eyes closed"
+  },
+  {
+   "id": "5.8",
+   "prompt": "Close-up of a smartphone with a dark screen lying next to a pillow"
+  },
+  {
+   "id": "5.11",
+   "prompt": "HAJUN looking up seriously at his mother, earnest eyes"
+  },
+  {
+   "id": "5.13",
+   "prompt": "SEOYOUNG awake alone at night in bed, scrolling through photos on her phone, face lit by the screen"
+  },
+  {
+   "id": "6.1",
+   "prompt": "SEOYOUNG and JUNGHOON at the breakfast table in the morning, she speaks carefully"
+  },
+  {
+   "id": "6.3",
+   "prompt": "Close-up of JUNGHOON's face hardening, frowning"
+  },
+  {
+   "id": "6.8",
+   "prompt": "JUNGHOON leaving through the front door, the door closing, SEOYOUNG left alone at the table"
+  },
+  {
+   "id": "6.10",
+   "prompt": "SEOYOUNG sitting alone at the kitchen table deep in thought, cold coffee in front of her"
+  },
+  {
+   "id": "7.2",
+   "prompt": "JUNGMI arriving at MALSUN's apartment door with large luxury shopping bags, wearing a fur coat"
+  },
+  {
+   "id": "7.4",
+   "prompt": "MALSUN happily hugging JUNGMI with a bright clear smile"
+  },
+  {
+   "id": "7.7",
+   "prompt": "SEOYOUNG in the kitchen holding a fruit knife and an apple, frozen, overhearing"
+  },
+  {
+   "id": "7.9",
+   "prompt": "A closed bedroom door with warm light under it, voices behind"
+  },
+  {
+   "id": "7.10",
+   "prompt": "SEOYOUNG standing in front of the closed door with a plate of cut fruit, holding her breath"
+  },
+  {
+   "id": "7.13",
+   "prompt": "JUNGMI opening the door and smiling falsely at SEOYOUNG"
+  },
+  {
+   "id": "8.1",
+   "prompt": "SEOYOUNG on the night bus home looking out the window, thinking hard"
+  },
+  {
+   "id": "8.4",
+   "prompt": "SEOYOUNG at a home computer late at night, reading a legal web page, face lit by monitor"
+  },
+  {
+   "id": "8.6",
+   "prompt": "Close-up of a Korean court document form with official stamps and blank fields, no readable text"
+  },
+  {
+   "id": "8.9",
+   "prompt": "SEOYOUNG covering her mouth in realization at the computer"
+  },
+  {
+   "id": "8.12",
+   "prompt": "SEOYOUNG's phone screen showing a chat with many sent photos, her thumb hovering"
+  },
+  {
+   "id": "9.3",
+   "prompt": "SEOYOUNG at an electronics market counter buying two tiny white home cameras"
+  },
+  {
+   "id": "9.9",
+   "prompt": "SEOYOUNG sitting at a bus stop bench, staring at her phone screen, hands trembling"
+  },
+  {
+   "id": "9.12",
+   "prompt": "A home camera view: an empty quiet living room with a sofa, timestamp-style framing, slightly wide-angle"
+  },
+  {
+   "id": "9.13",
+   "prompt": "Home camera view: MALSUN getting up from the sofa and stretching, alert"
+  },
+  {
+   "id": "10.2",
+   "prompt": "MALSUN pulling a smartphone out from under blankets in the wardrobe, practiced movement"
+  },
+  {
+   "id": "10.4",
+   "prompt": "MALSUN opening the weekly pill organizer and taking her pill correctly by herself"
+  },
+  {
+   "id": "10.5",
+   "prompt": "MALSUN eating lunch alone at the kitchen table, calm and normal"
+  },
+  {
+   "id": "10.6",
+   "prompt": "MALSUN chatting happily on the phone, laughing, clearly sharp-minded"
+  },
+  {
+   "id": "10.8",
+   "prompt": "Close-up of SEOYOUNG's shocked face watching her phone at a bus stop"
+  },
+  {
+   "id": "10.11",
+   "prompt": "MALSUN on the phone in a low conspiratorial voice, sly expression"
+  },
+  {
+   "id": "10.14",
+   "prompt": "Home camera view: MALSUN alone on the sofa muttering to herself with a cunning face"
+  },
+  {
+   "id": "10.15",
+   "prompt": "SEOYOUNG crying silently at a bus stop at dusk, phone in her lap"
+  },
+  {
+   "id": "11.3",
+   "prompt": "JUNGMI on the phone in her messy boutique full of unsold clothes, persuading with a manipulative face"
+  },
+  {
+   "id": "11.7",
+   "prompt": "JUNGHOON looking at the old closed hardware store with dreamy longing eyes"
+  },
+  {
+   "id": "11.8",
+   "prompt": "SEOYOUNG gently shaking her head while talking to JUNGHOON at home, protective"
+  },
+  {
+   "id": "11.11",
+   "prompt": "A pile of overdue bills and loan statements on JUNGMI's boutique counter, no readable text"
+  },
+  {
+   "id": "11.13",
+   "prompt": "Close-up of an elderly woman's red seal stamp (dojang) on a table"
+  },
+  {
+   "id": "12.1",
+   "prompt": "A smartphone screen with a family group chat bubble, no readable text, SEOYOUNG holding it"
+  },
+  {
+   "id": "12.4",
+   "prompt": "JUNGHOON smiling with relief reading his phone"
+  },
+  {
+   "id": "12.5",
+   "prompt": "Home camera view: MALSUN on the phone at night, whispering"
+  },
+  {
+   "id": "12.8",
+   "prompt": "SEOYOUNG lying in bed staring at the ceiling in the dark, resolved"
+  },
+  {
+   "id": "12.13",
+   "prompt": "SEOYOUNG organizing video files into dated folders on a laptop at night"
+  },
+  {
+   "id": "13.1",
+   "prompt": "A modest Korean legal aid consultation office, SEOYOUNG sitting across from a middle-aged female lawyer"
+  },
+  {
+   "id": "13.2",
+   "prompt": "The lawyer carefully watching video on a laptop screen with a serious face"
+  },
+  {
+   "id": "13.6",
+   "prompt": "SEOYOUNG nodding with quiet determination"
+  },
+  {
+   "id": "13.8",
+   "prompt": "SEOYOUNG placing an open laptop in front of JUNGHOON on the dining table at night"
+  },
+  {
+   "id": "13.10",
+   "prompt": "JUNGHOON's face draining of color as he watches the laptop screen"
+  },
+  {
+   "id": "13.12",
+   "prompt": "JUNGHOON covering his face with both hands in front of the laptop"
+  },
+  {
+   "id": "14.1",
+   "prompt": "JUNGHOON slumped over the dining table crying at night, SEOYOUNG beside him"
+  },
+  {
+   "id": "14.3",
+   "prompt": "SEOYOUNG gently rubbing JUNGHOON's back, compassionate"
+  },
+  {
+   "id": "14.6",
+   "prompt": "JUNGHOON clenching his fist on the table, jaw tight"
+  },
+  {
+   "id": "14.9",
+   "prompt": "SEOYOUNG holding JUNGHOON's hand that holds a phone, stopping him"
+  },
+  {
+   "id": "14.13",
+   "prompt": "JUNGHOON looking at SEOYOUNG and slowly nodding, determined"
+  },
+  {
+   "id": "15.2",
+   "prompt": "Exterior of an elegant Korean traditional restaurant at evening with relatives arriving"
+  },
+  {
+   "id": "15.3",
+   "prompt": "MALSUN in a beautiful hanbok seated at the head of the banquet, eyes unfocused"
+  },
+  {
+   "id": "15.4",
+   "prompt": "Elderly relatives whispering to each other and glancing at MALSUN with pity"
+  },
+  {
+   "id": "15.5",
+   "prompt": "JUNGMI smirking slightly while watching her mother"
+  },
+  {
+   "id": "15.8",
+   "prompt": "JUNGMI at the microphone gesturing seriously to the guests"
+  },
+  {
+   "id": "15.11",
+   "prompt": "A few relatives glancing suspiciously at SEOYOUNG"
+  },
+  {
+   "id": "15.12",
+   "prompt": "Close-up of JUNGHOON's hand firmly holding SEOYOUNG's hand under the table"
+  },
+  {
+   "id": "16.1",
+   "prompt": "The big banquet screen switching to home camera footage of a living room with a date and time stamp"
+  },
+  {
+   "id": "16.5",
+   "prompt": "Relatives murmuring and turning to each other in disbelief"
+  },
+  {
+   "id": "16.9",
+   "prompt": "JUNGMI's face turning deathly pale, shouting and reaching toward the screen"
+  },
+  {
+   "id": "16.12",
+   "prompt": "Thirty relatives all turning their heads at once toward the head seat"
+  },
+  {
+   "id": "16.14",
+   "prompt": "MALSUN's eyes slowly focusing on SEOYOUNG for the first time, tears welling"
+  },
+  {
+   "id": "17.1",
+   "prompt": "JUNGHOON slowly standing up in the silent banquet hall"
+  },
+  {
+   "id": "17.3",
+   "prompt": "JUNGMI's lips trembling, shocked"
+  },
+  {
+   "id": "17.4",
+   "prompt": "JUNGHOON placing a bank document on the table in front of JUNGMI"
+  },
+  {
+   "id": "17.9",
+   "prompt": "An elderly uncle slamming the table in anger at the banquet"
+  },
+  {
+   "id": "17.10",
+   "prompt": "JUNGMI collapsing to the floor crying loudly"
+  },
+  {
+   "id": "17.12",
+   "prompt": "Close-up of MALSUN's trembling hands gripping her hanbok skirt"
+  },
+  {
+   "id": "17.13",
+   "prompt": "JUNGHOON kneeling in front of his mother at the banquet, pleading"
+  },
+  {
+   "id": "18.1",
+   "prompt": "SEOYOUNG taking a folded floral cotton apron out of her handbag"
+  },
+  {
+   "id": "18.5",
+   "prompt": "SEOYOUNG speaking calmly and kindly to MALSUN, dignified"
+  },
+  {
+   "id": "18.10",
+   "prompt": "MALSUN gripping the apron with trembling hands, crying and calling out",
+   "video": {
+    "prompt": "the elderly woman grips the apron with trembling hands, tears falling, she looks up and calls out, slow camera push-in",
+    "model": "/lightricks/ltx-2.5/image-to-video/fast",
+    "camera": "dolly_in"
+   }
+  },
+  {
+   "id": "18.12",
+   "prompt": "SEOYOUNG bowing politely to MALSUN"
+  },
+  {
+   "id": "18.13",
+   "prompt": "SEOYOUNG and JUNGHOON walking out of the banquet hall door together, backs to camera"
+  },
+  {
+   "id": "19.2",
+   "prompt": "JUNGMI working in a factory uniform on a production line, tired"
+  },
+  {
+   "id": "19.3",
+   "prompt": "A digital door lock on an apartment door, a hand pressing new code"
+  },
+  {
+   "id": "19.4",
+   "prompt": "A handwritten letter envelope in an apartment mailbox"
+  },
+  {
+   "id": "19.5",
+   "prompt": "Close-up of a shaky handwritten Korean letter on lined paper, unreadable handwriting"
+  },
+  {
+   "id": "19.9",
+   "prompt": "SEOYOUNG looking out a window holding the letter, calm and moved"
+  },
+  {
+   "id": "19.10",
+   "prompt": "JUNGHOON running a small bright tool shop in the old hardware store space, smiling at a customer"
+  },
+  {
+   "id": "19.11",
+   "prompt": "MALSUN serving coffee to a customer at the tool shop counter, humble gentle smile"
+  },
+  {
+   "id": "19.12",
+   "prompt": "SEOYOUNG, JUNGHOON, their daughter and HAJUN eating at a restaurant with MALSUN, polite distance, warm light"
+  },
+  {
+   "id": "19.14",
+   "prompt": "Soft sunset over a quiet Korean neighborhood street"
   }
- ],
- "run": 3
+ ]
 }
