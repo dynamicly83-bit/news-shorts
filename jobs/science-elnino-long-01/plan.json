@@ -31,81 +31,132 @@
   },
   "A_Jeju": {
    "file": "Jeju.mp4",
-   "credit": "그림: 자체 제작"
+   "credit": "그림: 자체 제작 · 지도: Natural Earth"
   },
   "A_Mystery": {
    "file": "Mystery.mp4",
-   "credit": "그림: 자체 제작"
+   "credit": "그림: 자체 제작 · 지도: Natural Earth"
   },
   "A_Name": {
    "file": "Name.mp4",
-   "credit": "그림: 자체 제작"
+   "credit": "그림: 자체 제작 · 지도: Natural Earth"
   },
   "A_Peru": {
    "file": "Peru.mp4",
-   "credit": "그림: 자체 제작"
+   "credit": "그림: 자체 제작 · 지도: Natural Earth"
   },
   "A_PeruWarm": {
    "file": "PeruWarm.mp4",
-   "credit": "그림: 자체 제작"
+   "credit": "그림: 자체 제작 · 지도: Natural Earth"
   },
   "A_History": {
    "file": "History.mp4",
-   "credit": "그림: 자체 제작"
+   "credit": "그림: 자체 제작 · 지도: Natural Earth"
+  },
+  "A_HistMap": {
+   "file": "HistMap.mp4",
+   "credit": "그림: 자체 제작 · 지도: Natural Earth"
   },
   "A_Famine": {
    "file": "Famine.mp4",
-   "credit": "그림: 자체 제작"
+   "credit": "그림: 자체 제작 · 지도: Natural Earth"
+  },
+  "A_Famine2": {
+   "file": "Famine2.mp4",
+   "credit": "그림: 자체 제작 · 지도: Natural Earth"
   },
   "A_Watch": {
    "file": "Watch.mp4",
-   "credit": "그림: 자체 제작"
-  },
-  "A_Island": {
-   "file": "Island.mp4",
-   "credit": "그림: 자체 제작"
-  },
-  "A_Peru97": {
-   "file": "Peru97.mp4",
-   "credit": "그림: 자체 제작"
+   "credit": "그림: 자체 제작 · 지도: Natural Earth"
   },
   "A_Record": {
    "file": "Record.mp4",
-   "credit": "그림: 자체 제작"
+   "credit": "그림: 자체 제작 · 지도: Natural Earth"
   },
   "A_Korea": {
    "file": "Korea.mp4",
-   "credit": "그림: 자체 제작"
+   "credit": "그림: 자체 제작 · 지도: Natural Earth"
   },
   "A_Winter": {
    "file": "Winter.mp4",
-   "credit": "그림: 자체 제작"
+   "credit": "그림: 자체 제작 · 지도: Natural Earth"
   },
-  "A_Boat": {
-   "file": "Boat.mp4",
-   "credit": "그림: 자체 제작"
+  "P_jeju_seongsan": {
+   "file": "jeju_seongsan.jpg",
+   "credit": "사진: 제주 성산일출봉 · 위키미디어 커먼즈 (CC0)",
+   "kind": "image"
+  },
+  "P_peru_fisher": {
+   "file": "peru_fisher.jpg",
+   "credit": "사진: 페루 어부와 갈대배 · 위키미디어 커먼즈 (CC BY 2.0)",
+   "kind": "image"
+  },
+  "P_pizarro": {
+   "file": "pizarro.jpg",
+   "credit": "그림: 프란시스코 피사로 초상 · 퍼블릭 도메인",
+   "kind": "image"
+  },
+  "P_famine_bellary": {
+   "file": "famine_bellary.jpg",
+   "credit": "그림: 1877년 인도 대기근 (The Graphic, 1877) · 퍼블릭 도메인",
+   "kind": "image"
+  },
+  "P_famine_bangalore": {
+   "file": "famine_bangalore.jpg",
+   "credit": "그림: 구호를 기다리는 사람들, 1877년 방갈로르 · 퍼블릭 도메인",
+   "kind": "image"
+  },
+  "P_kiri_terns": {
+   "file": "kiri_terns.jpg",
+   "credit": "사진: 크리스마스섬(키리티마티) 바닷새 군락 · 퍼블릭 도메인",
+   "kind": "image"
+  },
+  "P_kiri_eo": {
+   "file": "kiri_eo.jpg",
+   "credit": "사진: 우주에서 본 크리스마스섬 · NASA (퍼블릭 도메인)",
+   "kind": "image"
+  },
+  "P_tao_deploy": {
+   "file": "tao_deploy.jpg",
+   "credit": "사진: 적도 태평양 관측 부표(TAO) 설치 · NOAA (퍼블릭 도메인)",
+   "kind": "image"
+  },
+  "P_piura_bridge": {
+   "file": "piura_bridge.jpg",
+   "credit": "사진: 1998년 엘니뇨로 무너진 피우라 볼로그네시 다리 · 퍼블릭 도메인",
+   "kind": "image"
+  },
+  "P_peru_bridge98": {
+   "file": "peru_bridge98.jpg",
+   "credit": "사진: 1998년 엘니뇨 홍수로 부서진 페루 해안 다리 · 퍼블릭 도메인",
+   "kind": "image"
+  },
+  "P_peru_totora": {
+   "file": "peru_totora.jpg",
+   "credit": "사진: 페루 우안차코의 갈대배 · 퍼블릭 도메인",
+   "kind": "image"
   }
  },
  "shots": [
   {
-   "src": "A_Jeju",
+   "src": "P_jeju_seongsan",
    "ss": 0,
    "chapter": "프롤로그",
    "fade": "in"
   },
   {
    "src": "A_Jeju",
-   "ss": 4.242,
+   "ss": 0,
    "chapter": "프롤로그"
   },
   {
    "src": "A_Jeju",
-   "ss": 9.158,
+   "ss": 4.916,
    "chapter": "프롤로그"
   },
   {
    "src": "A_Jeju",
-   "ss": 16.86,
+   "ss": 12.618,
    "chapter": "프롤로그"
   },
   {
@@ -138,13 +189,13 @@
    "chapter": "이름의 비밀"
   },
   {
-   "src": "A_Peru",
+   "src": "P_peru_fisher",
    "ss": 0,
    "chapter": "이름의 비밀"
   },
   {
    "src": "A_Peru",
-   "ss": 4.719,
+   "ss": 0,
    "chapter": "이름의 비밀"
   },
   {
@@ -178,18 +229,18 @@
    "chapter": "500년 전의 엘니뇨"
   },
   {
-   "src": "A_History",
-   "ss": 9.8,
+   "src": "P_pizarro",
+   "ss": 0,
    "chapter": "500년 전의 엘니뇨"
   },
   {
-   "src": "A_History",
-   "ss": 18.419,
+   "src": "A_HistMap",
+   "ss": 0,
    "chapter": "500년 전의 엘니뇨"
   },
   {
-   "src": "A_History",
-   "ss": 22.58,
+   "src": "A_HistMap",
+   "ss": 4.161,
    "chapter": "500년 전의 엘니뇨"
   },
   {
@@ -208,18 +259,22 @@
    "chapter": "1877년 대기근"
   },
   {
-   "src": "A_Famine",
-   "ss": 16.742,
+   "src": "P_famine_bellary",
+   "ss": 0,
    "chapter": "1877년 대기근"
   },
   {
-   "src": "A_Famine",
-   "ss": 19.226,
-   "chapter": "1877년 대기근"
+   "src": "P_famine_bangalore",
+   "ss": 0,
+   "chapter": "1877년 대기근",
+   "title": [
+    "인도 1,200만~2,900만 명",
+    "중국 1,900만~3,000만 명"
+   ]
   },
   {
-   "src": "A_Famine",
-   "ss": 24.711,
+   "src": "A_Famine2",
+   "ss": 0,
    "chapter": "1877년 대기근"
   },
   {
@@ -238,18 +293,19 @@
    "chapter": "감시의 시작"
   },
   {
-   "src": "A_Island",
+   "src": "P_kiri_terns",
    "ss": 0,
    "chapter": "감시의 시작"
   },
   {
-   "src": "A_Island",
-   "ss": 6.46,
-   "chapter": "감시의 시작"
+   "src": "P_kiri_eo",
+   "ss": 0,
+   "chapter": "감시의 시작",
+   "zoom": "out"
   },
   {
-   "src": "A_Island",
-   "ss": 9.59,
+   "src": "P_tao_deploy",
+   "ss": 0,
    "chapter": "감시의 시작"
   },
   {
@@ -263,13 +319,17 @@
    "chapter": "감시의 시작"
   },
   {
-   "src": "A_Peru97",
+   "src": "P_piura_bridge",
    "ss": 0,
-   "chapter": "감시의 시작"
+   "chapter": "감시의 시작",
+   "title": [
+    "1997~98 페루·에콰도르",
+    "450명 이상 사망"
+   ]
   },
   {
-   "src": "A_Peru97",
-   "ss": 4.8,
+   "src": "P_peru_bridge98",
+   "ss": 0,
    "chapter": "감시의 시작"
   },
   {
@@ -373,7 +433,7 @@
    "chapter": "겨울은 끝나지 않았다"
   },
   {
-   "src": "A_Boat",
+   "src": "P_peru_totora",
    "ss": 0,
    "chapter": "마무리"
   },

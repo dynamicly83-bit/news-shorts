@@ -111,7 +111,7 @@ for i, (s, line) in enumerate(zip(SHOTS, LINES)):
     if src.get("kind") == "image":
         z = "min(zoom+0.0006,1.15)" if s.get("zoom", "in") == "in" else "if(eq(on,0),1.15,max(zoom-0.0006,1.0))"
         vin = ["-loop", "1", "-t", f"{D:.3f}", "-i", path]
-        base = (f"[0:v]scale=3840:-2,crop=3840:2160,zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+        base = (f"[0:v]scale=2560:-2,crop=2560:1440,zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
                 f":d={int(D * FPS) + 2}:s={W}x{H}:fps={FPS},setsar=1[v0]")
     else:
         sp = s.get("speed", 1.0)
