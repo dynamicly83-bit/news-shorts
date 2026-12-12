@@ -1,0 +1,11 @@
+{
+ "image_model": "soul/cinema",
+ "resolution": "1080p",
+ "style": "Photorealistic cinematic sci-fi film still, 16:9, no text, no letters, no logos, no watermark, no people",
+ "chars": {},
+ "items": [
+  {"id": "cockpit_a", "prompt": "Interior of a futuristic spacecraft cockpit seen from directly behind the pilot seat, wide panoramic front windshield occupying the center of the frame, the windshield glass is completely filled with flat solid chroma key green color #00FF00 with no reflections, dark gunmetal frame struts around the windshield, overhead control panel at top center with small glowing red and green buttons, left and right side consoles with glowing blue holographic screens, top of an empty pilot seat at bottom center, symmetrical composition"},
+  {"id": "cockpit_b", "prompt": "Cockpit of a heavy deep-space exploration ship, first-person view from the pilot seat, large hexagonal front window in the middle filled entirely with uniform bright green screen color #00FF00, worn metal panels and rivets, overhead switch panel with amber lights, two curved monitors at lower left and lower right showing graphs, dim orange cabin light, symmetrical"},
+  {"id": "cockpit_c", "prompt": "Inside a small spacecraft capsule cockpit, view through the main viewport from behind the seats, the viewport is a wide rounded rectangle filled with flat pure green chroma key #00FF00, thick dark metal window frame with bolts, control dashboard at the bottom with many small backlit buttons and screens, overhead panel, cinematic low light, symmetrical"}
+ ]
+}
