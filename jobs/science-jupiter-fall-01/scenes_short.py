@@ -1,0 +1,15 @@
+SCENES = [
+ dict(m="c", src="grs", ss=2, text="지금 당신은, 목성으로 떨어지는 우주선 안에 있습니다.", warn="목성 대기 진입", fx=["alarm"], hud=dict(alt=(3000,1500), g="2.5")),
+ dict(m="c", src="gal", ss=96, text="처음엔 시속 17만 km. 창밖이 1만 6천 도 불덩어리로 타오릅니다.", fx=["white","shake","strong"], hud=dict(spd=170000, tmp=(3000,16000))),
+ dict(m="f", src="gal", ss=80, text="실제로 1995년, NASA 탐사선이 이렇게 뛰어들었습니다.", panel=dict(t="갈릴레오 탐사선", rows=[("진입","1995년 12월"),("속도","시속 약 17만 km")])),
+ dict(m="f", src="grs", ss=8, text="불이 꺼지면 하얀 구름. 냄새를 맡을 수 있다면, 코를 찌르는 지린내.", sense=[("냄새","코를 찌르는 지린내","오줌·독한 세제 냄새")]),
+ dict(m="f", src="grs", ss=14, text="암모니아가 얼어서 생긴 구름이거든요.", panel=dict(t="1층 구름", rows=[("성분","암모니아 얼음"),("온도","영하 145도")])),
+ dict(m="f", src="flight", ss=88, text="조금 더 내려가면, 썩은 달걀 냄새가 겹칩니다.", sense=[("냄새","지린내 + 썩은 달걀","")]),
+ dict(m="f", src="grs", ss=38, text="몸은 2.5배로 무거워지고, 바람은 시속 600km.", fx=["shake","strong"], sense=[("몸","몸무게 2.5배",""),("소리","바람 굉음","시속 약 600km")]),
+ dict(m="c", src="light", ss=20, text="어둠 속에서 번개, 그리고 질척한 암모니아 우박이 창을 두드립니다.", fx=["flash","crack","shake"], warn="외벽 충격"),
+ dict(m="c", src="gal", ss=468, text="구름 아래 150km. NASA 탐사선이 마지막 신호를 보낸 곳입니다.", fx=["dark","glitch"], hud=dict(alt=-150, p=22, tmp=150)),
+ dict(m="f", src="flight", ss=4, text="그런데 계속 내려가도, 땅이 없습니다.", fx=["darker"], warn="지면 감지 안 됨"),
+ dict(m="c", src="light", ss=33, text="기체가 액체처럼 진해지고, 우주선은 찌그러집니다.", fx=["darker","crack","glitch","shake","strong"], warn="선체 붕괴"),
+ dict(m="f", src="light", ss=20, text="목성에는 착륙할 곳이 없습니다. 그냥 녹아 사라질 뿐이죠.", fx=["blackout"], hold=0.6),
+ dict(m="f", src="gany", ss=172, text="다음엔 어느 행성으로 떨어져 볼까요? 팔로우하고 댓글로 골라 주세요."),
+]
