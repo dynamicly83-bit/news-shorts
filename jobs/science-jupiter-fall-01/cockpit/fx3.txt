@@ -1,0 +1,14 @@
+[0:v]trim=4:22,setpts=PTS-STARTPTS,crop=1080:607:200:56,scale=2112:1188,fps=30,
+scale=w='trunc(2112*(1+0.012*t)/2)*2':h='trunc(1188*(1+0.012*t)/2)*2':eval=frame,
+crop=1920:1080:'(iw-1920)/2+6*sin(t*23)*(lt(t\,5)+gt(t\,13))':'(ih-1080)/2+5*sin(t*31)*(lt(t\,5)+gt(t\,13))',setsar=1[bg];
+[1:v]format=rgba,fps=30,split[c1][c2];
+[c1]trim=0:6.2,setpts=PTS-STARTPTS,scale=w='trunc(1920*(1+2.2*clip(t-5\,0\,1))/2)*2':h=-2:eval=frame,fade=out:st=5.3:d=0.7:alpha=1[ckA];
+[c2]trim=11.8:17,setpts=PTS-STARTPTS+11.8/TB,scale=w='trunc(1920*(1+2.2*clip(13-t\,0\,1))/2)*2':h=-2:eval=frame,fade=in:st=12:d=0.6:alpha=1[ckB];
+[2:v]format=rgba,fade=in:st=6.4:d=0.4:alpha=1,fade=out:st=11.6:d=0.4:alpha=1[pn];[3:v]format=rgba[br];
+[bg][pn]overlay=0:0[a];[a][ckA]overlay='(W-w)/2':'420-h*420/1080':eval=frame:eof_action=pass[a2];[a2][ckB]overlay='(W-w)/2':'420-h*420/1080':eval=frame:eof_action=pass[b];[b][br]overlay=0:0,
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='고도 %{eif\:max(0\,2800-60*t)\:d}km   ·   시속 %{eif\:212000-t*900\:d}km   ·   2.5G':x=(w-text_w)/2:y=118:fontsize=28:fontcolor=0x7FE3FF:box=1:boxcolor=0x05121A@0.6:boxborderw=12:enable='lt(t\,5.2)+gt(t\,12.8)',
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='창밖에 하얀 구름이 펼쳐집니다':x=(w-text_w)/2:y=935:fontsize=46:fontcolor=white:enable='lt(t\,5.5)',
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='목성의 줄무늬는 서로 반대로 부는 거대한 바람의 띠입니다':x=(w-text_w)/2:y=935:fontsize=46:fontcolor=white:enable='gte(t\,5.5)*lt(t\,12.5)',
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='그리고 다시, 경보가 울립니다':x=(w-text_w)/2:y=935:fontsize=46:fontcolor=white:enable='gte(t\,12.5)',
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='⚠ 난기류':x=(w-text_w)/2:y=175:fontsize=30:fontcolor=0xFF5A4E:enable='gt(t\,13.5)*lt(mod(t\,0.8)\,0.5)',
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='영상\: NASA/JPL/SwRI':x=1700:y=1045:fontsize=18:fontcolor=white@0.6[v]
