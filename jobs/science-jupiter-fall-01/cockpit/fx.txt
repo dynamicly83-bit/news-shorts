@@ -1,0 +1,14 @@
+[0:v]trim=4:24,setpts=PTS-STARTPTS,crop=1080:607:200:56,scale=1920:1080,fps=30,
+scale=w='trunc(1920*(1+0.012*t)/2)*2':h='trunc(1080*(1+0.012*t)/2)*2':eval=frame,
+crop=1920:1080:'(iw-1920)/2+5*sin(t*23)':'(ih-1080)/2+4*sin(t*31)',setsar=1[bg];
+[bg][1:v]overlay=0:0,
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='%{eif\:max(0\,3000-140*t)\:d} km':x=130:y=950:fontsize=44:fontcolor=0xE8FBFF,
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='시속 %{eif\:212000+t*95\:d}':x=410:y=950:fontsize=40:fontcolor=0xE8FBFF,
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='%{eif\:0.1*pow(1.25\,t)\:d}.%{eif\:mod(10*0.1*pow(1.25\,t)\,10)\:d} 기압':x=710:y=950:fontsize=40:fontcolor=0xFFC83D,
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='%{eif\:-145+5*t\:d} °C':x=1000:y=950:fontsize=44:fontcolor=0xE8FBFF,
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='2.5 G':x=1290:y=950:fontsize=44:fontcolor=0xFFC83D,
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='위험':x=1580:y=950:fontsize=44:fontcolor=0xFF5A4E:enable='lt(mod(t\,1)\,0.6)',
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='목성 대기 진입 중':x=(w-text_w)/2:y=38:fontsize=34:fontcolor=0x5AD2FF,
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='⚠ 대적점 접근':x=(w-text_w)/2:y=150:fontsize=36:fontcolor=0xFF5A4E:enable='gt(t\,10)*lt(mod(t\,0.8)\,0.5)',
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='지구보다 큰 폭풍, 대적점 속으로 떨어지고 있습니다':x=(w-text_w)/2:y=740:fontsize=42:fontcolor=white:borderw=4:bordercolor=black@0.8:enable='gt(t\,11)',
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='영상\: NASA/JPL/SwRI':x=330:y=790:fontsize=20:fontcolor=white@0.7[v]
