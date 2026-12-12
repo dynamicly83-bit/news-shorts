@@ -1,0 +1,11 @@
+[0:v]trim=4:24,setpts=PTS-STARTPTS,crop=1080:607:200:56,scale=2112:1188,fps=30,
+scale=w='trunc(2112*(1+0.015*t)/2)*2':h='trunc(1188*(1+0.015*t)/2)*2':eval=frame,
+crop=1920:1080:'(iw-1920)/2+6*sin(t*23)':'(ih-1080)/2+5*sin(t*31)',setsar=1[bg];
+[1:v]format=rgba[ck];[2:v]format=rgba,fade=in:st=2:d=0.6:alpha=1[pn];[3:v]format=rgba,fade=in:st=13:d=0.5:alpha=1[sn];[4:v]format=rgba[br];
+[bg][ck]overlay=0:0[a];[a][pn]overlay=0:0[b];[b][sn]overlay=0:0[c];[c][br]overlay=0:0,
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='고도 %{eif\:max(0\,2800-60*t)\:d}km   ·   시속 %{eif\:212000-t*900\:d}km   ·   2.5G   ·   %{eif\:-150+0.3*t\:d}℃':x=(w-text_w)/2:y=118:fontsize=28:fontcolor=0x7FE3FF:box=1:boxcolor=0x05121A@0.6:boxborderw=12,
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='⚠ 방사선 경고':x=(w-text_w)/2:y=175:fontsize=30:fontcolor=0xFF5A4E:enable='lt(t\,6)*lt(mod(t\,0.8)\,0.5)',
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='지금 당신은 목성으로 떨어지는 우주선 안에 있습니다':x=(w-text_w)/2:y=935:fontsize=46:fontcolor=white:enable='lt(t\,6.5)',
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='창밖의 하얀 구름은 물이 아니라 암모니아 얼음입니다':x=(w-text_w)/2:y=935:fontsize=46:fontcolor=white:enable='between(t\,6.5\,13)',
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='냄새를 맡을 수 있다면, 코를 찌르는 지린내가 납니다':x=(w-text_w)/2:y=935:fontsize=46:fontcolor=white:enable='gte(t\,13)',
+drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text='영상\: NASA/JPL/SwRI':x=1700:y=1045:fontsize=18:fontcolor=white@0.6[v]
