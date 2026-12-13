@@ -12,10 +12,12 @@ permissions:
 jobs:
   hf:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - name: 그림 만들기
+        timeout-minutes: 100
+        continue-on-error: true
         env:
           HF_KEY: ${{ secrets.HF_KEY }}
           HF_API_KEY_ID: ${{ secrets.HF_API_KEY_ID }}
@@ -26,6 +28,7 @@ jobs:
             python3 pipeline/hf_gen.py "$d"
           done
       - name: 기록 올리기
+        if: always()
         run: |
           git config user.name "news-shorts-bot"
           git config user.email "actions@users.noreply.github.com"
