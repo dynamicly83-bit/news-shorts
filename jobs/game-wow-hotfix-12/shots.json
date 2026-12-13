@@ -1,0 +1,185 @@
+{
+ "tag": "와우 포에버",
+ "tag_color": "blue",
+ "title": "이번 주 {핫픽스} 정리",
+ "out": "wow_hotfix_12.mp4",
+ "sources": {
+  "G": {
+   "file": "O5vzOHxUlOQ_02400_02630.mp4",
+   "credit": "영상: Esfand · CC BY",
+   "url": "https://www.youtube.com/watch?v=O5vzOHxUlOQ",
+   "license_checked": "2026-12-13"
+  },
+  "U": {
+   "file": "PUEee3ZdRTg_00109_00422.mp4",
+   "credit": "영상: Uncas · CC BY",
+   "url": "https://www.youtube.com/watch?v=PUEee3ZdRTg",
+   "license_checked": "2026-12-13"
+  },
+  "C": {
+   "file": "83V_-NR_TN0_00000_00154.mp4",
+   "credit": "영상: WoW Campfire · CC BY",
+   "url": "https://www.youtube.com/watch?v=83V_-NR_TN0",
+   "license_checked": "2026-12-13"
+  },
+  "A1": {
+   "file": "A1.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "A2": {
+   "file": "A2.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "F1": {
+   "file": "F1.mp4",
+   "credit": "",
+   "anim": true
+  },
+  "F2": {
+   "file": "F2.mp4",
+   "credit": "",
+   "anim": true
+  }
+ },
+ "thumb": {
+  "src": "G",
+  "ss": 56,
+  "cx": 656,
+  "bright": true,
+  "corner": "WOW FOREVER",
+  "lines": [
+   "영약 지속 {2배}?!",
+   "하이잘 {대폭 너프}"
+  ],
+  "sticker": [
+   "핫픽스",
+   "red"
+  ]
+ },
+ "shots": [
+  {
+   "src": "G",
+   "ss": 52,
+   "cx": 656,
+   "caps": [
+    "와우 포에버 이번 주 {핫픽스},",
+    "{레이드}랑 {영약}이 확 바뀌었습니다."
+   ],
+   "sticker": [
+    "이번 주 핫픽스",
+    "red"
+   ]
+  },
+  {
+   "src": "A1",
+   "ss": 0,
+   "bg": {
+    "src": "G",
+    "ss": 122
+   },
+   "caps": [
+    "하이잘 {아나라 칠윈드},",
+    "체력 {20%} 감소!"
+   ]
+  },
+  {
+   "src": "A2",
+   "ss": 0,
+   "bg": {
+    "src": "G",
+    "ss": 128
+   },
+   "caps": [
+    "특이점·별똥별 피해 {35%} 감소,",
+    "이제 {저항}도 됩니다."
+   ]
+  },
+  {
+   "src": "G",
+   "ss": 124,
+   "cx": 656,
+   "caps": [
+    "가랄리스 {끓어오르는 비명}도",
+    "{약해졌습니다}."
+   ],
+   "sticker": [
+    "가랄리스 너프",
+    "green"
+   ]
+  },
+  {
+   "src": "F1",
+   "ss": 0,
+   "bg": {
+    "src": "C",
+    "ss": 30
+   },
+   "caps": [
+    "영약도 달라졌습니다.",
+    "30분 영약이 이제 {1시간}!"
+   ]
+  },
+  {
+   "src": "F2",
+   "ss": 0,
+   "bg": {
+    "src": "C",
+    "ss": 40
+   },
+   "caps": [
+    "거인의 영약 재료 {30개 → 20개},",
+    "레이드 준비 부담 {가벼워져요}."
+   ]
+  },
+  {
+   "src": "C",
+   "ss": 17,
+   "cx": 656,
+   "caps": [
+    "대족장의 축복·스톰윈드의 힘,",
+    "이제 {6개 수도} 전부에서!"
+   ],
+   "sticker": [
+    "6개 수도",
+    "green"
+   ]
+  },
+  {
+   "src": "U",
+   "ss": 88,
+   "cx": 656,
+   "caps": [
+    "대신 듀로타·엘윈 숲 같은",
+    "{초반 지역}에선 사라졌습니다."
+   ],
+   "sticker": [
+    "초반 지역 X",
+    "red"
+   ]
+  },
+  {
+   "src": "U",
+   "ss": 95,
+   "cx": 656,
+   "caps": [
+    "사냥꾼의 징표 {143 → 90} 너프,",
+    "대신 {펫 체력 25%} 상승!"
+   ],
+   "sticker": [
+    "사냥꾼 너프",
+    "red"
+   ]
+  },
+  {
+   "src": "G",
+   "ss": 134,
+   "cx": 656,
+   "caps": [
+    "팔로우하고, 더 다양한",
+    "{게임 소식} 만나 보세요!"
+   ]
+  }
+ ]
+}
