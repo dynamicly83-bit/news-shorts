@@ -26,7 +26,7 @@ def make(top,bot,tg,l1,l2,out):
     im=Image.alpha_composite(im.convert("RGBA"),ov); d=ImageDraw.Draw(im)
     tag(d,tg[0],720,tg[1]); y=line(d,830,l1,120); line(d,y,l2,130)
     im.convert("RGB").save(out,quality=92)
-make(("9.8",0.3),("12.10",0.5),("시어머니가 던져 준 이불",R),
-     [("낡은 솜이불 ",WH,None),("뜯어 보니",Y,None)],[("1,500만 원",K,Y)],"thumb/short1_thumb.jpg")
-make(("18.5",0.5),("21.10",0.35),("한 달 뒤, 읍내 금은방",(40,40,40)),
-     [("진열장 속 ",WH,None),("금반지",Y,None)],[("판 사람은 ",WH,None),("동서",K,Y)],"thumb/short2_thumb.jpg")
+make(("9.8",0.3),("1.5",0.5),("시어머니가 던져 준 이불",R),
+     [("낡은 솜이불 ",WH,None),("속에",Y,None)],[("뭔가 ",WH,None),("들어 있다",K,Y)],"thumb/short1_thumb.jpg")
+make(("18.5",0.5),("18.4",0.35),("읍내 금은방",(40,40,40)),
+     [("진열장 속 ",WH,None),("금반지",Y,None)],[("이 반지가 ",WH,None),("왜 여기에?",K,Y)],"thumb/short2_thumb.jpg")

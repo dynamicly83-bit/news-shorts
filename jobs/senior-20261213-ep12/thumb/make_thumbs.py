@@ -29,21 +29,21 @@ def panel(pairs):
 Y,WH,R,K=(255,226,40),(255,255,255),(255,52,52),(0,0,0)
 def tag(d,txt,x,y,bg=(255,52,52)):
     f=font(40); w=d.textlength(txt,font=f); d.rounded_rectangle((x,y,x+w+36,y+64),12,fill=bg); d.text((x+18,y+4),txt,font=f,fill=WH)
-# A: 이불 던지는 시어머니 + 솜 속 통장
-im=panel([("9.8",640,0.5,0.35),("12.10",640,0.5,0.5)]); d=ImageDraw.Draw(im)
-tag(d,"동서는 금반지, 나는…",30,30,(40,40,40)); tag(d,"솜 속에서 나온 것",1280-380,30)
-y=line(d,420,[("\"이거나 가져가라\" ",WH,None),("낡은 솜이불",Y,None)],96)
-line(d,y,[("뜯어 보니 ",WH,None),("1,500만 원",K,Y)],110)
+# A
+im=panel([("9.8",640,0.5,0.35),("1.5",640,0.5,0.5)]); d=ImageDraw.Draw(im)
+tag(d,"동서는 금반지, 나는…",30,30,(40,40,40)); tag(d,"친정 가는 날",1280-290,30)
+y=line(d,420,[("\"이거나 가져가라\" ",Y,None),("낡은 솜이불",WH,None)],96)
+line(d,y,[("솜 속에서 ",WH,None),("딱딱한 게 만져졌다",K,Y)],100)
 im.convert("RGB").save("thumb/thumb_a.jpg",quality=92)
-# B: 동서 웃음 + 우는 며느리
-im=panel([("9.10",640,0.5,0.35),("13.10",640,0.5,0.4)]); d=ImageDraw.Draw(im)
+# B
+im=panel([("9.10",640,0.5,0.35),("1.9",640,0.5,0.4)]); d=ImageDraw.Draw(im)
 tag(d,"12년 맏며느리",30,30)
 y=line(d,410,[("\"형님은 ",WH,None),("이불이네요",Y,None),("\"",WH,None)],100)
-line(d,y,[("그 이불 속 ",WH,None),("시어머니 편지",R,None)],110)
+line(d,y,[("그 이불을 ",WH,None),("뜯는 순간",K,Y)],110)
 im.convert("RGB").save("thumb/thumb_b.jpg",quality=92)
-# C: 반지 끼워주는 시어머니 + 동서
-im=panel([("21.11",640,0.5,0.4),("21.10",640,0.5,0.35)]); d=ImageDraw.Draw(im)
-tag(d,"가족회의 그날",30,30,(40,40,40)); tag(d,"금반지의 행방",1280-310,30)
-y=line(d,420,[("\"그 돈, ",WH,None),("내가 줬다",Y,None),("\"",WH,None)],100)
-line(d,y,[("동서가 판 반지는 ",WH,None),("며느리 손에",K,Y)],100)
+# C
+im=panel([("20.8",640,0.5,0.35),("20.10",640,0.5,0.35)]); d=ImageDraw.Draw(im)
+tag(d,"가족회의 그날",30,30,(40,40,40)); tag(d,"사라진 천만 원",1280-320,30)
+y=line(d,420,[("\"형님이 ",WH,None),("빼 쓰셨죠?",Y,None),("\"",WH,None)],100)
+line(d,y,[("시어머니가 꺼낸 ",WH,None),("이불 한 채",K,Y)],100)
 im.convert("RGB").save("thumb/thumb_c.jpg",quality=92)
