@@ -1,0 +1,168 @@
+{
+ "tag": "와우 포에버",
+ "tag_color": "blue",
+ "title": "하이잘 {2넴} 공략",
+ "out": "wow_hyjal_02.mp4",
+ "sources": {
+  "E": {
+   "file": "O5vzOHxUlOQ_00751_01828.mp4",
+   "credit": "영상: Esfand · CC BY",
+   "url": "https://www.youtube.com/watch?v=O5vzOHxUlOQ",
+   "license_checked": "2026-12-14"
+  },
+  "M": {
+   "file": "Xpy3ZsaaY8A_00150_00300.mp4",
+   "credit": "영상: Mana im Rucksack · CC BY",
+   "url": "https://www.youtube.com/watch?v=Xpy3ZsaaY8A",
+   "license_checked": "2026-12-14"
+  }
+ },
+ "thumb": {
+  "src": "E",
+  "ss": 456,
+  "cx": 800,
+  "bright": true,
+  "corner": "WOW FOREVER",
+  "lines": [
+   "하이잘 2넴 {전멸 원인}?!",
+   "이거 모르면 {방이 꽉 참}"
+  ],
+  "sticker": [
+   "부패의 고대정령",
+   "red"
+  ]
+ },
+ "shots": [
+  {
+   "src": "E",
+   "ss": 459.5,
+   "cx": 566,
+   "bright": false,
+   "caps": [
+    "하이잘 2넴 {부패의 고대정령},",
+    "시간 끌면 방이 {버섯으로 꽉} 찹니다."
+   ],
+   "sticker": [
+    "하이잘 2넴",
+    "red"
+   ]
+  },
+  {
+   "src": "E",
+   "ss": 368,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "탱커 {둘}, 힐러 {다섯}.",
+    "피해 대부분이 {자연 피해}, {자연 저항} 필수!"
+   ],
+   "sticker": [
+    "준비물",
+    "green"
+   ]
+  },
+  {
+   "src": "E",
+   "ss": 140,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "들어가기 전에 {방 안 몹}부터",
+    "싹 정리해서 {공간 확보}!"
+   ]
+  },
+  {
+   "src": "E",
+   "ss": 376.3,
+   "cx": 686,
+   "bright": false,
+   "caps": [
+    "첫째, {썩어가는 숨결}.",
+    "맞으면 {받는 치유량 감소}!"
+   ],
+   "sticker": [
+    "TIP 1",
+    "orange"
+   ]
+  },
+  {
+   "src": "E",
+   "ss": 378.5,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "숨결 {한두 번}마다",
+    "{두 번째 탱커}가 넘겨받기."
+   ]
+  },
+  {
+   "src": "E",
+   "ss": 298,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "근딜은 {보스 뒤},",
+    "원딜·힐러는 {뒤쪽 20~30m}, 한쪽에!"
+   ]
+  },
+  {
+   "src": "M",
+   "ss": 31,
+   "cx": 700,
+   "bright": false,
+   "caps": [
+    "둘째, {진균증}. 약 12초마다 질병,",
+    "해제하면 그 자리에 {버섯}이 자랍니다."
+   ],
+   "sticker": [
+    "TIP 2",
+    "orange"
+   ]
+  },
+  {
+   "src": "M",
+   "ss": 42,
+   "cx": 700,
+   "bright": false,
+   "caps": [
+    "먼저 {가장자리}로 빠진 다음 해제!",
+    "{버섯밭} 밟으면 다시 걸립니다."
+   ]
+  },
+  {
+   "src": "E",
+   "ss": 451,
+   "cx": 800,
+   "bright": false,
+   "caps": [
+    "셋째, {부패 작용}. 약 50초마다",
+    "서 있던 자리마다 {버섯 폭발}!",
+    "보스까지 {다 같이} 빈자리로!"
+   ],
+   "sticker": [
+    "TIP 3",
+    "red"
+   ]
+  },
+  {
+   "src": "E",
+   "ss": 462,
+   "cx": 800,
+   "bright": false,
+   "caps": [
+    "방이 좁아질수록 위험!",
+    "마지막 1/3에 {물약·큰 기술} 몰아 쓰기."
+   ]
+  },
+  {
+   "src": "E",
+   "ss": 600,
+   "cx": 656,
+   "bright": false,
+   "caps": [
+    "팔로우하고, 더 다양한",
+    "{게임 소식} 만나 보세요."
+   ]
+  }
+ ]
+}
