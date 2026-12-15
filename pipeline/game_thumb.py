@@ -46,29 +46,44 @@ def fit_width(d, text, path, size, maxw):
 
 def main(spec_path, out):
     s = json.load(open(spec_path))
-    im = Image.new("RGB", (W, H), (8, 8, 10))
-    # 게임 화면: 아래 58%
     fr = grab(s["frame"], s.get("ss", 0))
     if s.get("src_crop"):  # 원본에서 UI·얼굴캠을 빼고 쓸 영역 (0~1 비율)
         a, b, c, e = s["src_crop"]
         fr = fr.crop((int(a * fr.width), int(b * fr.height), int(c * fr.width), int(e * fr.height)))
-    gh = int(H * s.get("game_h", 0.52))
-    sc = gh / fr.height
-    fr = fr.resize((int(fr.width * sc), gh), Image.LANCZOS)
+    # 전체 화면을 게임 사진으로 채움 (대표 지정 2026-12-15: 위쪽을 검게 칠하지 않음)
+    fr0 = fr
+    sc = max(W / fr.width, H / fr.height)
+    fr = fr.resize((int(fr.width * sc) + 1, int(fr.height * sc) + 1), Image.LANCZOS)
     cx = int(fr.width * s.get("cx", 0.5))
     x0 = max(0, min(fr.width - W, cx - W // 2))
-    fr = fr.crop((x0, 0, x0 + W, gh))
-    fr = ImageEnhance.Brightness(fr).enhance(s.get("bright", 1.1))
-    fr = ImageEnhance.Contrast(fr).enhance(1.08)
-    im.paste(fr, (0, H - gh))
-    # 위로 갈수록 검게
-    fade = Image.new("L", (1, gh))
-    for y in range(gh):
-        t = y / (gh * 0.45)
-        fade.putpixel((0, y), int(255 * max(0, 1 - t) ** 1.4))
-    fade = fade.resize((W, gh))
-    im.paste(Image.new("RGB", (W, gh), (8, 8, 10)), (0, H - gh), fade)
-
+    y0 = int((fr.height - H) * s.get("cy", 0.5))
+    im = fr.crop((x0, y0, x0 + W, y0 + H))
+    if s.get("fit"):  # 사진 전체가 더 보이게: 흐린 같은 사진 위에 넓게 한 장 더 (경계는 부드럽게)
+        from PIL import ImageFilter
+        im = im.filter(ImageFilter.GaussianBlur(28))
+        src = fr0
+        fw = int(W * s["fit"]); fh = int(src.height * fw / src.width)
+        fg = src.resize((fw, fh), Image.LANCZOS)
+        fx = int(fw * s.get("cx", 0.5)) - W // 2
+        fx = max(0, min(fw - W, fx))
+        fg = fg.crop((fx, 0, fx + W, fh))
+        mask = Image.new("L", (1, fh))
+        for yy in range(fh):
+            e = min(yy, fh - 1 - yy) / 120
+            mask.putpixel((0, yy), int(255 * min(1, e)))
+        cy = int(H * s.get("fit_y", 0.7)) - fh // 2
+        im.paste(fg, (0, cy), mask.resize((W, fh)))
+    im = ImageEnhance.Brightness(im).enhance(s.get("bright", 1.1))
+    im = ImageEnhance.Contrast(im).enhance(1.08)
+    # 글씨 뒤만 살짝 어둡게 (아주 옅게)
+    shade = Image.new("L", (1, H))
+    for y in range(H):
+        a = 0.0
+        if 230 < y < 1080:
+            t = 1 - abs(y - 650) / 430
+            a = max(0, t) ** 0.8 * s.get("shade", 0.42)
+        shade.putpixel((0, y), int(255 * a))
+    im.paste(Image.new("RGB", (W, H), (0, 0, 0)), (0, 0), shade.resize((W, H)))
     d = ImageDraw.Draw(im)
     # 태그 알약
     ft = font(BOLD, 40)
@@ -81,7 +96,7 @@ def main(spec_path, out):
     # 큰 제목
     fT = fit_width(d, s["title"], BLACK, 230, W - 120)
     d.text((W / 2, 560), s["title"], font=fT, fill="white", anchor="mm",
-           stroke_width=4, stroke_fill=(0, 0, 0))
+           stroke_width=8, stroke_fill=(0, 0, 0))
     # 노란 테두리 알약
     fB = font(BLACK, 120)
     bw = d.textlength(s["badge"], font=fB)
@@ -92,7 +107,7 @@ def main(spec_path, out):
     # 빨간 부제
     fS = fit_width(d, s["sub"], BOLD, 64, W - 140)
     d.text((W / 2, 960), s["sub"], font=fS, fill=RED, anchor="mm",
-           stroke_width=3, stroke_fill=(0, 0, 0))
+           stroke_width=5, stroke_fill=(0, 0, 0))
     im.save(out, quality=92)
 
 
