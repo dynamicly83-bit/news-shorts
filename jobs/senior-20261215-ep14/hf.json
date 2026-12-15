@@ -1,0 +1,648 @@
+{
+ "image_model": "soul/cinema",
+ "resolution": "1080p",
+ "style": "Photorealistic cinematic film still from a Korean TV drama, real Korean people, natural skin texture, 35mm lens, shallow depth of field, soft natural cinematic lighting, contemporary South Korea, no text, no letters, no subtitles, no logos, no watermark",
+ "chars": {
+  "JEONGSUN": "72-year-old Korean widow, short gray permed hair, gentle but firm face, wearing a plain cardigan and a floral apron",
+  "DONGMIN": "48-year-old Korean man, neatly combed hair, tired eyes, wearing an expensive-looking navy suit without a tie",
+  "HYERIN": "45-year-old Korean woman, stylish shoulder-length hair, elegant makeup, beige coat, designer handbag",
+  "DONGHUN": "45-year-old Korean man, soft round face, glasses, casual gray jacket, timid posture",
+  "EUNJEONG": "42-year-old Korean woman, hair tied back, kind tired face, light pink nursing assistant scrubs or a simple sweater",
+  "DAEUN": "16-year-old Korean girl, long straight hair, high school uniform",
+  "MANSEOK": "76-year-old thin Korean man, weathered carpenter's face, short white hair, gaunt from illness",
+  "HAN": "75-year-old Korean man, gray hair, round glasses, old-fashioned suit with vest, kind solemn face",
+  "REALTOR": "Korean man in his fifties with slicked hair, cheap gray suit, holding a clipboard"
+ },
+ "items": [
+  {
+   "id": "1.1",
+   "prompt": "A Korean dining table: DONGMIN's hands pushing real estate documents and a pen toward an old woman, a red seal pouch on the table, tense",
+   "video": {
+    "prompt": "the man's hands slide the documents and pen across the table, subtle push-in",
+    "camera": "dolly_in",
+    "model": "/lightricks/ltx-2.5/image-to-video/fast"
+   }
+  },
+  {
+   "id": "1.2",
+   "prompt": "Close-up of an old woman's wrinkled hand placing a small old silver cassette voice recorder on a dining table and pressing the play button",
+   "video": {
+    "prompt": "the old hand sets down the recorder and presses the play button, the tape reels start turning, slow push-in",
+    "camera": "dolly_in",
+    "model": "/lightricks/ltx-2.5/image-to-video/fast"
+   }
+  },
+  {
+   "id": "1.3",
+   "prompt": "HYERIN holding a red seal pouch in her hand at a dining table, DONGHUN looking away out the window"
+  },
+  {
+   "id": "1.4",
+   "prompt": "A framed memorial photo of MANSEOK with a black ribbon on a cabinet, incense smoke"
+  },
+  {
+   "id": "1.5",
+   "prompt": "A two-story red brick Korean house with a persimmon tree in the yard, autumn"
+  },
+  {
+   "id": "1.6",
+   "prompt": "JEONGSUN taking a small object out of her apron pocket at a dining table, calm face"
+  },
+  {
+   "id": "1.7",
+   "prompt": "Close-up of a small old silver cassette voice recorder on a wooden dining table"
+  },
+  {
+   "id": "1.9",
+   "prompt": "Close-up of a cassette recorder's spinning tape reels, warm light"
+  },
+  {
+   "id": "1.10",
+   "prompt": "DONGMIN frozen at the dining table, staring at the recorder in shock"
+  },
+  {
+   "id": "1.11",
+   "prompt": "Close-up of DONGMIN's face turning pale"
+  },
+  {
+   "id": "1.15",
+   "prompt": "Close-up of an old silver voice recorder in an old woman's hands, soft light"
+  },
+  {
+   "id": "2.1",
+   "prompt": "JEONGSUN sitting on a wooden porch of a red brick house, autumn afternoon"
+  },
+  {
+   "id": "2.2",
+   "prompt": "An old black-and-white wedding photo of a young Korean couple in the 1970s"
+  },
+  {
+   "id": "2.3",
+   "prompt": "MANSEOK in his sixties working with a hand plane at a wooden workbench in a small workshop, sawdust"
+  },
+  {
+   "id": "2.4",
+   "prompt": "A two-story red brick Korean house on the outskirts of a small city, persimmon tree, blue sky"
+  },
+  {
+   "id": "2.5",
+   "prompt": "Flashback 1980s: a young Korean man laying bricks to build a house, film grain"
+  },
+  {
+   "id": "2.6",
+   "prompt": "A big persimmon tree full of orange persimmons in a Korean house yard"
+  },
+  {
+   "id": "2.7",
+   "prompt": "Dried persimmons hanging on strings under the eaves of a Korean house, boxes being packed"
+  },
+  {
+   "id": "2.9",
+   "prompt": "DONGMIN in a suit walking in a Seoul office lobby"
+  },
+  {
+   "id": "2.10",
+   "prompt": "DONGHUN smiling shyly at a family table"
+  },
+  {
+   "id": "2.11",
+   "prompt": "EUNJEONG in nursing scrubs in a hospital corridor, with DAEUN in school uniform"
+  },
+  {
+   "id": "2.12",
+   "prompt": "MANSEOK smiling, patting EUNJEONG's shoulder in the yard"
+  },
+  {
+   "id": "3.1",
+   "prompt": "A doctor showing a lung X-ray on a monitor to MANSEOK and JEONGSUN in a hospital office"
+  },
+  {
+   "id": "3.3",
+   "prompt": "JEONGSUN typing on a smartphone family group chat at night, screen text blurred unreadable"
+  },
+  {
+   "id": "3.4",
+   "prompt": "DONGMIN on the phone in a busy office, glancing at his watch"
+  },
+  {
+   "id": "3.6",
+   "prompt": "DONGHUN placing a fruit basket by MANSEOK's bed, sitting awkwardly"
+  },
+  {
+   "id": "3.8",
+   "prompt": "EUNJEONG getting off a night bus with a bag, tired, at dawn"
+  },
+  {
+   "id": "3.9",
+   "prompt": "EUNJEONG wiping MANSEOK's back with a towel at night in a bedroom"
+  },
+  {
+   "id": "3.10",
+   "prompt": "EUNJEONG dozing sitting beside MANSEOK's bed at night"
+  },
+  {
+   "id": "3.11",
+   "prompt": "EUNJEONG quietly handing an envelope of money to her mother in the kitchen"
+  },
+  {
+   "id": "3.12",
+   "prompt": "EUNJEONG waving her hand with a smile to refuse, mother looking at her"
+  },
+  {
+   "id": "4.2",
+   "prompt": "Flashback 1990s: a little Korean girl washing worn-out sneakers in a basin"
+  },
+  {
+   "id": "4.3",
+   "prompt": "Flashback 1990s: a carpenter with a bandaged hand sitting at home, worried"
+  },
+  {
+   "id": "4.4",
+   "prompt": "Flashback 1990s: a 10-year-old Korean girl holding out a handful of coins to her father"
+  },
+  {
+   "id": "4.5",
+   "prompt": "A small glass jar full of old coins on a workshop shelf, dusty light"
+  },
+  {
+   "id": "4.6",
+   "prompt": "Flashback: a young man with a university acceptance letter, parents proud"
+  },
+  {
+   "id": "4.7",
+   "prompt": "Flashback: a teenage girl entering a nursing academy building"
+  },
+  {
+   "id": "4.10",
+   "prompt": "JEONGSUN looking at the glass jar of coins with moist eyes"
+  },
+  {
+   "id": "5.2",
+   "prompt": "MANSEOK lying in bed weakly asking his wife something"
+  },
+  {
+   "id": "5.3",
+   "prompt": "HAN entering a house carrying an old leather briefcase"
+  },
+  {
+   "id": "5.4",
+   "prompt": "JEONGSUN leaving the house with a shopping bag, looking back curiously"
+  },
+  {
+   "id": "5.5",
+   "prompt": "MANSEOK lying exhausted in bed, HAN packing documents into his briefcase"
+  },
+  {
+   "id": "5.7",
+   "prompt": "Close-up of MANSEOK's thin hand holding his wife's hand on a blanket"
+  },
+  {
+   "id": "5.8",
+   "prompt": "MANSEOK speaking seriously to his wife from his bed"
+  },
+  {
+   "id": "5.10",
+   "prompt": "MANSEOK with a faint knowing smile, eyes closed"
+  },
+  {
+   "id": "6.1",
+   "prompt": "A Korean funeral hall with a large chrysanthemum altar and a portrait"
+  },
+  {
+   "id": "6.2",
+   "prompt": "DONGMIN in black funeral clothes with a mourning armband greeting guests, rows of wreaths"
+  },
+  {
+   "id": "6.4",
+   "prompt": "DONGMIN loading a wooden condolence money box into the trunk of his sedan in a funeral hall parking lot"
+  },
+  {
+   "id": "6.5",
+   "prompt": "JEONGSUN in black hanbok speaking to her son by the car"
+  },
+  {
+   "id": "6.6",
+   "prompt": "DONGMIN closing the car trunk, smiling falsely"
+  },
+  {
+   "id": "6.8",
+   "prompt": "EUNJEONG washing piles of dishes in a funeral hall kitchen"
+  },
+  {
+   "id": "7.1",
+   "prompt": "Night, the living room of the red brick house after a memorial ritual"
+  },
+  {
+   "id": "7.3",
+   "prompt": "HYERIN bringing tea on a tray while DONGMIN takes a paper out of his bag"
+  },
+  {
+   "id": "7.4",
+   "prompt": "Close-up of a real estate price list paper on a table, numbers blurred unreadable"
+  },
+  {
+   "id": "7.5",
+   "prompt": "DONGMIN speaking persuasively at a living room table"
+  },
+  {
+   "id": "7.8",
+   "prompt": "HYERIN smiling and showing a silver town brochure"
+  },
+  {
+   "id": "7.9",
+   "prompt": "JEONGSUN putting down her teacup firmly"
+  },
+  {
+   "id": "7.11",
+   "prompt": "A price list left on an empty dining table under a lamp"
+  },
+  {
+   "id": "7.12",
+   "prompt": "JEONGSUN alone staring down at the paper, lonely"
+  },
+  {
+   "id": "8.1",
+   "prompt": "JEONGSUN answering an old landline phone in her living room"
+  },
+  {
+   "id": "8.4",
+   "prompt": "Close-up of JEONGSUN's shocked face holding the phone"
+  },
+  {
+   "id": "8.5",
+   "prompt": "Close-up of a trembling old hand holding a phone receiver"
+  },
+  {
+   "id": "8.6",
+   "prompt": "JEONGSUN weeding her vegetable garden energetically"
+  },
+  {
+   "id": "8.8",
+   "prompt": "DONGMIN on the phone in his car, annoyed"
+  },
+  {
+   "id": "8.11",
+   "prompt": "JEONGSUN standing alone under the persimmon tree in the yard at dusk"
+  },
+  {
+   "id": "9.1",
+   "prompt": "DONGHUN on the phone, gentle voice"
+  },
+  {
+   "id": "9.3",
+   "prompt": "JEONGSUN crying while holding the phone, sitting on the floor"
+  },
+  {
+   "id": "9.6",
+   "prompt": "DONGMIN on the phone, irritated"
+  },
+  {
+   "id": "9.7",
+   "prompt": "JEONGSUN realizing something, hand on chest"
+  },
+  {
+   "id": "9.8",
+   "prompt": "DONGHUN and DONGMIN talking secretly over drinks in a bar"
+  },
+  {
+   "id": "9.10",
+   "prompt": "JEONGSUN sitting in front of her husband's portrait at night speaking to it"
+  },
+  {
+   "id": "10.1",
+   "prompt": "Close-up of a smartphone group chat, all text blurred unreadable"
+  },
+  {
+   "id": "10.4",
+   "prompt": "DONGMIN typing a message on his phone with a cold face"
+  },
+  {
+   "id": "10.7",
+   "prompt": "EUNJEONG reading her phone silently, hurt"
+  },
+  {
+   "id": "10.8",
+   "prompt": "EUNJEONG on the phone at night in a small rented room"
+  },
+  {
+   "id": "10.11",
+   "prompt": "JEONGSUN lying awake at night, tears"
+  },
+  {
+   "id": "11.1",
+   "prompt": "JEONGSUN entering a dark woodworking workshop at night with a flashlight"
+  },
+  {
+   "id": "11.2",
+   "prompt": "A carpenter's workshop wall with neatly hung planes and chisels, sawdust"
+  },
+  {
+   "id": "11.3",
+   "prompt": "A small glass jar of coins on the workshop shelf"
+  },
+  {
+   "id": "11.4",
+   "prompt": "An old worn notebook on a workbench"
+  },
+  {
+   "id": "11.5",
+   "prompt": "Close-up of handwritten notebook pages, unreadable blurred handwriting"
+  },
+  {
+   "id": "11.10",
+   "prompt": "Close-up of a shaky handwritten line in a notebook, unreadable"
+  },
+  {
+   "id": "11.11",
+   "prompt": "JEONGSUN sitting on the workshop floor hugging a notebook, crying"
+  },
+  {
+   "id": "12.2",
+   "prompt": "HYERIN arriving with side dish containers, unusually sweet smile"
+  },
+  {
+   "id": "12.3",
+   "prompt": "HYERIN moving around the master bedroom, opening a drawer secretly"
+  },
+  {
+   "id": "12.4",
+   "prompt": "JEONGSUN opening an empty drawer, surprised"
+  },
+  {
+   "id": "12.5",
+   "prompt": "A red silk seal pouch, close-up"
+  },
+  {
+   "id": "12.7",
+   "prompt": "DONGMIN on the phone speaking smoothly"
+  },
+  {
+   "id": "12.9",
+   "prompt": "JEONGSUN taking an old silver voice recorder from deep inside a wardrobe"
+  },
+  {
+   "id": "12.10",
+   "prompt": "Flashback: MANSEOK in bed at night speaking quietly into a small recorder"
+  },
+  {
+   "id": "12.11",
+   "prompt": "JEONGSUN holding the recorder, hesitating"
+  },
+  {
+   "id": "13.1",
+   "prompt": "EUNJEONG and DAEUN arriving at the brick house on a weekend"
+  },
+  {
+   "id": "13.2",
+   "prompt": "DAEUN looking at her smartphone, cautious"
+  },
+  {
+   "id": "13.4",
+   "prompt": "JEONGSUN surprised at the kitchen table"
+  },
+  {
+   "id": "13.5",
+   "prompt": "EUNJEONG sighing, explaining"
+  },
+  {
+   "id": "13.6",
+   "prompt": "JEONGSUN's face hardening as she understands"
+  },
+  {
+   "id": "13.8",
+   "prompt": "DONGMIN alone in a car staring at a stack of overdue bills"
+  },
+  {
+   "id": "14.1",
+   "prompt": "A small old judicial scrivener's office in a rural Korean town"
+  },
+  {
+   "id": "14.2",
+   "prompt": "HAN standing up and bowing to JEONGSUN in his office"
+  },
+  {
+   "id": "14.4",
+   "prompt": "HAN taking a thick document envelope out of an old safe"
+  },
+  {
+   "id": "14.7",
+   "prompt": "Close-up of an official property document on a desk, text blurred unreadable"
+  },
+  {
+   "id": "14.8",
+   "prompt": "HAN explaining calmly, pointing to a document"
+  },
+  {
+   "id": "14.9",
+   "prompt": "JEONGSUN stunned, hand on mouth"
+  },
+  {
+   "id": "15.1",
+   "prompt": "A bundle of handwritten IOU papers tied with string, text blurred unreadable"
+  },
+  {
+   "id": "15.4",
+   "prompt": "Close-up of a signature on an IOU paper, blurred unreadable"
+  },
+  {
+   "id": "15.6",
+   "prompt": "A notarized will in a folder, text blurred unreadable"
+  },
+  {
+   "id": "15.9",
+   "prompt": "HAN handing JEONGSUN a small folded note"
+  },
+  {
+   "id": "15.11",
+   "prompt": "JEONGSUN sitting alone on a rural bus stop bench, legs trembling"
+  },
+  {
+   "id": "16.1",
+   "prompt": "A Buddhist temple memorial ceremony, family in black bowing"
+  },
+  {
+   "id": "16.2",
+   "prompt": "DONGMIN entering the house with REALTOR"
+  },
+  {
+   "id": "16.4",
+   "prompt": "HYERIN taking documents and a red seal pouch out of her bag"
+  },
+  {
+   "id": "16.5",
+   "prompt": "DONGHUN sitting in a corner, EUNJEONG coming out of the kitchen with an apron"
+  },
+  {
+   "id": "16.6",
+   "prompt": "DONGMIN flipping documents in front of his mother at the dining table, REALTOR beside him"
+  },
+  {
+   "id": "16.9",
+   "prompt": "EUNJEONG speaking up bravely"
+  },
+  {
+   "id": "16.10",
+   "prompt": "DONGMIN snapping angrily at his sister"
+  },
+  {
+   "id": "16.11",
+   "prompt": "JEONGSUN quietly holding EUNJEONG's hand under the table"
+  },
+  {
+   "id": "17.2",
+   "prompt": "JEONGSUN placing an old silver recorder on the dining table among documents"
+  },
+  {
+   "id": "17.5",
+   "prompt": "Close-up of a finger pressing the play button of a cassette recorder"
+  },
+  {
+   "id": "17.6",
+   "prompt": "The family around the table staring at the recorder"
+  },
+  {
+   "id": "17.8",
+   "prompt": "The living room frozen in silence, everyone still"
+  },
+  {
+   "id": "17.10",
+   "prompt": "Close-up of a pen falling from DONGMIN's hand onto the documents"
+  },
+  {
+   "id": "18.3",
+   "prompt": "HYERIN slowly lowering the red seal pouch under the table"
+  },
+  {
+   "id": "18.6",
+   "prompt": "DONGHUN bowing his head in shame"
+  },
+  {
+   "id": "18.8",
+   "prompt": "EUNJEONG covering her mouth and starting to cry"
+  },
+  {
+   "id": "18.10",
+   "prompt": "JEONGSUN looking at her crying daughter tenderly"
+  },
+  {
+   "id": "19.3",
+   "prompt": "JEONGSUN's hands wrapping around the recorder tenderly"
+  },
+  {
+   "id": "19.4",
+   "prompt": "Flashback: MANSEOK and JEONGSUN picking persimmons together, smiling"
+  },
+  {
+   "id": "19.6",
+   "prompt": "Flashback: MANSEOK speaking into the recorder with a gentle smile at night"
+  },
+  {
+   "id": "19.9",
+   "prompt": "Persimmon branches tapping against a window, quiet room"
+  },
+  {
+   "id": "20.1",
+   "prompt": "REALTOR standing up awkwardly, grabbing his clipboard"
+  },
+  {
+   "id": "20.3",
+   "prompt": "JEONGSUN laying documents on the table one by one"
+  },
+  {
+   "id": "20.6",
+   "prompt": "DONGMIN speechless, sweating"
+  },
+  {
+   "id": "20.7",
+   "prompt": "EUNJEONG holding out her phone showing receipt photos, blurred"
+  },
+  {
+   "id": "20.9",
+   "prompt": "HYERIN standing up red-faced heading for the door"
+  },
+  {
+   "id": "20.11",
+   "prompt": "HYERIN's trembling hand putting a red seal pouch on the table"
+  },
+  {
+   "id": "21.1",
+   "prompt": "DONGMIN kneeling on the floor before his mother"
+  },
+  {
+   "id": "21.4",
+   "prompt": "DONGMIN sobbing, shoulders shaking"
+  },
+  {
+   "id": "21.7",
+   "prompt": "JEONGSUN speaking firmly to her kneeling son"
+  },
+  {
+   "id": "21.9",
+   "prompt": "DONGMIN turning to EUNJEONG, apologizing with his head down"
+  },
+  {
+   "id": "22.1",
+   "prompt": "DONGHUN catching his mother in the yard at dusk"
+  },
+  {
+   "id": "22.6",
+   "prompt": "DONGHUN wiping tears under the persimmon tree"
+  },
+  {
+   "id": "22.8",
+   "prompt": "JEONGSUN nodding, gentle smile"
+  },
+  {
+   "id": "23.1",
+   "prompt": "EUNJEONG and DAEUN washing dishes together at night"
+  },
+  {
+   "id": "23.3",
+   "prompt": "JEONGSUN speaking to her daughter at the kitchen table"
+  },
+  {
+   "id": "23.5",
+   "prompt": "A sunny empty second-floor room with wooden furniture made by a carpenter"
+  },
+  {
+   "id": "23.6",
+   "prompt": "EUNJEONG in rubber gloves sitting down on the floor in tears"
+  },
+  {
+   "id": "23.8",
+   "prompt": "DAEUN hugging her grandmother around the neck"
+  },
+  {
+   "id": "24.2",
+   "prompt": "JEONGSUN packing a lunch box in the morning kitchen for DAEUN"
+  },
+  {
+   "id": "24.4",
+   "prompt": "DONGMIN alone pruning the persimmon tree with shears"
+  },
+  {
+   "id": "24.5",
+   "prompt": "DONGHUN arriving with grocery bags"
+  },
+  {
+   "id": "24.6",
+   "prompt": "Persimmon tree full of orange fruit in autumn sunlight"
+  },
+  {
+   "id": "24.7",
+   "prompt": "JEONGSUN packing dried persimmons into gift boxes"
+  },
+  {
+   "id": "24.8",
+   "prompt": "Close-up of a handwritten note placed in a gift box, unreadable writing"
+  },
+  {
+   "id": "24.9",
+   "prompt": "An old silver recorder on a bedside table under lamplight"
+  },
+  {
+   "id": "24.11",
+   "prompt": "The red brick house at sunset, warm and peaceful"
+  }
+ ]
+}
