@@ -108,7 +108,10 @@ for i, (s, line) in enumerate(zip(SHOTS, LINES)):
         p = os.path.join(TMP, f"c{n}_{k}.png"); cap_png(c, p)
         a = t; t += vd * len(c) / tot; b = t if k < len(cs) - 1 else D
         capin += ["-i", p]; filt.append((a, b))
-    if src.get("kind") == "image":
+    if src.get("kind") == "image" and s.get("zoom") == "none":
+        vin = ["-loop", "1", "-t", f"{D:.3f}", "-i", path]
+        base = f"[0:v]scale={W}:{H},fps={FPS},setsar=1[v0]"
+    elif src.get("kind") == "image":
         z = "min(zoom+0.0006,1.15)" if s.get("zoom", "in") == "in" else "if(eq(on,0),1.15,max(zoom-0.0006,1.0))"
         vin = ["-loop", "1", "-t", f"{D:.3f}", "-i", path]
         base = (f"[0:v]scale=2560:-2,crop=2560:1440,zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
@@ -116,7 +119,9 @@ for i, (s, line) in enumerate(zip(SHOTS, LINES)):
     else:
         sp = s.get("speed", 1.0)
         vin = ["-ss", str(s.get("ss", 0)), "-t", f"{D * sp + 0.2:.3f}", "-i", path]
-        top = "crop=iw/1.4:ih/1.4:(iw-ow)/2:0," if s.get("crop_top") else ""   # 원본 아래 글자(영문 자막) 잘라내기
+        top = "crop=iw/1.4:ih/1.4:(iw-ow)/2:0," if s.get("crop_top") else ""
+        if s.get("crop"):                   # [x, y, w, h] 비율 — 방송 화면의 웹캠 등을 잘라냄
+            cx, cy, cw, ch = s["crop"]; top += f"crop=iw*{cw}:ih*{ch}:iw*{cx}:ih*{cy},"   # 원본 아래 글자(영문 자막) 잘라내기
         base = (f"[0:v]setpts=PTS/{sp},{top}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1"
                 + (",eq=brightness=0.06:saturation=1.05" if s.get("bright") else "") + ",tpad=stop_mode=clone:stop_duration=30[v0]")  # 짧은 클립(설명 애니메이션)은 마지막 화면 유지
     fc = [base, "[v0][1:v]overlay=0:0[v1]"]; last = "v1"
