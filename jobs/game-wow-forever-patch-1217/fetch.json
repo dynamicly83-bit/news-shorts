@@ -1,0 +1,11 @@
+{"source": "worldofwarcraft.blizzard.com/ko-kr/game/classes (Blizzard 공식 직업 소개 페이지, 블리자드 비디오 정책 범위에서 사용)",
+ "items": [
+  {"name": "class_paladin.png", "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt3452e3b114fab0cd/bltd4a13696f25f2dee/5ee790ac63a2d9709383091f/B4ZGRYVOJPMG1457037522384.png"},
+  {"name": "class_priest.png",  "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt3452e3b114fab0cd/blt099018964a6c16a5/5ee78c01e35f99710ac79039/JTJ38GJ85HYS1457037516092.png"},
+  {"name": "class_shaman.png",  "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt3452e3b114fab0cd/blt3449d556e0726126/5ee79283e8f74907ecce029d/AKCSYJTTPW3R1457037502556.png"},
+  {"name": "class_warrior.png", "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt3452e3b114fab0cd/blt0832522d9b547a53/5ee3e474d217327180733d15/WBKV55DJH5K41457037487603.png"},
+  {"name": "crest_paladin.png", "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt3452e3b114fab0cd/blt1da73d925b189bce/5ee790ae418a3c077bb238d7/19XLRJMFTB881457037521481.png"},
+  {"name": "crest_priest.png",  "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt3452e3b114fab0cd/blt11fabe7dc7912ba9/5ee78c0263a2d9709383090d/XZAE7Z08UVZM1457037515730.png"},
+  {"name": "crest_shaman.png",  "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt3452e3b114fab0cd/blt4f1234eeda8832a3/5ee7928563a2d9709383092b/IJFM2IEVGM6N1457037501982.png"},
+  {"name": "crest_warrior.png", "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt3452e3b114fab0cd/blte5777795e548c8c9/5ee3e476fc5bec085f1e6551/RPOZRXV8MCMC1457037487166.png"}
+ ]}

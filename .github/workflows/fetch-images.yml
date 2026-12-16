@@ -1,0 +1,35 @@
+name: 이미지 받기 (jobs/**/fetch.json)
+on:
+  workflow_dispatch:
+  push:
+    paths: ["jobs/**/fetch.json"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: 받기
+        run: |
+          set -e
+          for f in $(git diff --name-only HEAD~1 HEAD -- 'jobs/**/fetch.json' 2>/dev/null || true) $( [ "${{ github.event_name }}" = workflow_dispatch ] && ls jobs/*/fetch.json ); do
+            [ -f "$f" ] || continue
+            d="$(dirname "$f")/img"; mkdir -p "$d"
+            python3 - "$f" "$d" <<'PY'
+          import json, sys, subprocess, os
+          items = json.load(open(sys.argv[1]))["items"]
+          for it in items:
+              out = os.path.join(sys.argv[2], it["name"])
+              if os.path.exists(out): continue
+              subprocess.run(["curl", "-fsSL", "-m", "60", "-A", "Mozilla/5.0", "-o", out, it["url"]], check=True)
+              print(out, os.path.getsize(out))
+          PY
+          done
+      - name: 저장
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add jobs
+          git commit -m "이미지 받기" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
