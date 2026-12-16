@@ -199,13 +199,16 @@ def cast(ep, job):
     return chosen
 
 
-EL_MODELS = ("eleven_v4", "eleven_v3", "eleven_multilingual_v2")
+EL_MODELS = ("eleven_v4", "eleven_v3", "eleven_multilingual_v2")       # 대사: 1글자 1크레딧, 감정 표현 최상
+EL_CHEAP = ("eleven_v4_turbo", "eleven_flash_v2_5", "eleven_turbo_v2_5")  # 해설: 1글자 0.5크레딧
+EL_DEFAULT = {"narrator": "eleven_v4_turbo"}                              # 역할별 기본 모델 (나머지 인물 대사는 v4)
 
 
 def tts_eleven(text, path, voice_id, speed=1.0, model=None):
     """ElevenLabs 음성 (키: ELEVENLABS_API_KEY). 모델은 v4 → v3 → multilingual v2 순서로 시도."""
     key = os.environ["ELEVENLABS_API_KEY"]; last = None
-    for m in ([model] if model else []) + [x for x in EL_MODELS if x != model]:
+    chain = EL_CHEAP if model in EL_CHEAP else EL_MODELS       # 저렴한 모델이 안 되면 저렴한 쪽에서만 대체
+    for m in ([model] if model else []) + [x for x in chain if x != model]:
         body = {"text": text, "model_id": m, "language_code": "ko"}
         if speed and abs(speed - 1.0) > 0.01:
             body["voice_settings"] = {"speed": speed}
@@ -246,7 +249,7 @@ def main():
         for li, ln in enumerate(sc["lines"], 1):
             p = job / "voice" / f"s{si}_l{li}.mp3"
             if not p.exists():
-                vc = ep["voices"][ln["speaker"]]; tts(ln["text"], p, voices[ln["speaker"]], vc.get("speed", 1.0), vc.get("provider", "heygen"), vc.get("model"))
+                vc = ep["voices"][ln["speaker"]]; tts(ln["text"], p, voices[ln["speaker"]], vc.get("speed", 1.0), vc.get("provider", "heygen"), vc.get("model") or EL_DEFAULT.get(ln["speaker"], "eleven_v4"))
         img = job / "images" / f"s{si}.jpg"
         has_shots = any(l.get("shot") for s2 in ep["scenes"] for l in s2["lines"])
         if not img.exists() and sc.get("image") and not has_shots:
