@@ -7,6 +7,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: 키 모양 확인 (값은 출력하지 않음)
+        env:
+          K: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          python3 -c "import os;k=os.environ['K'];print('길이',len(k),'sk_시작',k.startswith('sk_'),'공백포함',k!=k.strip() or ' ' in k,'줄바꿈',chr(10) in k)"
       - name: 키 확인과 해설 목소리 배정
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
