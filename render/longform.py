@@ -19,7 +19,9 @@ GAP = 0.45   # 대사 뒤 쉼
 TAIL = 0.8   # 장면 끝 여유
 VENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS)]
 AENC = ["-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2"]
-COLORS = {"son": "#8EC5FF", "daughter_in_law": "#FF9E9E", "granddaughter": "#B8F2B0", "lawyer": "#D9C2FF"}
+COLORS = {"son": "#8EC5FF", "daughter_in_law": "#FF9E9E", "granddaughter": "#B8F2B0", "lawyer": "#D9C2FF",
+          "jeongsuk": "#FFD66B", "miseon": "#FF9E9E", "park": "#8EC5FF", "minho": "#B8F2B0", "jongman": "#E8C39E",
+          "hyunwoo": "#C9E4A6", "sales": "#D9C2FF", "young_ms": "#FFB3C7", "young_js": "#FFE9A8"}
 # 컷마다 카메라 움직임을 바꿔 지루하지 않게: (시작 확대, 끝 확대, 가로 이동, 세로 이동)
 MOVES = [(1.0, 1.12, 0, 0), (1.12, 1.0, 0, 0), (1.08, 1.08, -1, 0), (1.08, 1.08, 1, 0), (1.0, 1.1, 0, -1), (1.1, 1.02, 1, 1)]
 
