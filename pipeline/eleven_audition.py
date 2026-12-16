@@ -6,10 +6,27 @@ audition.json: {"roles": {"narrator": {"gender": "female", "age": "middle_aged",
 결과: jobs/eleven-audition/<역할>_<번호>_<이름>.mp3 와 voices.json (목소리 ID·설명)
 """
 import json, os, pathlib, sys, urllib.error, urllib.parse, urllib.request
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from senior_longform import tts_eleven  # noqa: E402
 
 KEY = os.environ["ELEVENLABS_API_KEY"]; API = "https://api.elevenlabs.io"
+
+EL_MODELS = ("eleven_v4", "eleven_v3", "eleven_multilingual_v2")
+
+
+def tts_eleven(text, path, voice_id, speed=1.0, model=None):
+    last = None
+    for m in ([model] if model else []) + [x for x in EL_MODELS if x != model]:
+        body = {"text": text, "model_id": m, "language_code": "ko"}
+        req = urllib.request.Request(f"{API}/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128", data=json.dumps(body).encode(),
+                                     method="POST", headers={"xi-api-key": KEY, "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                open(path, "wb").write(r.read())
+            return m
+        except urllib.error.HTTPError as e:
+            last = RuntimeError(f"{m}: {e.code} {e.read()[:300]!r}")
+            print(last)
+    raise last
+
 
 def call(method, path, body=None):
     req = urllib.request.Request(API + path, data=json.dumps(body).encode() if body is not None else None, method=method,
