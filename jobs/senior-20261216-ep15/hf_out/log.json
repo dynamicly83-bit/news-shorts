@@ -549,7 +549,8 @@
   "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a27ca7-f842-7e6e-9a3d-2d0bf6c3b4cd/ab50ae19-5c5a-42b0-b955-080d3fc72dd4.png"
  },
  "21.8": {
-  "error": "502 error code: 502\n"
+  "error": "502 error code: 502\n",
+  "image_url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/01a27ec1-e783-79a2-b88e-4f60d65764ef/43b0640d-c131-4aa8-94ad-1691d9cb1fc3.png"
  },
  "21.9": {
   "error": "403 {\"detail\":\"not_enough_credits\"}",
