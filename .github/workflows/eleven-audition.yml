@@ -10,6 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: 키 권한 확인
+        env:
+          K: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          echo "키 길이: ${#K}"
+          for u in /v1/user/subscription /v2/voices?page_size=1 "/v1/shared-voices?language=ko&page_size=1" /v1/models; do
+            echo "== $u"; curl -s -H "xi-api-key: $K" "https://api.elevenlabs.io$u" | head -c 300; echo; done
       - name: 한국어 목소리 찾아서 같은 대사로 만들기
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
