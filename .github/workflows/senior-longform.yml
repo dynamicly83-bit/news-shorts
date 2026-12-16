@@ -32,7 +32,7 @@ jobs:
       - name: 아직 안 만든 롱폼 만들기
         env:
           HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY || secrets.ELEVENLABS }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           NEWS_VOICE_ID: ${{ secrets.NEWS_VOICE_ID }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

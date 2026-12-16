@@ -9,12 +9,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: 키 모양 확인 (값은 출력하지 않음)
         env:
-          K: ${{ secrets.ELEVENLABS_API_KEY }}
+          K: ${{ secrets.ELEVENLABS_API_KEY || secrets.ELEVENLABS }}
         run: |
           python3 -c "import os;k=os.environ['K'];print('길이',len(k),'sk_시작',k.startswith('sk_'),'공백포함',k!=k.strip() or ' ' in k,'줄바꿈',chr(10) in k)"
       - name: 키 확인과 해설 목소리 배정
         env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY || secrets.ELEVENLABS }}
         run: |
           pip install -q fonttools 2>/dev/null || true
           python3 pipeline/eleven_check.py
