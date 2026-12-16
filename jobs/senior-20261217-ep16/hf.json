@@ -1,0 +1,707 @@
+{
+ "image_model": "soul/cinema",
+ "resolution": "1080p",
+ "style": "Photorealistic cinematic film still from a Korean TV drama, real Korean people, natural skin texture, 35mm lens, shallow depth of field, soft natural cinematic lighting, contemporary South Korea, no text, no letters, no subtitles, no logos, no watermark",
+ "chars": {
+  "JEONGSUK": "63-year-old Korean woman restaurant owner, short permed graying hair, kind but firm eyes, small build, plain clothes",
+  "MISEON": "63-year-old Korean woman, stylish dyed brown bob hair, pearl earrings, expensive camel coat, slightly raised chin, haughty look",
+  "PARK": "45-year-old Korean man restaurant manager, neat short hair, white shirt and navy vest, serious face",
+  "MINHO": "24-year-old Korean young man parking attendant, reflective safety vest over black jacket, cap, earnest face",
+  "JONGMAN": "Korean man in his 50s vegetable wholesaler in 1997, weathered tanned face, padded work jacket",
+  "HYUNWOO": "44-year-old Korean man vegetable wholesaler, practical work jacket, honest tired face",
+  "SALES": "50-year-old Korean man sales manager, gray suit, slick smile",
+  "YJS": "15-year-old Korean girl in 1977 black school uniform, short bob hair, thin, shy, head bowed",
+  "YMS": "15-year-old Korean girl in 1977 black school uniform, neat braids, confident, class president armband"
+ },
+ "items": [
+  {
+   "id": "1.1",
+   "prompt": "Exterior of a large traditional Korean hanok-style restaurant in suburban Gyeonggi at winter noon, busy parking lot"
+  },
+  {
+   "id": "1.2",
+   "prompt": "JEONGSUK wearing a fluorescent yellow parking safety vest and cap raising her hand to guide cars in a restaurant parking lot"
+  },
+  {
+   "id": "1.3",
+   "prompt": "A black luxury sedan pulling up to a restaurant entrance, ignoring a parking guide"
+  },
+  {
+   "id": "1.4",
+   "prompt": "Close-up of a black sedan driver window rolling down",
+   "video": {
+    "prompt": "the black sedan window slowly rolls down revealing a woman inside",
+    "camera": "dolly_in",
+    "model": "/lightricks/ltx-2.5/image-to-video/fast"
+   }
+  },
+  {
+   "id": "1.5",
+   "prompt": "MISEON in the driver seat of a sedan looking out the window with sunglasses on her head, dismissive expression"
+  },
+  {
+   "id": "1.6",
+   "prompt": "Close-up of JEONGSUK wearing a fluorescent yellow parking safety vest and cap frozen in shock"
+  },
+  {
+   "id": "1.8",
+   "prompt": "Faded old 1970s Korean middle school class photo, girls in black uniforms"
+  },
+  {
+   "id": "1.10",
+   "prompt": "JEONGSUK wearing a fluorescent yellow parking safety vest and cap standing beside the sedan, seen from inside the car"
+  },
+  {
+   "id": "2.1",
+   "prompt": "1970s rural Korean middle school wooden building in Chungcheong province, autumn"
+  },
+  {
+   "id": "2.2",
+   "prompt": "1970s Korean tenant farmer's thatched house with rice paddies"
+  },
+  {
+   "id": "2.3",
+   "prompt": "Close-up of an old aluminum lunch box with barley rice and pickled radish, 1970s"
+  },
+  {
+   "id": "2.4",
+   "prompt": "YJS eating from a half-opened lunch box with head bowed in a 1970s classroom"
+  },
+  {
+   "id": "2.6",
+   "prompt": "YMS lifting the lid of another girl's lunch box in a 1970s classroom"
+  },
+  {
+   "id": "2.7",
+   "prompt": "YMS laughing and showing a lunch box to classmates, pointing"
+  },
+  {
+   "id": "2.8",
+   "prompt": "1970s Korean classroom full of students in black uniforms laughing"
+  },
+  {
+   "id": "2.9",
+   "prompt": "A big rice mill in a 1970s Korean town, sacks of rice"
+  },
+  {
+   "id": "2.10",
+   "prompt": "Close-up of a fancy 1970s lunch box with white rice and rolled egg"
+  },
+  {
+   "id": "2.11",
+   "prompt": "YJS closing her lunch box lid quietly, eyes down"
+  },
+  {
+   "id": "3.1",
+   "prompt": "1970s Korean middle school graduation day at the school gate, students with flowers"
+  },
+  {
+   "id": "3.2",
+   "prompt": "1970s Seoul Guro industrial complex garment factory exterior"
+  },
+  {
+   "id": "3.3",
+   "prompt": "YMS among friends at a school gate pointing at someone, smirking"
+  },
+  {
+   "id": "3.5",
+   "prompt": "YJS holding a small cloth bag, saying goodbye with a sad smile"
+  },
+  {
+   "id": "3.6",
+   "prompt": "YJS on an old 1970s intercity bus looking out the window with tears"
+  },
+  {
+   "id": "3.7",
+   "prompt": "YJS's silhouette on the bus window as the countryside passes"
+  },
+  {
+   "id": "4.1",
+   "prompt": "1980s Korean factory dormitory room with eight thin mattresses on the floor"
+  },
+  {
+   "id": "4.2",
+   "prompt": "Rows of young Korean women working at sewing machines in a 1980s garment factory"
+  },
+  {
+   "id": "4.3",
+   "prompt": "Young Korean woman in 1980s clothes at a post office counter sending money"
+  },
+  {
+   "id": "4.5",
+   "prompt": "Young Korean woman holding a night school application paper, conflicted, 1980s"
+  },
+  {
+   "id": "4.7",
+   "prompt": "Young Korean woman sitting on a dormitory floor at night writing in a notebook"
+  },
+  {
+   "id": "4.9",
+   "prompt": "A strict factory supervisor scolding young workers at sewing machines, 1980s"
+  },
+  {
+   "id": "5.1",
+   "prompt": "A young Korean woman in her late twenties holding a baby, alone in a small rented room, early 1990s"
+  },
+  {
+   "id": "5.3",
+   "prompt": "A small gukbap street stall in Moran traditional market Seongnam, early 1990s"
+  },
+  {
+   "id": "5.4",
+   "prompt": "Young Korean woman with a baby on her back in a podaegi carrier ladling soup at a market stall before dawn"
+  },
+  {
+   "id": "5.5",
+   "prompt": "Market customers eating gukbap at a tiny street stall, 1990s"
+  },
+  {
+   "id": "5.6",
+   "prompt": "Close-up of a bowl of gukbap topped generously with kkakdugi radish kimchi"
+  },
+  {
+   "id": "6.1",
+   "prompt": "Three intimidating men in 1990s jackets standing at a market soup stall"
+  },
+  {
+   "id": "6.2",
+   "prompt": "A man shouting next to a big soup pot at a market stall, customers turning to look"
+  },
+  {
+   "id": "6.3",
+   "prompt": "Young Korean mother gripping the strap of the baby carrier on her back, frightened but brave"
+  },
+  {
+   "id": "6.5",
+   "prompt": "Hands counting worn Korean won bills into an envelope, 1990s"
+  },
+  {
+   "id": "6.6",
+   "prompt": "A 1990s man eating gukbap alone at a market stall, looking down"
+  },
+  {
+   "id": "7.1",
+   "prompt": "1997 Korean news broadcast style scene of IMF crisis, worried people, newspaper headlines blurred"
+  },
+  {
+   "id": "7.2",
+   "prompt": "Piles of napa cabbage and radish at a wholesale market with handwritten price tags blurred"
+  },
+  {
+   "id": "7.3",
+   "prompt": "JONGMAN unloading cabbages from a small truck at dawn in a market"
+  },
+  {
+   "id": "7.4",
+   "prompt": "JONGMAN speaking kindly to a young woman stall owner at dawn"
+  },
+  {
+   "id": "7.5",
+   "prompt": "Young Korean woman stall owner in her thirties looking worried, 1997"
+  },
+  {
+   "id": "7.6",
+   "prompt": "JONGMAN smiling warmly, patting a stack of cabbages"
+  },
+  {
+   "id": "7.7",
+   "prompt": "Close-up of an old handwritten ledger book page, text blurred"
+  },
+  {
+   "id": "8.1",
+   "prompt": "Small Korean restaurant growing, montage feel, modest 10-pyeong gukbap shop exterior"
+  },
+  {
+   "id": "8.2",
+   "prompt": "Grand opening of a large traditional Korean hanok restaurant in 2012 with flower wreaths"
+  },
+  {
+   "id": "8.3",
+   "prompt": "Elegant interior of a 300-seat Korean hanjeongsik restaurant full of guests"
+  },
+  {
+   "id": "8.4",
+   "prompt": "JEONGSUK in a neat cardigan standing proudly among restaurant staff in uniforms"
+  },
+  {
+   "id": "8.6",
+   "prompt": "JEONGSUK wearing rubber gloves washing dishes in a busy restaurant kitchen"
+  },
+  {
+   "id": "8.7",
+   "prompt": "Restaurant staff watching their owner work, half amused, in a kitchen"
+  },
+  {
+   "id": "9.1",
+   "prompt": "Older Korean man in his 70s smiling at a small retirement gathering in a vegetable warehouse"
+  },
+  {
+   "id": "9.2",
+   "prompt": "HYUNWOO standing in front of a vegetable wholesale warehouse with refrigerated trucks"
+  },
+  {
+   "id": "9.3",
+   "prompt": "HYUNWOO carefully handing a document to JEONGSUK in a restaurant office"
+  },
+  {
+   "id": "9.4",
+   "prompt": "HYUNWOO apologizing with head lowered"
+  },
+  {
+   "id": "9.5",
+   "prompt": "JEONGSUK reading a price document, surprised"
+  },
+  {
+   "id": "9.6",
+   "prompt": "HYUNWOO explaining earnestly, gesturing"
+  },
+  {
+   "id": "9.8",
+   "prompt": "JEONGSUK sitting alone in her office thinking, calculator on desk"
+  },
+  {
+   "id": "10.1",
+   "prompt": "PARK talking to JEONGSUK in a restaurant office"
+  },
+  {
+   "id": "10.3",
+   "prompt": "JEONGSUK nodding thoughtfully"
+  },
+  {
+   "id": "10.4",
+   "prompt": "PARK on the phone at a desk with a calendar, arranging meetings"
+  },
+  {
+   "id": "10.5",
+   "prompt": "Exterior of a modern food distribution company warehouse with refrigerated trucks"
+  },
+  {
+   "id": "10.7",
+   "prompt": "Close-up of a meeting schedule document on a desk, text blurred"
+  },
+  {
+   "id": "11.1",
+   "prompt": "A crowded Korean restaurant at lunch rush, waiting customers in the lobby"
+  },
+  {
+   "id": "11.2",
+   "prompt": "MINHO directing a delivery truck at the back door of a restaurant"
+  },
+  {
+   "id": "11.3",
+   "prompt": "Cars lining up at a restaurant parking lot entrance"
+  },
+  {
+   "id": "11.4",
+   "prompt": "JEONGSUK putting on a fluorescent parking vest and cap in a hallway"
+  },
+  {
+   "id": "11.5",
+   "prompt": "Close-up of a name tag on a fluorescent vest, text blurred"
+  },
+  {
+   "id": "11.7",
+   "prompt": "A black luxury sedan turning into a restaurant parking lot"
+  },
+  {
+   "id": "12.1",
+   "prompt": "MISEON in a sedan glancing at the parking attendant without recognition"
+  },
+  {
+   "id": "12.2",
+   "prompt": "JEONGSUK wearing a fluorescent yellow parking safety vest and cap pulling her cap low, guiding cars"
+  },
+  {
+   "id": "12.3",
+   "prompt": "JEONGSUK wearing a fluorescent yellow parking safety vest and cap politely pointing to a parking space beside a sedan window"
+  },
+  {
+   "id": "12.4",
+   "prompt": "MISEON in the driver seat waving her hand impatiently"
+  },
+  {
+   "id": "12.5",
+   "prompt": "MISEON's eyes narrowing, looking at a name tag, close-up"
+  },
+  {
+   "id": "12.6",
+   "prompt": "MISEON smirking slowly in the car"
+  },
+  {
+   "id": "12.7",
+   "prompt": "MISEON laughing in surprise from the car window"
+  },
+  {
+   "id": "12.8",
+   "prompt": "JEONGSUK wearing a fluorescent yellow parking safety vest and cap answering calmly"
+  },
+  {
+   "id": "13.1",
+   "prompt": "MISEON looking someone up and down from the car seat, condescending"
+  },
+  {
+   "id": "13.2",
+   "prompt": "MISEON speaking with a mocking smile"
+  },
+  {
+   "id": "13.3",
+   "prompt": "JEONGSUK wearing a fluorescent yellow parking safety vest and cap standing silent, lips pressed"
+  },
+  {
+   "id": "13.4",
+   "prompt": "MISEON laughing mockingly in the driver seat"
+  },
+  {
+   "id": "13.5",
+   "prompt": "A car behind honking in a restaurant parking lot"
+  },
+  {
+   "id": "13.6",
+   "prompt": "MISEON waving out of the car window irritably"
+  },
+  {
+   "id": "14.1",
+   "prompt": "MINHO running across the parking lot breathless"
+  },
+  {
+   "id": "14.2",
+   "prompt": "MINHO bowing apologetically next to the sedan"
+  },
+  {
+   "id": "14.3",
+   "prompt": "MISEON tossing car keys carelessly toward MINHO"
+  },
+  {
+   "id": "14.4",
+   "prompt": "Close-up of car keys falling on asphalt"
+  },
+  {
+   "id": "14.5",
+   "prompt": "MISEON pointing a finger with a cold face"
+  },
+  {
+   "id": "14.6",
+   "prompt": "MINHO bending to pick up keys as MISEON walks into the restaurant with a handbag"
+  },
+  {
+   "id": "14.7",
+   "prompt": "JEONGSUK wearing a fluorescent yellow parking safety vest and cap watching a woman walk away, back view"
+  },
+  {
+   "id": "14.8",
+   "prompt": "MINHO asking JEONGSUK something, curious"
+  },
+  {
+   "id": "14.9",
+   "prompt": "JEONGSUK wearing a fluorescent yellow parking safety vest and cap answering quietly, distant look"
+  },
+  {
+   "id": "15.1",
+   "prompt": "A second-floor office of a restaurant, MISEON and SALES sitting on a sofa with PARK"
+  },
+  {
+   "id": "15.2",
+   "prompt": "MISEON looking down at the parking lot through the window, smiling"
+  },
+  {
+   "id": "15.3",
+   "prompt": "MISEON asking a question casually, legs crossed"
+  },
+  {
+   "id": "15.4",
+   "prompt": "PARK answering politely"
+  },
+  {
+   "id": "15.6",
+   "prompt": "JEONGSUK entering an office holding a fluorescent vest over her arm"
+  },
+  {
+   "id": "15.7",
+   "prompt": "JEONGSUK bowing slightly and introducing herself in an office"
+  },
+  {
+   "id": "15.8",
+   "prompt": "MISEON's smile freezing, shocked face, close-up"
+  },
+  {
+   "id": "16.2",
+   "prompt": "MISEON grabbing JEONGSUK's hand with an exaggerated friendly smile"
+  },
+  {
+   "id": "16.3",
+   "prompt": "MISEON laughing awkwardly"
+  },
+  {
+   "id": "16.4",
+   "prompt": "JEONGSUK sitting down calmly, businesslike"
+  },
+  {
+   "id": "16.5",
+   "prompt": "MISEON spreading documents on a table"
+  },
+  {
+   "id": "16.7",
+   "prompt": "MISEON leaning forward persuasively"
+  },
+  {
+   "id": "16.8",
+   "prompt": "JEONGSUK reading a document carefully, page by page"
+  },
+  {
+   "id": "16.9",
+   "prompt": "JEONGSUK closing the document, neutral face"
+  },
+  {
+   "id": "17.1",
+   "prompt": "MISEON and SALES getting into a black sedan in a parking lot"
+  },
+  {
+   "id": "17.2",
+   "prompt": "MISEON looking up at a restaurant signboard from the car, signboard text blurred"
+  },
+  {
+   "id": "17.4",
+   "prompt": "SALES talking in the passenger seat with a sly smile"
+  },
+  {
+   "id": "17.5",
+   "prompt": "MISEON glancing at SALES silently"
+  },
+  {
+   "id": "17.7",
+   "prompt": "MISEON raising the car window with a determined cold look"
+  },
+  {
+   "id": "17.8",
+   "prompt": "A large refrigerated warehouse with few trucks, quiet, financial strain"
+  },
+  {
+   "id": "18.1",
+   "prompt": "PARK knocking on an office door with a stiff face"
+  },
+  {
+   "id": "18.3",
+   "prompt": "PARK handing a smartphone to JEONGSUK across a desk"
+  },
+  {
+   "id": "18.4",
+   "prompt": "Close-up of a smartphone screen with a text message, text blurred"
+  },
+  {
+   "id": "18.6",
+   "prompt": "PARK speaking firmly with integrity"
+  },
+  {
+   "id": "18.7",
+   "prompt": "JEONGSUK staring at a phone for a long time"
+  },
+  {
+   "id": "19.1",
+   "prompt": "A chef in white bringing a box of vegetable samples into an office"
+  },
+  {
+   "id": "19.3",
+   "prompt": "JEONGSUK holding up a napa cabbage, examining it"
+  },
+  {
+   "id": "19.5",
+   "prompt": "Flashback image of car keys lying on asphalt"
+  },
+  {
+   "id": "20.1",
+   "prompt": "JEONGSUK making a phone call in her office"
+  },
+  {
+   "id": "20.3",
+   "prompt": "MISEON on the phone smiling happily in her car"
+  },
+  {
+   "id": "20.5",
+   "prompt": "A black sedan parked neatly in a parking space"
+  },
+  {
+   "id": "20.6",
+   "prompt": "MISEON handing keys politely into MINHO's hand"
+  },
+  {
+   "id": "20.7",
+   "prompt": "JEONGSUK watching from a second-floor window"
+  },
+  {
+   "id": "21.1",
+   "prompt": "A smartphone placed alone on an office table instead of a contract"
+  },
+  {
+   "id": "21.3",
+   "prompt": "MISEON reading a phone, face turning pale"
+  },
+  {
+   "id": "21.4",
+   "prompt": "MISEON denying, flustered"
+  },
+  {
+   "id": "21.5",
+   "prompt": "JEONGSUK speaking calmly across the table"
+  },
+  {
+   "id": "21.6",
+   "prompt": "MISEON pleading, leaning forward"
+  },
+  {
+   "id": "22.1",
+   "prompt": "JEONGSUK shaking her head slowly"
+  },
+  {
+   "id": "22.3",
+   "prompt": "JEONGSUK speaking firmly, eyes steady"
+  },
+  {
+   "id": "22.4",
+   "prompt": "MISEON raising her voice, angry"
+  },
+  {
+   "id": "22.5",
+   "prompt": "MISEON glaring"
+  },
+  {
+   "id": "22.7",
+   "prompt": "JEONGSUK looking straight at MISEON, dignified"
+  },
+  {
+   "id": "22.8",
+   "prompt": "MISEON grabbing her handbag and standing up"
+  },
+  {
+   "id": "23.1",
+   "prompt": "MISEON stopping in front of an elevator in a hallway"
+  },
+  {
+   "id": "23.3",
+   "prompt": "MISEON turning back, defensive"
+  },
+  {
+   "id": "23.4",
+   "prompt": "JEONGSUK answering with quiet pain"
+  },
+  {
+   "id": "23.5",
+   "prompt": "MISEON's lips trembling, close-up"
+  },
+  {
+   "id": "23.8",
+   "prompt": "MISEON stepping into an elevator, doors closing"
+  },
+  {
+   "id": "23.9",
+   "prompt": "A small gift box delivered at a restaurant parking booth"
+  },
+  {
+   "id": "23.10",
+   "prompt": "MINHO opening a small box with work gloves and a note inside"
+  },
+  {
+   "id": "23.11",
+   "prompt": "Close-up of a handwritten note card, text blurred"
+  },
+  {
+   "id": "24.1",
+   "prompt": "JEONGSUK arriving at a vegetable wholesale office at night"
+  },
+  {
+   "id": "24.2",
+   "prompt": "HYUNWOO turning on the office lights, surprised"
+  },
+  {
+   "id": "24.4",
+   "prompt": "HYUNWOO opening a ledger book on a desk"
+  },
+  {
+   "id": "24.5",
+   "prompt": "Close-up of ledger pages with numbers, text blurred, calculator"
+  },
+  {
+   "id": "24.6",
+   "prompt": "JEONGSUK and HYUNWOO going over numbers together at a desk"
+  },
+  {
+   "id": "24.7",
+   "prompt": "JEONGSUK making an offer, kind but firm"
+  },
+  {
+   "id": "24.8",
+   "prompt": "HYUNWOO moved, bowing in thanks"
+  },
+  {
+   "id": "25.1",
+   "prompt": "JEONGSUK taking an old worn notebook out of a desk drawer"
+  },
+  {
+   "id": "25.2",
+   "prompt": "Close-up of an old 1997 handwritten notebook page, text blurred"
+  },
+  {
+   "id": "25.3",
+   "prompt": "JEONGSUK handing an old notebook to HYUNWOO"
+  },
+  {
+   "id": "25.5",
+   "prompt": "HYUNWOO holding the notebook with teary eyes"
+  },
+  {
+   "id": "26.1",
+   "prompt": "JEONGSUK walking into a parking lot in the morning"
+  },
+  {
+   "id": "26.2",
+   "prompt": "MINHO organizing a car key cabinet in a parking booth"
+  },
+  {
+   "id": "26.3",
+   "prompt": "JEONGSUK asking MINHO kindly"
+  },
+  {
+   "id": "26.5",
+   "prompt": "JEONGSUK patting MINHO's shoulder"
+  },
+  {
+   "id": "26.6",
+   "prompt": "MINHO smiling shyly"
+  },
+  {
+   "id": "27.1",
+   "prompt": "JEONGSUK reading a text message on her phone, screen blurred"
+  },
+  {
+   "id": "27.3",
+   "prompt": "A cozy Korean restaurant private room with a reunion of women in their sixties"
+  },
+  {
+   "id": "27.5",
+   "prompt": "A woman in her sixties holding JEONGSUK's hand with an apologetic look"
+  },
+  {
+   "id": "27.7",
+   "prompt": "JEONGSUK smiling and holding a friend's hand"
+  },
+  {
+   "id": "27.9",
+   "prompt": "Women in their sixties laughing together around a table with barley rice dishes"
+  },
+  {
+   "id": "28.1",
+   "prompt": "A fluorescent yellow parking vest hanging on a coat rack in an office"
+  },
+  {
+   "id": "28.2",
+   "prompt": "JEONGSUK wearing a fluorescent yellow parking safety vest and cap guiding cars in the parking lot at sunset"
+  },
+  {
+   "id": "28.4",
+   "prompt": "JEONGSUK smiling gently in her vest"
+  },
+  {
+   "id": "28.6",
+   "prompt": "Wide shot of the restaurant at dusk with warm lights"
+  }
+ ]
+}
