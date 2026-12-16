@@ -1,0 +1,541 @@
+{
+ "name": "와우포에버_1217_변경사항_롱폼",
+ "sources": {
+  "A": {
+   "file": "O5vzOHxUlOQ_00210_00755.mp4",
+   "credit": "영상: Esfand · CC BY",
+   "kind": "video"
+  },
+  "B": {
+   "file": "O5vzOHxUlOQ_00751_01828.mp4",
+   "credit": "영상: Esfand · CC BY",
+   "kind": "video"
+  },
+  "C": {
+   "file": "O5vzOHxUlOQ_02400_02630.mp4",
+   "credit": "영상: Esfand · CC BY",
+   "kind": "video"
+  },
+  "D": {
+   "file": "AjfW9Nxx7Kc_00852_01140.mp4",
+   "credit": "영상: Esfand · CC BY",
+   "kind": "video"
+  },
+  "hook_x2": {
+   "file": "hook_x2.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "toc": {
+   "file": "toc.png",
+   "credit": "출처: 블리자드 공식 핫픽스",
+   "kind": "image"
+  },
+  "dev_heal": {
+   "file": "dev_heal.png",
+   "credit": "출처: 블리자드 공식 핫픽스",
+   "kind": "image"
+  },
+  "pal_1": {
+   "file": "pal_1.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "pal_2": {
+   "file": "pal_2.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "pal_3": {
+   "file": "pal_3.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "pal_4": {
+   "file": "pal_4.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "pal_5": {
+   "file": "pal_5.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "pal_6": {
+   "file": "pal_6.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "pal_7": {
+   "file": "pal_7.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "pri_1": {
+   "file": "pri_1.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "pri_2": {
+   "file": "pri_2.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "pri_3": {
+   "file": "pri_3.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "pri_4": {
+   "file": "pri_4.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "sha_1": {
+   "file": "sha_1.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "sha_2": {
+   "file": "sha_2.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "sha_3": {
+   "file": "sha_3.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "sha_4": {
+   "file": "sha_4.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "sha_5": {
+   "file": "sha_5.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "war_1": {
+   "file": "war_1.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "war_2": {
+   "file": "war_2.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "war_3": {
+   "file": "war_3.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "war_4": {
+   "file": "war_4.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "war_5": {
+   "file": "war_5.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "war_6": {
+   "file": "war_6.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "raid_1": {
+   "file": "raid_1.png",
+   "credit": "출처: 블리자드 공식 핫픽스",
+   "kind": "image"
+  },
+  "raid_2": {
+   "file": "raid_2.png",
+   "credit": "출처: 블리자드 공식 핫픽스",
+   "kind": "image"
+  },
+  "raid_3": {
+   "file": "raid_3.png",
+   "credit": "출처: 블리자드 공식 핫픽스",
+   "kind": "image"
+  },
+  "gold_0": {
+   "file": "gold_0.png",
+   "credit": "출처: 블리자드 공식 핫픽스",
+   "kind": "image"
+  },
+  "gold_1": {
+   "file": "gold_1.png",
+   "credit": "출처: 블리자드 공식 핫픽스",
+   "kind": "image"
+  },
+  "gold_2": {
+   "file": "gold_2.png",
+   "credit": "출처: 블리자드 공식 핫픽스",
+   "kind": "image"
+  },
+  "gold_3": {
+   "file": "gold_3.png",
+   "credit": "출처: 블리자드 공식 핫픽스",
+   "kind": "image"
+  },
+  "gold_4": {
+   "file": "gold_4.png",
+   "credit": "출처: 블리자드 공식 핫픽스",
+   "kind": "image"
+  },
+  "gold_5": {
+   "file": "gold_5.png",
+   "credit": "시세: 블리자드 경매장 API (wowforevertools)",
+   "kind": "image"
+  },
+  "gold_6": {
+   "file": "gold_6.png",
+   "credit": "시세: 블리자드 경매장 API (wowforevertools)",
+   "kind": "image"
+  },
+  "gold_7": {
+   "file": "gold_7.png",
+   "credit": "출처: 블리자드 공식 핫픽스",
+   "kind": "image"
+  },
+  "gold_8": {
+   "file": "gold_8.png",
+   "credit": "출처: 블리자드 공식 핫픽스",
+   "kind": "image"
+  },
+  "misc_1": {
+   "file": "misc_1.png",
+   "credit": "출처: 블리자드 공식 핫픽스",
+   "kind": "image"
+  },
+  "misc_2": {
+   "file": "misc_2.png",
+   "credit": "출처: 블리자드 공식 핫픽스",
+   "kind": "image"
+  },
+  "misc_3": {
+   "file": "misc_3.png",
+   "credit": "출처: 블리자드 공식 핫픽스",
+   "kind": "image"
+  },
+  "misc_4": {
+   "file": "misc_4.png",
+   "credit": "출처: 블리자드 공식 핫픽스",
+   "kind": "image"
+  },
+  "ptr": {
+   "file": "ptr.png",
+   "credit": "출처: 블리자드 공식 핫픽스",
+   "kind": "image"
+  },
+  "end_q": {
+   "file": "end_q.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "end_sub": {
+   "file": "end_sub.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  }
+ },
+ "shots": [
+  {
+   "src": "B",
+   "ss": 20,
+   "crop": [
+    0.02,
+    0.03,
+    0.72,
+    0.72
+   ],
+   "bright": true,
+   "chapter": "오프닝",
+   "fade": "in"
+  },
+  {
+   "src": "hook_x2",
+   "zoom": "none",
+   "chapter": "오프닝"
+  },
+  {
+   "src": "A",
+   "ss": 24,
+   "crop": [
+    0.02,
+    0.03,
+    0.72,
+    0.72
+   ],
+   "bright": true,
+   "chapter": "오프닝"
+  },
+  {
+   "src": "toc",
+   "zoom": "none",
+   "chapter": "오프닝"
+  },
+  {
+   "src": "dev_heal",
+   "zoom": "none",
+   "chapter": "신성 성기사"
+  },
+  {
+   "src": "pal_1",
+   "zoom": "none",
+   "chapter": "신성 성기사"
+  },
+  {
+   "src": "pal_2",
+   "zoom": "none",
+   "chapter": "신성 성기사"
+  },
+  {
+   "src": "pal_3",
+   "zoom": "none",
+   "chapter": "신성 성기사"
+  },
+  {
+   "src": "pal_4",
+   "zoom": "none",
+   "chapter": "신성 성기사"
+  },
+  {
+   "src": "pal_5",
+   "zoom": "none",
+   "chapter": "신성 성기사"
+  },
+  {
+   "src": "pal_6",
+   "zoom": "none",
+   "chapter": "신성 성기사"
+  },
+  {
+   "src": "pal_7",
+   "zoom": "none",
+   "chapter": "신성 성기사"
+  },
+  {
+   "src": "pri_1",
+   "zoom": "none",
+   "chapter": "수양 사제"
+  },
+  {
+   "src": "pri_2",
+   "zoom": "none",
+   "chapter": "수양 사제"
+  },
+  {
+   "src": "pri_3",
+   "zoom": "none",
+   "chapter": "수양 사제"
+  },
+  {
+   "src": "pri_4",
+   "zoom": "none",
+   "chapter": "수양 사제"
+  },
+  {
+   "src": "sha_1",
+   "zoom": "none",
+   "chapter": "복원 주술사"
+  },
+  {
+   "src": "sha_2",
+   "zoom": "none",
+   "chapter": "복원 주술사"
+  },
+  {
+   "src": "sha_3",
+   "zoom": "none",
+   "chapter": "복원 주술사"
+  },
+  {
+   "src": "sha_4",
+   "zoom": "none",
+   "chapter": "복원 주술사"
+  },
+  {
+   "src": "sha_5",
+   "zoom": "none",
+   "chapter": "복원 주술사"
+  },
+  {
+   "src": "war_1",
+   "zoom": "none",
+   "chapter": "전사"
+  },
+  {
+   "src": "war_2",
+   "zoom": "none",
+   "chapter": "전사"
+  },
+  {
+   "src": "war_3",
+   "zoom": "none",
+   "chapter": "전사"
+  },
+  {
+   "src": "war_4",
+   "zoom": "none",
+   "chapter": "전사"
+  },
+  {
+   "src": "war_5",
+   "zoom": "none",
+   "chapter": "전사"
+  },
+  {
+   "src": "war_6",
+   "zoom": "none",
+   "chapter": "전사"
+  },
+  {
+   "src": "B",
+   "ss": 200,
+   "crop": [
+    0.02,
+    0.03,
+    0.72,
+    0.72
+   ],
+   "bright": true,
+   "chapter": "전사"
+  },
+  {
+   "src": "raid_1",
+   "zoom": "none",
+   "chapter": "공격대"
+  },
+  {
+   "src": "raid_2",
+   "zoom": "none",
+   "chapter": "공격대"
+  },
+  {
+   "src": "C",
+   "ss": 1,
+   "crop": [
+    0.02,
+    0.03,
+    0.72,
+    0.72
+   ],
+   "bright": true,
+   "chapter": "공격대"
+  },
+  {
+   "src": "raid_3",
+   "zoom": "none",
+   "chapter": "공격대"
+  },
+  {
+   "src": "D",
+   "ss": 1,
+   "crop": [
+    0.02,
+    0.03,
+    0.72,
+    0.72
+   ],
+   "bright": true,
+   "chapter": "공격대"
+  },
+  {
+   "src": "gold_0",
+   "zoom": "none",
+   "chapter": "약초와 골드"
+  },
+  {
+   "src": "gold_1",
+   "zoom": "none",
+   "chapter": "약초와 골드"
+  },
+  {
+   "src": "gold_2",
+   "zoom": "none",
+   "chapter": "약초와 골드"
+  },
+  {
+   "src": "gold_3",
+   "zoom": "none",
+   "chapter": "약초와 골드"
+  },
+  {
+   "src": "gold_4",
+   "zoom": "none",
+   "chapter": "약초와 골드"
+  },
+  {
+   "src": "gold_5",
+   "zoom": "none",
+   "chapter": "약초와 골드"
+  },
+  {
+   "src": "gold_6",
+   "zoom": "none",
+   "chapter": "약초와 골드"
+  },
+  {
+   "src": "gold_7",
+   "zoom": "none",
+   "chapter": "약초와 골드"
+  },
+  {
+   "src": "gold_8",
+   "zoom": "none",
+   "chapter": "약초와 골드"
+  },
+  {
+   "src": "misc_1",
+   "zoom": "none",
+   "chapter": "기타 변경"
+  },
+  {
+   "src": "misc_2",
+   "zoom": "none",
+   "chapter": "기타 변경"
+  },
+  {
+   "src": "misc_3",
+   "zoom": "none",
+   "chapter": "기타 변경"
+  },
+  {
+   "src": "misc_4",
+   "zoom": "none",
+   "chapter": "기타 변경"
+  },
+  {
+   "src": "ptr",
+   "zoom": "none",
+   "chapter": "다음 패치"
+  },
+  {
+   "src": "B",
+   "ss": 420,
+   "crop": [
+    0.02,
+    0.03,
+    0.72,
+    0.72
+   ],
+   "bright": true,
+   "chapter": "다음 패치"
+  },
+  {
+   "src": "end_q",
+   "zoom": "none",
+   "chapter": "마무리"
+  },
+  {
+   "src": "end_sub",
+   "zoom": "none",
+   "chapter": "마무리",
+   "fade": "out"
+  }
+ ]
+}
