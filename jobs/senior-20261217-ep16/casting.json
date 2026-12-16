@@ -1,0 +1,72 @@
+{
+ "narrator": {
+  "name": "해설",
+  "voice_id": "ksaI0TCD9BstzEzlxj4q",
+  "heygen_name": "Seulki - Inviting, Calm and Measured",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "jeongsuk": {
+  "name": "한정숙(63)",
+  "voice_id": "ZjAPD4f11zlnEnZpKDgo",
+  "heygen_name": "Haemi",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "miseon": {
+  "name": "오미선(63)",
+  "voice_id": "8MwPLtBplylvbrksiBOC",
+  "heygen_name": "Chungman - Meditative, Clear and Soft",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "park": {
+  "name": "박 실장(45)",
+  "voice_id": "ZJCNdZEjYwkOElxugmW2",
+  "heygen_name": "Hyuk - Cold and Clear",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "minho": {
+  "name": "민호(24)",
+  "voice_id": "PDoCXqBQFGsvfO0hNkEs",
+  "heygen_name": "Chris - Warm and Clear",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "jongman": {
+  "name": "김종만(50대)",
+  "voice_id": "jB1Cifc2UQbq1gR3wnb0",
+  "heygen_name": "Bin - Measured and Serious",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "hyunwoo": {
+  "name": "김현우(44)",
+  "voice_id": "4JJwo477JUAx3HV0T7n7",
+  "heygen_name": "Yohan Koo - Encouraging, Clear and Airy",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "sales": {
+  "name": "영업부장(50)",
+  "voice_id": "YBRudLRm83BV5Mazcr42",
+  "heygen_name": "Jason - Meditative, Calm and Measured",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "young_ms": {
+  "name": "어린 미선(15)",
+  "voice_id": "uyVNoMrnUku1dZyVEXwD",
+  "heygen_name": "Anna Kim - Tender, Calm and Clear",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "young_js": {
+  "name": "어린 정숙(15)",
+  "voice_id": "z6Kj0hecH20CdetSElRT",
+  "heygen_name": "Jennie - Narrational",
+  "provider": "elevenlabs",
+  "preview": ""
+ }
+}
