@@ -38,6 +38,40 @@ def run(cmd):
 
 def dur(p): return float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).strip())
 
+
+def spoken_len(c):
+    """자막 덩어리를 읽는 데 걸리는 길이(음절 수 추정): 숫자·기호는 읽는 소리 길이로 센다."""
+    n = 0.0
+    for m in re.finditer(r"\d[\d,]*(?:\.\d+)?|%|[가-힣]|[A-Za-z]+|[.,?!]", c):
+        g = m.group()
+        if g[0].isdigit():
+            ip, _, fp = g.replace(",", "").partition(".")
+            n += sum(1 for ch in ip if ch != "0") * 1.6 + len(fp) * 1.2 + (1 if fp else 0)
+        elif g == "%": n += 3
+        elif g in ".,?!": n += 0.8
+        elif g.isascii(): n += len(g) * 0.7
+        else: n += 1
+    return max(n, 1)
+
+def pauses(wav):
+    """목소리 파일의 무음 구간 [(시작, 끝)]"""
+    r = subprocess.run(["ffmpeg", "-i", wav, "-af", "silencedetect=noise=-38dB:d=0.12", "-f", "null", "-"], capture_output=True, text=True).stderr
+    st = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", r)]; en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r)]
+    return list(zip(st, en + [None] * (len(st) - len(en))))
+
+def cap_times(wav, vd, cs):
+    """자막 덩어리별 시작 시각: 실제 말 시작점과 문장 중간 쉼에 맞춘다."""
+    ps = pauses(wav); on, off = 0.0, vd
+    if ps and ps[0][0] < 0.05 and ps[0][1]: on = ps[0][1]
+    if ps and ps[-1][1] is None: off = ps[-1][0]
+    inner = [((a + b) / 2) for a, b in ps if b and a > on + 0.2 and b < off - 0.2]
+    w = [spoken_len(c) for c in cs]; tot = sum(w); starts = [on]; acc = 0
+    for k in range(len(cs) - 1):
+        acc += w[k]; est = on + (off - on) * acc / tot
+        near = [x for x in inner if abs(x - est) < 0.7 and x > starts[-1] + 0.3]
+        starts.append(min(near, key=lambda x: abs(x - est)) if near else est)
+    return starts
+
 def chunks(text, maxc=24):
     """문장을 자막 덩어리로: 마침표·물음표 뒤, 그다음 쉼표에서 나눈다."""
     parts = [p.strip() for p in re.split(r"(?<=[.?!])\s+", text) if p.strip()]
@@ -103,10 +137,10 @@ for i, (s, line) in enumerate(zip(SHOTS, LINES)):
     vo = os.path.join(JOBDIR, "voice", f"voice_{n:02d}.wav"); vd = dur(vo); D = vd + GAP
     src = J["sources"][s["src"]]; path = os.path.join(CLIPS, src["file"])
     fr = os.path.join(TMP, f"f{n}.png"); frame_png(s, src["credit"], fr)
-    cs = chunks(line); tot = sum(len(c) for c in cs); t = 0.0; capin = []; filt = []
+    cs = chunks(line); st = cap_times(vo, vd, cs); capin = []; filt = []
     for k, c in enumerate(cs):
         p = os.path.join(TMP, f"c{n}_{k}.png"); cap_png(c, p)
-        a = t; t += vd * len(c) / tot; b = t if k < len(cs) - 1 else D
+        a = 0.0 if k == 0 else st[k]; b = st[k + 1] if k < len(cs) - 1 else D
         capin += ["-i", p]; filt.append((a, b))
     if src.get("kind") == "image" and s.get("zoom") == "none":
         vin = ["-loop", "1", "-t", f"{D:.3f}", "-i", path]

@@ -300,6 +300,221 @@
    "file": "summary.png",
    "credit": "",
    "kind": "image"
+  },
+  "pop_all_1": {
+   "file": "pop_all_1.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "pop_all_3": {
+   "file": "pop_all_3.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "pop_all_5": {
+   "file": "pop_all_5.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "pop_all_8": {
+   "file": "pop_all_8.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "dots60_0": {
+   "file": "dots60_0.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "pop60_1": {
+   "file": "pop60_1.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "pop60_3": {
+   "file": "pop60_3.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "pop60_4": {
+   "file": "pop60_4.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "pop60_5": {
+   "file": "pop60_5.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "pop60_7": {
+   "file": "pop60_7.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "cls_성기사_L": {
+   "file": "cls_성기사_L.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "cls_드루이드_L": {
+   "file": "cls_드루이드_L.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "cls_전사_L": {
+   "file": "cls_전사_L.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "cls_마법사_L": {
+   "file": "cls_마법사_L.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "cls_주술사_L": {
+   "file": "cls_주술사_L.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "cls_사제_L": {
+   "file": "cls_사제_L.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "cls_사냥꾼_L": {
+   "file": "cls_사냥꾼_L.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "logs_0": {
+   "file": "logs_0.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "cls_도적_L": {
+   "file": "cls_도적_L.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "hemo_0": {
+   "file": "hemo_0.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "hemo_1": {
+   "file": "hemo_1.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "hemo_2": {
+   "file": "hemo_2.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "method_0": {
+   "file": "method_0.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "method_1": {
+   "file": "method_1.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "method_2": {
+   "file": "method_2.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "tank_only": {
+   "file": "tank_only.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "predict_0": {
+   "file": "predict_0.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "predict_1": {
+   "file": "predict_1.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "predict_2": {
+   "file": "predict_2.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "predict_3": {
+   "file": "predict_3.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "predict_4": {
+   "file": "predict_4.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "sim_1": {
+   "file": "sim_1.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "sim_2": {
+   "file": "sim_2.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "sim_3": {
+   "file": "sim_3.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "sim_4": {
+   "file": "sim_4.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "score_0": {
+   "file": "score_0.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "score_1": {
+   "file": "score_1.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "score_2": {
+   "file": "score_2.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "score_3": {
+   "file": "score_3.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "score_4": {
+   "file": "score_4.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "score_5": {
+   "file": "score_5.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "summary_1": {
+   "file": "summary_1.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "summary_2": {
+   "file": "summary_2.png",
+   "credit": "",
+   "kind": "image"
   }
  },
  "shots": [
@@ -397,19 +612,19 @@
    "zoom": "none"
   },
   {
-   "src": "pop_all",
-   "ss": 0
-  },
-  {
-   "src": "pop_all_end",
+   "src": "pop_all_1",
    "zoom": "none"
   },
   {
-   "src": "pop_all_end",
+   "src": "pop_all_3",
    "zoom": "none"
   },
   {
-   "src": "pop_all_end",
+   "src": "pop_all_5",
+   "zoom": "none"
+  },
+  {
+   "src": "pop_all_8",
    "zoom": "none"
   },
   {
@@ -429,12 +644,20 @@
    "chapter": "인기 순위"
   },
   {
-   "src": "undead51",
-   "ss": 0
+   "src": "D",
+   "ss": 40,
+   "crop": [
+    0.02,
+    0.03,
+    0.72,
+    0.72
+   ],
+   "bright": true,
+   "chapter": "인기 순위"
   },
   {
-   "src": "undead51_end",
-   "zoom": "none"
+   "src": "undead51",
+   "ss": 0
   },
   {
    "src": "undead51_end",
@@ -461,39 +684,39 @@
    "chapter": "인기 순위"
   },
   {
+   "src": "dots60_0",
+   "zoom": "none"
+  },
+  {
    "src": "dots60",
    "ss": 0
   },
   {
-   "src": "dots60_end",
+   "src": "pop60_1",
    "zoom": "none"
   },
   {
-   "src": "pop60",
-   "ss": 0
-  },
-  {
-   "src": "pop60_end",
+   "src": "pop60_1",
    "zoom": "none"
   },
   {
-   "src": "pop60_end",
+   "src": "pop60_3",
    "zoom": "none"
   },
   {
-   "src": "pop60_end",
+   "src": "pop60_4",
    "zoom": "none"
   },
   {
-   "src": "pop60_end",
+   "src": "pop60_5",
    "zoom": "none"
   },
   {
-   "src": "pop60_end",
+   "src": "pop60_7",
    "zoom": "none"
   },
   {
-   "src": "pop60_end",
+   "src": "pop60_7",
    "zoom": "none"
   },
   {
@@ -533,15 +756,15 @@
    "chapter": "성기사"
   },
   {
-   "src": "cls_성기사",
-   "ss": 0
-  },
-  {
-   "src": "cls_성기사_end",
+   "src": "cls_성기사_L",
    "zoom": "none"
   },
   {
-   "src": "cls_성기사_end",
+   "src": "cls_성기사_L",
+   "zoom": "none"
+  },
+  {
+   "src": "cls_성기사_L",
    "zoom": "none"
   },
   {
@@ -557,8 +780,8 @@
    "chapter": "성기사"
   },
   {
-   "src": "cls_성기사_end",
-   "zoom": "none"
+   "src": "cls_성기사",
+   "ss": 0
   },
   {
    "src": "cls_성기사_end",
@@ -567,6 +790,30 @@
   {
    "src": "D",
    "ss": 18,
+   "crop": [
+    0.02,
+    0.03,
+    0.72,
+    0.72
+   ],
+   "bright": true,
+   "chapter": "드루이드"
+  },
+  {
+   "src": "cls_드루이드_L",
+   "zoom": "none"
+  },
+  {
+   "src": "cls_드루이드_L",
+   "zoom": "none"
+  },
+  {
+   "src": "cls_드루이드_L",
+   "zoom": "none"
+  },
+  {
+   "src": "B",
+   "ss": 47,
    "crop": [
     0.02,
     0.03,
@@ -587,38 +834,6 @@
   {
    "src": "cls_드루이드_end",
    "zoom": "none"
-  },
-  {
-   "src": "B",
-   "ss": 47,
-   "crop": [
-    0.02,
-    0.03,
-    0.72,
-    0.72
-   ],
-   "bright": true,
-   "chapter": "드루이드"
-  },
-  {
-   "src": "cls_드루이드_end",
-   "zoom": "none"
-  },
-  {
-   "src": "cls_드루이드_end",
-   "zoom": "none"
-  },
-  {
-   "src": "A",
-   "ss": 51,
-   "crop": [
-    0.02,
-    0.03,
-    0.72,
-    0.72
-   ],
-   "bright": true,
-   "chapter": "드루이드"
   },
   {
    "src": "C",
@@ -669,15 +884,15 @@
    "chapter": "전사"
   },
   {
-   "src": "cls_전사",
-   "ss": 0
-  },
-  {
-   "src": "cls_전사_end",
+   "src": "cls_전사_L",
    "zoom": "none"
   },
   {
-   "src": "cls_전사_end",
+   "src": "cls_전사_L",
+   "zoom": "none"
+  },
+  {
+   "src": "cls_전사_L",
    "zoom": "none"
   },
   {
@@ -693,8 +908,8 @@
    "chapter": "전사"
   },
   {
-   "src": "cls_전사_end",
-   "zoom": "none"
+   "src": "cls_전사",
+   "ss": 0
   },
   {
    "src": "cls_전사_end",
@@ -725,6 +940,14 @@
    "chapter": "마법사"
   },
   {
+   "src": "cls_마법사_L",
+   "zoom": "none"
+  },
+  {
+   "src": "cls_마법사_L",
+   "zoom": "none"
+  },
+  {
    "src": "cls_마법사",
    "ss": 0
   },
@@ -747,30 +970,6 @@
   {
    "src": "cls_마법사_end",
    "zoom": "none"
-  },
-  {
-   "src": "A",
-   "ss": 69,
-   "crop": [
-    0.02,
-    0.03,
-    0.72,
-    0.72
-   ],
-   "bright": true,
-   "chapter": "마법사"
-  },
-  {
-   "src": "C",
-   "ss": 45,
-   "crop": [
-    0.02,
-    0.03,
-    0.72,
-    0.72
-   ],
-   "bright": true,
-   "chapter": "마법사"
   },
   {
    "src": "D",
@@ -797,12 +996,12 @@
    "chapter": "주술사"
   },
   {
-   "src": "cls_주술사",
-   "ss": 0
+   "src": "cls_주술사_L",
+   "zoom": "none"
   },
   {
-   "src": "cls_주술사_end",
-   "zoom": "none"
+   "src": "cls_주술사",
+   "ss": 0
   },
   {
    "src": "cls_주술사_end",
@@ -853,16 +1052,16 @@
    "chapter": "사제"
   },
   {
+   "src": "cls_사제_L",
+   "zoom": "none"
+  },
+  {
+   "src": "cls_사제_L",
+   "zoom": "none"
+  },
+  {
    "src": "cls_사제",
    "ss": 0
-  },
-  {
-   "src": "cls_사제_end",
-   "zoom": "none"
-  },
-  {
-   "src": "cls_사제_end",
-   "zoom": "none"
   },
   {
    "src": "cls_사제_end",
@@ -901,16 +1100,16 @@
    "zoom": "none"
   },
   {
+   "src": "cls_사냥꾼_L",
+   "zoom": "none"
+  },
+  {
+   "src": "cls_사냥꾼_L",
+   "zoom": "none"
+  },
+  {
    "src": "cls_사냥꾼",
    "ss": 0
-  },
-  {
-   "src": "cls_사냥꾼_end",
-   "zoom": "none"
-  },
-  {
-   "src": "cls_사냥꾼_end",
-   "zoom": "none"
   },
   {
    "src": "cls_사냥꾼_end",
@@ -969,12 +1168,12 @@
    "zoom": "none"
   },
   {
-   "src": "logs",
-   "ss": 0
+   "src": "logs_0",
+   "zoom": "none"
   },
   {
-   "src": "logs_end",
-   "zoom": "none"
+   "src": "logs",
+   "ss": 0
   },
   {
    "src": "logs_end",
@@ -1045,27 +1244,27 @@
    "zoom": "none"
   },
   {
-   "src": "cls_도적",
-   "ss": 0
-  },
-  {
-   "src": "cls_도적_end",
+   "src": "cls_도적_L",
    "zoom": "none"
   },
   {
-   "src": "cls_도적_end",
+   "src": "cls_도적_L",
    "zoom": "none"
   },
   {
-   "src": "hemo",
-   "ss": 0
-  },
-  {
-   "src": "hemo_end",
+   "src": "cls_도적_L",
    "zoom": "none"
   },
   {
-   "src": "hemo_end",
+   "src": "hemo_0",
+   "zoom": "none"
+  },
+  {
+   "src": "hemo_1",
+   "zoom": "none"
+  },
+  {
+   "src": "hemo_2",
    "zoom": "none"
   },
   {
@@ -1077,16 +1276,8 @@
    "zoom": "none"
   },
   {
-   "src": "D",
-   "ss": 105,
-   "crop": [
-    0.02,
-    0.03,
-    0.72,
-    0.72
-   ],
-   "bright": true,
-   "chapter": "도적"
+   "src": "cls_도적",
+   "ss": 0
   },
   {
    "src": "top1300_rogue",
@@ -1125,19 +1316,19 @@
    "chapter": "데이터 티어 리스트 공개"
   },
   {
-   "src": "method",
+   "src": "method_0",
    "zoom": "none"
   },
   {
-   "src": "method",
+   "src": "method_0",
    "zoom": "none"
   },
   {
-   "src": "method",
+   "src": "method_1",
    "zoom": "none"
   },
   {
-   "src": "method",
+   "src": "method_2",
    "zoom": "none"
   },
   {
@@ -1225,16 +1416,16 @@
    "chapter": "데이터 티어 리스트 공개"
   },
   {
+   "src": "tank_only",
+   "zoom": "none"
+  },
+  {
+   "src": "tank_only",
+   "zoom": "none"
+  },
+  {
    "src": "tankheal",
    "ss": 0
-  },
-  {
-   "src": "tankheal_end",
-   "zoom": "none"
-  },
-  {
-   "src": "tankheal_end",
-   "zoom": "none"
   },
   {
    "src": "tankheal_end",
@@ -1273,23 +1464,23 @@
    "chapter": "예측 vs 현실"
   },
   {
-   "src": "predict",
+   "src": "predict_0",
    "zoom": "none"
   },
   {
-   "src": "predict",
+   "src": "predict_1",
    "zoom": "none"
   },
   {
-   "src": "predict",
+   "src": "predict_2",
    "zoom": "none"
   },
   {
-   "src": "predict",
+   "src": "predict_3",
    "zoom": "none"
   },
   {
-   "src": "predict",
+   "src": "predict_4",
    "zoom": "none"
   },
   {
@@ -1309,19 +1500,19 @@
    "chapter": "예측 vs 현실"
   },
   {
-   "src": "sim",
-   "ss": 0
-  },
-  {
-   "src": "sim_end",
+   "src": "sim_1",
    "zoom": "none"
   },
   {
-   "src": "sim_end",
+   "src": "sim_2",
    "zoom": "none"
   },
   {
-   "src": "sim_end",
+   "src": "sim_2",
+   "zoom": "none"
+  },
+  {
+   "src": "sim_3",
    "zoom": "none"
   },
   {
@@ -1361,11 +1552,11 @@
    "chapter": "예측 vs 현실"
   },
   {
-   "src": "sim_end",
+   "src": "sim_3",
    "zoom": "none"
   },
   {
-   "src": "sim_end",
+   "src": "sim_4",
    "zoom": "none"
   },
   {
@@ -1381,7 +1572,7 @@
    "chapter": "예측 vs 현실"
   },
   {
-   "src": "sim_end",
+   "src": "sim_4",
    "zoom": "none"
   },
   {
@@ -1409,7 +1600,7 @@
    "chapter": "블리자드의 의도 vs 현실"
   },
   {
-   "src": "score",
+   "src": "score_0",
    "zoom": "none"
   },
   {
@@ -1425,35 +1616,35 @@
    "chapter": "블리자드의 의도 vs 현실"
   },
   {
-   "src": "score",
+   "src": "score_0",
    "zoom": "none"
   },
   {
-   "src": "score",
+   "src": "score_0",
    "zoom": "none"
   },
   {
-   "src": "score",
+   "src": "score_1",
    "zoom": "none"
   },
   {
-   "src": "score",
+   "src": "score_2",
    "zoom": "none"
   },
   {
-   "src": "score",
+   "src": "score_3",
    "zoom": "none"
   },
   {
-   "src": "score",
+   "src": "score_4",
    "zoom": "none"
   },
   {
-   "src": "score",
+   "src": "score_4",
    "zoom": "none"
   },
   {
-   "src": "score",
+   "src": "score_5",
    "zoom": "none"
   },
   {
@@ -1481,7 +1672,7 @@
    "chapter": "블리자드의 의도 vs 현실"
   },
   {
-   "src": "score",
+   "src": "score_5",
    "zoom": "none"
   },
   {
@@ -1497,11 +1688,11 @@
    "chapter": "마무리"
   },
   {
-   "src": "summary",
+   "src": "summary_1",
    "zoom": "none"
   },
   {
-   "src": "summary",
+   "src": "summary_2",
    "zoom": "none"
   },
   {
