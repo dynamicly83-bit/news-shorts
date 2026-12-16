@@ -8,7 +8,7 @@
 4) render/longform.py 로 렌더 -> <out_dir>/<name>.mp4
 사용: python3 pipeline/senior_longform.py jobs/<작업> output
 """
-import json, os, pathlib, subprocess, sys, urllib.parse, urllib.request
+import json, os, pathlib, subprocess, sys, urllib.error, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
@@ -150,7 +150,31 @@ def cast(ep, job):
     return chosen
 
 
-def tts(text, path, voice, speed):
+EL_MODELS = ("eleven_v4", "eleven_v3", "eleven_multilingual_v2")
+
+
+def tts_eleven(text, path, voice_id, speed=1.0, model=None):
+    """ElevenLabs 음성 (키: ELEVENLABS_API_KEY). 모델은 v4 → v3 → multilingual v2 순서로 시도."""
+    key = os.environ["ELEVENLABS_API_KEY"]; last = None
+    for m in ([model] if model else []) + [x for x in EL_MODELS if x != model]:
+        body = {"text": text, "model_id": m, "language_code": "ko"}
+        if speed and abs(speed - 1.0) > 0.01:
+            body["voice_settings"] = {"speed": speed}
+        req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128",
+                                     data=json.dumps(body).encode(), method="POST",
+                                     headers={"xi-api-key": key, "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                open(path, "wb").write(r.read())
+            return m
+        except urllib.error.HTTPError as e:
+            last = RuntimeError(f"ElevenLabs {m}: {e.code} {e.read()[:300]!r}")
+    raise last
+
+
+def tts(text, path, voice, speed, provider="heygen", model=None):
+    if provider == "elevenlabs":
+        return tts_eleven(text, path, voice, speed, model)
     last = None
     for model in ("heygen-voice-1-turbo", "heygen-voice-1", "heygen-voice-1-turbo-free"):
         try:
@@ -173,7 +197,7 @@ def main():
         for li, ln in enumerate(sc["lines"], 1):
             p = job / "voice" / f"s{si}_l{li}.mp3"
             if not p.exists():
-                tts(ln["text"], p, voices[ln["speaker"]], ep["voices"][ln["speaker"]].get("speed", 1.0))
+                vc = ep["voices"][ln["speaker"]]; tts(ln["text"], p, voices[ln["speaker"]], vc.get("speed", 1.0), vc.get("provider", "heygen"), vc.get("model"))
         img = job / "images" / f"s{si}.jpg"
         has_shots = any(l.get("shot") for s2 in ep["scenes"] for l in s2["lines"])
         if not img.exists() and sc.get("image") and not has_shots:
