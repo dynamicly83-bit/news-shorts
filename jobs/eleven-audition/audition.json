@@ -1,7 +1,0 @@
-{"per_role": 4,
- "roles": {
-  "narrator": {"gender": "female", "age": "middle_aged", "line": "그날 요양원 면회실에서, 아버님이 낡은 폴더폰을 제게 내미셨습니다. 화면에는 처음 보는 문자가 와 있었어요. 카드값이 연체됐다는 문자였습니다."},
-  "old_man": {"gender": "male", "age": "old", "line": "얘야, 이게 뭔 소리냐. 나는 카드를 쓴 적이 없는데… 둘째한테 다 맡겨 놨잖니."},
-  "middle_woman": {"gender": "female", "age": "middle_aged", "line": "형님, 제가 그 집에서 삼십 년을 어떻게 살았는지 아세요? 저도 할 말은 있어요!"},
-  "middle_man": {"gender": "male", "age": "middle_aged", "line": "당신, 이게 다 무슨 소리야. 아버지 카드로 사 년 동안 뭘 한 거야?"}
- }}

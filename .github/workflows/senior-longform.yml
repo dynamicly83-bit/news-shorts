@@ -78,6 +78,6 @@ jobs:
         run: |
           git config user.name "news-shorts-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add jobs/*/result.json jobs/*/casting.json music 2>/dev/null || true
+          git add jobs/*/result.json jobs/*/casting.json jobs/senior-voices.json music 2>/dev/null || true
           for d in jobs/*/; do [ -f "$d/longform.json" ] && git add "$d/voice" "$d/images" 2>/dev/null || true; done
           git diff --cached --quiet || (git commit -m "시니어 롱폼 결과 기록" && git pull --rebase && git push)

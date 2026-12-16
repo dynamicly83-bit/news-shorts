@@ -98,6 +98,51 @@ def korean_native(w, used, found):
     return cands
 
 
+EL_API = "https://api.elevenlabs.io"
+REG = pathlib.Path(__file__).resolve().parent.parent / "jobs" / "senior-voices.json"   # 회차가 바뀌어도 같은 역할은 같은 목소리
+
+
+def eleven_call(method, path, body=None):
+    req = urllib.request.Request(EL_API + path, data=json.dumps(body).encode() if body is not None else None, method=method,
+                                 headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"ElevenLabs {method} {path}: {e.code} {e.read()[:300]!r}") from None
+
+
+def el_age(w):
+    """나이 → ElevenLabs 나이 구분 (young / middle_aged / old)"""
+    a = w.get("age")
+    if a is None:
+        import re
+        m = re.search(r"\((\d+)\)", w.get("name", "")); a = int(m.group(1)) if m else 50
+    return "young" if a < 38 else "middle_aged" if a < 62 else "old"
+
+
+def eleven_pick(w, used):
+    """한국어 원어민 목소리 중 성별·나이대가 맞는 것을 자동으로 고른다. 고정 역할(fixed)은 다음 회차에도 같은 목소리."""
+    reg = json.loads(REG.read_text(encoding="utf-8")) if REG.exists() else {}
+    if w.get("fixed") and w["fixed"] in reg:
+        return reg[w["fixed"]]
+    gender, age = w.get("gender") or "female", el_age(w)
+    q = {"language": "ko", "gender": gender, "age": age, "page_size": 50, "sort": "usage_character_count_1y"}
+    vs = eleven_call("GET", "/v1/shared-voices?" + urllib.parse.urlencode(q)).get("voices", [])
+    vs = [v for v in vs if (v.get("language") == "ko") and v["voice_id"] not in used]
+    if not vs:
+        raise SystemExit(f"{w.get('name')}: 맞는 한국어 목소리를 못 찾음 ({gender}, {age})")
+    v = vs[0]
+    mine = {x["voice_id"] for x in eleven_call("GET", "/v2/voices?page_size=100").get("voices", [])}
+    if v["voice_id"] not in mine:     # 공유 목소리는 내 목록에 넣어야 API로 쓸 수 있음
+        eleven_call("POST", f"/v1/voices/add/{v['public_owner_id']}/{v['voice_id']}", {"new_name": v["name"][:40]})
+    rec = {"voice_id": v["voice_id"], "name": v["name"], "gender": gender, "age": age, "accent": v.get("accent", "")}
+    if w.get("fixed"):
+        reg[w["fixed"]] = rec; REG.write_text(json.dumps(reg, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("ElevenLabs 배정:", w.get("name"), rec, file=sys.stderr)
+    return rec
+
+
 def cast(ep, job):
     want = ep["voices"]
     chosen = {k: v["voice_id"] for k, v in want.items() if v.get("voice_id")}
@@ -113,6 +158,10 @@ def cast(ep, job):
         if k in chosen:
             continue
         w = want[k]
+        if w.get("provider") == "elevenlabs":
+            v = eleven_pick(w, used)
+            chosen[k] = v["voice_id"]; used.add(chosen[k]); found[chosen[k]] = v
+            continue
         if w.get("native_korean"):
             cands = korean_native(w, used, found)
             if cands:
@@ -140,7 +189,7 @@ def cast(ep, job):
             raise SystemExit(f"{k} 에게 줄 다른 목소리를 찾지 못했습니다")
         used.add(chosen[k])
     info = {k: {"name": want[k]["name"], "voice_id": chosen[k],
-                "heygen_name": found.get(chosen[k], {}).get("name", ""),
+                "heygen_name": found.get(chosen[k], {}).get("name", ""), "provider": want[k].get("provider", "heygen"),
                 "preview": found.get(chosen[k], {}).get("preview", "")} for k in want}
     for k in want:
         if found.get("_cands_" + k):

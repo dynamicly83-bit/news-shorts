@@ -1,0 +1,20 @@
+name: ElevenLabs 키 확인
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 키 확인과 해설 목소리 배정
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          pip install -q fonttools 2>/dev/null || true
+          python3 pipeline/eleven_check.py
+      - name: 결과 올리기
+        if: always()
+        run: |
+          git config user.name "check-bot"; git config user.email "bot@users.noreply.github.com"
+          git add jobs/senior-voices.json jobs/eleven-check 2>/dev/null; git commit -m "ElevenLabs 확인 결과" && git pull --rebase && git push || echo "변경 없음"
