@@ -1,0 +1,1114 @@
+{
+ "name": "senior-20261217-ep16",
+ "title": "\"너 아직도 남의 집 일 하니?\" 주차 조끼 입은 나에게 47년 만에 나타난 반장",
+ "size": [
+  1920,
+  1080
+ ],
+ "notice": "창작 사연입니다. 인물·지명·업체명은 실제와 관련이 없습니다.",
+ "motif": "창작 사연",
+ "voices": {
+  "narrator": {
+   "name": "해설",
+   "desc": "슬기 고정 해설",
+   "fixed": "narrator",
+   "gender": "female",
+   "age": 52,
+   "provider": "elevenlabs"
+  },
+  "jeongsuk": {
+   "name": "한정숙(63)",
+   "gender": "female",
+   "age": 63,
+   "provider": "elevenlabs"
+  },
+  "miseon": {
+   "name": "오미선(63)",
+   "gender": "female",
+   "age": 60,
+   "provider": "elevenlabs"
+  },
+  "park": {
+   "name": "박 실장(45)",
+   "gender": "male",
+   "age": 45,
+   "provider": "elevenlabs"
+  },
+  "minho": {
+   "name": "민호(24)",
+   "gender": "male",
+   "age": 24,
+   "provider": "elevenlabs"
+  },
+  "jongman": {
+   "name": "김종만(50대)",
+   "gender": "male",
+   "age": 58,
+   "provider": "elevenlabs"
+  },
+  "hyunwoo": {
+   "name": "김현우(44)",
+   "gender": "male",
+   "age": 44,
+   "provider": "elevenlabs"
+  },
+  "sales": {
+   "name": "영업부장(50)",
+   "gender": "male",
+   "age": 50,
+   "provider": "elevenlabs"
+  },
+  "young_ms": {
+   "name": "어린 미선(15)",
+   "gender": "female",
+   "age": 16,
+   "provider": "elevenlabs"
+  },
+  "young_js": {
+   "name": "어린 정숙(15)",
+   "gender": "female",
+   "age": 16,
+   "provider": "elevenlabs"
+  }
+ },
+ "images": "higgsfield",
+ "render": 2,
+ "scenes": [
+  {
+   "title": "오프닝",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "십이월의 어느 점심, 경기도 외곽의 한정식집 정숙당 주차장."
+    },
+    {
+     "speaker": "narrator",
+     "text": "형광 조끼를 입은 예순셋의 여자가 손을 들어 차들을 안내하고 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그때 검은 세단 한 대가 들어오더니, 안내하는 방향과 반대쪽 입구 앞에 멈춰 섰습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "운전석 창문이 천천히 내려갔습니다."
+    },
+    {
+     "speaker": "miseon",
+     "text": "아줌마, 저기 말고. 입구 바로 앞에 댈게요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정숙은 그 얼굴을 보는 순간 숨이 멎는 것 같았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "사십칠 년이 지났는데도, 턱을 살짝 든 그 표정만큼은 그대로였거든요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "중학교 삼 년 내내 반장이었던 아이, 오미선."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 미선은 아직 몰랐습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "자신이 오늘 계약하러 온 식당의 주인이, 지금 눈앞에서 조끼를 입고 서 있는 이 여자라는 걸요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "오늘 사연극장은, 주차 조끼 한 벌로 사람을 알아본 어느 여사장의 이야기입니다."
+    }
+   ]
+  },
+  {
+   "title": "보리 도시락",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "이야기는 1977년, 충청북도의 한 시골 중학교에서 시작됩니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정숙의 집은 남의 논을 부치는 소작농이었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "도시락에는 늘 보리밥과 짠 무짠지가 전부였죠."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그래서 정숙은 점심시간이면 도시락 뚜껑을 반쯤만 열고, 고개를 숙인 채 빨리 먹었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날도 그랬습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "반장 미선이 정숙의 자리로 다가오더니, 도시락 뚜껑을 휙 들어 올렸습니다."
+    },
+    {
+     "speaker": "young_ms",
+     "text": "얘들아, 얘 또 꽁보리밥이다!"
+    },
+    {
+     "speaker": "narrator",
+     "text": "반 아이들이 와르르 웃었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미선의 집은 읍내에서 제일 큰 정미소였습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "흰쌀밥에 계란말이가 든 도시락을 들고 다니는 아이였죠."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정숙은 그날 남은 밥을 다 먹지 못하고 뚜껑을 닫았습니다."
+    }
+   ]
+  },
+  {
+   "title": "공장 가는 아이",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "중학교 졸업식 날, 정숙은 고등학교에 가지 못한다는 걸 이미 알고 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "서울 구로의 봉제 공장에 일자리가 정해져 있었거든요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "교문 앞에서 미선이 친구들 사이에 서서 정숙을 가리켰습니다."
+    },
+    {
+     "speaker": "young_ms",
+     "text": "쟤는 공장 간대. 이제 우리랑 놀 일도 없겠다."
+    },
+    {
+     "speaker": "young_js",
+     "text": "…잘 지내, 반장."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정숙은 그 말만 하고 버스에 올랐습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 뒤로 정숙은 동창 모임에 한 번도 나가지 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "갈 형편도 아니었고, 갈 마음도 없었으니까요."
+    }
+   ]
+  },
+  {
+   "title": "구로의 봉제 공장",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "구로의 공장 기숙사는 한 방에 여덟 명이 잤습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "아침 여덟 시부터 밤 열 시까지 미싱을 돌리면, 손끝에 실밥 자국이 박혀 지워지지 않았죠."
+    },
+    {
+     "speaker": "narrator",
+     "text": "월급날이면 정숙은 우체국에 들러 고향 집으로 돈부터 부쳤습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "동생 둘이 고등학교를 다녀야 했으니까요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "한번은 야간 학교에 다녀 볼까 원서를 받아 왔지만, 잔업이 겹쳐 한 학기도 다니지 못했습니다."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "나는 됐어. 동생들이라도 공부하면 되지."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 시절 정숙이 스스로에게 한 약속이 하나 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "언젠가 내 가게를 하게 되면, 거기서 일하는 사람을 절대 함부로 대하지 않겠다는 약속이었죠."
+    },
+    {
+     "speaker": "narrator",
+     "text": "공장 반장에게 실밥 하나 때문에 욕을 듣던 밤마다, 정숙은 그 다짐을 되뇌었습니다."
+    }
+   ]
+  },
+  {
+   "title": "시장 국밥",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "스물여섯에 결혼한 남편은 사업을 한다며 집을 나가 돌아오지 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "남은 건 갓 돌이 지난 아들과, 남편 이름으로 진 빚 이천만 원이었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정숙은 공장에서 모은 돈으로 성남 모란시장 구석에 국밥 노점을 냈습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "새벽 네 시에 일어나 사골을 고고, 아이는 포대기로 업은 채 국자를 들었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "손님 중엔 국밥값을 깎는 사람도, 아이 우는 소리에 얼굴을 찌푸리는 사람도 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그래도 정숙은 한 그릇에 깍두기를 넉넉히 얹어 주었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "배고픈 게 얼마나 서러운지 누구보다 잘 알았으니까요."
+    }
+   ]
+  },
+  {
+   "title": "빚쟁이와 포대기",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "노점을 연 지 석 달째 되던 날, 남편에게 돈을 빌려줬다는 남자들이 찾아왔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "남자들은 국밥 솥 옆에 서서 손님들이 다 들리게 소리를 질렀습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정숙은 등에 업힌 아들 준호가 깰까 봐 포대기 끈을 꽉 쥐었습니다."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "남편 빚이라도 제가 갚을게요. 대신 매달 조금씩만 받아 주세요. 장사는 하게 해 주셔야 갚지요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정숙은 그 빚을 칠 년에 걸쳐 한 푼도 빼지 않고 갚았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "마지막 돈을 건네던 날, 남자들 중 하나가 국밥 한 그릇을 사 먹고 갔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그게 정숙이 받은 유일한 사과였습니다."
+    }
+   ]
+  },
+  {
+   "title": "외상 장부",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "1997년 겨울, 외환위기가 터졌습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "배추값과 무값이 하루가 다르게 뛰었고, 정숙은 채소값을 대지 못하게 됐습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "노점을 접어야 하나 고민하던 새벽, 채소 도매상 김종만 사장이 트럭에서 배추를 내리며 말했습니다."
+    },
+    {
+     "speaker": "jongman",
+     "text": "한 사장, 이번 달 채소값은 장부에 달아 놔요."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "사장님, 저 언제 갚을지 몰라요."
+    },
+    {
+     "speaker": "jongman",
+     "text": "갚을 수 있을 때 갚으면 돼요. 그 국밥 먹으러 오는 사람들 굶길 순 없잖소."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정숙은 그 외상을 넉 달 만에 다 갚았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 그날부터 삼십 년 동안, 채소는 한 번도 다른 집에서 받지 않았습니다."
+    }
+   ]
+  },
+  {
+   "title": "정숙당",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "노점은 열 평짜리 국밥집이 됐고, 국밥집은 다시 백반집이 됐습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "2012년, 정숙은 경기도 외곽에 삼백 석짜리 한정식집을 열었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이름은 정숙당."
+    },
+    {
+     "speaker": "narrator",
+     "text": "직원이 마흔 명이 넘는 식당의 대표가 됐지만, 정숙에게는 버릇이 하나 남아 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "일손이 비면, 그 자리를 직접 메우는 버릇이었죠."
+    },
+    {
+     "speaker": "narrator",
+     "text": "설거지가 밀리면 고무장갑을 꼈고, 주차 요원이 자리를 비우면 형광 조끼를 입었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "직원들은 처음엔 말렸지만, 나중엔 그러려니 했습니다."
+    }
+   ]
+  },
+  {
+   "title": "오르는 단가",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "올해 가을, 김종만 사장이 일흔넷의 나이로 은퇴를 했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "가게는 아들 김현우가 이어받았죠."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그런데 현우가 찾아와 조심스럽게 서류를 내밀었습니다."
+    },
+    {
+     "speaker": "hyunwoo",
+     "text": "대표님, 내년부터 단가를 15% 올려야 할 것 같습니다. 죄송합니다."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "15%요? 많이 오르네요."
+    },
+    {
+     "speaker": "hyunwoo",
+     "text": "운전기사 인건비랑 기름값이 너무 올랐습니다. 아버지가 그동안 손해 보시던 걸 제가 다 알게 됐어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정숙은 바로 대답하지 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "삼백 석 식당에서 채소값 15%는 한 해에 수천만 원이 오가는 일이었거든요."
+    }
+   ]
+  },
+  {
+   "title": "견적 세 곳",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "총괄을 맡은 박 실장이 의견을 냈습니다."
+    },
+    {
+     "speaker": "park",
+     "text": "대표님, 정에 기대서만 정할 일은 아닌 것 같습니다. 다른 업체 견적도 몇 군데 받아 보시죠."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "그래요. 비교는 해 봐야지요. 대신 김 사장님 댁 사정도 같이 따져 볼 거예요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "박 실장은 업체 세 곳과 미팅을 잡았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그중 한 곳이, 요즘 경기 남부에서 빠르게 크고 있다는 미선푸드였습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "대표 이름은 오미선."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정숙은 그 이름을 서류에서 보지 못했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "박 실장이 대표 이름까지는 적어 오지 않았거든요."
+    }
+   ]
+  },
+  {
+   "title": "점심 피크",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "미팅 날, 점심 손님이 한꺼번에 몰렸습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "주차 요원 민호는 뒷문에 들어온 납품 트럭을 빼느라 잠깐 자리를 비웠죠."
+    },
+    {
+     "speaker": "narrator",
+     "text": "주차장 입구에 차들이 줄을 서기 시작하자, 정숙은 늘 하던 대로 조끼를 걸쳤습니다."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "민호 올 때까지 십 분만 내가 볼게요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "가슴에는 직원들과 똑같은 이름표가 달려 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "한정숙."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 바로 그 십 분 사이에, 검은 세단이 들어온 겁니다."
+    }
+   ]
+  },
+  {
+   "title": "사십칠 년 만의 얼굴",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "미선은 정숙을 알아보지 못했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "모자를 눌러쓴 예순셋의 여자는 그냥 주차 안내하는 아주머니였으니까요."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "손님, 입구 앞은 비워 두는 자리예요. 저쪽 칸으로 부탁드릴게요."
+    },
+    {
+     "speaker": "miseon",
+     "text": "아니, 금방 나갈 거예요. 미팅만 하고 갈 거니까."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그러다 미선의 눈이 정숙의 가슴팍에 멈췄습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이름표를 읽는 미선의 입꼬리가 천천히 올라갔습니다."
+    },
+    {
+     "speaker": "miseon",
+     "text": "한정숙? 어머, 너 정숙이 아니니? 우리 반이었던?"
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "오랜만이다, 미선아."
+    }
+   ]
+  },
+  {
+   "title": "남의 집 일",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "미선은 운전석에 앉은 채로 정숙을 위아래로 훑어봤습니다."
+    },
+    {
+     "speaker": "miseon",
+     "text": "세상에. 너 아직도 남의 집 일 하니?"
+    },
+    {
+     "speaker": "narrator",
+     "text": "정숙은 아무 대답도 하지 않았습니다."
+    },
+    {
+     "speaker": "miseon",
+     "text": "하긴, 너 그 꽁보리밥 도시락 나 아직도 생각나. 그때부터 고생이 팔자였나 보다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "뒤에 서 있던 차가 짧게 경적을 울렸습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미선은 뒤를 한 번 돌아보더니, 오히려 창밖으로 손을 내저었습니다."
+    },
+    {
+     "speaker": "miseon",
+     "text": "기다려요, 좀! 주차 하나 제대로 못 시켜서."
+    }
+   ]
+  },
+  {
+   "title": "던져진 차 키",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그때 민호가 숨을 헐떡이며 뛰어왔습니다."
+    },
+    {
+     "speaker": "minho",
+     "text": "대… 아, 죄송합니다! 제가 대 드릴게요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미선은 차에서 내리더니 차 키를 민호 쪽으로 툭 던졌습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "키는 민호의 손에 맞고 바닥에 떨어졌습니다."
+    },
+    {
+     "speaker": "miseon",
+     "text": "흠집 나면 알지? 네 월급으로는 못 물어."
+    },
+    {
+     "speaker": "narrator",
+     "text": "민호가 허리를 숙여 키를 줍는 동안, 미선은 핸드백을 고쳐 메고 식당 안으로 걸어 들어갔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정숙은 그 뒷모습을 한참 바라봤습니다."
+    },
+    {
+     "speaker": "minho",
+     "text": "대표님, 저분 아시는 분이세요?"
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "응. 아주 오래전에 알던 사람이야."
+    }
+   ]
+  },
+  {
+   "title": "대표실",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "이 층 대표실에는 박 실장과 미선, 그리고 미선푸드의 영업부장이 앉아 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미선은 창밖 주차장을 내려다보며 웃었습니다."
+    },
+    {
+     "speaker": "miseon",
+     "text": "여기 사장님은 아직 안 오셨어요? 한 대표님이라고 들었는데."
+    },
+    {
+     "speaker": "park",
+     "text": "네, 지금 올라오고 계십니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "문이 열렸습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "조끼를 벗어 팔에 걸친 정숙이 들어왔습니다."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "늦어서 죄송합니다. 주차장에 손이 비어서요. 정숙당 대표 한정숙입니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미선의 얼굴에서 웃음이 사라졌습니다."
+    }
+   ]
+  },
+  {
+   "title": "반 친구끼리",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "침묵은 오래가지 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미선은 금세 자리에서 일어나 정숙의 손을 덥석 잡았습니다."
+    },
+    {
+     "speaker": "miseon",
+     "text": "어머, 정숙아! 너였구나! 아까는 내가 몰라보고, 농담한 거 알지?"
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "앉아. 일 얘기부터 하자."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미선은 서류를 펼쳤습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미선푸드의 견적은 김종만 사장 댁의 올린 단가보다 10% 쌌습니다."
+    },
+    {
+     "speaker": "miseon",
+     "text": "우리 반 친구끼리인데, 내가 더 잘해 줄게. 채소부터 고기까지 한 번에 다 넣어 줄 수 있어."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정숙은 서류를 끝까지 넘겨 읽었습니다."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "단가는 괜찮네. 샘플 받아 보고 연락할게."
+    }
+   ]
+  },
+  {
+   "title": "주차장의 세단",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "미팅이 끝나고, 미선과 영업부장은 주차장의 세단에 올랐습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미선은 한동안 말없이 정숙당 간판을 올려다보다가 입을 열었습니다."
+    },
+    {
+     "speaker": "miseon",
+     "text": "그 정숙이가 저 식당 주인이라니. 세상 참 모를 일이네."
+    },
+    {
+     "speaker": "sales",
+     "text": "대표님, 여기 잡으면 올해 매출 목표는 넘깁니다. 실장 쪽은 제가 알아서 하겠습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미선은 잠깐 영업부장을 쳐다봤지만, 아무 말도 하지 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 차창을 올리며 말했습니다."
+    },
+    {
+     "speaker": "miseon",
+     "text": "무조건 잡아. 걔는 옛날부터 정에 약했어."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미선푸드는 요즘 큰 거래처 두 곳을 잃고, 냉장 창고를 늘리느라 진 빚이 만만치 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "반장 오미선에게, 정숙당은 놓칠 수 없는 거래처였던 겁니다."
+    }
+   ]
+  },
+  {
+   "title": "실장의 보고",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "나흘 뒤, 박 실장이 굳은 얼굴로 대표실 문을 두드렸습니다."
+    },
+    {
+     "speaker": "park",
+     "text": "대표님, 드릴 말씀이 있습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "박 실장은 휴대폰을 내밀었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미선푸드 영업부장이 보낸 문자였습니다."
+    },
+    {
+     "speaker": "sales",
+     "text": "실장님, 이번 건 성사되면 매달 실장님 몫도 따로 챙겨 드리겠습니다. 대표님께는 잘 말씀해 주십시오."
+    },
+    {
+     "speaker": "park",
+     "text": "저는 이런 거 받으면서 일 못 합니다. 대표님이 아셔야 할 것 같았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정숙은 문자를 한참 들여다보다가 말했습니다."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "고마워요, 박 실장. 이 문자는 지우지 말고 둬요."
+    }
+   ]
+  },
+  {
+   "title": "샘플",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "같은 날 오후, 주방장이 미선푸드의 샘플 채소를 들고 올라왔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "상태는 나쁘지 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정숙은 배추 한 포기를 집어 들고 오래 들여다봤습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "물건만 보면, 미선푸드와 계약하지 않을 이유가 없었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "하지만 정숙의 머릿속에는 바닥에 떨어진 차 키와, 그 키를 줍던 민호의 등이 떠나지 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 지금 손에 든 이 문자도요."
+    }
+   ]
+  },
+  {
+   "title": "다시 부른 자리",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "정숙은 미선에게 전화를 걸었습니다."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "미선아, 내일 한 번 더 와 줄래? 이번엔 너 혼자."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미선은 계약하자는 줄 알고 웃으며 말했습니다."
+    },
+    {
+     "speaker": "miseon",
+     "text": "그럼, 당연하지. 역시 친구가 최고다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "다음 날, 미선은 주차장 입구 앞이 아니라 안내받은 칸에 차를 댔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "민호에게 키를 건넬 때도, 이번엔 손에 쥐여 줬죠."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정숙은 이 층 창문에서 그 모습을 내려다봤습니다."
+    }
+   ]
+  },
+  {
+   "title": "테이블 위의 문자",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "대표실 테이블 위에는 계약서 대신 휴대폰 한 대가 놓여 있었습니다."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "읽어 봐. 너희 영업부장이 우리 실장한테 보낸 거야."
+    },
+    {
+     "speaker": "narrator",
+     "text": "문자를 읽은 미선의 얼굴이 하얘졌습니다."
+    },
+    {
+     "speaker": "miseon",
+     "text": "이건… 나는 몰랐어. 부장이 혼자 한 일이야."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "그럴 수도 있지. 그래서 오늘 너한테 직접 보여 주는 거야. 대표면 알아야 하니까."
+    },
+    {
+     "speaker": "miseon",
+     "text": "정숙아, 내가 그 사람 당장 정리할게. 계약은 그대로 하자, 응?"
+    }
+   ]
+  },
+  {
+   "title": "도시락 얘기",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "정숙은 고개를 저었습니다."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "미선아, 단가는 좋았어. 물건도 괜찮았고."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "근데 우리 실장 주머니부터 노리는 회사랑은 거래 못 해. 그리고 그날, 우리 주차 요원한테 키 던지는 것도 내가 봤어."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미선의 목소리가 높아졌습니다."
+    },
+    {
+     "speaker": "miseon",
+     "text": "너 설마, 그깟 도시락 얘기 아직도 담아 두고 이러는 거니?"
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "도시락 때문 아니야."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "넌 그때도, 지금도, 사람을 입은 옷 보고 대하잖아. 그게 이유야."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미선은 아무 말도 하지 못한 채 가방을 챙겨 일어났습니다."
+    }
+   ]
+  },
+  {
+   "title": "엘리베이터 앞",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "미선은 엘리베이터 앞에서 걸음을 멈췄습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 뒤따라 나온 정숙을 돌아봤습니다."
+    },
+    {
+     "speaker": "miseon",
+     "text": "너 그때 졸업식 날 기억나? 나는 그냥 장난이었어. 다들 그러고 놀았잖아."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "너한텐 장난이었겠지. 나는 그날 버스에서 서울까지 울었어."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미선의 입술이 잠깐 떨렸습니다."
+    },
+    {
+     "speaker": "miseon",
+     "text": "…미안하다는 말 듣고 싶은 거야?"
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "아니. 이제 와서 그 말 들으려고 부른 거 아니야. 다만, 우리 민호한테는 사과했으면 좋겠다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미선은 끝내 대답하지 않고 엘리베이터 문 안으로 들어갔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그런데 일주일 뒤, 정숙당 주차장 앞으로 작은 상자 하나가 배달됐습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "받는 사람은 주차 요원 민호, 상자 안에는 장갑 한 켤레와 짧은 쪽지가 들어 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날은 미안했어요. 오미선."
+    }
+   ]
+  },
+  {
+   "title": "현우의 장부",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그날 저녁, 정숙은 직접 김현우의 도매상을 찾아갔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "현우는 놀라서 사무실 불을 다시 켰습니다."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "현우 씨, 15%가 왜 나왔는지 장부 좀 같이 봐요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "현우는 숨기지 않고 장부를 펼쳤습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "기사 월급, 기름값, 냉장 트럭 수리비까지 하나하나 적혀 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정숙은 한 시간 동안 숫자를 같이 따졌습니다."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "15%는 우리도 버거워요. 8%로 해요. 대신 오 년 계약으로 할게요."
+    },
+    {
+     "speaker": "hyunwoo",
+     "text": "대표님, 오 년이면… 저희야 감사하죠."
+    }
+   ]
+  },
+  {
+   "title": "외상의 값",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "계약서에 도장을 찍고 나서, 정숙은 서랍에서 낡은 공책 한 권을 꺼냈습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "1997년 겨울, 김종만 사장의 외상 장부를 정숙이 베껴 적어 둔 공책이었습니다."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "아버님이 그때 이걸 달아 주셨어요. 갚을 수 있을 때 갚으라고."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "나는 그 말 덕분에 여기까지 왔어요. 그러니까 이건 정이 아니라, 셈이에요. 오래된 셈."
+    },
+    {
+     "speaker": "narrator",
+     "text": "현우는 공책을 받아 들고 한동안 아무 말도 하지 못했습니다."
+    }
+   ]
+  },
+  {
+   "title": "민호",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "다음 날 아침, 정숙은 주차장으로 내려갔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "민호가 차 키 보관함을 정리하고 있었습니다."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "민호야, 그날 키 맞은 손은 괜찮니?"
+    },
+    {
+     "speaker": "minho",
+     "text": "아, 괜찮습니다. 그런 손님 가끔 있어요."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "앞으로 그런 손님 있으면 나한테 바로 말해. 손님이 왕이어도, 우리 직원은 우리 식구야."
+    },
+    {
+     "speaker": "narrator",
+     "text": "민호는 쑥스럽게 웃으며 고개를 숙였습니다."
+    }
+   ]
+  },
+  {
+   "title": "동창 모임",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "몇 달 뒤, 정숙에게 문자 한 통이 왔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "고향 중학교 동창 모임에 처음으로 나와 달라는 연락이었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정숙은 그날 처음으로 모임에 나갔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미선은 오지 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "대신 그 시절 같은 반이었던 친구 하나가 정숙의 손을 잡고 말했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그때 도시락 일, 우리도 다 보고만 있어서 미안했다고요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정숙은 웃으며 그 손을 마주 잡았습니다."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "다 지난 일이야. 우리 이제 밥이나 같이 먹자. 보리밥 맛있는 집으로."
+    },
+    {
+     "speaker": "narrator",
+     "text": "친구들이 한바탕 웃었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 정숙은 사십칠 년 만에, 그 시절 이야기를 웃으면서 할 수 있었습니다."
+    }
+   ]
+  },
+  {
+   "title": "조끼",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "지금도 정숙당 대표실 옷걸이에는 형광 조끼 한 벌이 걸려 있습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정숙은 여전히 일손이 비면 그 조끼를 입고 주차장에 나갑니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "조끼를 입으면, 사람들은 정숙을 대표가 아니라 그냥 아주머니로 봅니다."
+    },
+    {
+     "speaker": "jeongsuk",
+     "text": "그래서 이 조끼를 입었을 때, 사람이 제일 잘 보여요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "여러분은 어떠신가요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "내 앞에 선 사람을, 그 사람이 입은 옷으로 대하고 있지는 않으신가요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "오늘 사연이 마음에 남으셨다면 구독과 좋아요 부탁드립니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "사연극장이었습니다."
+    }
+   ]
+  }
+ ]
+}
