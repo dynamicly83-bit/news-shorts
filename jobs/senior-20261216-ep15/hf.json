@@ -1,0 +1,693 @@
+{
+ "image_model": "soul/cinema",
+ "resolution": "1080p",
+ "style": "Photorealistic cinematic film still from a Korean TV drama, real Korean people, natural skin texture, 35mm lens, shallow depth of field, soft natural cinematic lighting, contemporary South Korea, no text, no letters, no subtitles, no logos, no watermark",
+ "chars": {
+  "MIAE": "57-year-old Korean woman, shoulder-length permed black hair, warm sensible face, beige knit cardigan",
+  "DEOKSU": "84-year-old Korean grandfather in a wheelchair, thin white hair, alert sharp eyes, weak left arm, wearing a gray cardigan over pajamas",
+  "DONGHOON": "59-year-old Korean man, gray side-parted hair, rimless glasses, retired civil servant look, plain jacket",
+  "DONGCHEOL": "55-year-old Korean man, tanned rugged face, work vest of a building materials deliveryman",
+  "HYEONJU": "56-year-old Korean woman, short wavy brown-dyed hair, neat makeup, quilted jacket, defensive expression",
+  "PARK": "62-year-old Korean female caregiver in a pastel nursing home uniform, warm round face"
+ },
+ "items": [
+  {
+   "id": "1.1",
+   "prompt": "Nursing home visiting room, DEOKSU in a wheelchair holding out an old flip phone with a trembling hand to MIAE",
+   "video": {
+    "prompt": "the old man slowly holds out the flip phone with a trembling hand, the woman leans in, subtle push-in",
+    "camera": "dolly_in",
+    "model": "/lightricks/ltx-2.5/image-to-video/fast"
+   }
+  },
+  {
+   "id": "1.2",
+   "prompt": "Close-up of an old flip phone screen with a text message, text blurred unreadable"
+  },
+  {
+   "id": "1.3",
+   "prompt": "DEOKSU in a wheelchair by a window in a Korean nursing home room"
+  },
+  {
+   "id": "1.5",
+   "prompt": "Close-up of an old flip phone in an old man's wrinkled hand"
+  },
+  {
+   "id": "1.6",
+   "prompt": "DEOKSU speaking with a puzzled face"
+  },
+  {
+   "id": "1.7",
+   "prompt": "MIAE frowning thoughtfully, phone in hand"
+  },
+  {
+   "id": "1.8",
+   "prompt": "Through a glass window, a nursing home lounge table stacked with boxes of drinks and snacks",
+   "video": {
+    "prompt": "slow camera push through the glass toward the stacked snack boxes on the lounge table",
+    "camera": "dolly_in",
+    "model": "/lightricks/ltx-2.5/image-to-video/fast"
+   }
+  },
+  {
+   "id": "1.9",
+   "prompt": "Close-up of a small note card on top of a snack box, handwriting blurred unreadable"
+  },
+  {
+   "id": "1.11",
+   "prompt": "MIAE looking at the snack boxes, her expression slowly changing"
+  },
+  {
+   "id": "1.16",
+   "prompt": "MIAE walking down a nursing home corridor, determined"
+  },
+  {
+   "id": "2.1",
+   "prompt": "MIAE in her apartment kitchen in Jinju, morning light"
+  },
+  {
+   "id": "2.2",
+   "prompt": "DONGHOON in a city hall office in his fifties, filing papers neatly"
+  },
+  {
+   "id": "2.3",
+   "prompt": "Neatly sorted receipts in date order in a box on a desk"
+  },
+  {
+   "id": "2.5",
+   "prompt": "Old photo of DEOKSU in a post office uniform at a rural Korean post office, retirement ceremony with flowers"
+  },
+  {
+   "id": "2.6",
+   "prompt": "DONGCHEOL unloading building materials from a small truck at a construction site"
+  },
+  {
+   "id": "2.7",
+   "prompt": "HYEONJU in her kitchen, tidy apartment"
+  },
+  {
+   "id": "2.8",
+   "prompt": "A map-like view of South Korea's highway at dusk, long road trip feeling"
+  },
+  {
+   "id": "3.1",
+   "prompt": "An old rural house in Gimcheon in winter, an ambulance in front"
+  },
+  {
+   "id": "3.3",
+   "prompt": "DEOKSU in a hospital bed after a stroke, left hand limp, alert eyes"
+  },
+  {
+   "id": "3.4",
+   "prompt": "DEOKSU reciting something to a nurse with a faint smile from a hospital bed"
+  },
+  {
+   "id": "3.5",
+   "prompt": "Exterior of a clean modern Korean nursing home building in a city"
+  },
+  {
+   "id": "3.6",
+   "prompt": "DONGHOON on the phone at his office desk, troubled"
+  },
+  {
+   "id": "3.7",
+   "prompt": "DEOKSU laying out bankbooks, a seal and four credit cards on a hospital bed table"
+  },
+  {
+   "id": "3.9",
+   "prompt": "DEOKSU handing the bankbooks and cards to DONGCHEOL"
+  },
+  {
+   "id": "3.10",
+   "prompt": "DONGCHEOL holding the bankbooks awkwardly, nodding"
+  },
+  {
+   "id": "4.1",
+   "prompt": "HYEONJU picking up an old flip phone from a bedside table on admission day"
+  },
+  {
+   "id": "4.2",
+   "prompt": "HYEONJU smiling reassuringly to DEOKSU, holding the flip phone"
+  },
+  {
+   "id": "4.5",
+   "prompt": "DEOKSU nodding tiredly in his wheelchair"
+  },
+  {
+   "id": "4.6",
+   "prompt": "A drawer in a family apartment with bankbooks, cards and an old flip phone inside"
+  },
+  {
+   "id": "4.7",
+   "prompt": "DONGCHEOL leaving home at dawn with a thermos, dark outside"
+  },
+  {
+   "id": "4.8",
+   "prompt": "HYEONJU sitting at her dining table with bankbooks spread out"
+  },
+  {
+   "id": "5.1",
+   "prompt": "MIAE arriving at the nursing home on a Saturday with a bag"
+  },
+  {
+   "id": "5.2",
+   "prompt": "PARK greeting MIAE warmly in a nursing home hallway"
+  },
+  {
+   "id": "5.4",
+   "prompt": "PARK speaking cheerfully, gesturing to snack boxes"
+  },
+  {
+   "id": "5.5",
+   "prompt": "MIAE typing a thank-you text on her phone on a bus"
+  },
+  {
+   "id": "5.7",
+   "prompt": "Close-up of a short text reply on a phone, text blurred"
+  },
+  {
+   "id": "5.8",
+   "prompt": "Flashback: HYEONJU accompanying a sick old woman in a hospital corridor, carrying bags"
+  },
+  {
+   "id": "5.9",
+   "prompt": "MIAE frying jeon pancakes at a holiday gathering kitchen"
+  },
+  {
+   "id": "5.10",
+   "prompt": "MIAE looking out a bus window, guilty expression"
+  },
+  {
+   "id": "6.1",
+   "prompt": "DEOKSU asking for something in the visiting room, spring"
+  },
+  {
+   "id": "6.2",
+   "prompt": "DEOKSU looking at a shared nursing home phone with other elders waiting"
+  },
+  {
+   "id": "6.4",
+   "prompt": "HYEONJU apologizing with an awkward smile, empty-handed"
+  },
+  {
+   "id": "6.5",
+   "prompt": "HYEONJU making excuses on the phone"
+  },
+  {
+   "id": "6.7",
+   "prompt": "DONGCHEOL opening a drawer at home and finding a flip phone and charger side by side"
+  },
+  {
+   "id": "6.8",
+   "prompt": "Close-up of a flip phone with its charger right next to it in a drawer"
+  },
+  {
+   "id": "6.10",
+   "prompt": "DEOKSU smiling while pressing buttons on his flip phone, calling his grandchildren"
+  },
+  {
+   "id": "7.1",
+   "prompt": "October, DEOKSU frowning at his flip phone, autumn leaves outside the window"
+  },
+  {
+   "id": "7.3",
+   "prompt": "MIAE searching a card company's official number on her smartphone"
+  },
+  {
+   "id": "7.4",
+   "prompt": "MIAE holding the flip phone on speaker near DEOKSU's ear"
+  },
+  {
+   "id": "7.5",
+   "prompt": "DEOKSU speaking clearly into the phone, confident"
+  },
+  {
+   "id": "7.7",
+   "prompt": "A call center agent with a headset at a computer"
+  },
+  {
+   "id": "7.9",
+   "prompt": "MIAE and DEOKSU looking at each other in shock"
+  },
+  {
+   "id": "8.1",
+   "prompt": "DEOKSU speaking firmly into the phone"
+  },
+  {
+   "id": "8.3",
+   "prompt": "A cozy coffee shop and a Korean restaurant in a suburban city, daytime"
+  },
+  {
+   "id": "8.4",
+   "prompt": "Close-up of a smartphone mobile payment screen being tapped on a card reader"
+  },
+  {
+   "id": "8.6",
+   "prompt": "Close-up of a calendar page from four years ago, March"
+  },
+  {
+   "id": "8.7",
+   "prompt": "Close-up of a phone receiving an authentication code message, blurred"
+  },
+  {
+   "id": "8.10",
+   "prompt": "DEOKSU telling the agent to stop the cards, stern face"
+  },
+  {
+   "id": "8.12",
+   "prompt": "DEOKSU staring out the window silently, sad"
+  },
+  {
+   "id": "9.2",
+   "prompt": "DONGHOON pushing DEOKSU's wheelchair into a car, nursing home outing"
+  },
+  {
+   "id": "9.4",
+   "prompt": "A Korean bank counter, DEOKSU in a wheelchair handing his ID to a teller"
+  },
+  {
+   "id": "9.5",
+   "prompt": "DONGHOON with reading glasses marking a long bank statement printout with a pen"
+  },
+  {
+   "id": "9.7",
+   "prompt": "Close-up of a long statement printout with highlighted rows, numbers blurred"
+  },
+  {
+   "id": "9.9",
+   "prompt": "An ATM booth at a bank branch in a residential neighborhood at night"
+  },
+  {
+   "id": "9.10",
+   "prompt": "Close-up of a bankbook showing a nearly empty balance, numbers blurred"
+  },
+  {
+   "id": "9.12",
+   "prompt": "MIAE, DONGHOON and DEOKSU sitting silent at a bank lobby"
+  },
+  {
+   "id": "10.1",
+   "prompt": "DONGHOON on the phone in a bank parking lot, angry"
+  },
+  {
+   "id": "10.3",
+   "prompt": "DONGCHEOL on the phone in his truck cab, shocked"
+  },
+  {
+   "id": "10.5",
+   "prompt": "DONGCHEOL shouting into the phone"
+  },
+  {
+   "id": "10.8",
+   "prompt": "DONGHOON gripping the steering wheel without starting the car"
+  },
+  {
+   "id": "10.9",
+   "prompt": "DEOKSU speaking from the back seat quietly"
+  },
+  {
+   "id": "11.1",
+   "prompt": "A stack of card statements arriving in envelopes at a nursing home"
+  },
+  {
+   "id": "11.2",
+   "prompt": "MIAE, DONGHOON and DEOKSU spreading statements on a visiting room table"
+  },
+  {
+   "id": "11.3",
+   "prompt": "Close-up of a highlighter marking times on a statement, blurred numbers"
+  },
+  {
+   "id": "11.5",
+   "prompt": "DONGCHEOL driving a materials truck around a construction site at 2pm"
+  },
+  {
+   "id": "11.7",
+   "prompt": "A small supermarket right in front of a nursing home"
+  },
+  {
+   "id": "11.8",
+   "prompt": "DONGCHEOL arriving at the nursing home in the evening in work clothes"
+  },
+  {
+   "id": "11.9",
+   "prompt": "DONGCHEOL looking at a statement, face falling"
+  },
+  {
+   "id": "11.10",
+   "prompt": "DONGCHEOL sitting with his head in his hands"
+  },
+  {
+   "id": "12.2",
+   "prompt": "A nursing home office staff handing over a visitor log printout"
+  },
+  {
+   "id": "12.3",
+   "prompt": "MIAE comparing a visitor log with a card statement side by side"
+  },
+  {
+   "id": "12.4",
+   "prompt": "MIAE talking to PARK in a quiet corner"
+  },
+  {
+   "id": "12.5",
+   "prompt": "PARK remembering, gesturing about carrying heavy boxes"
+  },
+  {
+   "id": "12.7",
+   "prompt": "Flashback: HYEONJU tapping her smartphone to pay at a supermarket counter, cheerful"
+  },
+  {
+   "id": "12.8",
+   "prompt": "PARK looking apologetic and surprised"
+  },
+  {
+   "id": "12.10",
+   "prompt": "MIAE closing her eyes, hurt"
+  },
+  {
+   "id": "13.1",
+   "prompt": "Four people sitting around a dining table in an apartment, tense Sunday"
+  },
+  {
+   "id": "13.2",
+   "prompt": "DONGHOON placing documents on the table one by one"
+  },
+  {
+   "id": "13.3",
+   "prompt": "DONGCHEOL asking his wife, voice shaking"
+  },
+  {
+   "id": "13.4",
+   "prompt": "HYEONJU not even looking at the papers, arms crossed"
+  },
+  {
+   "id": "13.6",
+   "prompt": "HYEONJU speaking defiantly"
+  },
+  {
+   "id": "13.9",
+   "prompt": "HYEONJU explaining while looking away"
+  },
+  {
+   "id": "13.11",
+   "prompt": "Flashback: HYEONJU buying snacks with her phone, then coffee with friends"
+  },
+  {
+   "id": "13.14",
+   "prompt": "HYEONJU's face, a flicker of guilt"
+  },
+  {
+   "id": "14.2",
+   "prompt": "HYEONJU raising her head sharply, eyes burning"
+  },
+  {
+   "id": "14.3",
+   "prompt": "HYEONJU speaking angrily with tears forming"
+  },
+  {
+   "id": "14.5",
+   "prompt": "DONGHOON and DONGCHEOL staring at each other in surprise"
+  },
+  {
+   "id": "14.7",
+   "prompt": "Flashback: HYEONJU making kimchi alone for a big family, exhausted"
+  },
+  {
+   "id": "14.8",
+   "prompt": "Flashback: a sick old woman in a hospital bed speaking coldly to HYEONJU"
+  },
+  {
+   "id": "14.10",
+   "prompt": "MIAE looking down, unable to answer"
+  },
+  {
+   "id": "14.13",
+   "prompt": "MIAE speaking gently but firmly"
+  },
+  {
+   "id": "14.14",
+   "prompt": "HYEONJU going into a room and closing the door"
+  },
+  {
+   "id": "15.1",
+   "prompt": "HYEONJU leaving an apartment with one bag"
+  },
+  {
+   "id": "15.3",
+   "prompt": "Close-up of a phone call being cut off, screen blurred"
+  },
+  {
+   "id": "15.5",
+   "prompt": "DONGHOON at a free legal consultation desk at a city hall with a lawyer"
+  },
+  {
+   "id": "15.6",
+   "prompt": "A lawyer explaining calmly across a desk"
+  },
+  {
+   "id": "15.11",
+   "prompt": "MIAE thinking on a bus ride home, evening"
+  },
+  {
+   "id": "16.1",
+   "prompt": "MIAE sitting close to DEOKSU in the visiting room"
+  },
+  {
+   "id": "16.3",
+   "prompt": "DEOKSU silent for a long time, then nodding"
+  },
+  {
+   "id": "16.4",
+   "prompt": "Flashback 1990s: a younger DEOKSU in a post office uniform looking at a foreclosure notice, despair"
+  },
+  {
+   "id": "16.5",
+   "prompt": "Flashback 1990s: a young bride HYEONJU and her mother handing money to a worried father-in-law"
+  },
+  {
+   "id": "16.6",
+   "prompt": "Flashback 1990s: a middle-aged woman selling fabric at a traditional market stall"
+  },
+  {
+   "id": "16.8",
+   "prompt": "Flashback 1990s: a young woman visiting her mother's home, head bowed"
+  },
+  {
+   "id": "16.10",
+   "prompt": "DEOKSU saying something firmly"
+  },
+  {
+   "id": "16.12",
+   "prompt": "DEOKSU's eyes widening in shock"
+  },
+  {
+   "id": "16.13",
+   "prompt": "DEOKSU giving instructions, pointing"
+  },
+  {
+   "id": "17.1",
+   "prompt": "MIAE and DONGHOON driving on a highway to Gimcheon"
+  },
+  {
+   "id": "17.2",
+   "prompt": "An empty old rural house in Gimcheon, autumn, unlocked by DONGHOON"
+  },
+  {
+   "id": "17.4",
+   "prompt": "An old wardrobe's bottom drawer with a sewing box inside"
+  },
+  {
+   "id": "17.5",
+   "prompt": "A yellowed envelope tied with a rubber band"
+  },
+  {
+   "id": "17.7",
+   "prompt": "Old post office bankbooks and a thick bundle of remittance receipts"
+  },
+  {
+   "id": "17.8",
+   "prompt": "Close-up of old remittance receipts, text blurred unreadable"
+  },
+  {
+   "id": "17.10",
+   "prompt": "DONGHOON laying receipts out on the floor one by one"
+  },
+  {
+   "id": "17.11",
+   "prompt": "Old receipts covering the floor of a room and extending to the wooden hall"
+  },
+  {
+   "id": "18.1",
+   "prompt": "Many old receipts lined up in rows on a wooden floor, overhead view"
+  },
+  {
+   "id": "18.3",
+   "prompt": "Close-up of a pencil note on the first page of an old bankbook, unreadable"
+  },
+  {
+   "id": "18.7",
+   "prompt": "An old handwritten letter at the bottom of an envelope"
+  },
+  {
+   "id": "18.9",
+   "prompt": "Close-up of shaky handwriting on old letter paper, unreadable"
+  },
+  {
+   "id": "18.13",
+   "prompt": "MIAE holding the letter, tears welling"
+  },
+  {
+   "id": "19.1",
+   "prompt": "MIAE answering a phone at night"
+  },
+  {
+   "id": "19.3",
+   "prompt": "DONGCHEOL at the door of his brother-in-law's apartment holding divorce papers"
+  },
+  {
+   "id": "19.5",
+   "prompt": "HYEONJU clutching DONGCHEOL's arm, desperate"
+  },
+  {
+   "id": "19.7",
+   "prompt": "A younger man in his forties standing in the hallway, shocked"
+  },
+  {
+   "id": "19.10",
+   "prompt": "MIAE speaking on the phone with a calm decision"
+  },
+  {
+   "id": "20.1",
+   "prompt": "Five people gathered in a nursing home visiting room, November"
+  },
+  {
+   "id": "20.4",
+   "prompt": "HYEONJU, thinner and pale, entering the room"
+  },
+  {
+   "id": "20.5",
+   "prompt": "HYEONJU bowing deeply in front of DEOKSU's wheelchair"
+  },
+  {
+   "id": "20.6",
+   "prompt": "DEOKSU speaking to HYEONJU gently"
+  },
+  {
+   "id": "20.8",
+   "prompt": "HYEONJU answering with her head down"
+  },
+  {
+   "id": "20.10",
+   "prompt": "DEOKSU taking a yellowed envelope out from under his lap blanket"
+  },
+  {
+   "id": "21.3",
+   "prompt": "DEOKSU placing receipts and a letter into HYEONJU's hands"
+  },
+  {
+   "id": "21.4",
+   "prompt": "HYEONJU flipping through receipts, hands stopping"
+  },
+  {
+   "id": "21.6",
+   "prompt": "HYEONJU unfolding an old letter"
+  },
+  {
+   "id": "21.8",
+   "prompt": "HYEONJU's shoulders collapsing as she reads"
+  },
+  {
+   "id": "21.9",
+   "prompt": "HYEONJU sitting on the floor crying, clutching the letter to her chest"
+  },
+  {
+   "id": "21.12",
+   "prompt": "DEOKSU speaking with moist eyes"
+  },
+  {
+   "id": "21.14",
+   "prompt": "HYEONJU nodding through tears"
+  },
+  {
+   "id": "22.1",
+   "prompt": "DEOKSU making a decision, firm face"
+  },
+  {
+   "id": "22.4",
+   "prompt": "A notary office in Korea, three people sitting at a desk"
+  },
+  {
+   "id": "22.5",
+   "prompt": "Close-up of a document being stamped with a seal, text blurred"
+  },
+  {
+   "id": "22.7",
+   "prompt": "A younger man handing an envelope of money to his sister"
+  },
+  {
+   "id": "22.10",
+   "prompt": "HYEONJU working at a neighborhood side dish shop, wearing an apron"
+  },
+  {
+   "id": "22.11",
+   "prompt": "DONGCHEOL putting divorce papers into a drawer"
+  },
+  {
+   "id": "22.14",
+   "prompt": "A new credit card next to an old flip phone"
+  },
+  {
+   "id": "22.16",
+   "prompt": "DEOKSU at a bank counter in a wheelchair signing a form, MIAE beside"
+  },
+  {
+   "id": "22.17",
+   "prompt": "MIAE taking a photo of a bank statement with her phone"
+  },
+  {
+   "id": "23.1",
+   "prompt": "DEOKSU holding his flip phone tightly in his hand"
+  },
+  {
+   "id": "23.2",
+   "prompt": "PARK hanging a lanyard strap on the flip phone for DEOKSU"
+  },
+  {
+   "id": "23.3",
+   "prompt": "DEOKSU on a video call on a tablet with grandchildren, smiling broadly"
+  },
+  {
+   "id": "23.5",
+   "prompt": "MIAE arriving at the nursing home again, autumn leaves"
+  },
+  {
+   "id": "23.6",
+   "prompt": "MIAE and HYEONJU meeting by chance in front of a small supermarket"
+  },
+  {
+   "id": "23.7",
+   "prompt": "HYEONJU paying with her own card at a supermarket counter, holding a box of drinks"
+  },
+  {
+   "id": "23.8",
+   "prompt": "MIAE speaking warmly to HYEONJU"
+  },
+  {
+   "id": "23.9",
+   "prompt": "HYEONJU silent with red eyes, adjusting the box"
+  },
+  {
+   "id": "23.10",
+   "prompt": "MIAE posting photos in a family chat room on her phone, screen blurred"
+  },
+  {
+   "id": "23.13",
+   "prompt": "DEOKSU slowly typing a reply on his flip phone, gentle smile"
+  },
+  {
+   "id": "23.14",
+   "prompt": "The nursing home at sunset, warm and peaceful"
+  }
+ ]
+}
