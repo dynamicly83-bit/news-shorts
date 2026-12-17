@@ -57,7 +57,8 @@ def base(src, ss, D, out, mode="full", grade=True, punch=True, loop=False, dark=
     if os.environ.get("REUSE") and os.path.exists(out): return
     g = ("," + GRADE) if grade else ""
     dk = f",eq=brightness={-dark:.2f}" if dark else ""
-    pz = f",zoompan=z='if(lt(on,12),1.12-0.12*on/12,1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}" if punch else ""
+    W2, H2 = int(W * 1.12) // 2 * 2, int(H * 1.12) // 2 * 2
+    pz = (f",scale={W2}:{H2},crop=w='{W2}/(1.12-0.12*min(t/0.4\\,1))':h='{H2}/(1.12-0.12*min(t/0.4\\,1))':x='(in_w-out_w)/2':y='(in_h-out_h)/2',scale={W}:{H}") if punch else ""
     if mode == "full":     # 꽉 찬 9:16
         vf = f"[0:v]scale=-2:{H},crop={W}:{H}{g}{dk}{pz},fps={FPS},setsar=1,format=yuv420p[v]"
     elif mode == "portrait":
@@ -68,7 +69,7 @@ def base(src, ss, D, out, mode="full", grade=True, punch=True, loop=False, dark=
         vf = (f"[0:v]split[a][b];[a]{bgc}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=40:4,eq=brightness=-0.3[bg];"
               f"[b]crop={cr},scale={W}:1350,setsar=1[fg];[bg][fg]overlay=0:(H-h)/2-140{pz},fps={FPS},setsar=1,format=yuv420p[v]")
     pre = ["-stream_loop", "-1"] if loop else []
-    run(["ffmpeg", "-y", "-v", "error", *pre, "-ss", str(ss), "-t", f"{D:.3f}", "-i", src, "-filter_complex", vf, "-map", "[v]", "-an",
+    run(["ffmpeg", "-y", "-v", "error", *pre, "-ss", str(ss), "-t", f"{D:.3f}", "-i", src, "-filter_complex", vf, "-map", "[v]", "-an", "-t", f"{D:.3f}",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", out])
 
 def solid(D, out, col=(0, 0, 0)):
