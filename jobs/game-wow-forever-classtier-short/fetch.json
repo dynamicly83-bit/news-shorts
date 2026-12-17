@@ -1,0 +1,8 @@
+{"source": "worldofwarcraft.blizzard.com/ko-kr/game/classes (Blizzard 공식 직업 소개 페이지)",
+ "items": [
+  {"name": "class_rogue.png",   "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt3452e3b114fab0cd/blta8928c12b08cb16e/5ee3e4a4a9170407eeb4b797/8ZSQAA28ZKK01457037509493.png"},
+  {"name": "class_hunter.png",  "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt3452e3b114fab0cd/blte9b3a54a09ad5261/5ee3e413a9170407eeb4b779/6A2J0J2L8BJZ1457037543035.png"},
+  {"name": "class_druid.png",   "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt3452e3b114fab0cd/bltea68e0ee6cea6b57/5ee3e39b18f34d710497c59f/A63L7JLCCRX61457037549861.png"},
+  {"name": "class_warlock.png", "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt3452e3b114fab0cd/blt5966b0c7ee968577/5ee3e8c2a7c560086afc4009/PFZ6V66EDO9R1457037494021.png"},
+  {"name": "class_mage.png",    "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt3452e3b114fab0cd/blte2fbb62dd8f59369/6356ffc6f17951383bcfba62/mage-art.png"}
+ ]}
