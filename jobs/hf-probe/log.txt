@@ -1,2 +1,19 @@
-결과 /higgsfield-ai/soul/reference {"status": "completed", "request_id": "01a2837d-45bb-7dea-ba7f-04c45214c1f0", "status_url": "https://api.higgsfield.ai/requests/01a2837d-45bb-7dea-ba7f-04c45214c1f0/status", "cancel_url": "https://api.higgsfield.ai/requests/01a2837d-45bb-7dea-ba7f-04c45214c1f0/cancel", "expires_at": "2026-12-24T10:12:51.948881+00:00", "images": [{"url": "https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91d
-성공 /higgsfield-ai/soul/reference jobs/hf-probe/result.jpg
+오류 /higgsfield-ai/soul/reference 422 {"detail":[{"type":"literal_error","loc":["body","resolution"],"msg":"Input should be '720p' or '1080p'","input":"zzz","ctx":{"expected":"'720p' or '1080p'"}},{"type":"literal_error","loc":["body","batch_size"],"msg":"Input should be 1 or 4","input":0,"ctx":{"expected":"1 or 4"}}]}
+오류 /higgsfield-ai/soul/character 422 {"detail":[{"type":"literal_error","loc":["body","resolution"],"msg":"Input should be '720p' or '1080p'","input":"zzz","ctx":{"expected":"'720p' or '1080p'"}},{"type":"literal_error","loc":["body","batch_size"],"msg":"Input should be 1 or 4","input":0,"ctx":{"expected":"1 or 4"}}]}
+오류 /higgsfield-ai/soul/cinema 422 {"detail":[{"type":"literal_error","loc":["body","resolution"],"msg":"Input should be '720p' or '1080p'","input":"zzz","ctx":{"expected":"'720p' or '1080p'"}},{"type":"literal_error","loc":["body","batch_size"],"msg":"Input should be 1 or 4","input":0,"ctx":{"expected":"1 or 4"}}]}
+오류 /higgsfield-ai/soul/standard 422 {"detail":[{"type":"literal_error","loc":["body","resolution"],"msg":"Input should be '720p' or '1080p'","input":"zzz","ctx":{"expected":"'720p' or '1080p'"}},{"type":"literal_error","loc":["body","batch_size"],"msg":"Input should be 1 or 4","input":0,"ctx":{"expected":"1 or 4"}}]}
+오류 /higgsfield-ai/soul/v2/standard 400 {"detail":"resolution: 'zzz' is not one of ['720p', '1080p']"}
+오류 /higgsfield-ai/soul/v2/character 404 {"detail":"model_not_found"}
+오류 /higgsfield-ai/soul/v2/reference 404 {"detail":"model_not_found"}
+오류 /google/nano-banana-pro/edit 404 {"detail":"model_not_found"}
+오류 /google/nano-banana-pro 404 {"detail":"model_not_found"}
+오류 /google/nano-banana/edit 404 {"detail":"model_not_found"}
+오류 /google/nano-banana-2/edit 404 {"detail":"model_not_found"}
+오류 /nano-banana-pro/edit 503 {"detail":"model_disabled"}
+오류 /nano-banana-2/edit 404 {"detail":"model_not_found"}
+오류 /bytedance/seedream/v4/edit 404 {"detail":"model_not_found"}
+오류 /bytedance/seedream/v4.5/edit 404 {"detail":"model_not_found"}
+오류 /bytedance/seedream/v5/edit 404 {"detail":"model_not_found"}
+오류 /openai/gpt-image/edit 404 {"detail":"model_not_found"}
+오류 /flux-pro/kontext 404 {"detail":"model_not_found"}
+오류 /black-forest-labs/flux-kontext/pro 404 {"detail":"model_not_found"}
