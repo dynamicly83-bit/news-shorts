@@ -19,6 +19,8 @@ if not vid:
     def score(v):
         txt = " ".join(str(v.get(k, "")) for k in ("name", "description", "descriptive", "use_case")).lower()
         return sum(3 for w in words if w in txt) + (2 if v.get("use_case") in ("narrative_story", "advertisement", "entertainment_tv") else 0)
+    if p.get("name"):
+        vs = [v for v in vs if p["name"].lower() in v["name"].lower()] or vs
     vs.sort(key=score, reverse=True)
     print("후보:", [(v["name"], v.get("use_case"), score(v)) for v in vs[:8]])
     v = vs[0]; vid = v["voice_id"]

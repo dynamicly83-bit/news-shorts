@@ -10,7 +10,8 @@
    "dramatic",
    "documentary",
    "powerful"
-  ]
+  ],
+  "name": "Ji-hwan"
  },
  "model": "eleven_v4",
  "stability": 0.35,
@@ -30,7 +31,5 @@
   "햇빛만 있어도, 충전.",
   "손전등. 재난 방송. 휴대폰 비상 충전까지.",
   "그날이 오기 전에. 키플릭 비상용 라디오."
- ],
- "voice_id": "GLuWz93jOAhbFz7XKEDq",
- "voice_name": "DD  - Low-to-mid-range Korean tone "
+ ]
 }
