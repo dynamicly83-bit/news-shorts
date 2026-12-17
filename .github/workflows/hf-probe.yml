@@ -16,7 +16,7 @@ jobs:
           HF_API_KEY_SECRET: ${{ secrets.HF_API_KEY_SECRET }}
         run: |
           mkdir -p jobs/hf-probe
-          python3 pipeline/hf_probe.py "${{ github.event.inputs.ref }}" jobs/hf-probe/result.jpg 2>&1 | tee jobs/hf-probe/log.txt
+          python3 pipeline/hf_probe.py 2>&1 | tee jobs/hf-probe/log.txt
       - run: |
           git config user.name "news-shorts-bot"; git config user.email "actions@users.noreply.github.com"
           git add jobs/hf-probe; git diff --cached --quiet || (git commit -m "참조 모델 찾기 결과" && git pull --rebase && git push)
