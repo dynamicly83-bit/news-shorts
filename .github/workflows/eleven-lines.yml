@@ -1,0 +1,22 @@
+name: 일레븐랩스 목소리 (jobs/**/eleven.json)
+on:
+  workflow_dispatch:
+  push:
+    paths: ["jobs/**/eleven.json"]
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2, sparse-checkout: "pipeline\njobs", sparse-checkout-cone-mode: true }
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null
+      - env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY || secrets.ELEVENLABS }}
+        run: |
+          for f in $(git diff --name-only HEAD~1 HEAD -- 'jobs/**/eleven.json'); do python3 pipeline/eleven_lines.py "$(dirname "$f")"; done
+      - run: |
+          git config user.name "news-shorts-bot"; git config user.email "actions@users.noreply.github.com"
+          git add jobs; git diff --cached --quiet && exit 0
+          git commit -m "일레븐랩스 목소리"; for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
