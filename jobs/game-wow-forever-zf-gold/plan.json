@@ -1,0 +1,448 @@
+{
+ "name": "와우포에버_줄파락골드_롱폼",
+ "sources": {
+  "V": {
+   "file": "dc-8rzxN5eQ_00030_01430.mp4",
+   "credit": "영상: Itsfred_ttv · CC BY",
+   "kind": "video"
+  },
+  "h_2": {
+   "file": "h_2.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "toc": {
+   "file": "toc.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "r_time": {
+   "file": "r_time.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "r_classes": {
+   "file": "r_classes.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "rec_intro": {
+   "file": "rec_intro.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "rec_canes": {
+   "file": "rec_canes.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "rec_nicko": {
+   "file": "rec_nicko.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "rec_karnage": {
+   "file": "rec_karnage.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "rec_shin1": {
+   "file": "rec_shin1.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "rec_de": {
+   "file": "rec_de.png",
+   "credit": "이미지: Blizzard Entertainment",
+   "kind": "image"
+  },
+  "rec_sum": {
+   "file": "rec_sum.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "same_split": {
+   "file": "same_split.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "same_shin": {
+   "file": "same_shin.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "same_diff": {
+   "file": "same_diff.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "same_class": {
+   "file": "same_class.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "sh_conv": {
+   "file": "sh_conv.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "sh_p1": {
+   "file": "sh_p1.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "sh_p2": {
+   "file": "sh_p2.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "sh_p4": {
+   "file": "sh_p4.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "sh_drop": {
+   "file": "sh_drop.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "sh_adj": {
+   "file": "sh_adj.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "cmp_0": {
+   "file": "cmp_0.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "cmp_1": {
+   "file": "cmp_1.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "cmp_2": {
+   "file": "cmp_2.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "cmp_3": {
+   "file": "cmp_3.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "cmp_4": {
+   "file": "cmp_4.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "cmp_5": {
+   "file": "cmp_5.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "cmp_6": {
+   "file": "cmp_6.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "end_top": {
+   "file": "end_top.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "end_mine": {
+   "file": "end_mine.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "end_zf": {
+   "file": "end_zf.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "end_verdict": {
+   "file": "end_verdict.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "end_tip": {
+   "file": "end_tip.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "end_q": {
+   "file": "end_q.png",
+   "credit": "",
+   "kind": "image"
+  },
+  "end_sub": {
+   "file": "end_sub.png",
+   "credit": "",
+   "kind": "image"
+  }
+ },
+ "shots": [
+  {
+   "src": "V",
+   "ss": 800,
+   "crop": [
+    0.1,
+    0.0,
+    0.66,
+    0.66
+   ],
+   "bright": true,
+   "chapter": "오프닝",
+   "fade": "in"
+  },
+  {
+   "src": "h_2",
+   "zoom": "none",
+   "chapter": "오프닝"
+  },
+  {
+   "src": "V",
+   "ss": 160,
+   "crop": [
+    0.1,
+    0.0,
+    0.66,
+    0.66
+   ],
+   "bright": true,
+   "chapter": "오프닝"
+  },
+  {
+   "src": "toc",
+   "zoom": "none",
+   "chapter": "오프닝"
+  },
+  {
+   "src": "V",
+   "ss": 60,
+   "crop": [
+    0.1,
+    0.0,
+    0.66,
+    0.66
+   ],
+   "bright": true,
+   "chapter": "왜 핫한가"
+  },
+  {
+   "src": "V",
+   "ss": 770,
+   "crop": [
+    0.1,
+    0.0,
+    0.66,
+    0.66
+   ],
+   "bright": true,
+   "chapter": "왜 핫한가"
+  },
+  {
+   "src": "V",
+   "ss": 415,
+   "crop": [
+    0.1,
+    0.0,
+    0.66,
+    0.66
+   ],
+   "bright": true,
+   "chapter": "왜 핫한가"
+  },
+  {
+   "src": "r_time",
+   "zoom": "none",
+   "chapter": "왜 핫한가"
+  },
+  {
+   "src": "r_classes",
+   "zoom": "none",
+   "chapter": "왜 핫한가"
+  },
+  {
+   "src": "rec_intro",
+   "zoom": "none",
+   "chapter": "해외 유튜버 기록"
+  },
+  {
+   "src": "rec_canes",
+   "zoom": "none",
+   "chapter": "해외 유튜버 기록"
+  },
+  {
+   "src": "rec_nicko",
+   "zoom": "none",
+   "chapter": "해외 유튜버 기록"
+  },
+  {
+   "src": "rec_karnage",
+   "zoom": "none",
+   "chapter": "해외 유튜버 기록"
+  },
+  {
+   "src": "rec_shin1",
+   "zoom": "none",
+   "chapter": "해외 유튜버 기록"
+  },
+  {
+   "src": "rec_de",
+   "zoom": "none",
+   "chapter": "해외 유튜버 기록"
+  },
+  {
+   "src": "rec_sum",
+   "zoom": "none",
+   "chapter": "해외 유튜버 기록"
+  },
+  {
+   "src": "same_split",
+   "zoom": "none",
+   "chapter": "같은 조건 비교"
+  },
+  {
+   "src": "V",
+   "ss": 500,
+   "crop": [
+    0.1,
+    0.0,
+    0.66,
+    0.66
+   ],
+   "bright": true,
+   "chapter": "같은 조건 비교"
+  },
+  {
+   "src": "same_shin",
+   "zoom": "none",
+   "chapter": "같은 조건 비교"
+  },
+  {
+   "src": "same_diff",
+   "zoom": "none",
+   "chapter": "같은 조건 비교"
+  },
+  {
+   "src": "same_class",
+   "zoom": "none",
+   "chapter": "같은 조건 비교"
+  },
+  {
+   "src": "V",
+   "ss": 600,
+   "crop": [
+    0.1,
+    0.0,
+    0.66,
+    0.66
+   ],
+   "bright": true,
+   "chapter": "반전: 조각값"
+  },
+  {
+   "src": "sh_conv",
+   "zoom": "none",
+   "chapter": "반전: 조각값"
+  },
+  {
+   "src": "sh_p1",
+   "zoom": "none",
+   "chapter": "반전: 조각값"
+  },
+  {
+   "src": "sh_p2",
+   "zoom": "none",
+   "chapter": "반전: 조각값"
+  },
+  {
+   "src": "sh_p4",
+   "zoom": "none",
+   "chapter": "반전: 조각값"
+  },
+  {
+   "src": "sh_drop",
+   "zoom": "none",
+   "chapter": "반전: 조각값"
+  },
+  {
+   "src": "sh_adj",
+   "zoom": "none",
+   "chapter": "반전: 조각값"
+  },
+  {
+   "src": "cmp_0",
+   "zoom": "none",
+   "chapter": "누구나 가능한 방법 비교"
+  },
+  {
+   "src": "cmp_1",
+   "zoom": "none",
+   "chapter": "누구나 가능한 방법 비교"
+  },
+  {
+   "src": "cmp_2",
+   "zoom": "none",
+   "chapter": "누구나 가능한 방법 비교"
+  },
+  {
+   "src": "cmp_3",
+   "zoom": "none",
+   "chapter": "누구나 가능한 방법 비교"
+  },
+  {
+   "src": "cmp_4",
+   "zoom": "none",
+   "chapter": "누구나 가능한 방법 비교"
+  },
+  {
+   "src": "cmp_5",
+   "zoom": "none",
+   "chapter": "누구나 가능한 방법 비교"
+  },
+  {
+   "src": "cmp_6",
+   "zoom": "none",
+   "chapter": "누구나 가능한 방법 비교"
+  },
+  {
+   "src": "end_top",
+   "zoom": "none",
+   "chapter": "결론"
+  },
+  {
+   "src": "end_mine",
+   "zoom": "none",
+   "chapter": "결론"
+  },
+  {
+   "src": "end_zf",
+   "zoom": "none",
+   "chapter": "결론"
+  },
+  {
+   "src": "end_verdict",
+   "zoom": "none",
+   "chapter": "결론"
+  },
+  {
+   "src": "end_tip",
+   "zoom": "none",
+   "chapter": "결론"
+  },
+  {
+   "src": "end_q",
+   "zoom": "none",
+   "chapter": "마무리"
+  },
+  {
+   "src": "end_sub",
+   "zoom": "none",
+   "chapter": "마무리",
+   "fade": "out"
+  }
+ ]
+}
