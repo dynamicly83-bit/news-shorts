@@ -1,0 +1,29 @@
+{
+ "refs": {
+  "MOM": "gpt-image-2",
+  "JUNHO": "gpt-image-2",
+  "BIL": "gpt-image-2",
+  "BMOM": "gpt-image-2"
+ },
+ "shots": {
+  "s01": "gpt-image-2",
+  "s02": "gpt-image-2",
+  "s03a": "gpt-image-2",
+  "s03b": "gpt-image-2",
+  "s04": "gpt-image-2",
+  "s05": "gpt-image-2",
+  "s06": "gpt-image-2",
+  "s07a": "gpt-image-2",
+  "s07b": "gpt-image-2",
+  "s08": "gpt-image-2",
+  "s09": "gpt-image-2"
+ },
+ "errors": {
+  "s10": "gpt-image-1 429 {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}",
+  "s11": "gpt-image-1 429 {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}",
+  "s12": "gpt-image-1 429 {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}",
+  "s13": "gpt-image-1 429 {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}",
+  "s14": "gpt-image-1 429 {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}",
+  "s15": "gpt-image-1 429 {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+ }
+}
