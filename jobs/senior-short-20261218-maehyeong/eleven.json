@@ -1,0 +1,112 @@
+{
+ "voice_id": "ksaI0TCD9BstzEzlxj4q",
+ "voice_name": "Seulki(해설)",
+ "lines": [
+  {
+   "text": "홀어머니가 사위에게 몰래 건넨 돈, 칠억 육천만 원. 어머니는 그 돈이 아들을 살리는 돈인 줄 알았습니다.",
+   "voice_id": "ksaI0TCD9BstzEzlxj4q",
+   "model": "eleven_v4_turbo",
+   "stability": 0.5,
+   "style": 0.35
+  },
+  {
+   "text": "일찍 아버지를 잃은 준호에게, 매형은 아버지 같은 사람이었습니다.",
+   "voice_id": "ksaI0TCD9BstzEzlxj4q",
+   "model": "eleven_v4_turbo",
+   "stability": 0.5,
+   "style": 0.35
+  },
+  {
+   "text": "명문대를 나와 방송사 부국장. 가족 모두의 자랑이었죠.",
+   "voice_id": "ksaI0TCD9BstzEzlxj4q",
+   "model": "eleven_v4_turbo",
+   "stability": 0.5,
+   "style": 0.35
+  },
+  {
+   "text": "그런 매형이 어느 날부터 돈을 빌려 가기 시작했습니다. 팔 년 동안 칠천사백만 원.",
+   "voice_id": "ksaI0TCD9BstzEzlxj4q",
+   "model": "eleven_v4_turbo",
+   "stability": 0.5,
+   "style": 0.35
+  },
+  {
+   "text": "그러다 준호는, 어머니 집에 큰 근저당이 잡힌 걸 알게 됩니다.",
+   "voice_id": "ksaI0TCD9BstzEzlxj4q",
+   "model": "eleven_v4_turbo",
+   "stability": 0.5,
+   "style": 0.35
+  },
+  {
+   "text": "어머님 빚, 내가 대신 갚고 있는 거야.",
+   "voice_id": "ZJCNdZEjYwkOElxugmW2",
+   "model": "eleven_v4",
+   "stability": 0.4,
+   "style": 0.4
+  },
+  {
+   "text": "빚이라니… 내가 오히려 네 매형한테 돈을 줬어.",
+   "voice_id": "ZjAPD4f11zlnEnZpKDgo",
+   "model": "eleven_v4",
+   "stability": 0.3,
+   "style": 0.6
+  },
+  {
+   "text": "매형은 준호가 사고를 쳤다며, 어머니에게서 돈을 받아 가고 있었습니다.",
+   "voice_id": "ksaI0TCD9BstzEzlxj4q",
+   "model": "eleven_v4_turbo",
+   "stability": 0.5,
+   "style": 0.35
+  },
+  {
+   "text": "장모님, 이거 확인하시면 준호한테 무슨 일 생길지 몰라요.",
+   "voice_id": "ZJCNdZEjYwkOElxugmW2",
+   "model": "eleven_v4",
+   "stability": 0.35,
+   "style": 0.5
+  },
+  {
+   "text": "아들 걱정에 어머니는 입을 닫았고, 모자 사이 연락까지 끊겼습니다.",
+   "voice_id": "ksaI0TCD9BstzEzlxj4q",
+   "model": "eleven_v4_turbo",
+   "stability": 0.5,
+   "style": 0.35
+  },
+  {
+   "text": "탐정들이 확인해 보니, 명문대 학력도, 방송사 부국장도, 전부 거짓이었습니다.",
+   "voice_id": "ksaI0TCD9BstzEzlxj4q",
+   "model": "eleven_v4_turbo",
+   "stability": 0.5,
+   "style": 0.35
+  },
+  {
+   "text": "더 소름 돋는 건, 피해자가 처가만이 아니었다는 겁니다. 매형의 친어머니도 노후자금과 결혼 예물을 모두 빼앗겼습니다.",
+   "voice_id": "ksaI0TCD9BstzEzlxj4q",
+   "model": "eleven_v4_turbo",
+   "stability": 0.5,
+   "style": 0.35
+  },
+  {
+   "text": "이제 남은 건… 목걸이 하나뿐이에요.",
+   "voice_id": "8MwPLtBplylvbrksiBOC",
+   "model": "eleven_v4",
+   "stability": 0.3,
+   "style": 0.6,
+   "speed": 0.95
+  },
+  {
+   "text": "양쪽 집안 피해액만 약 십사억 원. 매형은 결국 사기를 인정했지만, 갚겠다던 약속은 지키지 않았습니다.",
+   "voice_id": "ksaI0TCD9BstzEzlxj4q",
+   "model": "eleven_v4_turbo",
+   "stability": 0.5,
+   "style": 0.35
+  },
+  {
+   "text": "가족은 지금 법적 대응에 나섰습니다. 여러분이라면, 이 사위를 용서할 수 있을까요?",
+   "voice_id": "ksaI0TCD9BstzEzlxj4q",
+   "model": "eleven_v4_turbo",
+   "stability": 0.5,
+   "style": 0.35
+  }
+ ]
+}

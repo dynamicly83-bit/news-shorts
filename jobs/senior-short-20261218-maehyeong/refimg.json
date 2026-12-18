@@ -1,0 +1,136 @@
+{
+ "style": "Photorealistic cinematic film still from a Korean TV drama, real Korean people, natural skin texture, 35mm lens, shallow depth of field, soft cinematic lighting, contemporary South Korea, vertical 9:16 composition with the main subject in the center, no text, no letters, no subtitles, no logos, no watermark",
+ "size": "portrait",
+ "quality": "medium",
+ "ref_quality": "high",
+ "chars": {
+  "MOM": "68-year-old Korean widow mother, short permed gray hair, gentle tired eyes, slight wrinkles, beige knitted cardigan over a floral blouse, small build",
+  "JUNHO": "34-year-old Korean man, short black hair, plain face with honest eyes, navy zip-up jacket over gray t-shirt, average build",
+  "BIL": "49-year-old Korean man, neatly combed side-parted black hair, thin gold-rimmed glasses, confident smooth smile, expensive charcoal suit with white shirt",
+  "BMOM": "79-year-old Korean grandmother, thin, white hair in a low bun, deep wrinkles, faded purple cardigan, sad gentle face"
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "chars": [
+    "MOM"
+   ],
+   "prompt": "night, dim old kitchen, MOM pushing a thick white paper envelope of cash across the table with trembling hands, close-up on her hands and worried face behind",
+   "quality": "high"
+  },
+  {
+   "id": "s02",
+   "chars": [
+    "BIL"
+   ],
+   "prompt": "warm faded sepia flashback from the early 2000s: BIL looking about 20 years younger (late 20s, no glasses) smiling with his arm around the shoulder of a 14-year-old Korean boy in a navy middle school uniform, schoolyard"
+  },
+  {
+   "id": "s03a",
+   "chars": [
+    "BIL"
+   ],
+   "prompt": "BIL standing proudly in a glossy broadcasting company lobby, holding out a business card toward the camera, confident"
+  },
+  {
+   "id": "s03b",
+   "chars": [
+    "MOM",
+    "BIL"
+   ],
+   "prompt": "family dinner at a Korean home, MOM smiling proudly while BIL pours her a drink with both hands, warm lamp light"
+  },
+  {
+   "id": "s04",
+   "chars": [
+    "JUNHO"
+   ],
+   "prompt": "JUNHO sitting on a bed at night looking at his smartphone with a troubled frown, phone screen glow on his face, screen not visible"
+  },
+  {
+   "id": "s05",
+   "chars": [
+    "JUNHO"
+   ],
+   "prompt": "JUNHO at a desk holding official property documents, stunned with wide eyes, cold office light"
+  },
+  {
+   "id": "s06",
+   "chars": [
+    "BIL"
+   ],
+   "prompt": "BIL sitting at a cafe table facing the camera, leaning back with a calm, too-smooth smile, coffee cup"
+  },
+  {
+   "id": "s07a",
+   "chars": [
+    "MOM"
+   ],
+   "prompt": "MOM in her small living room, tears welling in her eyes, looking up at someone off-camera, hand on her chest"
+  },
+  {
+   "id": "s07b",
+   "chars": [
+    "JUNHO"
+   ],
+   "prompt": "close-up of JUNHO frozen in shock, mouth slightly open, living room background blurred"
+  },
+  {
+   "id": "s08",
+   "chars": [
+    "MOM",
+    "BIL"
+   ],
+   "prompt": "apartment front door in a dim hallway, MOM handing an envelope to BIL, BIL seen from behind receiving it"
+  },
+  {
+   "id": "s09",
+   "chars": [
+    "MOM"
+   ],
+   "prompt": "MOM in a dark room holding a phone to her ear with both hands, frightened, red-tinted ominous lighting"
+  },
+  {
+   "id": "s10",
+   "chars": [
+    "MOM"
+   ],
+   "prompt": "MOM sitting alone on an old sofa in an empty quiet living room at dusk, a silent phone on the low table, lonely"
+  },
+  {
+   "id": "s11",
+   "chars": [],
+   "prompt": "top-down view of a desk with a university diploma in a folder, a business card and an employee ID badge laid out, nothing readable, dramatic side light"
+  },
+  {
+   "id": "s12",
+   "chars": [
+    "BMOM"
+   ],
+   "prompt": "BMOM in a small shabby old room, opening an empty wooden jewelry box, devastated"
+  },
+  {
+   "id": "s13",
+   "chars": [
+    "BMOM"
+   ],
+   "prompt": "extreme close-up of BMOM's wrinkled palm holding a single thin gold necklace, her face blurred behind",
+   "quality": "high"
+  },
+  {
+   "id": "s14",
+   "chars": [
+    "BIL"
+   ],
+   "prompt": "BIL standing in a dark corridor with his head bowed, backlit, half silhouette, gloomy"
+  },
+  {
+   "id": "s15",
+   "chars": [
+    "MOM",
+    "JUNHO"
+   ],
+   "prompt": "MOM and JUNHO sitting at a kitchen table holding hands, both teary but calm, warm morning light from window"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+name: 같은 얼굴 그림 만들기
+
+on:
+  push:
+    paths:
+      - "jobs/**/refimg.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ref-images
+  cancel-in-progress: false
+
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: 도구 설치
+        run: pip install -q requests pillow
+      - name: 그림 만들기
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          for d in jobs/*/; do
+            [ -f "$d/refimg.json" ] || continue
+            python3 pipeline/ref_images.py "$d"
+          done
+      - name: 기록 올리기
+        if: always()
+        run: |
+          git config user.name "news-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add jobs/*/refs/ jobs/*/img/ 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "같은 얼굴 그림" && git pull --rebase && git push)

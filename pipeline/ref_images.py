@@ -1,0 +1,95 @@
+"""등장인물 얼굴을 컷마다 똑같이 맞추는 그림 만들기 (OpenAI gpt-image).
+1) chars 의 인물마다 기준 얼굴 사진 refs/<NAME>.png 를 먼저 만든다.
+2) shots 의 컷마다, 그 컷에 나오는 인물의 기준 사진을 함께 넣어(images/edits) 같은 얼굴로 그린다.
+사용: python3 pipeline/ref_images.py jobs/<작업>   (jobs/<작업>/refimg.json 필요)
+refimg.json: {"style": "...", "size": "portrait|landscape", "quality": "medium",
+              "chars": {"MOM": "설명"}, "shots": [{"id": "s01", "chars": ["MOM"], "prompt": "...", "quality": "high"}]}
+결과: refs/<NAME>.png, img/<id>.jpg (이미 있으면 건너뜀), img/log.json"""
+import base64, io, json, os, sys, time
+import requests
+
+KEY = os.environ.get("OPENAI_API_KEY", "").strip()
+if not KEY:
+    sys.exit("OPENAI_API_KEY 가 없습니다")
+H = {"Authorization": f"Bearer {KEY}"}
+job = sys.argv[1].rstrip("/")
+cfg = json.load(open(f"{job}/refimg.json", encoding="utf-8"))
+os.makedirs(f"{job}/refs", exist_ok=True); os.makedirs(f"{job}/img", exist_ok=True)
+logp = f"{job}/img/log.json"
+log = json.load(open(logp)) if os.path.exists(logp) else {}
+style = cfg.get("style", "")
+portrait = cfg.get("size", "portrait") == "portrait"
+MODELS = [os.environ.get("IMAGE_MODEL") or "gpt-image-2", "gpt-image-1.5", "gpt-image-1"]
+
+
+def size_for(m):
+    if m.startswith("gpt-image-2"):
+        return "864x1536" if portrait else "1536x864"
+    return "1024x1536" if portrait else "1536x1024"
+
+
+def save(b64, path):
+    from PIL import Image
+    im = Image.open(io.BytesIO(base64.b64decode(b64))).convert("RGB")
+    if path.endswith(".png"):
+        im.save(path)
+    else:
+        im.save(path, quality=92)
+
+
+def gen(prompt, quality, refs, out):
+    last = ""
+    for m in dict.fromkeys(MODELS):
+        for attempt in range(2):
+            try:
+                if refs:
+                    files = [("image[]", (os.path.basename(r), open(r, "rb"), "image/png")) for r in refs]
+                    data = {"model": m, "prompt": prompt, "size": size_for(m), "quality": quality, "n": "1"}
+                    if not m.startswith("gpt-image-2"):
+                        data["input_fidelity"] = "high"
+                    r = requests.post("https://api.openai.com/v1/images/edits", headers=H, data=data, files=files, timeout=300)
+                else:
+                    r = requests.post("https://api.openai.com/v1/images/generations", headers={**H, "Content-Type": "application/json"},
+                                      json={"model": m, "prompt": prompt, "size": size_for(m), "quality": quality, "n": 1}, timeout=300)
+                if r.status_code == 200:
+                    save(r.json()["data"][0]["b64_json"], out)
+                    return m
+                last = f"{m} {r.status_code} {r.text[:300]}"
+                print("실패", last, flush=True)
+                if r.status_code in (400, 404) and ("model" in r.text.lower() or "size" in r.text.lower() or "fidelity" in r.text.lower()):
+                    break          # 이 모델이 안 되면 다음 모델로
+                time.sleep(5)
+            except requests.RequestException as e:
+                last = str(e); time.sleep(5)
+    raise RuntimeError(last)
+
+
+chars = cfg.get("chars", {})
+for name, desc in chars.items():
+    p = f"{job}/refs/{name}.png"
+    if os.path.exists(p):
+        continue
+    prompt = (f"Character reference portrait for a drama: {desc}. Front-facing, head and shoulders, neutral soft studio light, "
+              f"plain light gray background, clear detailed face. {style}")
+    try:
+        log.setdefault("refs", {})[name] = gen(prompt, cfg.get("ref_quality", "high"), [], p)
+        print("기준 얼굴", name, flush=True)
+    except Exception as e:
+        log.setdefault("errors", {})[name] = str(e)[:300]; print("기준 얼굴 실패", name, e, flush=True)
+    json.dump(log, open(logp, "w"), ensure_ascii=False, indent=1)
+
+for s in cfg["shots"]:
+    out = f"{job}/img/{s['id']}.jpg"
+    if os.path.exists(out):
+        continue
+    refs = [f"{job}/refs/{c}.png" for c in s.get("chars", []) if os.path.exists(f"{job}/refs/{c}.png")]
+    who = ""
+    if refs:
+        who = " ".join(f"Image {i+1} shows {c} ({chars.get(c, '')}): keep exactly the same face, hairstyle and age." for i, c in enumerate(s["chars"]) if os.path.exists(f"{job}/refs/{c}.png"))
+    prompt = f"{who} Scene: {s['prompt']}. {style}"
+    try:
+        log.setdefault("shots", {})[s["id"]] = gen(prompt[:3900], s.get("quality", cfg.get("quality", "medium")), refs, out)
+        print("컷", s["id"], flush=True)
+    except Exception as e:
+        log.setdefault("errors", {})[s["id"]] = str(e)[:300]; print("컷 실패", s["id"], e, flush=True)
+    json.dump(log, open(logp, "w"), ensure_ascii=False, indent=1)

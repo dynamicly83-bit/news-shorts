@@ -33,9 +33,12 @@ out = os.path.join(job, "voice"); os.makedirs(out, exist_ok=True)
 for i, t in enumerate(cfg["lines"], 1):
     wav = os.path.join(out, f"voice_{i:02d}.wav")
     if os.path.exists(wav): continue
-    body = {"text": t, "model_id": cfg.get("model", "eleven_v4"), "language_code": "ko",
-            "voice_settings": {"stability": cfg.get("stability", 0.35), "similarity_boost": 0.8, "style": cfg.get("style", 0.5), "speed": cfg.get("speed", 1.0)}}
-    req = urllib.request.Request(f"{API}/v1/text-to-speech/{vid}?output_format=mp3_44100_128", data=json.dumps(body).encode(), method="POST",
+    ln = t if isinstance(t, dict) else {"text": t}   # 문장마다 목소리를 다르게: {"text","voice_id","model","stability","style","speed"}
+    lv = ln.get("voice_id", vid)
+    body = {"text": ln["text"], "model_id": ln.get("model", cfg.get("model", "eleven_v4")), "language_code": "ko",
+            "voice_settings": {"stability": ln.get("stability", cfg.get("stability", 0.35)), "similarity_boost": 0.8,
+                               "style": ln.get("style", cfg.get("style", 0.5)), "speed": ln.get("speed", cfg.get("speed", 1.0))}}
+    req = urllib.request.Request(f"{API}/v1/text-to-speech/{lv}?output_format=mp3_44100_128", data=json.dumps(body).encode(), method="POST",
                                  headers={"xi-api-key": KEY, "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=180) as r: open("/tmp/_v.mp3", "wb").write(r.read())
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", "/tmp/_v.mp3", "-ar", "48000", "-ac", "1", wav], check=True); print("만듦", wav)
