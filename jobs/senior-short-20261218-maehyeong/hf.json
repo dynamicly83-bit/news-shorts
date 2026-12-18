@@ -1,0 +1,33 @@
+{
+ "image_model": "soul/cinema",
+ "resolution": "1080p",
+ "aspect_ratio": "9:16",
+ "style": "Photorealistic cinematic film still from a Korean TV drama, real Korean people, natural skin texture, 35mm lens, shallow depth of field, soft cinematic lighting, contemporary South Korea, no faces visible, no text, no letters, no logos, no watermark",
+ "chars": {},
+ "items": [
+  {
+   "id": "s10",
+   "prompt": "seen from behind: an elderly Korean woman with short permed gray hair and a beige knitted cardigan sitting alone on an old sofa in an empty quiet living room at dusk, a silent smartphone on the low table, lonely, her face not visible"
+  },
+  {
+   "id": "s11",
+   "prompt": "top-down view of a dark wooden desk with a university diploma folder, a business card and an employee ID badge laid out, nothing readable, dramatic side light, no people"
+  },
+  {
+   "id": "s12",
+   "prompt": "close-up of very old wrinkled hands of an elderly Korean woman in a faded purple cardigan opening an empty old wooden jewelry box with red velvet lining, dim shabby room, face not visible"
+  },
+  {
+   "id": "s13",
+   "prompt": "extreme close-up of an old wrinkled palm holding a single thin gold necklace, faded purple cardigan sleeve, soft window light, face not visible"
+  },
+  {
+   "id": "s14",
+   "prompt": "silhouette of a Korean man in a charcoal suit standing in a dark corridor with his head bowed, strong backlight, face completely in shadow"
+  },
+  {
+   "id": "s15",
+   "prompt": "close-up of an elderly Korean mother's wrinkled hands in a beige cardigan holding her adult son's hands in a navy jacket on a kitchen table, warm morning light, faces not visible"
+  }
+ ]
+}

@@ -134,6 +134,11 @@ PLAN = [
  ([("s15", "out")], None, "end", None),
 ]
 assert len(PLAN) == N, (len(PLAN), N)
+# 말 속도 살짝 빠르게(음높이 유지) → 쇼츠 호흡
+TEMPO = float(os.environ.get("TEMPO", "1.07"))
+for k, v in enumerate(VOICE):
+    o = f"{OUT}/v{k+1:02d}.wav"
+    run(["ffmpeg", "-y", "-v", "error", "-i", v, "-af", f"atempo={TEMPO}", "-ar", "48000", o]); VOICE[k] = o
 V = [dur(v) for v in VOICE]
 GAP = 0.35
 segs, sfx, t = [], [], 0.0
@@ -178,7 +183,6 @@ for i, (cuts, who, special, kind) in enumerate(PLAN):
         ov.insert(0, (big_png("big14", "약 14억 원", 150, YEL, 720, "양쪽 집안 피해액"), 0.1, D))
     elif special == "end":
         ov.append((NOTICE, V[i] + 0.2, D))
-    if who and len(cuts) == 1 and cuts[0][0] == "s13": pass
     s = f"{OUT}/s{i+1:02d}.mp4"; compose(b, ov, VOICE[i], D, s, lead); segs.append(s)
     if kind == "hit_late": sfx.append((t + V[i] * 0.55, "hit"))
     elif kind == "heart": sfx += [(t + 0.2, "heart"), (t + 1.1, "heart")]

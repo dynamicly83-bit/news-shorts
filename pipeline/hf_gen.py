@@ -64,7 +64,7 @@ for it in cfg["items"]:
     i = it["id"]; img = f"{out}/{i}.jpg"; vid = f"{out}/{i}.mp4"
     try:
         if not os.path.exists(img):
-            body = {"prompt": (expand(it["prompt"]) + ". " + style)[:4900], "aspect_ratio": "16:9",
+            body = {"prompt": (expand(it["prompt"]) + ". " + style)[:4900], "aspect_ratio": cfg.get("aspect_ratio", "16:9"),
                     "resolution": cfg.get("resolution", "1080p"), "batch_size": 1}
             if "seed" in it: body["seed"] = it["seed"]
             s = run(f"/higgsfield-ai/{model}", body)
