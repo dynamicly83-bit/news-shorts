@@ -37,7 +37,33 @@ def save(b64, path):
         im.save(path, quality=92)
 
 
+DEAD = []   # OpenAI 크레딧이 떨어지면 Gemini 로 (기준 얼굴 사진은 그대로 함께 넣음)
+
+
+def gemini(prompt, refs, out):
+    gk = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not gk:
+        raise RuntimeError("GEMINI_API_KEY 없음")
+    parts = [{"inline_data": {"mime_type": "image/png", "data": base64.b64encode(open(r, "rb").read()).decode()}} for r in refs]
+    parts.append({"text": prompt})
+    last = ""
+    for m in ("gemini-2.5-flash-image", "gemini-3-pro-image-preview"):
+        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
+                          headers={"x-goog-api-key": gk, "Content-Type": "application/json"},
+                          json={"contents": [{"parts": parts}], "generationConfig": {"responseModalities": ["IMAGE"],
+                                "imageConfig": {"aspectRatio": "9:16" if portrait else "16:9"}}}, timeout=300)
+        if r.status_code == 200:
+            for p in r.json()["candidates"][0]["content"]["parts"]:
+                inl = p.get("inlineData") or p.get("inline_data")
+                if inl:
+                    save(inl["data"], out); return m
+        last = f"{m} {r.status_code} {r.text[:300]}"; print("실패", last, flush=True)
+    raise RuntimeError(last)
+
+
 def gen(prompt, quality, refs, out):
+    if DEAD or os.environ.get("FORCE_GEMINI"):
+        return gemini(prompt, refs, out)
     last = ""
     for m in dict.fromkeys(MODELS):
         for attempt in range(2):
@@ -56,6 +82,8 @@ def gen(prompt, quality, refs, out):
                     return m
                 last = f"{m} {r.status_code} {r.text[:300]}"
                 print("실패", last, flush=True)
+                if "insufficient_quota" in r.text or "credit_balance" in r.text:
+                    DEAD.append(1); return gemini(prompt, refs, out)
                 if r.status_code in (400, 404) and ("model" in r.text.lower() or "size" in r.text.lower() or "fidelity" in r.text.lower()):
                     break          # 이 모델이 안 되면 다음 모델로
                 time.sleep(5)
