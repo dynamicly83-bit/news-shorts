@@ -1,0 +1,55 @@
+{
+ "style": "Photorealistic cinematic film still from a Korean TV drama, real Korean people, natural skin texture, 35mm lens, shallow depth of field, soft cinematic lighting, contemporary South Korea, no text, no letters, no logos, no watermark",
+ "aspect_ratio": "9:16",
+ "strength": 1,
+ "chars": {
+  "MOM": {
+   "images": [
+    "refs/MOM.png",
+    "img/s01.jpg",
+    "img/s07a.jpg",
+    "img/s09.jpg",
+    "img/s08.jpg"
+   ]
+  },
+  "BIL": {
+   "images": [
+    "refs/BIL.png",
+    "img/s03a.jpg",
+    "img/s06.jpg"
+   ]
+  }
+ },
+ "tests": [
+  {
+   "id": "t_mom1",
+   "char": "MOM",
+   "prompt": "a 68-year-old Korean woman with short permed gray hair in a beige cardigan buying vegetables at a traditional market, smiling softly, daytime"
+  },
+  {
+   "id": "t_mom2",
+   "char": "MOM",
+   "prompt": "a 68-year-old Korean woman with short permed gray hair in a beige cardigan crying alone at a bus stop at night, rain"
+  },
+  {
+   "id": "t_mom3",
+   "char": "MOM",
+   "prompt": "close-up portrait, 68-year-old Korean woman with short permed gray hair, side profile looking out a window, morning light"
+  },
+  {
+   "id": "t_bil1",
+   "char": "BIL",
+   "prompt": "a 49-year-old Korean man with gold-rimmed glasses in a charcoal suit talking on a phone in a parking garage, sly smile"
+  },
+  {
+   "id": "t_bil2",
+   "char": "BIL",
+   "prompt": "a 49-year-old Korean man with gold-rimmed glasses in a charcoal suit sitting nervously in a police interview room, sweating"
+  },
+  {
+   "id": "t_bil3",
+   "char": "BIL",
+   "prompt": "a 49-year-old Korean man with gold-rimmed glasses in casual clothes at a golf driving range, laughing"
+  }
+ ]
+}

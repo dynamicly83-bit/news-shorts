@@ -1,0 +1,37 @@
+name: 힉스필드 얼굴 고정(Soul ID)
+
+on:
+  push:
+    paths:
+      - "jobs/**/soulid.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  soulid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: 도구 설치
+        run: pip install -q requests
+      - name: 학습하고 그리기
+        continue-on-error: true
+        env:
+          HF_KEY: ${{ secrets.HF_KEY }}
+          HF_API_KEY_ID: ${{ secrets.HF_API_KEY_ID }}
+          HF_API_KEY_SECRET: ${{ secrets.HF_API_KEY_SECRET }}
+        run: |
+          for d in jobs/*/; do
+            [ -f "$d/soulid.json" ] || continue
+            python3 pipeline/hf_soulid.py "$d"
+          done
+      - name: 기록 올리기
+        if: always()
+        run: |
+          git config user.name "news-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add jobs/*/soulid_out/ 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Soul ID 결과" && git pull --rebase && git push)
