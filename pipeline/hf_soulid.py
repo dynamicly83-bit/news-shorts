@@ -71,7 +71,7 @@ for name, c in cfg["chars"].items():
 
 # 2) 시험 그림
 def gen(body):
-    paths = cfg.get("gen_paths", ["/higgsfield-ai/soul/character", "/higgsfield-ai/soul/cinema", "/higgsfield-ai/soul/standard"])
+    paths = cfg.get("gen_paths", ["/higgsfield-ai/soul/character"])   # cinema 등 다른 모델은 Soul ID를 무시함(시험에서 확인)
     last = ""
     for p in paths:
         try:
