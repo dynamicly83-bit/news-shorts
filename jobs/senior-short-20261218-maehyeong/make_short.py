@@ -50,7 +50,7 @@ def chunks(text):
     for p in text.replace("… ", "…|").replace(". ", ".|").replace(", ", ",|").split("|"):
         p = p.strip()
         if not p: continue
-        if parts and len(parts[-1]) + len(p) < 22: parts[-1] += " " + p
+        if parts and (len(parts[-1]) + len(p) < 22 or len(parts[-1]) <= 5): parts[-1] += " " + p
         else: parts.append(p)
     return parts
 
@@ -80,7 +80,7 @@ def stamp_png(name, pos):
     p = f"{OUT}/{name}.png"; im.save(p); return p
 
 def notice_png():
-    im = blank(); f = font("Regular", 28)
+    im = blank(); f = font("Medium", 34)
     soft_text(im, (CX, 300), "실화를 바탕으로 재구성 · 인물명은 가명", f, fill=(225, 228, 235))
     p = f"{OUT}/notice.png"; im.save(p); return p
 
@@ -170,7 +170,7 @@ for i, (cuts, who, special, kind) in enumerate(PLAN):
         e = a + V[i] * len(c) / tot
         ov.append((cap_png(f"c{i+1:02d}_{k}", c, who), a, e + (0.25 if k == len(ch) - 1 else 0))); a = e
     if special == "hook":
-        ov.insert(0, (big_png("big1", "7억 6천만 원", 150, YEL, 700, "사위에게 몰래 건넨 돈"), 0.0, D)); ov.append((NOTICE, 0.0, 3.0))
+        ov.insert(0, (big_png("big1", "7억 6천만 원", 140, YEL, 960, "사위에게 몰래 건넨 돈"), 0.0, D)); ov.append((NOTICE, 0.0, 3.0))
     elif special == "loan":
         ov.insert(0, (big_png("big4", "8년 · 7,400만 원", 104, WHITE, 720, "매형이 빌려 간 돈"), V[i] * 0.55, D))
     elif special == "lien":
@@ -183,6 +183,7 @@ for i, (cuts, who, special, kind) in enumerate(PLAN):
         ov.insert(0, (big_png("big14", "약 14억 원", 150, YEL, 720, "양쪽 집안 피해액"), 0.1, D))
     elif special == "end":
         ov.append((NOTICE, V[i] + 0.2, D))
+        ov.append((big_png("bigend", "용서할 수 있을까요?", 96, WHITE, 760, "여러분의 생각을 댓글로"), lead + V[i] + 0.1, D))
     s = f"{OUT}/s{i+1:02d}.mp4"; compose(b, ov, VOICE[i], D, s, lead); segs.append(s)
     if kind == "hit_late": sfx.append((t + V[i] * 0.55, "hit"))
     elif kind == "heart": sfx += [(t + 0.2, "heart"), (t + 1.1, "heart")]
