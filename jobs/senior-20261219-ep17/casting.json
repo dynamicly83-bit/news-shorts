@@ -2,7 +2,7 @@
  "narrator": {
   "name": "해설",
   "voice_id": "ksaI0TCD9BstzEzlxj4q",
-  "heygen_name": "Seulki - Inviting, Calm and Measured",
+  "heygen_name": "",
   "provider": "elevenlabs",
   "preview": ""
  },
@@ -16,7 +16,7 @@
  "junho": {
   "name": "준호(34)",
   "voice_id": "PDoCXqBQFGsvfO0hNkEs",
-  "heygen_name": "Chris - Warm and Clear",
+  "heygen_name": "",
   "provider": "elevenlabs",
   "preview": ""
  },
@@ -37,7 +37,7 @@
  "junhee": {
   "name": "준희(44)",
   "voice_id": "ETPP7D0aZVdEj12Aa7ho",
-  "heygen_name": "Selly Han - Warm, Calm and Steady",
+  "heygen_name": "",
   "provider": "elevenlabs",
   "preview": ""
  },
@@ -51,14 +51,14 @@
  "uncle": {
   "name": "외삼촌(64)",
   "voice_id": "UmYoqGlufKxhJ6NCx5Mv",
-  "heygen_name": "Jang Ho - Serious, Husky and Measured",
+  "heygen_name": "",
   "provider": "elevenlabs",
   "preview": ""
  },
  "detective": {
   "name": "강탐정(45)",
   "voice_id": "4JJwo477JUAx3HV0T7n7",
-  "heygen_name": "Yohan Koo - Encouraging, Clear and Airy",
+  "heygen_name": "",
   "provider": "elevenlabs",
   "preview": ""
  }
