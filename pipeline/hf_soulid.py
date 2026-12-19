@@ -121,7 +121,9 @@ for t in cfg.get("shots", []):
     ch = chars.get(t["char"], {}) if t.get("char") else None
     if t.get("char") and ch.get("status") != "completed":
         print("건너뜀(학습 안 됨)", t["id"], t["char"], flush=True); continue
-    body = {"prompt": f"{t['prompt']}. {cfg.get('style', '')}"[:4900], "aspect_ratio": cfg.get("aspect_ratio", "16:9"), "resolution": "1080p", "batch_size": 1}
+    desc = cfg["chars"].get(t.get("char") or "", {}).get("desc", "")
+    pr = t["prompt"] if (not desc or "younger" in t["prompt"]) else f"{desc}, {t['prompt']}"   # 나이·외모를 매 컷 명시(없으면 나이가 흔들림)
+    body = {"prompt": f"{pr}. {cfg.get('style', '')}"[:4900], "aspect_ratio": cfg.get("aspect_ratio", "16:9"), "resolution": "1080p", "batch_size": 1}
     if ch:
         body.update(custom_reference_id=ch["id"], custom_reference_strength=cfg.get("strength", 1))
     try:

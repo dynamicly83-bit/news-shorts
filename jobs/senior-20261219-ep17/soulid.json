@@ -4,6 +4,7 @@
  "strength": 1,
  "chars": {
   "MOM": {
+   "desc": "68-year-old Korean grandmother with short permed gray hair, wrinkles, small build, beige cardigan",
    "images": [
     "refs/MOM.png",
     "img/s01.jpg",
@@ -13,6 +14,7 @@
    ]
   },
   "BIL": {
+   "desc": "49-year-old Korean man with side-parted black hair and thin gold-rimmed glasses, charcoal suit",
    "images": [
     "refs/BIL.png",
     "img/s03a.jpg",
@@ -21,6 +23,7 @@
    ]
   },
   "JUNHO": {
+   "desc": "34-year-old Korean man with short black hair, navy zip-up jacket",
    "images": [
     "refs/JUNHO.png",
     "img/s04.jpg",
@@ -59,7 +62,7 @@
   {
    "id": "1.7",
    "char": null,
-   "prompt": "Close-up of a white earphone in an old woman's ear inside a dark car, shallow focus"
+   "prompt": "Extreme close-up of a white earphone resting in a wrinkled hand inside a dark car, no face visible"
   },
   {
    "id": "1.8",
@@ -84,7 +87,7 @@
   {
    "id": "2.1",
    "char": null,
-   "prompt": "An old Korean apartment complex in autumn evening, warm lights in windows"
+   "prompt": "Wide exterior of an old Korean apartment complex in autumn evening, warm lights in windows, no people"
   },
   {
    "id": "2.2",

@@ -4,9 +4,9 @@ id 는 "장면.대사"(= images/s{장면}_l{대사}.jpg). 그림이 없는 대�
 import json
 
 CHARS = {   # Soul ID 학습 대상. images 가 없으면 ref 문장으로 기준 사진을 먼저 그려서 학습
- "MOM": {"images": ["refs/MOM.png", "img/s01.jpg", "img/s07a.jpg", "img/s09.jpg", "img/s08.jpg"]},
- "BIL": {"images": ["refs/BIL.png", "img/s03a.jpg", "img/s06.jpg", "img/s03b.jpg"]},
- "JUNHO": {"images": ["refs/JUNHO.png", "img/s04.jpg", "img/s05.jpg", "img/s07b.jpg"]},
+ "MOM": {"desc": "68-year-old Korean grandmother with short permed gray hair, wrinkles, small build, beige cardigan", "images": ["refs/MOM.png", "img/s01.jpg", "img/s07a.jpg", "img/s09.jpg", "img/s08.jpg"]},
+ "BIL": {"desc": "49-year-old Korean man with side-parted black hair and thin gold-rimmed glasses, charcoal suit", "images": ["refs/BIL.png", "img/s03a.jpg", "img/s06.jpg", "img/s03b.jpg"]},
+ "JUNHO": {"desc": "34-year-old Korean man with short black hair, navy zip-up jacket", "images": ["refs/JUNHO.png", "img/s04.jpg", "img/s05.jpg", "img/s07b.jpg"]},
 }
 M, B, J = "MOM", "BIL", "JUNHO"
 YM = "the same woman about 20 years younger, in her late 40s with black permed hair, "
@@ -17,12 +17,12 @@ SHOTS = {   # id: (인물 또는 None, 장면 묘사)
  "1.3": (None, "A parked car at night in front of a warmly lit cafe window, city street, rain-wet asphalt"),
  "1.4": (M, "in the back seat of a parked car at night, one earphone in her ear, tense, cafe lights through the window"),
  "1.5": (None, "Silhouette of a man in a suit seen from behind sitting at a cafe window table at night, face not visible"),
- "1.7": (None, "Close-up of a white earphone in an old woman's ear inside a dark car, shallow focus"),
+ "1.7": (None, "Extreme close-up of a white earphone resting in a wrinkled hand inside a dark car, no face visible"),
  "1.8": (M, "in a car at night covering her mouth with both hands, eyes filling with tears"),
  "1.10": (J, "in the back seat of a car at night, jaw clenched, looking at his mother"),
  "1.12": (M, "in a dark car turning her face toward the window, silent, tear on cheek"),
  "1.14": (None, "Through a rainy car window, the blurred silhouette of a man in a cafe, face hidden"),
- "2.1": (None, "An old Korean apartment complex in autumn evening, warm lights in windows"),
+ "2.1": (None, "Wide exterior of an old Korean apartment complex in autumn evening, warm lights in windows, no people"),
  "2.2": (None, "Six old Korean bankbooks spread out on a kitchen table under a pendant lamp, no readable text"),
  "2.3": (J, "sitting at a kitchen table at night, staring at his mother, shocked"),
  "2.5": (M, "at the kitchen table at night, head lowered, speaking quietly with trembling lips"),
