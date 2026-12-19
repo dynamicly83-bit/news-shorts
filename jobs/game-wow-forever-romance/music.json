@@ -1,0 +1,14 @@
+[
+ {
+  "from": 0,
+  "to": 106.37,
+  "track": "interloper",
+  "gain_db": -1
+ },
+ {
+  "from": 104.37,
+  "to": 227.29,
+  "track": "dreamer",
+  "gain_db": 0
+ }
+]

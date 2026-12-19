@@ -1,0 +1,611 @@
+{
+ "name": "와우포에버_낭만_롱폼",
+ "sources": {
+  "R": {
+   "file": "SiSLScfbQmQ_00001_00249.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "G": {
+   "file": "uQuKE0KDgiM_00001_00258.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "C": {
+   "file": "azGecvMQKJk_00001_00556.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "N": {
+   "file": "xXaXYxcbA6A_00001_00352.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "A": {
+   "file": "dg28HuLT2C0_00001_00546.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "Q": {
+   "file": "dvueCoFTkCk_00001_00445.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "Z": {
+   "file": "dc-8rzxN5eQ_00030_01430.mp4",
+   "credit": "영상: Itsfred_ttv · CC BY",
+   "kind": "video"
+  },
+  "fx1": {
+   "file": "fx_01.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx2": {
+   "file": "fx_02.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx3": {
+   "file": "fx_03.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx9": {
+   "file": "fx_09.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx10": {
+   "file": "fx_10.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx14": {
+   "file": "fx_14.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx16": {
+   "file": "fx_16.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx22": {
+   "file": "fx_22.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx27": {
+   "file": "fx_27.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx28": {
+   "file": "fx_28.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx35": {
+   "file": "fx_35.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx44": {
+   "file": "fx_44.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  }
+ },
+ "shots": [
+  {
+   "src": "fx1",
+   "ss": 0,
+   "chapter": "오프닝",
+   "fade": "in"
+  },
+  {
+   "src": "fx2",
+   "ss": 0,
+   "chapter": "오프닝"
+  },
+  {
+   "src": "fx3",
+   "ss": 0,
+   "chapter": "오프닝"
+  },
+  {
+   "src": "G",
+   "ss": 5,
+   "cuts": [
+    {
+     "src": "G",
+     "ss": 5
+    },
+    {
+     "src": "G",
+     "ss": 20
+    }
+   ],
+   "chapter": "오프닝"
+  },
+  {
+   "src": "G",
+   "ss": 55,
+   "cuts": [
+    {
+     "src": "G",
+     "ss": 55
+    },
+    {
+     "src": "G",
+     "ss": 60
+    }
+   ],
+   "chapter": "오프닝"
+  },
+  {
+   "src": "R",
+   "ss": 10,
+   "chapter": "위기론 ① 레이드"
+  },
+  {
+   "src": "R",
+   "ss": 40,
+   "cuts": [
+    {
+     "src": "R",
+     "ss": 40
+    },
+    {
+     "src": "R",
+     "ss": 80
+    },
+    {
+     "src": "R",
+     "ss": 105
+    }
+   ],
+   "chapter": "위기론 ① 레이드"
+  },
+  {
+   "src": "R",
+   "ss": 120,
+   "cuts": [
+    {
+     "src": "R",
+     "ss": 120
+    },
+    {
+     "src": "R",
+     "ss": 53
+    }
+   ],
+   "chapter": "위기론 ① 레이드"
+  },
+  {
+   "src": "fx9",
+   "ss": 0,
+   "chapter": "위기론 ① 레이드"
+  },
+  {
+   "src": "fx10",
+   "ss": 0,
+   "chapter": "위기론 ① 레이드"
+  },
+  {
+   "src": "R",
+   "ss": 130,
+   "chapter": "위기론 ② 커뮤니티"
+  },
+  {
+   "src": "A",
+   "ss": 72,
+   "cuts": [
+    {
+     "src": "A",
+     "ss": 72
+    },
+    {
+     "src": "A",
+     "ss": 104
+    }
+   ],
+   "chapter": "위기론 ② 커뮤니티"
+  },
+  {
+   "src": "G",
+   "ss": 145,
+   "cuts": [
+    {
+     "src": "G",
+     "ss": 145
+    },
+    {
+     "src": "Q",
+     "ss": 120
+    }
+   ],
+   "chapter": "위기론 ② 커뮤니티"
+  },
+  {
+   "src": "fx14",
+   "ss": 0,
+   "chapter": "위기론 ② 커뮤니티"
+  },
+  {
+   "src": "C",
+   "ss": 24,
+   "chapter": "위기론 ③ 효율"
+  },
+  {
+   "src": "fx16",
+   "ss": 0,
+   "chapter": "위기론 ③ 효율"
+  },
+  {
+   "src": "C",
+   "ss": 48,
+   "cuts": [
+    {
+     "src": "C",
+     "ss": 48
+    },
+    {
+     "src": "R",
+     "ss": 25
+    },
+    {
+     "src": "R",
+     "ss": 110
+    }
+   ],
+   "chapter": "위기론 ③ 효율"
+  },
+  {
+   "src": "Z",
+   "ss": 160,
+   "cuts": [
+    {
+     "src": "Z",
+     "ss": 160,
+     "crop": [
+      0.1,
+      0.0,
+      0.66,
+      0.66
+     ]
+    },
+    {
+     "src": "Z",
+     "ss": 500,
+     "crop": [
+      0.1,
+      0.0,
+      0.66,
+      0.66
+     ]
+    }
+   ],
+   "chapter": "위기론 ③ 효율"
+  },
+  {
+   "src": "C",
+   "ss": 304,
+   "chapter": "위기론 ③ 효율"
+  },
+  {
+   "src": "R",
+   "ss": 115,
+   "chapter": "위기론 ③ 효율"
+  },
+  {
+   "src": "N",
+   "ss": 130,
+   "crop": [
+    0,
+    0.12,
+    1,
+    0.76
+   ],
+   "chapter": "효율적인 게임은 많다"
+  },
+  {
+   "src": "fx22",
+   "ss": 0,
+   "chapter": "효율적인 게임은 많다"
+  },
+  {
+   "src": "G",
+   "ss": 0,
+   "cuts": [
+    {
+     "src": "G",
+     "ss": 0
+    },
+    {
+     "src": "Q",
+     "ss": 0
+    }
+   ],
+   "chapter": "효율적인 게임은 많다"
+  },
+  {
+   "src": "N",
+   "ss": 81,
+   "cuts": [
+    {
+     "src": "N",
+     "ss": 81,
+     "crop": [
+      0,
+      0.12,
+      1,
+      0.76
+     ]
+    },
+    {
+     "src": "N",
+     "ss": 91,
+     "crop": [
+      0,
+      0.12,
+      1,
+      0.76
+     ]
+    }
+   ],
+   "chapter": "효율적인 게임은 많다"
+  },
+  {
+   "src": "A",
+   "ss": 48,
+   "chapter": "낭만 ① 모닥불"
+  },
+  {
+   "src": "C",
+   "ss": 80,
+   "cuts": [
+    {
+     "src": "C",
+     "ss": 80
+    },
+    {
+     "src": "C",
+     "ss": 184
+    }
+   ],
+   "chapter": "낭만 ① 모닥불"
+  },
+  {
+   "src": "fx27",
+   "ss": 0,
+   "chapter": "낭만 ① 모닥불"
+  },
+  {
+   "src": "fx28",
+   "ss": 0,
+   "chapter": "낭만 ① 모닥불"
+  },
+  {
+   "src": "C",
+   "ss": 128,
+   "cuts": [
+    {
+     "src": "C",
+     "ss": 128
+    },
+    {
+     "src": "C",
+     "ss": 224
+    }
+   ],
+   "chapter": "낭만 ① 모닥불"
+  },
+  {
+   "src": "N",
+   "ss": 100,
+   "cuts": [
+    {
+     "src": "N",
+     "ss": 100,
+     "crop": [
+      0,
+      0.12,
+      1,
+      0.76
+     ]
+    },
+    {
+     "src": "A",
+     "ss": 128
+    }
+   ],
+   "chapter": "낭만 ① 모닥불"
+  },
+  {
+   "src": "R",
+   "ss": 130,
+   "chapter": "낭만 ② 우당탕탕"
+  },
+  {
+   "src": "R",
+   "ss": 105,
+   "cuts": [
+    {
+     "src": "R",
+     "ss": 105
+    },
+    {
+     "src": "R",
+     "ss": 120
+    }
+   ],
+   "chapter": "낭만 ② 우당탕탕"
+  },
+  {
+   "src": "R",
+   "ss": 90,
+   "cuts": [
+    {
+     "src": "R",
+     "ss": 90
+    },
+    {
+     "src": "A",
+     "ss": 216
+    }
+   ],
+   "chapter": "낭만 ② 우당탕탕"
+  },
+  {
+   "src": "A",
+   "ss": 192,
+   "cuts": [
+    {
+     "src": "A",
+     "ss": 192
+    },
+    {
+     "src": "A",
+     "ss": 200
+    }
+   ],
+   "chapter": "낭만 ② 우당탕탕"
+  },
+  {
+   "src": "fx35",
+   "ss": 0,
+   "chapter": "낭만 ③ 쓸데없는 즐거움"
+  },
+  {
+   "src": "C",
+   "ss": 284,
+   "chapter": "낭만 ③ 쓸데없는 즐거움"
+  },
+  {
+   "src": "Q",
+   "ss": 32,
+   "cuts": [
+    {
+     "src": "Q",
+     "ss": 32
+    },
+    {
+     "src": "A",
+     "ss": 224
+    }
+   ],
+   "chapter": "낭만 ③ 쓸데없는 즐거움"
+  },
+  {
+   "src": "Q",
+   "ss": 200,
+   "cuts": [
+    {
+     "src": "Q",
+     "ss": 200
+    },
+    {
+     "src": "A",
+     "ss": 136
+    },
+    {
+     "src": "Q",
+     "ss": 168
+    }
+   ],
+   "chapter": "낭만 ③ 쓸데없는 즐거움"
+  },
+  {
+   "src": "R",
+   "ss": 75,
+   "chapter": "엔딩"
+  },
+  {
+   "src": "G",
+   "ss": 30,
+   "cuts": [
+    {
+     "src": "G",
+     "ss": 30
+    },
+    {
+     "src": "A",
+     "ss": 16
+    }
+   ],
+   "chapter": "엔딩"
+  },
+  {
+   "src": "N",
+   "ss": 80,
+   "crop": [
+    0,
+    0.12,
+    1,
+    0.76
+   ],
+   "chapter": "엔딩"
+  },
+  {
+   "src": "N",
+   "ss": 86,
+   "cuts": [
+    {
+     "src": "N",
+     "ss": 86,
+     "crop": [
+      0,
+      0.12,
+      1,
+      0.76
+     ]
+    },
+    {
+     "src": "N",
+     "ss": 96,
+     "crop": [
+      0,
+      0.12,
+      1,
+      0.76
+     ]
+    }
+   ],
+   "chapter": "엔딩"
+  },
+  {
+   "src": "A",
+   "ss": 40,
+   "chapter": "엔딩"
+  },
+  {
+   "src": "fx44",
+   "ss": 0,
+   "chapter": "엔딩"
+  },
+  {
+   "src": "Q",
+   "ss": 64,
+   "cuts": [
+    {
+     "src": "Q",
+     "ss": 64
+    },
+    {
+     "src": "N",
+     "ss": 196,
+     "crop": [
+      0,
+      0.12,
+      1,
+      0.76
+     ]
+    }
+   ],
+   "chapter": "엔딩",
+   "fade": "out"
+  }
+ ]
+}
