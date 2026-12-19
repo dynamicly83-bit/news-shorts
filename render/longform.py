@@ -141,6 +141,9 @@ def main():
     open(lst, "w").write("".join(f"file '{os.path.abspath(c)}'\n" for c in clips))
     dst = os.path.join(out, ep["name"] + ("-test" if test else "") + ".mp4")
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", "-movflags", "+faststart", dst])
+    for c in clips:   # 디스크 확보: 이어 붙인 뒤 조각 삭제
+        try: os.remove(c)
+        except OSError: pass
     credits = add_bgm(ep, dst, tmp)
     if credits:
         open(os.path.join(out, ep["name"] + ".music.txt"), "w", encoding="utf-8").write("\n".join(credits))
@@ -166,8 +169,9 @@ def add_bgm(ep, dst, tmp):
     total = dur(dst)
     lst = os.path.join(tmp, "bgm.txt")
     open(lst, "w").write("".join(f"file '{os.path.abspath(p)}'\n" for p, _ in tracks))
-    bgm = os.path.join(tmp, "bgm_all.wav")
-    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-ar", "44100", "-ac", "2", bgm])
+    bgm = os.path.join(tmp, "bgm_all.m4a")
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-t", f"{total + 2:.2f}",
+         "-ar", "44100", "-ac", "2", "-c:a", "aac", "-b:a", "192k", bgm])
     vol = ep.get("bgm_volume", 0.18)
     mixed = dst.replace(".mp4", ".bgm.mp4")
     fc = (f"[0:a]asplit[v1][v2];"
