@@ -6,5 +6,11 @@
  },
  "BIL": {
   "error": "POST /v1/custom-references 실패: ('https://api.higgsfield.ai/v1/custom-references', 403, '{\"detail\":\"Not enough credits\"}')"
+ },
+ "JUNHO": {
+  "error": "POST /v1/custom-references 실패: ('https://api.higgsfield.ai/v1/custom-references', 403, '{\"detail\":\"Not enough credits\"}')"
+ },
+ "BMOM": {
+  "error": "POST /v1/custom-references 실패: ('https://api.higgsfield.ai/v1/custom-references', 403, '{\"detail\":\"Not enough credits\"}')"
  }
 }

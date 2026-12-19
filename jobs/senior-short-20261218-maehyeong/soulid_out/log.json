@@ -734,6 +734,55 @@
    "auth": "Authorization",
    "code": 200,
    "body": "{\"status\":\"completed\",\"request_id\":\"01a2896d-3425-7532-b2c3-a805be51448f\",\"status_url\":\"https://api.higgsfield.ai/requests/01a2896d-3425-7532-b2c3-a805be51448f/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a2896d-3425-7532-b2c3-a805be51448f/cancel\",\"expires_at\":\"2026-12-25T13:53:07.543757+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/files/generate-upload-url",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"public_url\":\"https://d3snorpfx4xhv8.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/e5aed184-a647-4c86-8e65-bb2eb4ff2a8e.png\",\"upload_url\":\"https://fnf-api-input-prod-20250414194641741400000002.s3.amazonaws.com/317f036d-25bb-407c-91de-b2a0bc9c2289/e5aed184-a647-4c86-8e65-bb2eb4ff2a8e.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAYPNTVMCGT77IDLIP%2F20261219%2Feu-north-1%2Fs3%2Faws"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/files/generate-upload-url",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"public_url\":\"https://d3snorpfx4xhv8.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/72f53581-f3f9-4bde-896e-4b14a2676ece.jpeg\",\"upload_url\":\"https://fnf-api-input-prod-20250414194641741400000002.s3.amazonaws.com/317f036d-25bb-407c-91de-b2a0bc9c2289/72f53581-f3f9-4bde-896e-4b14a2676ece.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAYPNTVMCGYW7HMT4J%2F20261219%2Feu-north-1%2Fs3%2Fa"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/files/generate-upload-url",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"public_url\":\"https://d3snorpfx4xhv8.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/3564707c-8d2f-4c0d-bc71-3cce8c372d86.jpeg\",\"upload_url\":\"https://fnf-api-input-prod-20250414194641741400000002.s3.amazonaws.com/317f036d-25bb-407c-91de-b2a0bc9c2289/3564707c-8d2f-4c0d-bc71-3cce8c372d86.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAYPNTVMCG4TORY656%2F20261219%2Feu-north-1%2Fs3%2Fa"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/v1/custom-references",
+   "auth": "Authorization",
+   "code": 403,
+   "body": "{\"detail\":\"Not enough credits\"}"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/v1/custom-references",
+   "auth": "hf-api-key",
+   "code": 403,
+   "body": "{\"detail\":\"Not enough credits\"}"
+  },
+  {
+   "m": "POST",
+   "url": "https://api.higgsfield.ai/v1/custom-references",
+   "auth": "Authorization",
+   "code": 403,
+   "body": "{\"detail\":\"Not enough credits\"}"
+  },
+  {
+   "m": "POST",
+   "url": "https://api.higgsfield.ai/v1/custom-references",
+   "auth": "hf-api-key",
+   "code": 403,
+   "body": "{\"detail\":\"Not enough credits\"}"
   }
  ],
  "tests": {
