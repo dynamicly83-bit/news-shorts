@@ -87,7 +87,7 @@
   {
    "id": "2.1",
    "char": null,
-   "prompt": "Wide exterior of an old Korean apartment complex in autumn evening, warm lights in windows, no people"
+   "prompt": "Empty wide exterior of an old Korean apartment building facade in autumn evening, warm lights in windows, completely empty of people, no humans"
   },
   {
    "id": "2.2",
@@ -302,7 +302,7 @@
   {
    "id": "9.3",
    "char": "MOM",
-   "prompt": "silent for a long time, then slowly nodding, avoiding eye contact"
+   "prompt": "sitting alone on the floor of her living room, head lowered, slowly nodding, avoiding eye contact"
   },
   {
    "id": "9.5",
@@ -442,7 +442,7 @@
   {
    "id": "15.2",
    "char": "JUNHO",
-   "prompt": "frozen in shock, breathing hard"
+   "prompt": "kneeling on a living room floor frozen in shock, breathing hard, medium shot"
   },
   {
    "id": "15.4",
@@ -532,7 +532,7 @@
   {
    "id": "19.2",
    "char": null,
-   "prompt": "A small old hardware store in a Korean neighborhood, an older man seen from behind at the counter"
+   "prompt": "Interior of a small old Korean hardware store with tools on shelves, the back of an older gray-haired man standing at the counter facing away from camera, his face not visible"
   },
   {
    "id": "19.3",
@@ -707,7 +707,7 @@
   {
    "id": "25.7",
    "char": null,
-   "prompt": "Warm light from a small side-dish shop window at dawn, steam rising"
+   "prompt": "Exterior of a small Korean side-dish shop at dawn with warm light in the window and steam rising, empty street, no people"
   }
  ]
 }
