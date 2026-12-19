@@ -3,5 +3,25 @@
   "id": "3171a8ad-5c7d-4226-a612-5a9e6c83e392",
   "status": "completed",
   "thumb": null
+ },
+ "BIL": {
+  "id": "22b40525-1576-4b43-8f32-6f674621fb25",
+  "status": "completed",
+  "thumb": null
+ },
+ "JUNHO": {
+  "error": "POST /v1/custom-references 실패: ('https://api.higgsfield.ai/v1/custom-references', 403, '{\"detail\":\"Not enough credits\"}')"
+ },
+ "BMOM": {
+  "error": "POST /v1/custom-references 실패: ('https://api.higgsfield.ai/v1/custom-references', 403, '{\"detail\":\"Not enough credits\"}')"
+ },
+ "SIS": {
+  "error": "POST /higgsfield-ai/soul/cinema 실패: ('https://api.higgsfield.ai/higgsfield-ai/soul/cinema', 403, '{\"detail\":\"not_enough_credits\"}')"
+ },
+ "UNCLE": {
+  "error": "POST /higgsfield-ai/soul/cinema 실패: ('https://api.higgsfield.ai/higgsfield-ai/soul/cinema', 403, '{\"detail\":\"not_enough_credits\"}')"
+ },
+ "DET": {
+  "error": "POST /higgsfield-ai/soul/cinema 실패: ('https://api.higgsfield.ai/higgsfield-ai/soul/cinema', 403, '{\"detail\":\"not_enough_credits\"}')"
  }
 }
