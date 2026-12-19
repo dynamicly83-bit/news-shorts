@@ -1,0 +1,10 @@
+{
+ "MOM": {
+  "id": "3171a8ad-5c7d-4226-a612-5a9e6c83e392",
+  "status": "completed",
+  "thumb": null
+ },
+ "BIL": {
+  "error": "POST /v1/custom-references 실패: ('https://api.higgsfield.ai/v1/custom-references', 403, '{\"detail\":\"Not enough credits\"}')"
+ }
+}

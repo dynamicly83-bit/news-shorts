@@ -1,0 +1,44 @@
+{
+ "style": "Photorealistic cinematic film still from a Korean TV drama, real Korean people, natural skin texture, 35mm lens, shallow depth of field, soft cinematic lighting, contemporary South Korea, no text, no letters, no logos, no watermark",
+ "aspect_ratio": "16:9",
+ "strength": 1,
+ "chars": {
+  "MOM": {
+   "images": [
+    "refs/MOM.png",
+    "img/s01.jpg",
+    "img/s07a.jpg",
+    "img/s09.jpg",
+    "img/s08.jpg"
+   ]
+  },
+  "BIL": {
+   "images": [
+    "refs/BIL.png",
+    "img/s03a.jpg",
+    "img/s06.jpg",
+    "img/s03b.jpg"
+   ]
+  },
+  "JUNHO": {
+   "images": [
+    "refs/JUNHO.png",
+    "img/s04.jpg",
+    "img/s05.jpg",
+    "img/s07b.jpg"
+   ]
+  },
+  "BMOM": {
+   "images": [
+    "refs/BMOM.png"
+   ]
+  }
+ },
+ "tests": [
+  {
+   "id": "t_bil1",
+   "char": "BIL",
+   "prompt": "a 49-year-old Korean man with gold-rimmed glasses in a charcoal suit talking on a phone in a parking garage, sly smile"
+  }
+ ]
+}
