@@ -23,7 +23,7 @@ CAP = ["전쟁, 해킹, 대정전. 전기가 한순간에 끊긴다면?", "어�
        "햇빛만 있으면, 위쪽 태양광 패널로 충전되고,", "손잡이를 돌리면, 직접 전기를 만들어 냅니다.",
        "밝은 LED 손전등에, AM·FM 라디오로 재난 방송까지.", "휴대폰 배터리가 바닥나도, 비상 충전이 됩니다.",
        "키플릭 비상용 라디오, 쿠팡에서 검색하세요."]
-N = len(CAP); VOICE = [os.path.join(HERE, "voice", f"voice_{i:02d}.wav") for i in range(1, N + 1)]
+N = len(CAP); VOICE = [os.path.join(HERE, "voice_fast" if os.path.isdir(os.path.join(HERE, "voice_fast")) else "voice", f"voice_{i:02d}.wav") for i in range(1, N + 1)]
 
 def run(c):
     r = subprocess.run([str(x) for x in c], capture_output=True, text=True)
