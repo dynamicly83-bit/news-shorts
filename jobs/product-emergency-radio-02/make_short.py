@@ -147,13 +147,23 @@ if __name__ == "__main__":
     S = {"boom": "aevalsrc='0.9*sin(2*PI*(70-40*t)*t)*exp(-3.5*t)+0.25*(random(0)-0.5)*exp(-9*t)':d=1.4:s=48000,lowpass=f=900",
          "hit": "aevalsrc='0.7*sin(2*PI*(60-25*t)*t)*exp(-6*t)':d=0.8:s=48000,lowpass=f=600",
          "whoosh": "anoisesrc=d=0.45:c=pink:a=0.4:r=48000,bandpass=f=1800:w=1500,afade=t=in:d=0.3,afade=t=out:st=0.3:d=0.15",
-         "drone": "aevalsrc='0.25*sin(2*PI*48*t)*(1-exp(-1.2*t))':d=4:s=48000,afade=t=out:st=3:d=1"}
+         "drone": "aevalsrc='0.12*sin(2*PI*48*t)*(1-exp(-1.2*t))':d=4:s=48000,afade=t=out:st=3:d=1"}
     ins, fc = [], []
     for k, (tt, kd) in enumerate(sfx):
         ins += ["-f", "lavfi", "-i", S[kd]]; ms = int(tt * 1000); fc.append(f"[{k}:a]adelay={ms}|{ms},aformat=channel_layouts=stereo[s{k}]")
     fc.append("".join(f"[s{k}]" for k in range(len(sfx))) + f"amix=inputs={len(sfx)}:normalize=0,volume=0.6,apad=whole_dur={total:.3f}[x]")
     run(["ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(fc), "-map", "[x]", "-t", f"{total:.3f}", "-ar", "48000", os.path.join(OUT, "sfx.wav")])
-    run(["ffmpeg", "-y", "-v", "error", "-i", os.path.join(OUT, "nomusic.mp4"), "-stream_loop", "-1", "-i", MUSIC, "-i", os.path.join(OUT, "sfx.wav"), "-filter_complex",
-         f"[1:a]atrim=0:{total:.3f},volume=0.11,afade=t=in:d=0.4,afade=t=out:st={total-1.5:.2f}:d=1.5[m];[0:a]volume=1.1[v];[v][m][2:a]amix=inputs=3:normalize=0[a]",
-         "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", os.path.join(OUT, "final.mp4")])
+    # 음악 2곡: 재난 파트(긴장) → 제품 등장(5번 문장)부터 밝은 곡. 말할 때 음악 자동으로 작아짐. 최종 -14 LUFS.
+    MD = os.path.dirname(MUSIC)
+    sw = sum(0.1 + V[k] + 0.25 for k in range(4))
+    fc = (f"[1:a]atrim=0:{sw+0.3:.3f},volume=0.30,afade=t=in:d=0.3,afade=t=out:st={sw-0.2:.2f}:d=0.5[m1];"
+          f"[2:a]atrim=0:{total-sw+0.2:.3f},volume=0.24,afade=t=in:d=0.25,afade=t=out:st={total-sw-1.4:.2f}:d=1.5,adelay={int((sw-0.1)*1000)}|{int((sw-0.1)*1000)}[m2];"
+          f"[m1][m2]amix=inputs=2:normalize=0:duration=longest[m];"
+          f"[0:a]highpass=f=80,acompressor=threshold=0.08:ratio=3:attack=5:release=120:makeup=2.2,asplit[v][vk];"
+          f"[m][vk]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];"
+          f"[v][md][3:a]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[a]")
+    run(["ffmpeg", "-y", "-v", "error", "-i", os.path.join(OUT, "nomusic.mp4"),
+         "-i", os.path.join(MD, "impact_prelude.mp3"), "-ss", "6", "-i", os.path.join(MD, "inspired.mp3"),
+         "-i", os.path.join(OUT, "sfx.wav"), "-filter_complex", fc,
+         "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{total:.3f}", os.path.join(OUT, "final.mp4")])
     print("done", round(total, 1))
