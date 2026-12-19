@@ -8,7 +8,7 @@
 출력: <LF_OUT 또는 작업폴더/out>/<name>.mp4
 사용: python3 render/longform.py <작업폴더> [--test]   (--test: 음성 없으면 무음)
 """
-import json, os, subprocess, sys, textwrap
+import glob, re, json, os, subprocess, sys, textwrap
 
 FONT = os.environ.get("KFONT") or next((p for p in ["/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
                                                      "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"]
@@ -86,6 +86,10 @@ def main():
                         if os.path.exists(os.path.join(job, "images", f))), None)
             if img is None and li > 1 and last_img and not last_img.endswith(".mp4"):      # 그림이 없는 대사는 앞 컷 그림을 다른 카메라 움직임으로
                 img = last_img
+            if img is None and li == 1:   # 장면 첫 대사에 그림이 없으면 같은 장면의 다음 그림
+                nxt = sorted(glob.glob(os.path.join(job, "images", f"s{si}_l*.jpg")) + glob.glob(os.path.join(job, "images", f"s{si}_l*.png")),
+                             key=lambda f: int(re.search(r"_l(\d+)\.", f).group(1)))
+                img = nxt[0] if nxt else None
             if img is None and os.path.exists(os.path.join(job, "images", f"s{si}.jpg")):
                 img = os.path.join(job, "images", f"s{si}.jpg")
             if img is None and li > 1 and last_img and last_img.endswith(".mp4"):
