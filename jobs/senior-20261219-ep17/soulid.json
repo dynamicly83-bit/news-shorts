@@ -27,20 +27,6 @@
     "img/s05.jpg",
     "img/s07b.jpg"
    ]
-  },
-  "BMOM": {
-   "images": [
-    "refs/BMOM.png"
-   ]
-  },
-  "SIS": {
-   "ref": "44-year-old Korean woman, shoulder-length black hair tied back, tired gentle face, gray knit sweater, front-facing portrait"
-  },
-  "UNCLE": {
-   "ref": "64-year-old Korean man hardware store owner, short gray hair, weathered kind face, navy work vest over checked shirt, front-facing portrait"
-  },
-  "DET": {
-   "ref": "45-year-old Korean male private detective, short neat hair, sharp calm eyes, dark trench coat over gray shirt, front-facing portrait"
   }
  },
  "out": "images",
@@ -502,8 +488,8 @@
   },
   {
    "id": "17.2",
-   "char": "DET",
-   "prompt": "behind a desk in a small detective office, speaking seriously"
+   "char": null,
+   "prompt": "Over-the-shoulder view from behind a male detective in a dark coat at a desk in a small office, facing a client, detective face not visible"
   },
   {
    "id": "17.3",
@@ -512,23 +498,23 @@
   },
   {
    "id": "17.4",
-   "char": "DET",
-   "prompt": "examining a business card closely under a desk lamp"
+   "char": null,
+   "prompt": "Close-up of a man's hands holding a business card under a desk lamp, face not visible"
   },
   {
    "id": "18.1",
-   "char": "DET",
-   "prompt": "spreading documents on a desk in a detective office"
+   "char": null,
+   "prompt": "Close-up of hands spreading documents and photos on a detective office desk"
   },
   {
    "id": "18.2",
-   "char": "DET",
-   "prompt": "pointing at a printed list, calm and certain"
+   "char": null,
+   "prompt": "Close-up of a finger pointing at a printed list on a desk, names blurred"
   },
   {
    "id": "18.4",
-   "char": "DET",
-   "prompt": "closing a folder and looking up gravely"
+   "char": null,
+   "prompt": "Close-up of hands closing a document folder on a desk, dramatic lamp light"
   },
   {
    "id": "18.5",
@@ -542,33 +528,33 @@
   },
   {
    "id": "19.2",
-   "char": "UNCLE",
-   "prompt": "in his small hardware store looking surprised to see visitors"
+   "char": null,
+   "prompt": "A small old hardware store in a Korean neighborhood, an older man seen from behind at the counter"
   },
   {
    "id": "19.3",
-   "char": "UNCLE",
-   "prompt": "behind the counter of a hardware store sighing heavily"
+   "char": null,
+   "prompt": "Close-up of an old man's weathered hands gripping a hardware store counter"
   },
   {
    "id": "19.5",
-   "char": "UNCLE",
-   "prompt": "staring at the floor in shame, hand on the counter"
+   "char": null,
+   "prompt": "Side silhouette of an older man with gray hair in a dim hardware store, head bowed, face in shadow"
   },
   {
    "id": "20.1",
-   "char": "DET",
-   "prompt": "driving on a rural road toward a small provincial town"
+   "char": null,
+   "prompt": "A car driving on a rural Korean road toward a small provincial town, wide shot"
   },
   {
    "id": "20.2",
-   "char": "BMOM",
-   "prompt": "an old woman standing in front of a shabby single-story house in a small provincial town"
+   "char": null,
+   "prompt": "A shabby single-story house in a small provincial Korean town, an old woman with a white bun seen from behind at the gate"
   },
   {
    "id": "20.5",
-   "char": "BMOM",
-   "prompt": "carrying an old wooden jewelry box out from a back room"
+   "char": null,
+   "prompt": "Close-up of very old wrinkled hands carrying an old wooden jewelry box, faded purple cardigan sleeves"
   },
   {
    "id": "20.6",
@@ -577,13 +563,13 @@
   },
   {
    "id": "20.7",
-   "char": "BMOM",
-   "prompt": "sitting on the floor of a shabby room speaking with a hollow face"
+   "char": null,
+   "prompt": "Side silhouette of a thin old woman with a white bun sitting on the floor of a shabby room against window light, face in shadow"
   },
   {
    "id": "20.8",
-   "char": "BMOM",
-   "prompt": "opening her wrinkled palm holding a single thin gold necklace"
+   "char": null,
+   "prompt": "Extreme close-up of an old wrinkled palm holding a single thin gold necklace, faded purple sleeve"
   },
   {
    "id": "20.10",
@@ -592,8 +578,8 @@
   },
   {
    "id": "21.1",
-   "char": "DET",
-   "prompt": "walking into a cafe at night, coat on"
+   "char": null,
+   "prompt": "A man in a dark coat seen from behind walking into a cafe at night"
   },
   {
    "id": "21.2",
@@ -602,8 +588,8 @@
   },
   {
    "id": "21.3",
-   "char": "DET",
-   "prompt": "at a cafe table at night facing a man whose back is to the camera"
+   "char": "BIL",
+   "prompt": "at a cafe table at night, seen over the shoulder of another man in a dark coat whose back is to the camera"
   },
   {
    "id": "21.5",
@@ -632,13 +618,13 @@
   },
   {
    "id": "22.2",
-   "char": "SIS",
-   "prompt": "opening an apartment door, freezing at the sight of her brother"
+   "char": "JUNHO",
+   "prompt": "at an apartment door at night as it opens, a woman's hand on the door, she is not visible"
   },
   {
    "id": "22.3",
-   "char": "SIS",
-   "prompt": "standing in her living room unable to answer, eyes wet"
+   "char": null,
+   "prompt": "Side silhouette of a woman with hair tied back standing in a dim living room, face in shadow"
   },
   {
    "id": "22.5",
@@ -647,8 +633,8 @@
   },
   {
    "id": "22.6",
-   "char": "SIS",
-   "prompt": "sinking to the floor crying in her living room"
+   "char": null,
+   "prompt": "A woman in a gray sweater crouched on a living room floor with her face buried in her hands"
   },
   {
    "id": "23.1",
