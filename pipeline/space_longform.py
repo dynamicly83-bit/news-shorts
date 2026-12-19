@@ -142,7 +142,25 @@ for i, (s, line) in enumerate(zip(SHOTS, LINES)):
         p = os.path.join(TMP, f"c{n}_{k}.png"); cap_png(c, p)
         a = 0.0 if k == 0 else st[k]; b = st[k + 1] if k < len(cs) - 1 else D
         capin += ["-i", p]; filt.append((a, b))
-    if src.get("kind") == "image" and s.get("zoom") == "none":
+    if s.get("cuts"):                       # 한 문장에 여러 컷: [{"src","ss","crop","bright"}] → 미리 이어 붙인 영상 한 개로
+        parts = []; cd = D / len(s["cuts"])
+        for j, c in enumerate(s["cuts"]):
+            cs_ = J["sources"][c["src"]]; cp = os.path.join(CLIPS, cs_["file"]); kp = os.path.join(TMP, f"k{n}_{j}.mp4")
+            vf = ""
+            if c.get("crop"):
+                x_, y_, w_, h_ = c["crop"]; vf += f"crop=iw*{w_}:ih*{h_}:iw*{x_}:ih*{y_},"
+            vf += f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1" + (",eq=brightness=0.06:saturation=1.05" if c.get("bright") else "")
+            if cs_.get("kind") == "image":
+                vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1"
+                run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-t", f"{cd + 0.05:.3f}", "-i", cp, "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", kp])
+            else:
+                run(["ffmpeg", "-y", "-v", "error", "-ss", str(c.get("ss", 0)), "-t", f"{cd + 0.05:.3f}", "-i", cp, "-vf", vf + ",tpad=stop_mode=clone:stop_duration=5", "-t", f"{cd + 0.05:.3f}", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", kp])
+            parts.append(kp)
+        kl = os.path.join(TMP, f"k{n}.txt"); open(kl, "w").write("".join(f"file '{p}'\n" for p in parts))
+        path = os.path.join(TMP, f"k{n}.mp4"); run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", kl, "-c", "copy", path])
+        vin = ["-i", path]
+        base = f"[0:v]scale={W}:{H},fps={FPS},setsar=1,tpad=stop_mode=clone:stop_duration=30[v0]"
+    elif src.get("kind") == "image" and s.get("zoom") == "none":
         vin = ["-loop", "1", "-t", f"{D:.3f}", "-i", path]
         base = f"[0:v]scale={W}:{H},fps={FPS},setsar=1[v0]"
     elif src.get("kind") == "image":
