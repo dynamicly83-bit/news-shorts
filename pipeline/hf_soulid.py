@@ -53,25 +53,11 @@ def wait(fn, limit=1500):
         if time.time() - t0 > limit: raise RuntimeError("시간 초과 " + json.dumps(s)[:200])
         time.sleep(8)
 
-# 1) 캐릭터 학습
-for name, c in cfg["chars"].items():
-    if chars.get(name, {}).get("status") == "completed": continue
-    try:
-        if not chars.get(name, {}).get("id"):
-            urls = [upload(f"{job}/{p}") for p in c["images"]]
-            body = {"name": f"{os.path.basename(job)[:60]}-{name}", "input_images": [{"type": "image_url", "image_url": u} for u in urls]}
-            if cfg.get("model_version"): body["model_version"] = cfg["model_version"]
-            r = call("POST", "/v1/custom-references", body)
-            chars[name] = {"id": r["id"], "status": r.get("status")}; save(); print("학습 시작", name, r.get("id"), flush=True)
-        s = wait(lambda: call("GET", f"/v1/custom-references/{chars[name]['id']}"))
-        chars[name]["status"] = s.get("status"); chars[name]["thumb"] = s.get("thumbnail_url"); print("학습", name, s.get("status"), flush=True)
-    except Exception as e:
-        chars.setdefault(name, {})["error"] = str(e)[:400]; print("학습 실패", name, e, flush=True)
-    save()
+def img_url(s):
+    return (s.get("images") or [{}])[0].get("url") or s.get("image", {}).get("url")
 
-# 2) 시험 그림
-def gen(body):
-    paths = cfg.get("gen_paths", ["/higgsfield-ai/soul/character"])   # cinema 등 다른 모델은 Soul ID를 무시함(시험에서 확인)
+def gen(body, paths=None):
+    paths = paths or cfg.get("gen_paths", ["/higgsfield-ai/soul/character"])   # cinema 등 다른 모델은 Soul ID를 무시함(시험에서 확인)
     last = ""
     for p in paths:
         try:
@@ -84,6 +70,32 @@ def gen(body):
         last = json.dumps(s)[:300]
     raise RuntimeError(last)
 
+
+# 1) 캐릭터 학습
+for name, c in cfg["chars"].items():
+    if chars.get(name, {}).get("status") == "completed": continue
+    try:
+        if not chars.get(name, {}).get("id"):
+            imgs = list(c.get("images", []))
+            if not imgs and c.get("ref"):        # 기준 사진이 없으면 먼저 한 장 그림
+                rp = f"{out}/ref_{name}.jpg"
+                if not os.path.exists(rp):
+                    _, s0 = gen({"prompt": f"{c['ref']}. {cfg.get('style', '')}"[:4900], "aspect_ratio": "3:4", "resolution": "1080p", "batch_size": 1},
+                                ["/higgsfield-ai/soul/cinema"])
+                    open(rp, "wb").write(requests.get(img_url(s0), timeout=120).content)
+                imgs = [os.path.relpath(rp, job)]
+            urls = [upload(f"{job}/{p}") for p in imgs]
+            body = {"name": f"{os.path.basename(job)[:60]}-{name}", "input_images": [{"type": "image_url", "image_url": u} for u in urls]}
+            if cfg.get("model_version"): body["model_version"] = cfg["model_version"]
+            r = call("POST", "/v1/custom-references", body)
+            chars[name] = {"id": r["id"], "status": r.get("status")}; save(); print("학습 시작", name, r.get("id"), flush=True)
+        s = wait(lambda: call("GET", f"/v1/custom-references/{chars[name]['id']}"))
+        chars[name]["status"] = s.get("status"); chars[name]["thumb"] = s.get("thumbnail_url"); print("학습", name, s.get("status"), flush=True)
+    except Exception as e:
+        chars.setdefault(name, {})["error"] = str(e)[:400]; print("학습 실패", name, e, flush=True)
+    save()
+
+# 2) 시험 그림
 for t in cfg.get("tests", []):
     o = f"{out}/{t['id']}.jpg"
     if os.path.exists(o): continue
@@ -98,4 +110,24 @@ for t in cfg.get("tests", []):
         open(o, "wb").write(requests.get(url, timeout=120).content); log.setdefault("tests", {})[t["id"]] = p; print("그림", t["id"], p, flush=True)
     except Exception as e:
         log.setdefault("test_errors", {})[t["id"]] = str(e)[:400]; print("그림 실패", t["id"], e, flush=True)
+    save()
+
+# 3) 회차 컷: shots → <out>/s{장면}_l{대사}.jpg (인물 컷은 Soul ID, 없는 컷은 일반 cinema)
+odir = f"{job}/{cfg.get('out', 'soulid_out')}"; os.makedirs(odir, exist_ok=True)
+for t in cfg.get("shots", []):
+    a, b = t["id"].split(".")
+    o = f"{odir}/s{a}_l{b}.jpg"
+    if os.path.exists(o): continue
+    ch = chars.get(t["char"], {}) if t.get("char") else None
+    if t.get("char") and ch.get("status") != "completed":
+        print("건너뜀(학습 안 됨)", t["id"], t["char"], flush=True); continue
+    body = {"prompt": f"{t['prompt']}. {cfg.get('style', '')}"[:4900], "aspect_ratio": cfg.get("aspect_ratio", "16:9"), "resolution": "1080p", "batch_size": 1}
+    if ch:
+        body.update(custom_reference_id=ch["id"], custom_reference_strength=cfg.get("strength", 1))
+    try:
+        p, s_ = gen(body, None if ch else ["/higgsfield-ai/soul/cinema"])
+        open(o, "wb").write(requests.get(img_url(s_), timeout=120).content); print("컷", t["id"], p, flush=True)
+    except Exception as e:
+        log.setdefault("shot_errors", {})[t["id"]] = str(e)[:300]; print("컷 실패", t["id"], e, flush=True)
+        if "credits" in str(e).lower(): break
     save()

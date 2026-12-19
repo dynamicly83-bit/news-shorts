@@ -1,0 +1,1029 @@
+{
+ "name": "senior-20261219-ep17",
+ "title": "\"안 줄 수도 있었잖아요\" 칠 년 동안 아들 몰래 건넨 7억 6천만 원",
+ "size": [
+  1920,
+  1080
+ ],
+ "notice": "실화를 바탕으로 재구성하였습니다. 인물·지명 등은 실제 인물과는 상관없습니다.",
+ "motif": "실화 재구성",
+ "voices": {
+  "narrator": {
+   "name": "해설",
+   "desc": "슬기 고정 해설",
+   "fixed": "narrator",
+   "gender": "female",
+   "age": 52,
+   "provider": "elevenlabs"
+  },
+  "sunrye": {
+   "name": "박순례(68)",
+   "gender": "female",
+   "age": 68,
+   "provider": "elevenlabs",
+   "voice_id": "ZjAPD4f11zlnEnZpKDgo"
+  },
+  "junho": {
+   "name": "준호(34)",
+   "gender": "male",
+   "age": 34,
+   "provider": "elevenlabs"
+  },
+  "taesung": {
+   "name": "김태성(49)",
+   "gender": "male",
+   "age": 49,
+   "provider": "elevenlabs",
+   "voice_id": "ZJCNdZEjYwkOElxugmW2"
+  },
+  "young_ts": {
+   "name": "젊은 태성(29)",
+   "gender": "male",
+   "age": 29,
+   "provider": "elevenlabs",
+   "voice_id": "ZJCNdZEjYwkOElxugmW2"
+  },
+  "junhee": {
+   "name": "준희(44)",
+   "gender": "female",
+   "age": 44,
+   "provider": "elevenlabs"
+  },
+  "boknam": {
+   "name": "최복남(79)",
+   "gender": "female",
+   "age": 79,
+   "provider": "elevenlabs",
+   "voice_id": "8MwPLtBplylvbrksiBOC"
+  },
+  "uncle": {
+   "name": "외삼촌(64)",
+   "gender": "male",
+   "age": 64,
+   "provider": "elevenlabs"
+  },
+  "detective": {
+   "name": "강탐정(45)",
+   "gender": "male",
+   "age": 45,
+   "provider": "elevenlabs"
+  }
+ },
+ "images": "higgsfield",
+ "render": 2,
+ "scenes": [
+  {
+   "title": "콜드 오프닝 (차 안에서)",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "칠억 육천만 원."
+    },
+    {
+     "speaker": "narrator",
+     "text": "일흔을 바라보는 어머니가, 칠 년 동안 아들에게조차 말하지 못하고 한 남자에게 건넨 돈입니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "늦은 밤, 카페 앞에 세워 둔 차 한 대."
+    },
+    {
+     "speaker": "narrator",
+     "text": "뒷좌석에는 바로 그 어머니가, 이어폰 한쪽을 귀에 꽂고 앉아 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이어폰 너머로, 이십 년 동안 들어 온 익숙한 목소리가 흘러나왔습니다."
+    },
+    {
+     "speaker": "taesung",
+     "text": "장모님 돈이요? 받은 게 아니라 빌린 거죠."
+    },
+    {
+     "speaker": "taesung",
+     "text": "그리고 솔직히… 안 줄 수도 있었잖아요. 제가 칼 들고 뺏은 것도 아니고."
+    },
+    {
+     "speaker": "narrator",
+     "text": "어머니는 두 손으로 입을 틀어막았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편 보험금, 평생 모은 적금, 그리고 집까지 잡혀 만든 그 돈을, 저 남자는 \"안 줄 수도 있었던 돈\"이라고 했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "옆자리의 아들이, 떨리는 목소리로 물었습니다."
+    },
+    {
+     "speaker": "junho",
+     "text": "엄마… 대체 왜. 왜 그 돈을 저 사람한테 줬어."
+    },
+    {
+     "speaker": "narrator",
+     "text": "어머니는 대답하지 못했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 그날 밤, 이 가족은 아직 몰랐습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이어폰 너머의 저 남자가, 자신들이 이십 년 동안 알던 그 사람이 맞는지조차."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이 이야기는, 그로부터 몇 주 전 어느 밤으로 거슬러 올라갑니다."
+    }
+   ]
+  },
+  {
+   "title": "통장 여섯 개",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "이천이십육년 가을, 경기도의 오래된 아파트."
+    },
+    {
+     "speaker": "narrator",
+     "text": "식탁 위에는 통장 여섯 개가 펼쳐져 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "서른넷 준호는 어머니의 얼굴을 한참 동안 바라보았습니다."
+    },
+    {
+     "speaker": "junho",
+     "text": "엄마. 다시 말해 봐. 매형한테 빚진 게 아니라고?"
+    },
+    {
+     "speaker": "sunrye",
+     "text": "빚은… 한 번도 진 적 없다. 내가… 네 매형한테 줬어."
+    },
+    {
+     "speaker": "junho",
+     "text": "얼마를."
+    },
+    {
+     "speaker": "narrator",
+     "text": "순례는 대답 대신 통장을 한 권씩 준호 앞으로 밀었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 숫자를 다 더하는 데 준호는 십 분이 넘게 걸렸습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "칠억 육천만 원."
+    },
+    {
+     "speaker": "narrator",
+     "text": "평생 반찬가게를 하며 모은 돈, 아버지가 남긴 보험금, 그리고 집을 담보로 빌린 돈까지."
+    },
+    {
+     "speaker": "narrator",
+     "text": "어머니는 그 돈이, 아들을 살리는 돈인 줄 알았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그런데 그 돈을 가져간 사람은, 준호가 열네 살 때부터 형이라고 부르던 남자였습니다."
+    }
+   ]
+  },
+  {
+   "title": "아버지 없는 집",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "준호가 아홉 살 되던 해, 아버지가 공사 현장 사고로 세상을 떠났습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "어머니 순례는 시장 귀퉁이에 작은 반찬가게를 열었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "새벽 네 시에 일어나 나물을 무치고, 밤 열 시에 셔터를 내렸죠."
+    },
+    {
+     "speaker": "narrator",
+     "text": "열아홉 살 누나 준희는 대학을 포기하고 가게 일을 도왔습니다."
+    },
+    {
+     "speaker": "sunrye",
+     "text": "준희야, 엄마가 미안하다. 너라도 공부를 시켰어야 했는데."
+    },
+    {
+     "speaker": "junhee",
+     "text": "엄마, 그런 소리 하지 마. 준호만 잘 크면 돼."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 집에는 늘, 남자 어른 한 명의 자리가 비어 있었습니다."
+    }
+   ]
+  },
+  {
+   "title": "누나의 남자",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "준호가 중학교 이 학년이 되던 봄, 누나가 한 남자를 집에 데려왔습니다."
+    },
+    {
+     "speaker": "young_ts",
+     "text": "처음 뵙겠습니다, 어머님. 김태성입니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "서울의 명문 Y대를 나와 일본 W대에서 유학을 했고, 지금은 방송국에서 일한다고 했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "집안도 넉넉하다고 했죠."
+    },
+    {
+     "speaker": "narrator",
+     "text": "순례는 그날 밤, 장롱 깊숙이 넣어 둔 남편 사진을 꺼내 놓고 한참을 앉아 있었습니다."
+    },
+    {
+     "speaker": "sunrye",
+     "text": "여보, 우리 준희가 이렇게 좋은 사람을 만났어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 그 남자는, 열네 살 준호에게 처음으로 생긴 형이었습니다."
+    },
+    {
+     "speaker": "young_ts",
+     "text": "준호야, 공부하다 모르는 거 있으면 형한테 물어봐. 형이 다 알려 줄게."
+    }
+   ]
+  },
+  {
+   "title": "든든한 매형",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "누나가 결혼하고, 매형은 정말로 그 약속을 지키는 사람처럼 보였습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "준호가 고등학교 진로로 고민할 때도, 대학에 붙었을 때도, 첫 면접을 앞두고 떨 때도 매형이 곁에 있었습니다."
+    },
+    {
+     "speaker": "taesung",
+     "text": "면접은 첫인상이야. 양복은 형이 사 줄게. 너는 말만 또박또박 하면 돼."
+    },
+    {
+     "speaker": "narrator",
+     "text": "명절이면 매형은 방송국 이야기를 들려주었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "어느 연예인이 실제로는 어떻다더라, 어느 프로그램이 곧 끝난다더라."
+    },
+    {
+     "speaker": "narrator",
+     "text": "식구들은 그 이야기에 웃고 감탄했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 어느새, 매형의 명함에는 '부국장'이라는 직함이 찍혀 있었습니다."
+    },
+    {
+     "speaker": "sunrye",
+     "text": "우리 사위가 방송국 부국장이에요. 시장 사람들이 다 부러워해."
+    }
+   ]
+  },
+  {
+   "title": "첫 부탁",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "이천십팔년, 스물여섯 살 준호는 작은 회사에 다니고 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "어느 날 매형에게서 전화가 왔습니다."
+    },
+    {
+     "speaker": "taesung",
+     "text": "준호야, 미안한데 형이 급하게 좀 부탁할 게 있어서."
+    },
+    {
+     "speaker": "taesung",
+     "text": "방송국 행사 정산이 한 달 늦어지는 바람에 카드값이 꼬였다. 딱 한 달만 쓰고 줄게."
+    },
+    {
+     "speaker": "narrator",
+     "text": "준호는 망설이지 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 사람은 매형이었고, 형이었으니까요."
+    },
+    {
+     "speaker": "junho",
+     "text": "형, 걱정 마요. 지금 바로 보낼게요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그것이, 팔 년에 걸친 부탁의 시작이었습니다."
+    }
+   ]
+  },
+  {
+   "title": "늘어나는 빚",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "한 달이 지나도, 매형은 돈 이야기를 꺼내지 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "준호가 조심스럽게 물으면, 매형은 오히려 서운한 얼굴을 했습니다."
+    },
+    {
+     "speaker": "taesung",
+     "text": "준호야, 형이 너한테 그 돈 떼먹을 사람으로 보이냐? 방송국 일이 원래 정산이 늦어."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 말에 준호는 괜히 물어본 자신이 부끄러워졌습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "대신 또 다른 부탁이 왔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정산이 늦어졌다고, 세금 문제가 생겼다고, 좋은 투자 자리가 있다고."
+    },
+    {
+     "speaker": "taesung",
+     "text": "이번 건만 정리되면 한 번에 다 갚을게. 형 못 믿어?"
+    },
+    {
+     "speaker": "narrator",
+     "text": "준호는 결혼 자금으로 모아 둔 적금까지 깼습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 일로 약혼녀와 크게 다퉜고, 결혼은 결국 없던 일이 되었습니다."
+    },
+    {
+     "speaker": "junho",
+     "text": "형이 그런 사람 아니야. 조금만 기다리면 다 돌려받아."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그렇게 팔 년 동안 쌓인 돈이, 칠천사백여만 원이었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "갚으라고 하면 매형은 늘 다음 달을 말했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 다음 달이 되면, 또 다음 달을 말했습니다."
+    }
+   ]
+  },
+  {
+   "title": "근저당",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "이천이십삼년, 준호는 전세 계약 때문에 서류를 떼다가 우연히 어머니 집 등기부를 보게 되었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "거기에는 준호가 모르는 큰 금액의 근저당이 잡혀 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "평생 빚이라고는 모르고 살던 어머니였습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "준호는 그 길로 매형에게 전화를 걸었습니다."
+    },
+    {
+     "speaker": "junho",
+     "text": "형, 엄마 집에 근저당이 왜 잡혀 있어요?"
+    },
+    {
+     "speaker": "taesung",
+     "text": "아… 너 결국 봤구나. 어머님한테 빚이 좀 있으셨어. 너 걱정할까 봐 말 안 한 거야."
+    },
+    {
+     "speaker": "taesung",
+     "text": "지금 그거, 내가 대신 갚아 드리고 있다."
+    }
+   ]
+  },
+  {
+   "title": "맞춰진 대답",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "준호는 어머니에게 물었습니다."
+    },
+    {
+     "speaker": "junho",
+     "text": "엄마, 빚이 있었어? 왜 나한테 말 안 했어."
+    },
+    {
+     "speaker": "narrator",
+     "text": "순례는 한참 말이 없다가 고개를 끄덕였습니다."
+    },
+    {
+     "speaker": "sunrye",
+     "text": "…그래. 네 매형이 다 알아서 하고 있다. 너는 신경 쓰지 마라."
+    },
+    {
+     "speaker": "narrator",
+     "text": "준호는 그 말을 믿었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "아니, 믿고 싶었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "매형이 빌려 간 칠천사백만 원도, 어쩌면 어머니 빚을 갚느라 그런 거겠지."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그렇게 생각하면, 마음이 조금은 편했으니까요."
+    }
+   ]
+  },
+  {
+   "title": "멀어진 어머니",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그 뒤로 어머니는 이상하게 준호의 전화를 피했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "명절에 내려가도 매형이 먼저 와 있었고, 어머니와 단둘이 이야기할 틈이 없었습니다."
+    },
+    {
+     "speaker": "taesung",
+     "text": "어머님 요즘 기운이 없으셔. 내가 자주 들여다보고 있으니까 너는 일이나 열심히 해."
+    },
+    {
+     "speaker": "narrator",
+     "text": "반찬가게는 어느새 문을 닫았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "어머니는 몸이 안 좋아서라고 했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "준호는 그것도, 그런 줄 알았습니다."
+    }
+   ]
+  },
+  {
+   "title": "어머니의 칠 년 ① 첫 번째 전화",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "여기서부터는, 어머니 순례가 털어놓은 칠 년의 이야기입니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이천십구년 겨울, 가게 셔터를 내리던 밤이었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "사위에게서 전화가 왔습니다."
+    },
+    {
+     "speaker": "taesung",
+     "text": "어머님, 놀라지 마시고 들으세요. 준호가 사고를 냈습니다."
+    },
+    {
+     "speaker": "taesung",
+     "text": "술자리에서 시비가 붙었는데, 상대가 많이 다쳤어요. 합의 안 하면 바로 구속이랍니다."
+    },
+    {
+     "speaker": "sunrye",
+     "text": "아이고, 우리 준호가… 지금 어디 있는데? 내가 전화해 볼게."
+    },
+    {
+     "speaker": "taesung",
+     "text": "어머님, 절대 전화하시면 안 됩니다."
+    },
+    {
+     "speaker": "taesung",
+     "text": "준호 지금 제정신이 아니에요. 엄마까지 알았다고 하면, 무슨 일을 낼지 몰라요. 제가 다 알아서 수습할게요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "순례는 그날 밤, 가게를 하며 모은 적금 통장을 들고 은행 문이 열리기만을 기다렸습니다."
+    }
+   ]
+  },
+  {
+   "title": "어머니의 칠 년 ② 끝나지 않는 합의",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "합의는 한 번으로 끝나지 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "상대가 돈을 더 요구한다고, 변호사 비용이 든다고, 이번엔 준호가 사위에게 큰돈을 빌려서 갚아야 한다고."
+    },
+    {
+     "speaker": "taesung",
+     "text": "어머님, 저도 처가 일이라 제 돈 보태고 있습니다. 근데 이번 건은 제 힘으로는 안 되네요."
+    },
+    {
+     "speaker": "sunrye",
+     "text": "그래, 그래. 자네가 고생이 많네. 내가 어떻게든 해 볼게."
+    },
+    {
+     "speaker": "narrator",
+     "text": "명절에 만난 준호는 아무 일 없다는 듯 웃고 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "순례는 그게 아들이 엄마 걱정시키지 않으려고 애쓰는 거라고 믿었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그래서 더 아무것도 묻지 못했습니다."
+    }
+   ]
+  },
+  {
+   "title": "어머니의 칠 년 ③ 집을 잡히던 날",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "적금도, 남편의 보험금도 바닥이 났을 때였습니다."
+    },
+    {
+     "speaker": "taesung",
+     "text": "어머님, 집을 담보로 잠깐만 대출을 받으시면 어떨까요. 이자는 제가 다 내겠습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "순례는 남편과 함께 장만한 그 집 서류에 도장을 찍었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "손이 떨려서, 도장이 두 번이나 비뚤게 찍혔습니다."
+    },
+    {
+     "speaker": "taesung",
+     "text": "걱정 마세요, 어머님. 준호 일만 정리되면 제가 다 갚아 드립니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 근저당이, 사 년 뒤 준호가 등기부에서 본 바로 그것이었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 사위가 내겠다던 이자는, 몇 달 뒤부터 끊겼습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "순례는 남은 생활비를 쪼개 그 이자를 혼자 갚아 나갔습니다."
+    }
+   ]
+  },
+  {
+   "title": "노란 봉투",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "이천이십육년 가을, 어머니 집 우편함에 노란 봉투 하나가 꽂혀 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "은행에서 보낸, 담보 대출 연체에 관한 마지막 통지였습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "마침 그날 들른 준호가 그 봉투를 먼저 열었습니다."
+    },
+    {
+     "speaker": "junho",
+     "text": "엄마, 이게 뭐야. 연체가 왜 돼? 매형이 갚고 있다며!"
+    },
+    {
+     "speaker": "narrator",
+     "text": "순례는 그 자리에 주저앉았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 칠 년 동안 삼켜 온 말을, 처음으로 꺼냈습니다."
+    }
+   ]
+  },
+  {
+   "title": "어머니의 고백",
+   "lines": [
+    {
+     "speaker": "sunrye",
+     "text": "준호야. 네가 사람을 다치게 해서… 합의금이 필요하다고 했어."
+    },
+    {
+     "speaker": "narrator",
+     "text": "준호는 숨이 막혔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그런 사고는, 단 한 번도 없었습니다."
+    },
+    {
+     "speaker": "junho",
+     "text": "엄마, 나 그런 적 없어. 술 마시고 싸운 적도 없어. 한 번도."
+    },
+    {
+     "speaker": "sunrye",
+     "text": "그다음엔 네가 매형한테 큰 빚을 졌다고 했어. 그래서 줬다. 있는 거 다 줬다. 그래도 모자라서 집을 잡혔다."
+    },
+    {
+     "speaker": "junho",
+     "text": "근데 왜 나한테 한 번도 안 물어봤어. 전화 한 통이면 됐잖아!"
+    },
+    {
+     "speaker": "narrator",
+     "text": "순례는 고개를 들지 못했습니다."
+    },
+    {
+     "speaker": "sunrye",
+     "text": "…네 매형이, 절대 너한테 확인하지 말라고 했어."
+    },
+    {
+     "speaker": "sunrye",
+     "text": "네가 알면… 네가 잘못될지도 모른다고."
+    },
+    {
+     "speaker": "narrator",
+     "text": "아들이 잘못될지도 모른다는 그 한마디."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 말 하나에, 일흔을 바라보는 어머니는 칠 년 동안 입을 닫았습니다."
+    }
+   ]
+  },
+  {
+   "title": "의심",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그날 밤, 준호는 잠을 이루지 못했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "매형이 거짓말을 했다면, 대체 어디까지가 거짓말일까."
+    },
+    {
+     "speaker": "narrator",
+     "text": "준호는 이십 년 동안 한 번도 의심해 보지 않은 것들을 하나씩 떠올렸습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "명문대 졸업, 일본 유학, 방송국 부국장."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 어느 것도, 준호는 직접 확인해 본 적이 없었습니다."
+    },
+    {
+     "speaker": "junho",
+     "text": "내가… 형을 한 번도 확인해 본 적이 없구나."
+    }
+   ]
+  },
+  {
+   "title": "탐정 사무소",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "며칠 뒤, 준호는 어머니를 모시고 탐정 사무소를 찾았습니다."
+    },
+    {
+     "speaker": "detective",
+     "text": "가족 간 돈 문제는 저희도 쉽지 않습니다. 증거가 다 가족 안에 있거든요."
+    },
+    {
+     "speaker": "junho",
+     "text": "이십 년을 형처럼 믿은 사람입니다. 그 사람이 누군지, 진짜 누군지 알고 싶어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "강탐정은 매형의 명함을 오래 들여다보았습니다."
+    },
+    {
+     "speaker": "detective",
+     "text": "일단 이 명함부터 확인해 보죠. 제일 쉬운 데서 거짓말이 나오는 경우가 많습니다."
+    }
+   ]
+  },
+  {
+   "title": "하나씩 무너지는 이력",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "조사는 생각보다 빨리 끝났습니다."
+    },
+    {
+     "speaker": "detective",
+     "text": "서울 Y대, 해당 연도 졸업자 중에 김태성이라는 사람이 없습니다."
+    },
+    {
+     "speaker": "detective",
+     "text": "일본 W대 유학 기록도 확인되지 않고요."
+    },
+    {
+     "speaker": "detective",
+     "text": "그리고 방송국에… 부국장 김태성은 없습니다. 한 번도 근무한 적이 없어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "순례가 소리 없이 울기 시작했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이십 년 동안 시장 사람들에게 자랑하던 사위."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 사위의 이력 가운데, 진짜는 하나도 없었습니다."
+    }
+   ]
+  },
+  {
+   "title": "또 다른 피해자",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그런데 피해자는 준호와 어머니만이 아니었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "어머니의 남동생, 외삼촌을 찾아갔을 때였습니다."
+    },
+    {
+     "speaker": "uncle",
+     "text": "누님도 당했어? 나는… 나만 그런 줄 알았지."
+    },
+    {
+     "speaker": "uncle",
+     "text": "사업 자금 잠깐 돌린다고 해서 빌려줬는데, 그게 이억이 넘는다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "외삼촌은 누나 얼굴 볼 낯이 없어서 지금까지 아무에게도 말하지 못했다고 했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "처가 식구들이 매형에게 건넨 돈을 모두 합치니, 팔억 원이 훌쩍 넘었습니다."
+    }
+   ]
+  },
+  {
+   "title": "목걸이 하나",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "강탐정은 매형의 본가도 찾아갔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "지방 소도시의 낡은 단층집에, 여든을 앞둔 매형의 어머니 복남 씨가 혼자 살고 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "재력가 집안이라던 이야기와는 너무도 다른 집이었습니다."
+    },
+    {
+     "speaker": "detective",
+     "text": "어머님, 혹시 아드님께 돈을 빌려주신 적이 있으신가요?"
+    },
+    {
+     "speaker": "narrator",
+     "text": "복남은 말없이 안방으로 들어가더니, 낡은 나무 패물함을 들고 나왔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "패물함은 비어 있었습니다."
+    },
+    {
+     "speaker": "boknam",
+     "text": "노후에 쓰려고 모아 둔 돈, 다 줬어요. 시집올 때 받은 예물도 다 가져갔고."
+    },
+    {
+     "speaker": "narrator",
+     "text": "복남은 손바닥을 펴 보였습니다."
+    },
+    {
+     "speaker": "boknam",
+     "text": "이제 남은 건… 목걸이 하나뿐이에요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "처가와 본가를 합쳐, 확인된 피해액은 약 십사억 원이었습니다."
+    }
+   ]
+  },
+  {
+   "title": "차 안에서",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "강탐정이 매형을 직접 만나기로 한 날."
+    },
+    {
+     "speaker": "narrator",
+     "text": "준호와 어머니는 근처에 세운 차 안에서, 두 사람의 대화를 듣고 있었습니다."
+    },
+    {
+     "speaker": "detective",
+     "text": "장모님께 받으신 돈, 갚으실 생각은 있으십니까?"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 이야기 맨 처음의, 바로 그 말이 흘러나왔습니다."
+    },
+    {
+     "speaker": "taesung",
+     "text": "안 줄 수도 있었잖아요. 제가 칼 들고 뺏은 것도 아니고."
+    },
+    {
+     "speaker": "detective",
+     "text": "처남이 사고를 쳤다고 하신 건요? 그런 사고 기록은 없던데요."
+    },
+    {
+     "speaker": "taesung",
+     "text": "…그건, 가족끼리 하는 말이죠. 그걸 다 곧이곧대로 믿으신 장모님도 참."
+    },
+    {
+     "speaker": "narrator",
+     "text": "순례의 어깨가 떨렸습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 사람은, 어머니를 속인 일마저 어머니 탓으로 돌리고 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "준호는 더는 앉아 있을 수 없었습니다."
+    }
+   ]
+  },
+  {
+   "title": "누나",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "준호가 향한 곳은 매형이 아니라, 누나의 집이었습니다."
+    },
+    {
+     "speaker": "junho",
+     "text": "누나. 이십 년 동안 매형이 우리한테 돈 빼 간 거, 정말 몰랐어?"
+    },
+    {
+     "speaker": "narrator",
+     "text": "준희는 한참 동안 대답하지 못했습니다."
+    },
+    {
+     "speaker": "junhee",
+     "text": "…빚이 있다는 건 알았어. 근데 엄마 돈까지일 줄은…."
+    },
+    {
+     "speaker": "junho",
+     "text": "엄마 집이 넘어가게 생겼어. 누나는 그 사람이랑 이십 년을 살았잖아!"
+    },
+    {
+     "speaker": "narrator",
+     "text": "준희는 그 자리에 주저앉아 울었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "누나가 정말 몰랐는지, 알고도 눈을 감았는지."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 답은, 아직 이 가족 누구도 듣지 못했습니다."
+    }
+   ]
+  },
+  {
+   "title": "인정",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "다음 날, 준호는 강탐정과 함께 매형 앞에 앉았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "통장 내역, 등기부, 학교와 방송국의 확인 결과가 테이블 위에 차례로 놓였습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "태성은 처음에는 웃으며 변명했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그러나 서류가 하나씩 늘어날 때마다, 그 웃음은 조금씩 사라졌습니다."
+    },
+    {
+     "speaker": "taesung",
+     "text": "…맞아. 다 내가 꾸며낸 거야."
+    },
+    {
+     "speaker": "taesung",
+     "text": "갚을게. 시간만 좀 줘. 내가 어떻게든 다 갚을게."
+    },
+    {
+     "speaker": "junho",
+     "text": "형이 이십 년 동안 한 말 중에, 진짜가 하나라도 있었어요?"
+    },
+    {
+     "speaker": "narrator",
+     "text": "태성은 대답하지 못했습니다."
+    }
+   ]
+  },
+  {
+   "title": "지켜지지 않은 약속",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "갚겠다던 매형의 약속은, 끝내 지켜지지 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "한 달이 지나고, 두 달이 지나도 돈은 한 푼도 들어오지 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "가족은 결국 민사와 형사, 양쪽으로 법적 대응에 나섰습니다."
+    },
+    {
+     "speaker": "sunrye",
+     "text": "돈이야… 다시 벌면 된다고 생각하고 싶다."
+    },
+    {
+     "speaker": "sunrye",
+     "text": "근데 그 사람이 우리 집에 와서 웃던 이십 년은, 어디서 돌려받니."
+    }
+   ]
+  },
+  {
+   "title": "마무리",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "지금 순례는, 다시 작은 반찬가게 자리를 알아보고 있습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "준호는 주말마다 어머니 곁에서 나물을 다듬습니다."
+    },
+    {
+     "speaker": "junho",
+     "text": "엄마, 이제 무슨 일 있으면 나한테 먼저 물어봐. 꼭."
+    },
+    {
+     "speaker": "sunrye",
+     "text": "그래. 이제는 그럴게."
+    },
+    {
+     "speaker": "narrator",
+     "text": "사기꾼은 늘 가장 믿는 사람의 얼굴을 하고 옵니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 가장 먼저 끊어 놓는 것은, 가족끼리 서로에게 묻는 전화 한 통입니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "여러분이라면, 이 사위를 용서할 수 있을까요?"
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 혹시 지금, 누군가 \"가족에게는 절대 확인하지 말라\"고 한다면, 그때가 바로 확인해야 할 때입니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "오늘 사연극장은 여기까지입니다."
+    }
+   ]
+  }
+ ]
+}

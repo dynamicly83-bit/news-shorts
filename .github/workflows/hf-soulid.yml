@@ -12,7 +12,7 @@ permissions:
 jobs:
   soulid:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
       - name: 도구 설치
@@ -33,5 +33,5 @@ jobs:
         run: |
           git config user.name "news-shorts-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add jobs/*/soulid_out/ 2>/dev/null || true
+          git add jobs/*/soulid_out/ jobs/*/images/ 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Soul ID 결과" && git pull --rebase && git push)

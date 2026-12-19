@@ -32,13 +32,693 @@
    "images": [
     "refs/BMOM.png"
    ]
+  },
+  "SIS": {
+   "ref": "44-year-old Korean woman, shoulder-length black hair tied back, tired gentle face, gray knit sweater, front-facing portrait"
+  },
+  "UNCLE": {
+   "ref": "64-year-old Korean man hardware store owner, short gray hair, weathered kind face, navy work vest over checked shirt, front-facing portrait"
+  },
+  "DET": {
+   "ref": "45-year-old Korean male private detective, short neat hair, sharp calm eyes, dark trench coat over gray shirt, front-facing portrait"
   }
  },
- "tests": [
+ "out": "images",
+ "shots": [
   {
-   "id": "t_bil1",
+   "id": "1.1",
+   "char": null,
+   "prompt": "Close-up of a pile of old Korean bankbooks and a thick cash envelope on a dark table, dramatic low light"
+  },
+  {
+   "id": "1.2",
+   "char": "MOM",
+   "prompt": "elderly woman sitting alone in a dim kitchen at night, hands clasped, staring at the table"
+  },
+  {
+   "id": "1.3",
+   "char": null,
+   "prompt": "A parked car at night in front of a warmly lit cafe window, city street, rain-wet asphalt"
+  },
+  {
+   "id": "1.4",
+   "char": "MOM",
+   "prompt": "in the back seat of a parked car at night, one earphone in her ear, tense, cafe lights through the window"
+  },
+  {
+   "id": "1.5",
+   "char": null,
+   "prompt": "Silhouette of a man in a suit seen from behind sitting at a cafe window table at night, face not visible"
+  },
+  {
+   "id": "1.7",
+   "char": null,
+   "prompt": "Close-up of a white earphone in an old woman's ear inside a dark car, shallow focus"
+  },
+  {
+   "id": "1.8",
+   "char": "MOM",
+   "prompt": "in a car at night covering her mouth with both hands, eyes filling with tears"
+  },
+  {
+   "id": "1.10",
+   "char": "JUNHO",
+   "prompt": "in the back seat of a car at night, jaw clenched, looking at his mother"
+  },
+  {
+   "id": "1.12",
+   "char": "MOM",
+   "prompt": "in a dark car turning her face toward the window, silent, tear on cheek"
+  },
+  {
+   "id": "1.14",
+   "char": null,
+   "prompt": "Through a rainy car window, the blurred silhouette of a man in a cafe, face hidden"
+  },
+  {
+   "id": "2.1",
+   "char": null,
+   "prompt": "An old Korean apartment complex in autumn evening, warm lights in windows"
+  },
+  {
+   "id": "2.2",
+   "char": null,
+   "prompt": "Six old Korean bankbooks spread out on a kitchen table under a pendant lamp, no readable text"
+  },
+  {
+   "id": "2.3",
+   "char": "JUNHO",
+   "prompt": "sitting at a kitchen table at night, staring at his mother, shocked"
+  },
+  {
+   "id": "2.5",
+   "char": "MOM",
+   "prompt": "at the kitchen table at night, head lowered, speaking quietly with trembling lips"
+  },
+  {
+   "id": "2.7",
+   "char": "MOM",
+   "prompt": "pushing bankbooks one by one across a kitchen table, hands shaking"
+  },
+  {
+   "id": "2.8",
+   "char": "JUNHO",
+   "prompt": "adding numbers on a phone calculator at a kitchen table, pale face, screen not visible"
+  },
+  {
+   "id": "2.10",
+   "char": null,
+   "prompt": "Close-up of a small worn Korean side-dish shop apron hanging on a hook beside an old photo frame"
+  },
+  {
+   "id": "2.12",
+   "char": "JUNHO",
+   "prompt": "alone in the kitchen gripping a bankbook, stunned"
+  },
+  {
+   "id": "3.1",
+   "char": null,
+   "prompt": "Faded 2000s photo-like image of a construction site at dusk, yellow helmets, melancholic"
+  },
+  {
+   "id": "3.2",
+   "char": "MOM",
+   "prompt": "the same woman about 20 years younger, in her late 40s with black permed hair, opening a tiny banchan side-dish shop in a traditional Korean market in the early 2000s, wearing an apron"
+  },
+  {
+   "id": "3.3",
+   "char": "MOM",
+   "prompt": "the same woman about 20 years younger, in her late 40s with black permed hair, seasoning namul vegetables before dawn in a small shop, single bulb light"
+  },
+  {
+   "id": "3.4",
+   "char": null,
+   "prompt": "A 19-year-old Korean girl in an apron helping at a small market side-dish shop in the early 2000s, ponytail, earnest"
+  },
+  {
+   "id": "3.5",
+   "char": "MOM",
+   "prompt": "the same woman about 20 years younger, in her late 40s with black permed hair, looking apologetically at her teenage daughter in a small shop at night"
+  },
+  {
+   "id": "3.7",
+   "char": null,
+   "prompt": "An empty chair at the head of a small Korean family dinner table, warm but lonely light, early 2000s"
+  },
+  {
+   "id": "4.1",
    "char": "BIL",
-   "prompt": "a 49-year-old Korean man with gold-rimmed glasses in a charcoal suit talking on a phone in a parking garage, sly smile"
+   "prompt": "the same man about 20 years younger, 29 years old, no glasses, slim, in a neat suit bowing politely at the entrance of a modest Korean home, spring 2006, shy smile"
+  },
+  {
+   "id": "4.3",
+   "char": "BIL",
+   "prompt": "the same man about 20 years younger, 29 years old, no glasses, slim, sitting at a Korean barbecue restaurant table talking confidently, family listening, 2006"
+  },
+  {
+   "id": "4.5",
+   "char": "MOM",
+   "prompt": "the same woman about 20 years younger, in her late 40s with black permed hair, alone at night taking an old framed photo of her late husband out of a wardrobe, emotional"
+  },
+  {
+   "id": "4.7",
+   "char": null,
+   "prompt": "A 14-year-old Korean boy in a middle school uniform looking up admiringly at someone, 2006, warm light"
+  },
+  {
+   "id": "4.8",
+   "char": "BIL",
+   "prompt": "the same man about 20 years younger, 29 years old, no glasses, slim, ruffling the hair of a 14-year-old Korean boy in a middle school uniform, smiling, 2006"
+  },
+  {
+   "id": "5.1",
+   "char": null,
+   "prompt": "A modest Korean wedding hall ceremony from the back of the room, 2007, bride and groom far away, faces not visible"
+  },
+  {
+   "id": "5.2",
+   "char": "JUNHO",
+   "prompt": "as a young man in his early 20s in a new suit nervously adjusting his tie in a mirror"
+  },
+  {
+   "id": "5.3",
+   "char": "BIL",
+   "prompt": "in his 40s picking out a navy suit for his young brother-in-law in a men's clothing store, encouraging smile"
+  },
+  {
+   "id": "5.4",
+   "char": "BIL",
+   "prompt": "at a Chuseok holiday family table telling a story, everyone laughing, Korean holiday food"
+  },
+  {
+   "id": "5.6",
+   "char": "MOM",
+   "prompt": "laughing happily at a holiday family table, proud"
+  },
+  {
+   "id": "5.7",
+   "char": null,
+   "prompt": "Close-up of a glossy business card on a table, blurred unreadable text, broadcasting company logo shape blurred"
+  },
+  {
+   "id": "5.8",
+   "char": "MOM",
+   "prompt": "in her market shop proudly talking to neighbor merchants, beaming"
+  },
+  {
+   "id": "6.1",
+   "char": "JUNHO",
+   "prompt": "at 26 working at a small office desk, monitor glow, ordinary afternoon"
+  },
+  {
+   "id": "6.2",
+   "char": "JUNHO",
+   "prompt": "answering a phone call at his office desk"
+  },
+  {
+   "id": "6.3",
+   "char": "BIL",
+   "prompt": "in a cafe on the phone, rubbing his forehead with a troubled smile"
+  },
+  {
+   "id": "6.5",
+   "char": "JUNHO",
+   "prompt": "transferring money on his smartphone without hesitation, screen not visible"
+  },
+  {
+   "id": "6.8",
+   "char": null,
+   "prompt": "Close-up of a smartphone on a desk with a transfer confirmation glow, screen text unreadable"
+  },
+  {
+   "id": "7.2",
+   "char": "BIL",
+   "prompt": "at a cafe table with a hurt, offended expression, hand on chest"
+  },
+  {
+   "id": "7.4",
+   "char": "JUNHO",
+   "prompt": "looking down at his coffee cup, embarrassed"
+  },
+  {
+   "id": "7.6",
+   "char": "BIL",
+   "prompt": "leaning in persuasively across a cafe table, smooth smile, hands open"
+  },
+  {
+   "id": "7.8",
+   "char": "JUNHO",
+   "prompt": "at a bank counter closing a savings account, signing papers, heavy face"
+  },
+  {
+   "id": "7.9",
+   "char": "JUNHO",
+   "prompt": "arguing with his fiancee in a small apartment, she is seen from behind with an engagement ring on her hand"
+  },
+  {
+   "id": "7.11",
+   "char": null,
+   "prompt": "A long list of bank transfer records on paper, highlighted lines, unreadable numbers"
+  },
+  {
+   "id": "7.12",
+   "char": "BIL",
+   "prompt": "on the phone outdoors waving his hand dismissively, saying next month"
+  },
+  {
+   "id": "8.1",
+   "char": "JUNHO",
+   "prompt": "at a self-service document kiosk in a community center, printing papers"
+  },
+  {
+   "id": "8.2",
+   "char": null,
+   "prompt": "Close-up of a Korean property registry document with a section circled in red pen, text unreadable"
+  },
+  {
+   "id": "8.4",
+   "char": "JUNHO",
+   "prompt": "outside a community center making an urgent phone call, angry"
+  },
+  {
+   "id": "8.6",
+   "char": "BIL",
+   "prompt": "on the phone at night, calm and reassuring, looking away"
+  },
+  {
+   "id": "9.1",
+   "char": "JUNHO",
+   "prompt": "visiting his mother's apartment, sitting on the floor across from her"
+  },
+  {
+   "id": "9.3",
+   "char": "MOM",
+   "prompt": "silent for a long time, then slowly nodding, avoiding eye contact"
+  },
+  {
+   "id": "9.5",
+   "char": "JUNHO",
+   "prompt": "walking alone on a street at dusk, trying to believe"
+  },
+  {
+   "id": "10.1",
+   "char": "MOM",
+   "prompt": "staring at her ringing phone on the table without answering, guilty"
+  },
+  {
+   "id": "10.2",
+   "char": "BIL",
+   "prompt": "already sitting beside his mother-in-law at a holiday table, hand on her shoulder"
+  },
+  {
+   "id": "10.4",
+   "char": null,
+   "prompt": "A small market side-dish shop with its metal shutter down, closed sign, gloomy"
+  },
+  {
+   "id": "10.5",
+   "char": "MOM",
+   "prompt": "eating dinner alone at a small table, thin and tired"
+  },
+  {
+   "id": "11.2",
+   "char": "MOM",
+   "prompt": "pulling down the metal shutter of her side-dish shop on a winter night, breath visible"
+  },
+  {
+   "id": "11.3",
+   "char": "MOM",
+   "prompt": "answering a phone call in a dark market alley, face suddenly frozen, red-tinted light"
+  },
+  {
+   "id": "11.4",
+   "char": "BIL",
+   "prompt": "on the phone at night speaking in a grave urgent tone, dim red light"
+  },
+  {
+   "id": "11.6",
+   "char": "MOM",
+   "prompt": "panicking on the phone in a dark alley, hand over her chest"
+  },
+  {
+   "id": "11.7",
+   "char": "BIL",
+   "prompt": "on the phone raising a hand firmly, warning, shadowy light"
+  },
+  {
+   "id": "11.9",
+   "char": "MOM",
+   "prompt": "waiting alone outside a closed bank before dawn holding a savings bankbook, winter"
+  },
+  {
+   "id": "12.1",
+   "char": "MOM",
+   "prompt": "at a bank counter withdrawing money, from behind, envelope in hand"
+  },
+  {
+   "id": "12.3",
+   "char": "BIL",
+   "prompt": "receiving a thick envelope from an old woman's hands at an apartment door, solemn fake face"
+  },
+  {
+   "id": "12.4",
+   "char": "MOM",
+   "prompt": "handing over an envelope and patting the man's arm gratefully"
+  },
+  {
+   "id": "12.5",
+   "char": "JUNHO",
+   "prompt": "laughing carelessly at a holiday family table, unaware"
+  },
+  {
+   "id": "12.6",
+   "char": "MOM",
+   "prompt": "watching her laughing son from across the table with a pained smile"
+  },
+  {
+   "id": "13.1",
+   "char": "MOM",
+   "prompt": "sitting on the floor with empty bankbooks around her, exhausted"
+  },
+  {
+   "id": "13.2",
+   "char": "BIL",
+   "prompt": "sitting beside her at a loan desk in a bank, pointing at documents, persuasive"
+  },
+  {
+   "id": "13.3",
+   "char": "MOM",
+   "prompt": "stamping a seal on loan documents at a bank desk, hand trembling"
+  },
+  {
+   "id": "13.4",
+   "char": null,
+   "prompt": "Extreme close-up of a red seal stamp printed crooked twice on a document, unreadable text"
+  },
+  {
+   "id": "13.7",
+   "char": "MOM",
+   "prompt": "looking at an unpaid interest notice at her kitchen table, worried"
+  },
+  {
+   "id": "13.8",
+   "char": "MOM",
+   "prompt": "counting small bills from her purse at home, frugal, lonely"
+  },
+  {
+   "id": "14.1",
+   "char": null,
+   "prompt": "A yellow envelope sticking out of an old apartment mailbox, autumn"
+  },
+  {
+   "id": "14.3",
+   "char": "JUNHO",
+   "prompt": "opening a yellow envelope in his mother's apartment, frowning"
+  },
+  {
+   "id": "14.4",
+   "char": "JUNHO",
+   "prompt": "holding a bank notice and shouting at his mother in a living room"
+  },
+  {
+   "id": "14.5",
+   "char": "MOM",
+   "prompt": "collapsing to sit on the living room floor, devastated"
+  },
+  {
+   "id": "15.1",
+   "char": "MOM",
+   "prompt": "on the living room floor confessing through tears"
+  },
+  {
+   "id": "15.2",
+   "char": "JUNHO",
+   "prompt": "frozen in shock, breathing hard"
+  },
+  {
+   "id": "15.4",
+   "char": "JUNHO",
+   "prompt": "kneeling in front of his mother, desperate, shaking his head"
+  },
+  {
+   "id": "15.5",
+   "char": "MOM",
+   "prompt": "crying with her face in her hands"
+  },
+  {
+   "id": "15.7",
+   "char": "MOM",
+   "prompt": "head bowed low, unable to look up"
+  },
+  {
+   "id": "15.9",
+   "char": "MOM",
+   "prompt": "whispering with a broken face, tears falling"
+  },
+  {
+   "id": "15.11",
+   "char": "MOM",
+   "prompt": "sitting alone in a dark room, small and fragile, wide shot"
+  },
+  {
+   "id": "16.1",
+   "char": "JUNHO",
+   "prompt": "lying awake in a small studio apartment at night, ceiling light off"
+  },
+  {
+   "id": "16.3",
+   "char": "JUNHO",
+   "prompt": "at a laptop at night looking at an old business card, face lit by the screen"
+  },
+  {
+   "id": "16.6",
+   "char": "JUNHO",
+   "prompt": "rubbing his face with both hands at his desk at night, realization"
+  },
+  {
+   "id": "17.1",
+   "char": "JUNHO",
+   "prompt": "walking up stairs of an old building toward a third-floor office, his mother beside him"
+  },
+  {
+   "id": "17.2",
+   "char": "DET",
+   "prompt": "behind a desk in a small detective office, speaking seriously"
+  },
+  {
+   "id": "17.3",
+   "char": "JUNHO",
+   "prompt": "in a detective office leaning forward, determined"
+  },
+  {
+   "id": "17.4",
+   "char": "DET",
+   "prompt": "examining a business card closely under a desk lamp"
+  },
+  {
+   "id": "18.1",
+   "char": "DET",
+   "prompt": "spreading documents on a desk in a detective office"
+  },
+  {
+   "id": "18.2",
+   "char": "DET",
+   "prompt": "pointing at a printed list, calm and certain"
+  },
+  {
+   "id": "18.4",
+   "char": "DET",
+   "prompt": "closing a folder and looking up gravely"
+  },
+  {
+   "id": "18.5",
+   "char": "MOM",
+   "prompt": "silently crying in a detective office chair"
+  },
+  {
+   "id": "18.7",
+   "char": null,
+   "prompt": "A framed photo of a smiling family at a holiday table lying face down on a shelf"
+  },
+  {
+   "id": "19.2",
+   "char": "UNCLE",
+   "prompt": "in his small hardware store looking surprised to see visitors"
+  },
+  {
+   "id": "19.3",
+   "char": "UNCLE",
+   "prompt": "behind the counter of a hardware store sighing heavily"
+  },
+  {
+   "id": "19.5",
+   "char": "UNCLE",
+   "prompt": "staring at the floor in shame, hand on the counter"
+  },
+  {
+   "id": "20.1",
+   "char": "DET",
+   "prompt": "driving on a rural road toward a small provincial town"
+  },
+  {
+   "id": "20.2",
+   "char": "BMOM",
+   "prompt": "an old woman standing in front of a shabby single-story house in a small provincial town"
+  },
+  {
+   "id": "20.5",
+   "char": "BMOM",
+   "prompt": "carrying an old wooden jewelry box out from a back room"
+  },
+  {
+   "id": "20.6",
+   "char": null,
+   "prompt": "Close-up of an empty old wooden jewelry box with red velvet lining"
+  },
+  {
+   "id": "20.7",
+   "char": "BMOM",
+   "prompt": "sitting on the floor of a shabby room speaking with a hollow face"
+  },
+  {
+   "id": "20.8",
+   "char": "BMOM",
+   "prompt": "opening her wrinkled palm holding a single thin gold necklace"
+  },
+  {
+   "id": "20.10",
+   "char": null,
+   "prompt": "A dim empty room of a shabby provincial house, a single necklace on the floor mat, melancholic"
+  },
+  {
+   "id": "21.1",
+   "char": "DET",
+   "prompt": "walking into a cafe at night, coat on"
+  },
+  {
+   "id": "21.2",
+   "char": "JUNHO",
+   "prompt": "in the back seat of a parked car at night with an earphone, beside his mother, tense"
+  },
+  {
+   "id": "21.3",
+   "char": "DET",
+   "prompt": "at a cafe table at night facing a man whose back is to the camera"
+  },
+  {
+   "id": "21.5",
+   "char": "BIL",
+   "prompt": "at a cafe table at night leaning back with a cold smirk, saying something cruel"
+  },
+  {
+   "id": "21.7",
+   "char": "BIL",
+   "prompt": "shrugging dismissively at a cafe table at night"
+  },
+  {
+   "id": "21.8",
+   "char": "MOM",
+   "prompt": "in a dark car, shoulders shaking, tears"
+  },
+  {
+   "id": "21.10",
+   "char": "JUNHO",
+   "prompt": "pulling out his earphone and opening the car door, furious"
+  },
+  {
+   "id": "22.1",
+   "char": "JUNHO",
+   "prompt": "ringing a doorbell at an apartment door at night"
+  },
+  {
+   "id": "22.2",
+   "char": "SIS",
+   "prompt": "opening an apartment door, freezing at the sight of her brother"
+  },
+  {
+   "id": "22.3",
+   "char": "SIS",
+   "prompt": "standing in her living room unable to answer, eyes wet"
+  },
+  {
+   "id": "22.5",
+   "char": "JUNHO",
+   "prompt": "in his sister's living room shouting in anguish"
+  },
+  {
+   "id": "22.6",
+   "char": "SIS",
+   "prompt": "sinking to the floor crying in her living room"
+  },
+  {
+   "id": "23.1",
+   "char": "JUNHO",
+   "prompt": "sitting at a cafe table beside a detective, facing his brother-in-law, morning"
+  },
+  {
+   "id": "23.2",
+   "char": null,
+   "prompt": "Documents, bank statements and a property registry laid one by one on a cafe table, unreadable"
+  },
+  {
+   "id": "23.3",
+   "char": "BIL",
+   "prompt": "at a cafe table forcing a smile, making excuses with open hands"
+  },
+  {
+   "id": "23.4",
+   "char": "BIL",
+   "prompt": "at a cafe table his smile fading, sweat on his forehead"
+  },
+  {
+   "id": "23.5",
+   "char": "BIL",
+   "prompt": "taking off his gold-rimmed glasses and bowing his head at a cafe table"
+  },
+  {
+   "id": "23.7",
+   "char": "JUNHO",
+   "prompt": "staring coldly across a cafe table, eyes red"
+  },
+  {
+   "id": "24.1",
+   "char": null,
+   "prompt": "A wall calendar with pages flipping, months passing, a silent phone on a table"
+  },
+  {
+   "id": "24.3",
+   "char": "MOM",
+   "prompt": "sitting with her son in a law office consultation room, documents on the desk"
+  },
+  {
+   "id": "24.4",
+   "char": "MOM",
+   "prompt": "in a law office looking out the window, tired but calm"
+  },
+  {
+   "id": "25.1",
+   "char": "MOM",
+   "prompt": "looking at a small empty shop space for rent in a traditional market, hopeful"
+  },
+  {
+   "id": "25.2",
+   "char": "MOM",
+   "prompt": "trimming namul vegetables side by side with her son in a small shop, early morning warm light"
+  },
+  {
+   "id": "25.4",
+   "char": "MOM",
+   "prompt": "smiling softly at her son while working in a small shop"
+  },
+  {
+   "id": "25.5",
+   "char": null,
+   "prompt": "Wide shot of a traditional Korean market street at dawn, shop lights coming on"
+  },
+  {
+   "id": "25.7",
+   "char": null,
+   "prompt": "Warm light from a small side-dish shop window at dawn, steam rising"
   }
  ]
 }
