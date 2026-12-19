@@ -587,6 +587,2106 @@
    "auth": "hf-api-key",
    "code": 403,
    "body": "{\"detail\":\"not_enough_credits\"}"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/files/generate-upload-url",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"public_url\":\"https://d3snorpfx4xhv8.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/a359b546-78c8-4acb-9b52-00e8b3407f4e.png\",\"upload_url\":\"https://fnf-api-input-prod-20250414194641741400000002.s3.amazonaws.com/317f036d-25bb-407c-91de-b2a0bc9c2289/a359b546-78c8-4acb-9b52-00e8b3407f4e.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAYPNTVMCG475Z6ALD%2F20261219%2Feu-north-1%2Fs3%2Faws"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/files/generate-upload-url",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"public_url\":\"https://d3snorpfx4xhv8.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/f0326ad6-5efd-43ac-8492-bf6a01e2d2aa.jpeg\",\"upload_url\":\"https://fnf-api-input-prod-20250414194641741400000002.s3.amazonaws.com/317f036d-25bb-407c-91de-b2a0bc9c2289/f0326ad6-5efd-43ac-8492-bf6a01e2d2aa.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAYPNTVMCGRBK3GRYF%2F20261219%2Feu-north-1%2Fs3%2Fa"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/files/generate-upload-url",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"public_url\":\"https://d3snorpfx4xhv8.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/b84e6e7e-e840-4b40-9ede-63f095422c7e.jpeg\",\"upload_url\":\"https://fnf-api-input-prod-20250414194641741400000002.s3.amazonaws.com/317f036d-25bb-407c-91de-b2a0bc9c2289/b84e6e7e-e840-4b40-9ede-63f095422c7e.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAYPNTVMCG2QGVPNZZ%2F20261219%2Feu-north-1%2Fs3%2Fa"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/files/generate-upload-url",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"public_url\":\"https://d3snorpfx4xhv8.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c2289/be25088c-d46d-485b-9c48-bd1645f2dbc7.jpeg\",\"upload_url\":\"https://fnf-api-input-prod-20250414194641741400000002.s3.amazonaws.com/317f036d-25bb-407c-91de-b2a0bc9c2289/be25088c-d46d-485b-9c48-bd1645f2dbc7.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAYPNTVMCGXBEJP2ZI%2F20261219%2Feu-north-1%2Fs3%2Fa"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/v1/custom-references",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"not_ready\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":null,\"fail_reason\":null}"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"not_ready\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":null,\"fail_reason\":null,\"reference_media\":[{\"id\":\"a1617abb-6b61-4fb2-8a91-bd8d75431379\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589fa59f7/a1617abb-6b61-4fb2-8"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"not_ready\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":null,\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589fa59f7/01900d61-a228-4a35-9"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"in_progress\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589"
+  },
+  {
+   "m": "GET",
+   "url": "https://platform.higgsfield.ai/v1/custom-references/6879f59e-2d2c-4351-ac66-546589fa59f7",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"id\":\"6879f59e-2d2c-4351-ac66-546589fa59f7\",\"model_version\":\"v1\",\"name\":\"senior-20261219-ep17-JUNHO\",\"status\":\"completed\",\"thumbnail_url\":null,\"created_at\":\"2026-12-19T07:39:09.175105Z\",\"in_progress_at\":\"2026-12-19T07:39:25.886493Z\",\"fail_reason\":null,\"reference_media\":[{\"id\":\"01900d61-a228-4a35-92f1-58b32ba56571\",\"media_url\":\"https://d3snorpfx4xhv8.cloudfront.net/6879f59e-2d2c-4351-ac66-546589fa"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/cinema",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d41-86c4-77df-a8f0-2cf5bddff881\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d41-86c4-77df-a8f0-2cf5bddff881/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d41-86c4-77df-a8f0-2cf5bddff881/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d41-86c4-77df-a8f0-2cf5bddff881/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d41-86c4-77df-a8f0-2cf5bddff881\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d41-86c4-77df-a8f0-2cf5bddff881/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d41-86c4-77df-a8f0-2cf5bddff881/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d41-86c4-77df-a8f0-2cf5bddff881/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d41-86c4-77df-a8f0-2cf5bddff881\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d41-86c4-77df-a8f0-2cf5bddff881/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d41-86c4-77df-a8f0-2cf5bddff881/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d41-86c4-77df-a8f0-2cf5bddff881/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d41-86c4-77df-a8f0-2cf5bddff881\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d41-86c4-77df-a8f0-2cf5bddff881/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d41-86c4-77df-a8f0-2cf5bddff881/cancel\",\"expires_at\":\"2026-12-26T07:43:45.041302+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d41-ccb1-7ae5-a485-b7e734d99b7a\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d41-ccb1-7ae5-a485-b7e734d99b7a/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d41-ccb1-7ae5-a485-b7e734d99b7a/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d41-ccb1-7ae5-a485-b7e734d99b7a/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d41-ccb1-7ae5-a485-b7e734d99b7a\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d41-ccb1-7ae5-a485-b7e734d99b7a/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d41-ccb1-7ae5-a485-b7e734d99b7a/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d41-ccb1-7ae5-a485-b7e734d99b7a/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d41-ccb1-7ae5-a485-b7e734d99b7a\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d41-ccb1-7ae5-a485-b7e734d99b7a/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d41-ccb1-7ae5-a485-b7e734d99b7a/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d41-ccb1-7ae5-a485-b7e734d99b7a/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d41-ccb1-7ae5-a485-b7e734d99b7a\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d41-ccb1-7ae5-a485-b7e734d99b7a/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d41-ccb1-7ae5-a485-b7e734d99b7a/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d41-ccb1-7ae5-a485-b7e734d99b7a/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d41-ccb1-7ae5-a485-b7e734d99b7a\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d41-ccb1-7ae5-a485-b7e734d99b7a/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d41-ccb1-7ae5-a485-b7e734d99b7a/cancel\",\"expires_at\":\"2026-12-26T07:44:11.182074+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/cinema",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d42-3299-7439-888b-aa7116b9f647\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d42-3299-7439-888b-aa7116b9f647/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d42-3299-7439-888b-aa7116b9f647/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d42-3299-7439-888b-aa7116b9f647/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d42-3299-7439-888b-aa7116b9f647\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d42-3299-7439-888b-aa7116b9f647/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d42-3299-7439-888b-aa7116b9f647/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d42-3299-7439-888b-aa7116b9f647/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d42-3299-7439-888b-aa7116b9f647\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d42-3299-7439-888b-aa7116b9f647/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d42-3299-7439-888b-aa7116b9f647/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d42-3299-7439-888b-aa7116b9f647/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d42-3299-7439-888b-aa7116b9f647\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d42-3299-7439-888b-aa7116b9f647/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d42-3299-7439-888b-aa7116b9f647/cancel\",\"expires_at\":\"2026-12-26T07:44:25.335475+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d42-7896-7112-864f-3c35e04dc509\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d42-7896-7112-864f-3c35e04dc509/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d42-7896-7112-864f-3c35e04dc509/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d42-7896-7112-864f-3c35e04dc509/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d42-7896-7112-864f-3c35e04dc509\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d42-7896-7112-864f-3c35e04dc509/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d42-7896-7112-864f-3c35e04dc509/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d42-7896-7112-864f-3c35e04dc509/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d42-7896-7112-864f-3c35e04dc509\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d42-7896-7112-864f-3c35e04dc509/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d42-7896-7112-864f-3c35e04dc509/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d42-7896-7112-864f-3c35e04dc509/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d42-7896-7112-864f-3c35e04dc509\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d42-7896-7112-864f-3c35e04dc509/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d42-7896-7112-864f-3c35e04dc509/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d42-7896-7112-864f-3c35e04dc509/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d42-7896-7112-864f-3c35e04dc509\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d42-7896-7112-864f-3c35e04dc509/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d42-7896-7112-864f-3c35e04dc509/cancel\",\"expires_at\":\"2026-12-26T07:44:54.826274+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/cinema",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d42-e06c-7f81-914f-7edfb397e0fc\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d42-e06c-7f81-914f-7edfb397e0fc/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d42-e06c-7f81-914f-7edfb397e0fc/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d42-e06c-7f81-914f-7edfb397e0fc/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d42-e06c-7f81-914f-7edfb397e0fc\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d42-e06c-7f81-914f-7edfb397e0fc/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d42-e06c-7f81-914f-7edfb397e0fc/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d42-e06c-7f81-914f-7edfb397e0fc/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d42-e06c-7f81-914f-7edfb397e0fc\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d42-e06c-7f81-914f-7edfb397e0fc/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d42-e06c-7f81-914f-7edfb397e0fc/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d42-e06c-7f81-914f-7edfb397e0fc/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d42-e06c-7f81-914f-7edfb397e0fc\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d42-e06c-7f81-914f-7edfb397e0fc/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d42-e06c-7f81-914f-7edfb397e0fc/cancel\",\"expires_at\":\"2026-12-26T07:45:15.626761+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/cinema",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d43-2621-7249-9326-4b21b03df782\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d43-2621-7249-9326-4b21b03df782/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d43-2621-7249-9326-4b21b03df782/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d43-2621-7249-9326-4b21b03df782/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d43-2621-7249-9326-4b21b03df782\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d43-2621-7249-9326-4b21b03df782/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d43-2621-7249-9326-4b21b03df782/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d43-2621-7249-9326-4b21b03df782/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d43-2621-7249-9326-4b21b03df782\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d43-2621-7249-9326-4b21b03df782/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d43-2621-7249-9326-4b21b03df782/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d43-2621-7249-9326-4b21b03df782/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d43-2621-7249-9326-4b21b03df782\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d43-2621-7249-9326-4b21b03df782/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d43-2621-7249-9326-4b21b03df782/cancel\",\"expires_at\":\"2026-12-26T07:45:27.449573+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d43-6c39-7c97-82ee-e262e72b9882\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d43-6c39-7c97-82ee-e262e72b9882/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d43-6c39-7c97-82ee-e262e72b9882/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d43-6c39-7c97-82ee-e262e72b9882/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d43-6c39-7c97-82ee-e262e72b9882\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d43-6c39-7c97-82ee-e262e72b9882/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d43-6c39-7c97-82ee-e262e72b9882/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d43-6c39-7c97-82ee-e262e72b9882/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d43-6c39-7c97-82ee-e262e72b9882\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d43-6c39-7c97-82ee-e262e72b9882/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d43-6c39-7c97-82ee-e262e72b9882/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d43-6c39-7c97-82ee-e262e72b9882/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d43-6c39-7c97-82ee-e262e72b9882\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d43-6c39-7c97-82ee-e262e72b9882/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d43-6c39-7c97-82ee-e262e72b9882/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d43-6c39-7c97-82ee-e262e72b9882/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d43-6c39-7c97-82ee-e262e72b9882\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d43-6c39-7c97-82ee-e262e72b9882/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d43-6c39-7c97-82ee-e262e72b9882/cancel\",\"expires_at\":\"2026-12-26T07:45:56.505380+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d43-d201-7ae1-9bec-f2faf550724b\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d43-d201-7ae1-9bec-f2faf550724b/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d43-d201-7ae1-9bec-f2faf550724b/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d43-d201-7ae1-9bec-f2faf550724b/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d43-d201-7ae1-9bec-f2faf550724b\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d43-d201-7ae1-9bec-f2faf550724b/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d43-d201-7ae1-9bec-f2faf550724b/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d43-d201-7ae1-9bec-f2faf550724b/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d43-d201-7ae1-9bec-f2faf550724b\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d43-d201-7ae1-9bec-f2faf550724b/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d43-d201-7ae1-9bec-f2faf550724b/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d43-d201-7ae1-9bec-f2faf550724b/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d43-d201-7ae1-9bec-f2faf550724b\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d43-d201-7ae1-9bec-f2faf550724b/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d43-d201-7ae1-9bec-f2faf550724b/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d43-d201-7ae1-9bec-f2faf550724b/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d43-d201-7ae1-9bec-f2faf550724b\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d43-d201-7ae1-9bec-f2faf550724b/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d43-d201-7ae1-9bec-f2faf550724b/cancel\",\"expires_at\":\"2026-12-26T07:46:23.713768+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d44-37f9-79dd-ae4e-1bfb7aa1398e\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d44-37f9-79dd-ae4e-1bfb7aa1398e/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d44-37f9-79dd-ae4e-1bfb7aa1398e/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d44-37f9-79dd-ae4e-1bfb7aa1398e/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d44-37f9-79dd-ae4e-1bfb7aa1398e\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d44-37f9-79dd-ae4e-1bfb7aa1398e/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d44-37f9-79dd-ae4e-1bfb7aa1398e/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d44-37f9-79dd-ae4e-1bfb7aa1398e/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d44-37f9-79dd-ae4e-1bfb7aa1398e\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d44-37f9-79dd-ae4e-1bfb7aa1398e/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d44-37f9-79dd-ae4e-1bfb7aa1398e/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d44-37f9-79dd-ae4e-1bfb7aa1398e/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d44-37f9-79dd-ae4e-1bfb7aa1398e\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d44-37f9-79dd-ae4e-1bfb7aa1398e/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d44-37f9-79dd-ae4e-1bfb7aa1398e/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d44-37f9-79dd-ae4e-1bfb7aa1398e/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d44-37f9-79dd-ae4e-1bfb7aa1398e\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d44-37f9-79dd-ae4e-1bfb7aa1398e/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d44-37f9-79dd-ae4e-1bfb7aa1398e/cancel\",\"expires_at\":\"2026-12-26T07:46:49.288812+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/cinema",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d44-9af1-7ac6-b214-0978848eb818\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d44-9af1-7ac6-b214-0978848eb818/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d44-9af1-7ac6-b214-0978848eb818/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d44-9af1-7ac6-b214-0978848eb818/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d44-9af1-7ac6-b214-0978848eb818\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d44-9af1-7ac6-b214-0978848eb818/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d44-9af1-7ac6-b214-0978848eb818/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d44-9af1-7ac6-b214-0978848eb818/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d44-9af1-7ac6-b214-0978848eb818\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d44-9af1-7ac6-b214-0978848eb818/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d44-9af1-7ac6-b214-0978848eb818/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d44-9af1-7ac6-b214-0978848eb818/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d44-9af1-7ac6-b214-0978848eb818\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d44-9af1-7ac6-b214-0978848eb818/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d44-9af1-7ac6-b214-0978848eb818/cancel\",\"expires_at\":\"2026-12-26T07:47:08.276704+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/cinema",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d44-e0ea-767a-bfb5-d88a684b4557\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d44-e0ea-767a-bfb5-d88a684b4557/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d44-e0ea-767a-bfb5-d88a684b4557/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d44-e0ea-767a-bfb5-d88a684b4557/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d44-e0ea-767a-bfb5-d88a684b4557\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d44-e0ea-767a-bfb5-d88a684b4557/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d44-e0ea-767a-bfb5-d88a684b4557/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d44-e0ea-767a-bfb5-d88a684b4557/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d44-e0ea-767a-bfb5-d88a684b4557\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d44-e0ea-767a-bfb5-d88a684b4557/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d44-e0ea-767a-bfb5-d88a684b4557/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d44-e0ea-767a-bfb5-d88a684b4557/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d44-e0ea-767a-bfb5-d88a684b4557\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d44-e0ea-767a-bfb5-d88a684b4557/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d44-e0ea-767a-bfb5-d88a684b4557/cancel\",\"expires_at\":\"2026-12-26T07:47:22.040171+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/cinema",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d45-26d2-73dd-8880-fd3827716209\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d45-26d2-73dd-8880-fd3827716209/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d45-26d2-73dd-8880-fd3827716209/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d45-26d2-73dd-8880-fd3827716209/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d45-26d2-73dd-8880-fd3827716209\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d45-26d2-73dd-8880-fd3827716209/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d45-26d2-73dd-8880-fd3827716209/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d45-26d2-73dd-8880-fd3827716209/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d45-26d2-73dd-8880-fd3827716209\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d45-26d2-73dd-8880-fd3827716209/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d45-26d2-73dd-8880-fd3827716209/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d45-26d2-73dd-8880-fd3827716209/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d45-26d2-73dd-8880-fd3827716209\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d45-26d2-73dd-8880-fd3827716209/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d45-26d2-73dd-8880-fd3827716209/cancel\",\"expires_at\":\"2026-12-26T07:47:42.589353+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d45-6de7-7e9c-89d4-e7eadfccfbd4\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d45-6de7-7e9c-89d4-e7eadfccfbd4/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d45-6de7-7e9c-89d4-e7eadfccfbd4/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d45-6de7-7e9c-89d4-e7eadfccfbd4/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d45-6de7-7e9c-89d4-e7eadfccfbd4\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d45-6de7-7e9c-89d4-e7eadfccfbd4/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d45-6de7-7e9c-89d4-e7eadfccfbd4/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d45-6de7-7e9c-89d4-e7eadfccfbd4/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d45-6de7-7e9c-89d4-e7eadfccfbd4\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d45-6de7-7e9c-89d4-e7eadfccfbd4/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d45-6de7-7e9c-89d4-e7eadfccfbd4/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d45-6de7-7e9c-89d4-e7eadfccfbd4/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d45-6de7-7e9c-89d4-e7eadfccfbd4\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d45-6de7-7e9c-89d4-e7eadfccfbd4/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d45-6de7-7e9c-89d4-e7eadfccfbd4/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d45-6de7-7e9c-89d4-e7eadfccfbd4/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d45-6de7-7e9c-89d4-e7eadfccfbd4\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d45-6de7-7e9c-89d4-e7eadfccfbd4/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d45-6de7-7e9c-89d4-e7eadfccfbd4/cancel\",\"expires_at\":\"2026-12-26T07:48:08.601413+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d45-d48c-74f8-81ac-7d5a84310c73\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d45-d48c-74f8-81ac-7d5a84310c73/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d45-d48c-74f8-81ac-7d5a84310c73/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d45-d48c-74f8-81ac-7d5a84310c73/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d45-d48c-74f8-81ac-7d5a84310c73\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d45-d48c-74f8-81ac-7d5a84310c73/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d45-d48c-74f8-81ac-7d5a84310c73/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d45-d48c-74f8-81ac-7d5a84310c73/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d45-d48c-74f8-81ac-7d5a84310c73\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d45-d48c-74f8-81ac-7d5a84310c73/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d45-d48c-74f8-81ac-7d5a84310c73/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d45-d48c-74f8-81ac-7d5a84310c73/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d45-d48c-74f8-81ac-7d5a84310c73\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d45-d48c-74f8-81ac-7d5a84310c73/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d45-d48c-74f8-81ac-7d5a84310c73/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d45-d48c-74f8-81ac-7d5a84310c73/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d45-d48c-74f8-81ac-7d5a84310c73\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d45-d48c-74f8-81ac-7d5a84310c73/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d45-d48c-74f8-81ac-7d5a84310c73/cancel\",\"expires_at\":\"2026-12-26T07:48:34.229790+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d46-3b4e-7f9d-8e04-a5726d9ebd4d\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d46-3b4e-7f9d-8e04-a5726d9ebd4d/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d46-3b4e-7f9d-8e04-a5726d9ebd4d/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d46-3b4e-7f9d-8e04-a5726d9ebd4d/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d46-3b4e-7f9d-8e04-a5726d9ebd4d\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d46-3b4e-7f9d-8e04-a5726d9ebd4d/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d46-3b4e-7f9d-8e04-a5726d9ebd4d/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d46-3b4e-7f9d-8e04-a5726d9ebd4d/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d46-3b4e-7f9d-8e04-a5726d9ebd4d\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d46-3b4e-7f9d-8e04-a5726d9ebd4d/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d46-3b4e-7f9d-8e04-a5726d9ebd4d/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d46-3b4e-7f9d-8e04-a5726d9ebd4d/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d46-3b4e-7f9d-8e04-a5726d9ebd4d\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d46-3b4e-7f9d-8e04-a5726d9ebd4d/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d46-3b4e-7f9d-8e04-a5726d9ebd4d/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d46-3b4e-7f9d-8e04-a5726d9ebd4d/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d46-3b4e-7f9d-8e04-a5726d9ebd4d\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d46-3b4e-7f9d-8e04-a5726d9ebd4d/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d46-3b4e-7f9d-8e04-a5726d9ebd4d/cancel\",\"expires_at\":\"2026-12-26T07:49:00.759632+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d46-a0f0-7126-bb9a-df0d8ca515c6\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d46-a0f0-7126-bb9a-df0d8ca515c6/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d46-a0f0-7126-bb9a-df0d8ca515c6/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d46-a0f0-7126-bb9a-df0d8ca515c6/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d46-a0f0-7126-bb9a-df0d8ca515c6\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d46-a0f0-7126-bb9a-df0d8ca515c6/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d46-a0f0-7126-bb9a-df0d8ca515c6/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d46-a0f0-7126-bb9a-df0d8ca515c6/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d46-a0f0-7126-bb9a-df0d8ca515c6\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d46-a0f0-7126-bb9a-df0d8ca515c6/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d46-a0f0-7126-bb9a-df0d8ca515c6/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d46-a0f0-7126-bb9a-df0d8ca515c6/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d46-a0f0-7126-bb9a-df0d8ca515c6\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d46-a0f0-7126-bb9a-df0d8ca515c6/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d46-a0f0-7126-bb9a-df0d8ca515c6/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d46-a0f0-7126-bb9a-df0d8ca515c6/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d46-a0f0-7126-bb9a-df0d8ca515c6\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d46-a0f0-7126-bb9a-df0d8ca515c6/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d46-a0f0-7126-bb9a-df0d8ca515c6/cancel\",\"expires_at\":\"2026-12-26T07:49:28.797871+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/cinema",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d47-07b9-71df-8cc0-59c2e06e2787\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d47-07b9-71df-8cc0-59c2e06e2787/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d47-07b9-71df-8cc0-59c2e06e2787/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d47-07b9-71df-8cc0-59c2e06e2787/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d47-07b9-71df-8cc0-59c2e06e2787\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d47-07b9-71df-8cc0-59c2e06e2787/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d47-07b9-71df-8cc0-59c2e06e2787/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d47-07b9-71df-8cc0-59c2e06e2787/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d47-07b9-71df-8cc0-59c2e06e2787\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d47-07b9-71df-8cc0-59c2e06e2787/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d47-07b9-71df-8cc0-59c2e06e2787/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d47-07b9-71df-8cc0-59c2e06e2787/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d47-07b9-71df-8cc0-59c2e06e2787\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d47-07b9-71df-8cc0-59c2e06e2787/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d47-07b9-71df-8cc0-59c2e06e2787/cancel\",\"expires_at\":\"2026-12-26T07:49:43.025571+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d47-4ec7-759f-b815-cfdb62ae37ec\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d47-4ec7-759f-b815-cfdb62ae37ec/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d47-4ec7-759f-b815-cfdb62ae37ec/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d47-4ec7-759f-b815-cfdb62ae37ec/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d47-4ec7-759f-b815-cfdb62ae37ec\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d47-4ec7-759f-b815-cfdb62ae37ec/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d47-4ec7-759f-b815-cfdb62ae37ec/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d47-4ec7-759f-b815-cfdb62ae37ec/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d47-4ec7-759f-b815-cfdb62ae37ec\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d47-4ec7-759f-b815-cfdb62ae37ec/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d47-4ec7-759f-b815-cfdb62ae37ec/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d47-4ec7-759f-b815-cfdb62ae37ec/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d47-4ec7-759f-b815-cfdb62ae37ec\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d47-4ec7-759f-b815-cfdb62ae37ec/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d47-4ec7-759f-b815-cfdb62ae37ec/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d47-4ec7-759f-b815-cfdb62ae37ec/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d47-4ec7-759f-b815-cfdb62ae37ec\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d47-4ec7-759f-b815-cfdb62ae37ec/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d47-4ec7-759f-b815-cfdb62ae37ec/cancel\",\"expires_at\":\"2026-12-26T07:50:11.027662+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/cinema",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d47-b1a2-7e66-ab74-cdf08f015dee\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d47-b1a2-7e66-ab74-cdf08f015dee/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d47-b1a2-7e66-ab74-cdf08f015dee/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d47-b1a2-7e66-ab74-cdf08f015dee/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d47-b1a2-7e66-ab74-cdf08f015dee\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d47-b1a2-7e66-ab74-cdf08f015dee/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d47-b1a2-7e66-ab74-cdf08f015dee/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d47-b1a2-7e66-ab74-cdf08f015dee/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d47-b1a2-7e66-ab74-cdf08f015dee\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d47-b1a2-7e66-ab74-cdf08f015dee/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d47-b1a2-7e66-ab74-cdf08f015dee/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d47-b1a2-7e66-ab74-cdf08f015dee/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d47-b1a2-7e66-ab74-cdf08f015dee\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d47-b1a2-7e66-ab74-cdf08f015dee/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d47-b1a2-7e66-ab74-cdf08f015dee/cancel\",\"expires_at\":\"2026-12-26T07:50:29.397948+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d47-f501-7e99-bc49-655ad17219ac\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d47-f501-7e99-bc49-655ad17219ac/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d47-f501-7e99-bc49-655ad17219ac/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d47-f501-7e99-bc49-655ad17219ac/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d47-f501-7e99-bc49-655ad17219ac\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d47-f501-7e99-bc49-655ad17219ac/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d47-f501-7e99-bc49-655ad17219ac/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d47-f501-7e99-bc49-655ad17219ac/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d47-f501-7e99-bc49-655ad17219ac\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d47-f501-7e99-bc49-655ad17219ac/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d47-f501-7e99-bc49-655ad17219ac/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d47-f501-7e99-bc49-655ad17219ac/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d47-f501-7e99-bc49-655ad17219ac\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d47-f501-7e99-bc49-655ad17219ac/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d47-f501-7e99-bc49-655ad17219ac/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d47-f501-7e99-bc49-655ad17219ac/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d47-f501-7e99-bc49-655ad17219ac\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d47-f501-7e99-bc49-655ad17219ac/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d47-f501-7e99-bc49-655ad17219ac/cancel\",\"expires_at\":\"2026-12-26T07:50:54.808025+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d48-5c77-72e9-a304-40ecbaeea4a6\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d48-5c77-72e9-a304-40ecbaeea4a6/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d48-5c77-72e9-a304-40ecbaeea4a6/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d48-5c77-72e9-a304-40ecbaeea4a6/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d48-5c77-72e9-a304-40ecbaeea4a6\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d48-5c77-72e9-a304-40ecbaeea4a6/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d48-5c77-72e9-a304-40ecbaeea4a6/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d48-5c77-72e9-a304-40ecbaeea4a6/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d48-5c77-72e9-a304-40ecbaeea4a6\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d48-5c77-72e9-a304-40ecbaeea4a6/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d48-5c77-72e9-a304-40ecbaeea4a6/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d48-5c77-72e9-a304-40ecbaeea4a6/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d48-5c77-72e9-a304-40ecbaeea4a6\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d48-5c77-72e9-a304-40ecbaeea4a6/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d48-5c77-72e9-a304-40ecbaeea4a6/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d48-5c77-72e9-a304-40ecbaeea4a6/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d48-5c77-72e9-a304-40ecbaeea4a6\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d48-5c77-72e9-a304-40ecbaeea4a6/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d48-5c77-72e9-a304-40ecbaeea4a6/cancel\",\"expires_at\":\"2026-12-26T07:51:21.360206+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/cinema",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d48-c34a-7508-9a05-c7e21803c0b7\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d48-c34a-7508-9a05-c7e21803c0b7/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d48-c34a-7508-9a05-c7e21803c0b7/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d48-c34a-7508-9a05-c7e21803c0b7/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d48-c34a-7508-9a05-c7e21803c0b7\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d48-c34a-7508-9a05-c7e21803c0b7/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d48-c34a-7508-9a05-c7e21803c0b7/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d48-c34a-7508-9a05-c7e21803c0b7/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d48-c34a-7508-9a05-c7e21803c0b7\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d48-c34a-7508-9a05-c7e21803c0b7/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d48-c34a-7508-9a05-c7e21803c0b7/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d48-c34a-7508-9a05-c7e21803c0b7/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d48-c34a-7508-9a05-c7e21803c0b7\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d48-c34a-7508-9a05-c7e21803c0b7/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d48-c34a-7508-9a05-c7e21803c0b7/cancel\",\"expires_at\":\"2026-12-26T07:51:36.480130+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d49-09f7-78e0-9113-13ec4ce1a3d7\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d49-09f7-78e0-9113-13ec4ce1a3d7/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d49-09f7-78e0-9113-13ec4ce1a3d7/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d49-09f7-78e0-9113-13ec4ce1a3d7/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d49-09f7-78e0-9113-13ec4ce1a3d7\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d49-09f7-78e0-9113-13ec4ce1a3d7/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d49-09f7-78e0-9113-13ec4ce1a3d7/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d49-09f7-78e0-9113-13ec4ce1a3d7/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d49-09f7-78e0-9113-13ec4ce1a3d7\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d49-09f7-78e0-9113-13ec4ce1a3d7/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d49-09f7-78e0-9113-13ec4ce1a3d7/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d49-09f7-78e0-9113-13ec4ce1a3d7/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d49-09f7-78e0-9113-13ec4ce1a3d7\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d49-09f7-78e0-9113-13ec4ce1a3d7/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d49-09f7-78e0-9113-13ec4ce1a3d7/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d49-09f7-78e0-9113-13ec4ce1a3d7/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d49-09f7-78e0-9113-13ec4ce1a3d7\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d49-09f7-78e0-9113-13ec4ce1a3d7/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d49-09f7-78e0-9113-13ec4ce1a3d7/cancel\",\"expires_at\":\"2026-12-26T07:52:05.527626+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/cinema",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d49-6fe5-762d-8a74-4a7354281d11\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d49-6fe5-762d-8a74-4a7354281d11/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d49-6fe5-762d-8a74-4a7354281d11/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d49-6fe5-762d-8a74-4a7354281d11/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d49-6fe5-762d-8a74-4a7354281d11\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d49-6fe5-762d-8a74-4a7354281d11/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d49-6fe5-762d-8a74-4a7354281d11/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d49-6fe5-762d-8a74-4a7354281d11/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d49-6fe5-762d-8a74-4a7354281d11\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d49-6fe5-762d-8a74-4a7354281d11/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d49-6fe5-762d-8a74-4a7354281d11/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d49-6fe5-762d-8a74-4a7354281d11/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d49-6fe5-762d-8a74-4a7354281d11\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d49-6fe5-762d-8a74-4a7354281d11/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d49-6fe5-762d-8a74-4a7354281d11/cancel\",\"expires_at\":\"2026-12-26T07:52:22.571279+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d49-b5e6-755b-ae35-e830e0f9464e\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d49-b5e6-755b-ae35-e830e0f9464e/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d49-b5e6-755b-ae35-e830e0f9464e/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d49-b5e6-755b-ae35-e830e0f9464e/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d49-b5e6-755b-ae35-e830e0f9464e\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d49-b5e6-755b-ae35-e830e0f9464e/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d49-b5e6-755b-ae35-e830e0f9464e/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d49-b5e6-755b-ae35-e830e0f9464e/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d49-b5e6-755b-ae35-e830e0f9464e\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d49-b5e6-755b-ae35-e830e0f9464e/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d49-b5e6-755b-ae35-e830e0f9464e/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d49-b5e6-755b-ae35-e830e0f9464e/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d49-b5e6-755b-ae35-e830e0f9464e\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d49-b5e6-755b-ae35-e830e0f9464e/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d49-b5e6-755b-ae35-e830e0f9464e/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d49-b5e6-755b-ae35-e830e0f9464e/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d49-b5e6-755b-ae35-e830e0f9464e\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d49-b5e6-755b-ae35-e830e0f9464e/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d49-b5e6-755b-ae35-e830e0f9464e/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d49-b5e6-755b-ae35-e830e0f9464e/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d49-b5e6-755b-ae35-e830e0f9464e\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d49-b5e6-755b-ae35-e830e0f9464e/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d49-b5e6-755b-ae35-e830e0f9464e/cancel\",\"expires_at\":\"2026-12-26T07:52:52.885273+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4a-3c52-7c56-bca8-7f9a2a5baf90\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4a-3c52-7c56-bca8-7f9a2a5baf90/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4a-3c52-7c56-bca8-7f9a2a5baf90/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4a-3c52-7c56-bca8-7f9a2a5baf90/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4a-3c52-7c56-bca8-7f9a2a5baf90\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4a-3c52-7c56-bca8-7f9a2a5baf90/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4a-3c52-7c56-bca8-7f9a2a5baf90/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4a-3c52-7c56-bca8-7f9a2a5baf90/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4a-3c52-7c56-bca8-7f9a2a5baf90\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4a-3c52-7c56-bca8-7f9a2a5baf90/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4a-3c52-7c56-bca8-7f9a2a5baf90/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4a-3c52-7c56-bca8-7f9a2a5baf90/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4a-3c52-7c56-bca8-7f9a2a5baf90\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4a-3c52-7c56-bca8-7f9a2a5baf90/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4a-3c52-7c56-bca8-7f9a2a5baf90/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4a-3c52-7c56-bca8-7f9a2a5baf90/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d4a-3c52-7c56-bca8-7f9a2a5baf90\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4a-3c52-7c56-bca8-7f9a2a5baf90/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4a-3c52-7c56-bca8-7f9a2a5baf90/cancel\",\"expires_at\":\"2026-12-26T07:53:24.396013+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4a-a30f-721b-89f2-e306ad71f98f\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4a-a30f-721b-89f2-e306ad71f98f/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4a-a30f-721b-89f2-e306ad71f98f/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4a-a30f-721b-89f2-e306ad71f98f/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4a-a30f-721b-89f2-e306ad71f98f\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4a-a30f-721b-89f2-e306ad71f98f/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4a-a30f-721b-89f2-e306ad71f98f/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4a-a30f-721b-89f2-e306ad71f98f/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4a-a30f-721b-89f2-e306ad71f98f\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4a-a30f-721b-89f2-e306ad71f98f/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4a-a30f-721b-89f2-e306ad71f98f/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4a-a30f-721b-89f2-e306ad71f98f/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4a-a30f-721b-89f2-e306ad71f98f\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4a-a30f-721b-89f2-e306ad71f98f/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4a-a30f-721b-89f2-e306ad71f98f/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4a-a30f-721b-89f2-e306ad71f98f/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d4a-a30f-721b-89f2-e306ad71f98f\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4a-a30f-721b-89f2-e306ad71f98f/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4a-a30f-721b-89f2-e306ad71f98f/cancel\",\"expires_at\":\"2026-12-26T07:53:51.223883+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/cinema",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4b-0ac2-7186-9395-3e82b565f1ff\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4b-0ac2-7186-9395-3e82b565f1ff/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4b-0ac2-7186-9395-3e82b565f1ff/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4b-0ac2-7186-9395-3e82b565f1ff/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4b-0ac2-7186-9395-3e82b565f1ff\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4b-0ac2-7186-9395-3e82b565f1ff/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4b-0ac2-7186-9395-3e82b565f1ff/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4b-0ac2-7186-9395-3e82b565f1ff/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4b-0ac2-7186-9395-3e82b565f1ff\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4b-0ac2-7186-9395-3e82b565f1ff/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4b-0ac2-7186-9395-3e82b565f1ff/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4b-0ac2-7186-9395-3e82b565f1ff/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d4b-0ac2-7186-9395-3e82b565f1ff\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4b-0ac2-7186-9395-3e82b565f1ff/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4b-0ac2-7186-9395-3e82b565f1ff/cancel\",\"expires_at\":\"2026-12-26T07:54:04.275827+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4b-5160-7d26-a4c0-3831d943f714\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4b-5160-7d26-a4c0-3831d943f714/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4b-5160-7d26-a4c0-3831d943f714/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4b-5160-7d26-a4c0-3831d943f714/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4b-5160-7d26-a4c0-3831d943f714\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4b-5160-7d26-a4c0-3831d943f714/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4b-5160-7d26-a4c0-3831d943f714/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4b-5160-7d26-a4c0-3831d943f714/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4b-5160-7d26-a4c0-3831d943f714\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4b-5160-7d26-a4c0-3831d943f714/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4b-5160-7d26-a4c0-3831d943f714/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4b-5160-7d26-a4c0-3831d943f714/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4b-5160-7d26-a4c0-3831d943f714\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4b-5160-7d26-a4c0-3831d943f714/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4b-5160-7d26-a4c0-3831d943f714/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4b-5160-7d26-a4c0-3831d943f714/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d4b-5160-7d26-a4c0-3831d943f714\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4b-5160-7d26-a4c0-3831d943f714/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4b-5160-7d26-a4c0-3831d943f714/cancel\",\"expires_at\":\"2026-12-26T07:54:34.289344+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/cinema",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4b-b7fa-73ad-86fc-f8a9ab5b9243\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4b-b7fa-73ad-86fc-f8a9ab5b9243/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4b-b7fa-73ad-86fc-f8a9ab5b9243/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4b-b7fa-73ad-86fc-f8a9ab5b9243/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4b-b7fa-73ad-86fc-f8a9ab5b9243\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4b-b7fa-73ad-86fc-f8a9ab5b9243/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4b-b7fa-73ad-86fc-f8a9ab5b9243/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4b-b7fa-73ad-86fc-f8a9ab5b9243/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4b-b7fa-73ad-86fc-f8a9ab5b9243\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4b-b7fa-73ad-86fc-f8a9ab5b9243/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4b-b7fa-73ad-86fc-f8a9ab5b9243/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4b-b7fa-73ad-86fc-f8a9ab5b9243/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d4b-b7fa-73ad-86fc-f8a9ab5b9243\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4b-b7fa-73ad-86fc-f8a9ab5b9243/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4b-b7fa-73ad-86fc-f8a9ab5b9243/cancel\",\"expires_at\":\"2026-12-26T07:54:52.720236+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4b-fe70-7e49-9b5e-cd4e2ba93373\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4b-fe70-7e49-9b5e-cd4e2ba93373/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4b-fe70-7e49-9b5e-cd4e2ba93373/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4b-fe70-7e49-9b5e-cd4e2ba93373/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4b-fe70-7e49-9b5e-cd4e2ba93373\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4b-fe70-7e49-9b5e-cd4e2ba93373/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4b-fe70-7e49-9b5e-cd4e2ba93373/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4b-fe70-7e49-9b5e-cd4e2ba93373/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4b-fe70-7e49-9b5e-cd4e2ba93373\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4b-fe70-7e49-9b5e-cd4e2ba93373/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4b-fe70-7e49-9b5e-cd4e2ba93373/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4b-fe70-7e49-9b5e-cd4e2ba93373/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4b-fe70-7e49-9b5e-cd4e2ba93373\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4b-fe70-7e49-9b5e-cd4e2ba93373/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4b-fe70-7e49-9b5e-cd4e2ba93373/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4b-fe70-7e49-9b5e-cd4e2ba93373/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d4b-fe70-7e49-9b5e-cd4e2ba93373\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4b-fe70-7e49-9b5e-cd4e2ba93373/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4b-fe70-7e49-9b5e-cd4e2ba93373/cancel\",\"expires_at\":\"2026-12-26T07:55:21.940196+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4c-65ab-7b83-9081-2bd16cde379c\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4c-65ab-7b83-9081-2bd16cde379c/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4c-65ab-7b83-9081-2bd16cde379c/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4c-65ab-7b83-9081-2bd16cde379c/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4c-65ab-7b83-9081-2bd16cde379c\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4c-65ab-7b83-9081-2bd16cde379c/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4c-65ab-7b83-9081-2bd16cde379c/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4c-65ab-7b83-9081-2bd16cde379c/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4c-65ab-7b83-9081-2bd16cde379c\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4c-65ab-7b83-9081-2bd16cde379c/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4c-65ab-7b83-9081-2bd16cde379c/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4c-65ab-7b83-9081-2bd16cde379c/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4c-65ab-7b83-9081-2bd16cde379c\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4c-65ab-7b83-9081-2bd16cde379c/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4c-65ab-7b83-9081-2bd16cde379c/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4c-65ab-7b83-9081-2bd16cde379c/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d4c-65ab-7b83-9081-2bd16cde379c\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4c-65ab-7b83-9081-2bd16cde379c/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4c-65ab-7b83-9081-2bd16cde379c/cancel\",\"expires_at\":\"2026-12-26T07:55:48.310366+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4c-cb2c-749b-b200-90f351115800\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4c-cb2c-749b-b200-90f351115800/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4c-cb2c-749b-b200-90f351115800/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4c-cb2c-749b-b200-90f351115800/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4c-cb2c-749b-b200-90f351115800\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4c-cb2c-749b-b200-90f351115800/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4c-cb2c-749b-b200-90f351115800/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4c-cb2c-749b-b200-90f351115800/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4c-cb2c-749b-b200-90f351115800\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4c-cb2c-749b-b200-90f351115800/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4c-cb2c-749b-b200-90f351115800/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4c-cb2c-749b-b200-90f351115800/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4c-cb2c-749b-b200-90f351115800\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4c-cb2c-749b-b200-90f351115800/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4c-cb2c-749b-b200-90f351115800/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4c-cb2c-749b-b200-90f351115800/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d4c-cb2c-749b-b200-90f351115800\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4c-cb2c-749b-b200-90f351115800/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4c-cb2c-749b-b200-90f351115800/cancel\",\"expires_at\":\"2026-12-26T07:56:11.487728+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4d-31f4-7b83-9de4-559b7a320be7\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4d-31f4-7b83-9de4-559b7a320be7/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4d-31f4-7b83-9de4-559b7a320be7/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4d-31f4-7b83-9de4-559b7a320be7/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4d-31f4-7b83-9de4-559b7a320be7\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4d-31f4-7b83-9de4-559b7a320be7/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4d-31f4-7b83-9de4-559b7a320be7/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4d-31f4-7b83-9de4-559b7a320be7/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4d-31f4-7b83-9de4-559b7a320be7\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4d-31f4-7b83-9de4-559b7a320be7/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4d-31f4-7b83-9de4-559b7a320be7/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4d-31f4-7b83-9de4-559b7a320be7/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4d-31f4-7b83-9de4-559b7a320be7\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4d-31f4-7b83-9de4-559b7a320be7/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4d-31f4-7b83-9de4-559b7a320be7/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4d-31f4-7b83-9de4-559b7a320be7/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d4d-31f4-7b83-9de4-559b7a320be7\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4d-31f4-7b83-9de4-559b7a320be7/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4d-31f4-7b83-9de4-559b7a320be7/cancel\",\"expires_at\":\"2026-12-26T07:56:39.919809+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/cinema",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4d-98a9-7d0f-ab0d-2c83fe5e47c0\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4d-98a9-7d0f-ab0d-2c83fe5e47c0/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4d-98a9-7d0f-ab0d-2c83fe5e47c0/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4d-98a9-7d0f-ab0d-2c83fe5e47c0/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4d-98a9-7d0f-ab0d-2c83fe5e47c0\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4d-98a9-7d0f-ab0d-2c83fe5e47c0/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4d-98a9-7d0f-ab0d-2c83fe5e47c0/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4d-98a9-7d0f-ab0d-2c83fe5e47c0/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4d-98a9-7d0f-ab0d-2c83fe5e47c0\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4d-98a9-7d0f-ab0d-2c83fe5e47c0/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4d-98a9-7d0f-ab0d-2c83fe5e47c0/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4d-98a9-7d0f-ab0d-2c83fe5e47c0/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d4d-98a9-7d0f-ab0d-2c83fe5e47c0\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4d-98a9-7d0f-ab0d-2c83fe5e47c0/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4d-98a9-7d0f-ab0d-2c83fe5e47c0/cancel\",\"expires_at\":\"2026-12-26T07:56:55.046634+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4d-df44-7d98-b503-d5f8ed8d985c\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4d-df44-7d98-b503-d5f8ed8d985c/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4d-df44-7d98-b503-d5f8ed8d985c/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4d-df44-7d98-b503-d5f8ed8d985c/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4d-df44-7d98-b503-d5f8ed8d985c\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4d-df44-7d98-b503-d5f8ed8d985c/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4d-df44-7d98-b503-d5f8ed8d985c/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4d-df44-7d98-b503-d5f8ed8d985c/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4d-df44-7d98-b503-d5f8ed8d985c\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4d-df44-7d98-b503-d5f8ed8d985c/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4d-df44-7d98-b503-d5f8ed8d985c/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4d-df44-7d98-b503-d5f8ed8d985c/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4d-df44-7d98-b503-d5f8ed8d985c\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4d-df44-7d98-b503-d5f8ed8d985c/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4d-df44-7d98-b503-d5f8ed8d985c/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4d-df44-7d98-b503-d5f8ed8d985c/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d4d-df44-7d98-b503-d5f8ed8d985c\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4d-df44-7d98-b503-d5f8ed8d985c/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4d-df44-7d98-b503-d5f8ed8d985c/cancel\",\"expires_at\":\"2026-12-26T07:57:22.711599+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4e-4414-77bc-9930-0115adf2c1b0\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4e-4414-77bc-9930-0115adf2c1b0/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4e-4414-77bc-9930-0115adf2c1b0/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4e-4414-77bc-9930-0115adf2c1b0/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4e-4414-77bc-9930-0115adf2c1b0\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4e-4414-77bc-9930-0115adf2c1b0/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4e-4414-77bc-9930-0115adf2c1b0/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4e-4414-77bc-9930-0115adf2c1b0/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4e-4414-77bc-9930-0115adf2c1b0\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4e-4414-77bc-9930-0115adf2c1b0/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4e-4414-77bc-9930-0115adf2c1b0/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4e-4414-77bc-9930-0115adf2c1b0/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4e-4414-77bc-9930-0115adf2c1b0\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4e-4414-77bc-9930-0115adf2c1b0/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4e-4414-77bc-9930-0115adf2c1b0/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4e-4414-77bc-9930-0115adf2c1b0/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d4e-4414-77bc-9930-0115adf2c1b0\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4e-4414-77bc-9930-0115adf2c1b0/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4e-4414-77bc-9930-0115adf2c1b0/cancel\",\"expires_at\":\"2026-12-26T07:57:47.373361+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4e-aac5-7f98-949b-e1296dc82c1a\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4e-aac5-7f98-949b-e1296dc82c1a/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4e-aac5-7f98-949b-e1296dc82c1a/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4e-aac5-7f98-949b-e1296dc82c1a/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4e-aac5-7f98-949b-e1296dc82c1a\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4e-aac5-7f98-949b-e1296dc82c1a/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4e-aac5-7f98-949b-e1296dc82c1a/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4e-aac5-7f98-949b-e1296dc82c1a/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4e-aac5-7f98-949b-e1296dc82c1a\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4e-aac5-7f98-949b-e1296dc82c1a/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4e-aac5-7f98-949b-e1296dc82c1a/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4e-aac5-7f98-949b-e1296dc82c1a/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4e-aac5-7f98-949b-e1296dc82c1a\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4e-aac5-7f98-949b-e1296dc82c1a/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4e-aac5-7f98-949b-e1296dc82c1a/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4e-aac5-7f98-949b-e1296dc82c1a/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d4e-aac5-7f98-949b-e1296dc82c1a\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4e-aac5-7f98-949b-e1296dc82c1a/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4e-aac5-7f98-949b-e1296dc82c1a/cancel\",\"expires_at\":\"2026-12-26T07:58:13.638894+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4f-107b-7eb4-baa5-2512c812c2f2\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4f-107b-7eb4-baa5-2512c812c2f2/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4f-107b-7eb4-baa5-2512c812c2f2/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4f-107b-7eb4-baa5-2512c812c2f2/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4f-107b-7eb4-baa5-2512c812c2f2\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4f-107b-7eb4-baa5-2512c812c2f2/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4f-107b-7eb4-baa5-2512c812c2f2/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4f-107b-7eb4-baa5-2512c812c2f2/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4f-107b-7eb4-baa5-2512c812c2f2\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4f-107b-7eb4-baa5-2512c812c2f2/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4f-107b-7eb4-baa5-2512c812c2f2/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4f-107b-7eb4-baa5-2512c812c2f2/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4f-107b-7eb4-baa5-2512c812c2f2\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4f-107b-7eb4-baa5-2512c812c2f2/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4f-107b-7eb4-baa5-2512c812c2f2/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4f-107b-7eb4-baa5-2512c812c2f2/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d4f-107b-7eb4-baa5-2512c812c2f2\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4f-107b-7eb4-baa5-2512c812c2f2/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4f-107b-7eb4-baa5-2512c812c2f2/cancel\",\"expires_at\":\"2026-12-26T07:58:40.019032+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4f-7600-79f7-828b-9cdcc70068b1\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4f-7600-79f7-828b-9cdcc70068b1/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4f-7600-79f7-828b-9cdcc70068b1/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4f-7600-79f7-828b-9cdcc70068b1/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4f-7600-79f7-828b-9cdcc70068b1\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4f-7600-79f7-828b-9cdcc70068b1/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4f-7600-79f7-828b-9cdcc70068b1/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4f-7600-79f7-828b-9cdcc70068b1/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4f-7600-79f7-828b-9cdcc70068b1\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4f-7600-79f7-828b-9cdcc70068b1/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4f-7600-79f7-828b-9cdcc70068b1/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4f-7600-79f7-828b-9cdcc70068b1/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4f-7600-79f7-828b-9cdcc70068b1\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4f-7600-79f7-828b-9cdcc70068b1/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4f-7600-79f7-828b-9cdcc70068b1/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4f-7600-79f7-828b-9cdcc70068b1/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d4f-7600-79f7-828b-9cdcc70068b1\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4f-7600-79f7-828b-9cdcc70068b1/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4f-7600-79f7-828b-9cdcc70068b1/cancel\",\"expires_at\":\"2026-12-26T07:59:05.357034+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/cinema",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4f-dbdf-71e9-8db3-2b5e824c5e2e\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4f-dbdf-71e9-8db3-2b5e824c5e2e/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4f-dbdf-71e9-8db3-2b5e824c5e2e/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4f-dbdf-71e9-8db3-2b5e824c5e2e/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d4f-dbdf-71e9-8db3-2b5e824c5e2e\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4f-dbdf-71e9-8db3-2b5e824c5e2e/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4f-dbdf-71e9-8db3-2b5e824c5e2e/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4f-dbdf-71e9-8db3-2b5e824c5e2e/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d4f-dbdf-71e9-8db3-2b5e824c5e2e\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4f-dbdf-71e9-8db3-2b5e824c5e2e/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4f-dbdf-71e9-8db3-2b5e824c5e2e/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d4f-dbdf-71e9-8db3-2b5e824c5e2e/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d4f-dbdf-71e9-8db3-2b5e824c5e2e\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d4f-dbdf-71e9-8db3-2b5e824c5e2e/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d4f-dbdf-71e9-8db3-2b5e824c5e2e/cancel\",\"expires_at\":\"2026-12-26T07:59:20.122392+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d50-226e-7b33-9ef8-9202ecdacebf\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d50-226e-7b33-9ef8-9202ecdacebf/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d50-226e-7b33-9ef8-9202ecdacebf/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d50-226e-7b33-9ef8-9202ecdacebf/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d50-226e-7b33-9ef8-9202ecdacebf\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d50-226e-7b33-9ef8-9202ecdacebf/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d50-226e-7b33-9ef8-9202ecdacebf/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d50-226e-7b33-9ef8-9202ecdacebf/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d50-226e-7b33-9ef8-9202ecdacebf\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d50-226e-7b33-9ef8-9202ecdacebf/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d50-226e-7b33-9ef8-9202ecdacebf/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d50-226e-7b33-9ef8-9202ecdacebf/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d50-226e-7b33-9ef8-9202ecdacebf\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d50-226e-7b33-9ef8-9202ecdacebf/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d50-226e-7b33-9ef8-9202ecdacebf/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d50-226e-7b33-9ef8-9202ecdacebf/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d50-226e-7b33-9ef8-9202ecdacebf\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d50-226e-7b33-9ef8-9202ecdacebf/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d50-226e-7b33-9ef8-9202ecdacebf/cancel\",\"expires_at\":\"2026-12-26T07:59:51.830633+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d50-89c8-7a9b-b51a-0f8fd33fed37\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d50-89c8-7a9b-b51a-0f8fd33fed37/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d50-89c8-7a9b-b51a-0f8fd33fed37/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d50-89c8-7a9b-b51a-0f8fd33fed37/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d50-89c8-7a9b-b51a-0f8fd33fed37\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d50-89c8-7a9b-b51a-0f8fd33fed37/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d50-89c8-7a9b-b51a-0f8fd33fed37/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d50-89c8-7a9b-b51a-0f8fd33fed37/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d50-89c8-7a9b-b51a-0f8fd33fed37\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d50-89c8-7a9b-b51a-0f8fd33fed37/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d50-89c8-7a9b-b51a-0f8fd33fed37/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d50-89c8-7a9b-b51a-0f8fd33fed37/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d50-89c8-7a9b-b51a-0f8fd33fed37\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d50-89c8-7a9b-b51a-0f8fd33fed37/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d50-89c8-7a9b-b51a-0f8fd33fed37/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d50-89c8-7a9b-b51a-0f8fd33fed37/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d50-89c8-7a9b-b51a-0f8fd33fed37\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d50-89c8-7a9b-b51a-0f8fd33fed37/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d50-89c8-7a9b-b51a-0f8fd33fed37/cancel\",\"expires_at\":\"2026-12-26T08:00:17.385460+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d50-efb9-7536-9a6a-52693a45f599\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d50-efb9-7536-9a6a-52693a45f599/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d50-efb9-7536-9a6a-52693a45f599/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d50-efb9-7536-9a6a-52693a45f599/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d50-efb9-7536-9a6a-52693a45f599\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d50-efb9-7536-9a6a-52693a45f599/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d50-efb9-7536-9a6a-52693a45f599/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d50-efb9-7536-9a6a-52693a45f599/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d50-efb9-7536-9a6a-52693a45f599\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d50-efb9-7536-9a6a-52693a45f599/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d50-efb9-7536-9a6a-52693a45f599/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d50-efb9-7536-9a6a-52693a45f599/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d50-efb9-7536-9a6a-52693a45f599\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d50-efb9-7536-9a6a-52693a45f599/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d50-efb9-7536-9a6a-52693a45f599/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d50-efb9-7536-9a6a-52693a45f599/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d50-efb9-7536-9a6a-52693a45f599\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d50-efb9-7536-9a6a-52693a45f599/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d50-efb9-7536-9a6a-52693a45f599/cancel\",\"expires_at\":\"2026-12-26T08:00:42.080353+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d51-558c-7069-8e0d-d9cfe7351a8e\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d51-558c-7069-8e0d-d9cfe7351a8e/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d51-558c-7069-8e0d-d9cfe7351a8e/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d51-558c-7069-8e0d-d9cfe7351a8e/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d51-558c-7069-8e0d-d9cfe7351a8e\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d51-558c-7069-8e0d-d9cfe7351a8e/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d51-558c-7069-8e0d-d9cfe7351a8e/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d51-558c-7069-8e0d-d9cfe7351a8e/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d51-558c-7069-8e0d-d9cfe7351a8e\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d51-558c-7069-8e0d-d9cfe7351a8e/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d51-558c-7069-8e0d-d9cfe7351a8e/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d51-558c-7069-8e0d-d9cfe7351a8e/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d51-558c-7069-8e0d-d9cfe7351a8e\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d51-558c-7069-8e0d-d9cfe7351a8e/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d51-558c-7069-8e0d-d9cfe7351a8e/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d51-558c-7069-8e0d-d9cfe7351a8e/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d51-558c-7069-8e0d-d9cfe7351a8e\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d51-558c-7069-8e0d-d9cfe7351a8e/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d51-558c-7069-8e0d-d9cfe7351a8e/cancel\",\"expires_at\":\"2026-12-26T08:01:09.944543+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d51-bbb6-7294-ab48-866849becb45\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d51-bbb6-7294-ab48-866849becb45/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d51-bbb6-7294-ab48-866849becb45/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d51-bbb6-7294-ab48-866849becb45/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d51-bbb6-7294-ab48-866849becb45\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d51-bbb6-7294-ab48-866849becb45/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d51-bbb6-7294-ab48-866849becb45/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d51-bbb6-7294-ab48-866849becb45/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d51-bbb6-7294-ab48-866849becb45\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d51-bbb6-7294-ab48-866849becb45/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d51-bbb6-7294-ab48-866849becb45/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d51-bbb6-7294-ab48-866849becb45/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d51-bbb6-7294-ab48-866849becb45\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d51-bbb6-7294-ab48-866849becb45/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d51-bbb6-7294-ab48-866849becb45/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d51-bbb6-7294-ab48-866849becb45/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d51-bbb6-7294-ab48-866849becb45\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d51-bbb6-7294-ab48-866849becb45/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d51-bbb6-7294-ab48-866849becb45/cancel\",\"expires_at\":\"2026-12-26T08:01:35.933564+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/cinema",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d52-2283-7c1b-9448-6e43426f0044\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d52-2283-7c1b-9448-6e43426f0044/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d52-2283-7c1b-9448-6e43426f0044/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d52-2283-7c1b-9448-6e43426f0044/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d52-2283-7c1b-9448-6e43426f0044\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d52-2283-7c1b-9448-6e43426f0044/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d52-2283-7c1b-9448-6e43426f0044/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d52-2283-7c1b-9448-6e43426f0044/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d52-2283-7c1b-9448-6e43426f0044\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d52-2283-7c1b-9448-6e43426f0044/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d52-2283-7c1b-9448-6e43426f0044/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d52-2283-7c1b-9448-6e43426f0044/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d52-2283-7c1b-9448-6e43426f0044\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d52-2283-7c1b-9448-6e43426f0044/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d52-2283-7c1b-9448-6e43426f0044/cancel\",\"expires_at\":\"2026-12-26T08:01:55.139064+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d52-68e6-765f-8e2d-36770bccae3f\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d52-68e6-765f-8e2d-36770bccae3f/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d52-68e6-765f-8e2d-36770bccae3f/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d52-68e6-765f-8e2d-36770bccae3f/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d52-68e6-765f-8e2d-36770bccae3f\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d52-68e6-765f-8e2d-36770bccae3f/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d52-68e6-765f-8e2d-36770bccae3f/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d52-68e6-765f-8e2d-36770bccae3f/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d52-68e6-765f-8e2d-36770bccae3f\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d52-68e6-765f-8e2d-36770bccae3f/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d52-68e6-765f-8e2d-36770bccae3f/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d52-68e6-765f-8e2d-36770bccae3f/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d52-68e6-765f-8e2d-36770bccae3f\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d52-68e6-765f-8e2d-36770bccae3f/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d52-68e6-765f-8e2d-36770bccae3f/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d52-68e6-765f-8e2d-36770bccae3f/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d52-68e6-765f-8e2d-36770bccae3f\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d52-68e6-765f-8e2d-36770bccae3f/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d52-68e6-765f-8e2d-36770bccae3f/cancel\",\"expires_at\":\"2026-12-26T08:02:19.938989+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d52-cf6a-703f-8aff-ba46d8fc9160\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d52-cf6a-703f-8aff-ba46d8fc9160/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d52-cf6a-703f-8aff-ba46d8fc9160/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d52-cf6a-703f-8aff-ba46d8fc9160/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d52-cf6a-703f-8aff-ba46d8fc9160\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d52-cf6a-703f-8aff-ba46d8fc9160/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d52-cf6a-703f-8aff-ba46d8fc9160/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d52-cf6a-703f-8aff-ba46d8fc9160/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d52-cf6a-703f-8aff-ba46d8fc9160\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d52-cf6a-703f-8aff-ba46d8fc9160/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d52-cf6a-703f-8aff-ba46d8fc9160/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d52-cf6a-703f-8aff-ba46d8fc9160/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d52-cf6a-703f-8aff-ba46d8fc9160\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d52-cf6a-703f-8aff-ba46d8fc9160/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d52-cf6a-703f-8aff-ba46d8fc9160/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d52-cf6a-703f-8aff-ba46d8fc9160/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d52-cf6a-703f-8aff-ba46d8fc9160\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d52-cf6a-703f-8aff-ba46d8fc9160/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d52-cf6a-703f-8aff-ba46d8fc9160/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d52-cf6a-703f-8aff-ba46d8fc9160/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d52-cf6a-703f-8aff-ba46d8fc9160\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d52-cf6a-703f-8aff-ba46d8fc9160/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d52-cf6a-703f-8aff-ba46d8fc9160/cancel\",\"expires_at\":\"2026-12-26T08:02:50.870482+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/cinema",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d53-55d4-78d9-8aa3-1d599efa8a63\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d53-55d4-78d9-8aa3-1d599efa8a63/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d53-55d4-78d9-8aa3-1d599efa8a63/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d53-55d4-78d9-8aa3-1d599efa8a63/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d53-55d4-78d9-8aa3-1d599efa8a63\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d53-55d4-78d9-8aa3-1d599efa8a63/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d53-55d4-78d9-8aa3-1d599efa8a63/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d53-55d4-78d9-8aa3-1d599efa8a63/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d53-55d4-78d9-8aa3-1d599efa8a63\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d53-55d4-78d9-8aa3-1d599efa8a63/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d53-55d4-78d9-8aa3-1d599efa8a63/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d53-55d4-78d9-8aa3-1d599efa8a63/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d53-55d4-78d9-8aa3-1d599efa8a63\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d53-55d4-78d9-8aa3-1d599efa8a63/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d53-55d4-78d9-8aa3-1d599efa8a63/cancel\",\"expires_at\":\"2026-12-26T08:03:13.699844+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d53-9b3e-777f-88c8-784e12a5d65a\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d53-9b3e-777f-88c8-784e12a5d65a/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d53-9b3e-777f-88c8-784e12a5d65a/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d53-9b3e-777f-88c8-784e12a5d65a/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d53-9b3e-777f-88c8-784e12a5d65a\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d53-9b3e-777f-88c8-784e12a5d65a/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d53-9b3e-777f-88c8-784e12a5d65a/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d53-9b3e-777f-88c8-784e12a5d65a/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d53-9b3e-777f-88c8-784e12a5d65a\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d53-9b3e-777f-88c8-784e12a5d65a/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d53-9b3e-777f-88c8-784e12a5d65a/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d53-9b3e-777f-88c8-784e12a5d65a/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d53-9b3e-777f-88c8-784e12a5d65a\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d53-9b3e-777f-88c8-784e12a5d65a/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d53-9b3e-777f-88c8-784e12a5d65a/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d53-9b3e-777f-88c8-784e12a5d65a/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d53-9b3e-777f-88c8-784e12a5d65a\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d53-9b3e-777f-88c8-784e12a5d65a/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d53-9b3e-777f-88c8-784e12a5d65a/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d53-9b3e-777f-88c8-784e12a5d65a/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d53-9b3e-777f-88c8-784e12a5d65a\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d53-9b3e-777f-88c8-784e12a5d65a/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d53-9b3e-777f-88c8-784e12a5d65a/cancel\",\"expires_at\":\"2026-12-26T08:03:44.772725+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d54-2128-7ad3-af85-c772b6253091\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d54-2128-7ad3-af85-c772b6253091/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d54-2128-7ad3-af85-c772b6253091/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d54-2128-7ad3-af85-c772b6253091/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d54-2128-7ad3-af85-c772b6253091\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d54-2128-7ad3-af85-c772b6253091/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d54-2128-7ad3-af85-c772b6253091/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d54-2128-7ad3-af85-c772b6253091/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d54-2128-7ad3-af85-c772b6253091\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d54-2128-7ad3-af85-c772b6253091/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d54-2128-7ad3-af85-c772b6253091/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d54-2128-7ad3-af85-c772b6253091/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d54-2128-7ad3-af85-c772b6253091\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d54-2128-7ad3-af85-c772b6253091/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d54-2128-7ad3-af85-c772b6253091/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d54-2128-7ad3-af85-c772b6253091/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d54-2128-7ad3-af85-c772b6253091\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d54-2128-7ad3-af85-c772b6253091/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d54-2128-7ad3-af85-c772b6253091/cancel\",\"expires_at\":\"2026-12-26T08:04:13.093773+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d54-88fa-7d3a-b6c1-66b83bf44b17\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d54-88fa-7d3a-b6c1-66b83bf44b17/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d54-88fa-7d3a-b6c1-66b83bf44b17/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d54-88fa-7d3a-b6c1-66b83bf44b17/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d54-88fa-7d3a-b6c1-66b83bf44b17\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d54-88fa-7d3a-b6c1-66b83bf44b17/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d54-88fa-7d3a-b6c1-66b83bf44b17/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d54-88fa-7d3a-b6c1-66b83bf44b17/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d54-88fa-7d3a-b6c1-66b83bf44b17\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d54-88fa-7d3a-b6c1-66b83bf44b17/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d54-88fa-7d3a-b6c1-66b83bf44b17/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d54-88fa-7d3a-b6c1-66b83bf44b17/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d54-88fa-7d3a-b6c1-66b83bf44b17\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d54-88fa-7d3a-b6c1-66b83bf44b17/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d54-88fa-7d3a-b6c1-66b83bf44b17/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d54-88fa-7d3a-b6c1-66b83bf44b17/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d54-88fa-7d3a-b6c1-66b83bf44b17\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d54-88fa-7d3a-b6c1-66b83bf44b17/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d54-88fa-7d3a-b6c1-66b83bf44b17/cancel\",\"expires_at\":\"2026-12-26T08:04:39.342444+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d54-eec4-7ba8-89ef-5702a1f69577\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d54-eec4-7ba8-89ef-5702a1f69577/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d54-eec4-7ba8-89ef-5702a1f69577/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d54-eec4-7ba8-89ef-5702a1f69577/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d54-eec4-7ba8-89ef-5702a1f69577\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d54-eec4-7ba8-89ef-5702a1f69577/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d54-eec4-7ba8-89ef-5702a1f69577/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d54-eec4-7ba8-89ef-5702a1f69577/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d54-eec4-7ba8-89ef-5702a1f69577\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d54-eec4-7ba8-89ef-5702a1f69577/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d54-eec4-7ba8-89ef-5702a1f69577/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d54-eec4-7ba8-89ef-5702a1f69577/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d54-eec4-7ba8-89ef-5702a1f69577\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d54-eec4-7ba8-89ef-5702a1f69577/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d54-eec4-7ba8-89ef-5702a1f69577/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d54-eec4-7ba8-89ef-5702a1f69577/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d54-eec4-7ba8-89ef-5702a1f69577\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d54-eec4-7ba8-89ef-5702a1f69577/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d54-eec4-7ba8-89ef-5702a1f69577/cancel\",\"expires_at\":\"2026-12-26T08:05:06.690896+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
+  },
+  {
+   "m": "POST",
+   "url": "https://platform.higgsfield.ai/higgsfield-ai/soul/character",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d55-54df-7ca0-843a-3bed76ec0dba\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d55-54df-7ca0-843a-3bed76ec0dba/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d55-54df-7ca0-843a-3bed76ec0dba/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d55-54df-7ca0-843a-3bed76ec0dba/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"queued\",\"request_id\":\"01a28d55-54df-7ca0-843a-3bed76ec0dba\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d55-54df-7ca0-843a-3bed76ec0dba/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d55-54df-7ca0-843a-3bed76ec0dba/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d55-54df-7ca0-843a-3bed76ec0dba/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d55-54df-7ca0-843a-3bed76ec0dba\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d55-54df-7ca0-843a-3bed76ec0dba/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d55-54df-7ca0-843a-3bed76ec0dba/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d55-54df-7ca0-843a-3bed76ec0dba/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d55-54df-7ca0-843a-3bed76ec0dba\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d55-54df-7ca0-843a-3bed76ec0dba/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d55-54df-7ca0-843a-3bed76ec0dba/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d55-54df-7ca0-843a-3bed76ec0dba/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"in_progress\",\"request_id\":\"01a28d55-54df-7ca0-843a-3bed76ec0dba\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d55-54df-7ca0-843a-3bed76ec0dba/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d55-54df-7ca0-843a-3bed76ec0dba/cancel\"}"
+  },
+  {
+   "m": "GET",
+   "url": "https://api.higgsfield.ai/requests/01a28d55-54df-7ca0-843a-3bed76ec0dba/status",
+   "auth": "Authorization",
+   "code": 200,
+   "body": "{\"status\":\"completed\",\"request_id\":\"01a28d55-54df-7ca0-843a-3bed76ec0dba\",\"status_url\":\"https://api.higgsfield.ai/requests/01a28d55-54df-7ca0-843a-3bed76ec0dba/status\",\"cancel_url\":\"https://api.higgsfield.ai/requests/01a28d55-54df-7ca0-843a-3bed76ec0dba/cancel\",\"expires_at\":\"2026-12-26T08:05:36.416013+00:00\",\"images\":[{\"url\":\"https://d3u0tzju9qaucj.cloudfront.net/317f036d-25bb-407c-91de-b2a0bc9c22"
   }
  ]
 }
