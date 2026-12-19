@@ -117,7 +117,7 @@ def topbar():
     return save(im, "top")
 f = lambda ss: (FX, ss, "fill", 0.03, None, 1)
 PLAN = [
- ([(KYIV, 0.3, "fit", 0.02, None, 1.5), (OUT_, 2.0, "fill", 0.06, None, 1)], [("b1", 0.15, "pop")], "boom", True),
+ ([(KYIV, 0.3, "fill", 0.04, "606:1078:650:0", 1)], [("b1", 0.15, "pop")], "boom", True),
  ([f(0.0), f(2.0)], [("top", 0.0, "fade"), ("b2", 0.4, "pop")], "whoosh", True),
  ([f(2.9), f(16.6)], [("top", 0.0, "fade"), ("b3", 0.3, "pop")], None, False),
  ([f(8.6)], [("top", 0.0, "fade"), ("b4", 0.3, "pop")], None, False),
