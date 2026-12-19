@@ -1,0 +1,31 @@
+{
+ "pick": {
+  "gender": "male",
+  "age": "middle_aged",
+  "words": [
+   "deep",
+   "narrat",
+   "trailer",
+   "movie",
+   "dramatic",
+   "documentary",
+   "powerful"
+  ],
+  "name": "Ji-hwan"
+ },
+ "model": "eleven_v4",
+ "stability": 0.35,
+ "style": 0.6,
+ "speed": 1.0,
+ "lines": [
+  "전쟁, 해킹, 대정전. 전기가 한순간에 끊긴다면?",
+  "어디에 있든, 이거 하나는 꼭 있어야 합니다.",
+  "햇빛만 있으면, 위쪽 태양광 패널로 충전되고,",
+  "손잡이를 돌리면, 직접 전기를 만들어 냅니다.",
+  "밝은 LED 손전등에, AM, FM 라디오로 재난 방송까지.",
+  "휴대폰 배터리가 바닥나도, 비상 충전이 됩니다.",
+  "키플릭 비상용 라디오, 쿠팡에서 검색하세요."
+ ],
+ "voice_id": "ORfDxGni2FpVI9mXoZhY",
+ "voice_name": "Ji-hwan - Cinematic, Deep Baritone"
+}
