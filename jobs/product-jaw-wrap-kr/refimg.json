@@ -72,6 +72,15 @@
    ],
    "size": "landscape",
    "prompt": "Image 1 is a 2x2 collage. Change ONLY the bottom-left photo: the woman there holds two phones, which looks wrong. Remove the second phone in her other hand so she talks on ONE phone held to her ear, and her free hand rests on the desk holding a coffee mug. Keep the other three photos, the collage layout, gaps and rounded corners exactly the same. Keep everything else exactly the same: her face, the black jaw wrap (shape, ear hole, stitching), the phone at her ear, her pose, clothes, desk, background, lighting and framing. Photorealistic, no text"
+  },
+  {
+   "id": "set",
+   "edit": "orig/set.png",
+   "chars": [
+    "KM"
+   ],
+   "size": "square",
+   "prompt": "Replace the smiling man in Image 1 with the Korean man from Image 2, smiling the same way, same head angle and tank top. Keep EVERYTHING else exactly as in Image 1: the four gel packs at top-left (two clear gel-bead packs and two blue velvet covers), the empty wrap at bottom-left with its blue velvet lining and blue arrows, the black wrap on his face with gray zigzag stitching, the glowing blue arrows on his jaw, the white background, layout and framing. Only the person's face, skin and hair change. Photorealistic product photo, no text"
   }
  ]
 }
