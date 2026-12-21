@@ -22,10 +22,16 @@ portrait = cfg.get("size", "portrait") == "portrait"
 MODELS = [os.environ.get("IMAGE_MODEL") or "gpt-image-2", "gpt-image-1.5", "gpt-image-1"]
 
 
+SHOT_SIZE = [None]   # 컷마다 "portrait" | "landscape" | "square" 로 바꿀 수 있음
+
+
 def size_for(m):
+    sz = SHOT_SIZE[0] or ("portrait" if portrait else "landscape")
+    if sz == "square":
+        return "1024x1024"
     if m.startswith("gpt-image-2"):
-        return "864x1536" if portrait else "1536x864"
-    return "1024x1536" if portrait else "1536x1024"
+        return "864x1536" if sz == "portrait" else "1536x864"
+    return "1024x1536" if sz == "portrait" else "1536x1024"
 
 
 def save(b64, path):
@@ -110,11 +116,18 @@ for s in cfg["shots"]:
     out = f"{job}/img/{s['id']}.jpg"
     if os.path.exists(out):
         continue
+    SHOT_SIZE[0] = s.get("size")
     refs = [f"{job}/refs/{c}.png" for c in s.get("chars", []) if os.path.exists(f"{job}/refs/{c}.png")]
     who = ""
-    if refs:
-        who = " ".join(f"Image {i+1} shows {c} ({chars.get(c, '')}): keep exactly the same face, hairstyle and age." for i, c in enumerate(s["chars"]) if os.path.exists(f"{job}/refs/{c}.png"))
-    prompt = f"{who} Scene: {s['prompt']}. {style}"
+    if s.get("edit"):   # 원본 사진(1번)을 고치는 컷: 사람 얼굴 기준은 2번부터
+        refs = [f"{job}/{s['edit']}"] + refs
+        who = "Image 1 is the original product photo to edit. " + " ".join(
+            f"Image {i+2} shows {c} ({chars.get(c, '')}): use exactly this face, hairstyle and age." for i, c in enumerate(s.get("chars", [])))
+        prompt = f"{who} Edit: {s['prompt']}. {style}"
+    else:
+        if refs:
+            who = " ".join(f"Image {i+1} shows {c} ({chars.get(c, '')}): keep exactly the same face, hairstyle and age." for i, c in enumerate(s["chars"]) if os.path.exists(f"{job}/refs/{c}.png"))
+        prompt = f"{who} Scene: {s['prompt']}. {style}"
     try:
         log.setdefault("shots", {})[s["id"]] = gen(prompt[:3900], s.get("quality", cfg.get("quality", "medium")), refs, out)
         print("컷", s["id"], flush=True)

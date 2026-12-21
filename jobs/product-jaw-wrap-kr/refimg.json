@@ -1,0 +1,58 @@
+{
+ "style": "",
+ "size": "portrait",
+ "quality": "high",
+ "ref_quality": "high",
+ "chars": {
+  "KW": "a natural, friendly Korean woman in her late 20s, black hair tied in a low ponytail, light natural makeup, fair skin",
+  "KM": "a clean-cut Korean man in his early 30s, short neat black hair, natural skin, friendly face"
+ },
+ "shots": [
+  {
+   "id": "hero",
+   "edit": "orig/hero.png",
+   "chars": [
+    "KM"
+   ],
+   "size": "portrait",
+   "prompt": "Replace the man in Image 1 with the Korean man from Image 2, eyes closed and relaxed exactly like the original. Keep the blue grid lines drawn on the wrap. Keep everything else exactly as in Image 1: the black neoprene jaw-and-cheek wrap must stay identical (same shape, the oval ear hole, the gray zigzag stitching, the head strap, the blue gel pack edge if visible), the same pose, hand positions, objects, white t-shirt, background, lighting, camera angle and framing, and any arrows or graphic lines. Only the person's face, skin and hair change. Photorealistic e-commerce lifestyle photo, no text"
+  },
+  {
+   "id": "call",
+   "edit": "orig/call.png",
+   "chars": [
+    "KW"
+   ],
+   "size": "portrait",
+   "prompt": "Replace the woman in Image 1 with the Korean woman from Image 2, smiling while talking on the phone exactly like the original. Keep everything else exactly as in Image 1: the black neoprene jaw-and-cheek wrap must stay identical (same shape, the oval ear hole, the gray zigzag stitching, the head strap, the blue gel pack edge if visible), the same pose, hand positions, objects, white t-shirt, background, lighting, camera angle and framing, and any arrows or graphic lines. Only the person's face, skin and hair change. Photorealistic e-commerce lifestyle photo, no text"
+  },
+  {
+   "id": "earphone",
+   "edit": "orig/earphone.png",
+   "chars": [
+    "KM"
+   ],
+   "size": "square",
+   "prompt": "Replace the man in Image 1 with the Korean man from Image 2, smiling, same head angle. Keep the second wrap with the blue gel pack lying at the bottom. Keep everything else exactly as in Image 1: the black neoprene jaw-and-cheek wrap must stay identical (same shape, the oval ear hole, the gray zigzag stitching, the head strap, the blue gel pack edge if visible), the same pose, hand positions, objects, white t-shirt, background, lighting, camera angle and framing, and any arrows or graphic lines. Only the person's face, skin and hair change. Photorealistic e-commerce lifestyle photo, no text"
+  },
+  {
+   "id": "side",
+   "edit": "orig/side.png",
+   "chars": [
+    "KW"
+   ],
+   "size": "portrait",
+   "prompt": "Replace the woman in Image 1 with the Korean woman from Image 2 (hair in a low bun like the original), smiling, same three-quarter angle. Keep the two glowing blue arrows. Keep everything else exactly as in Image 1: the black neoprene jaw-and-cheek wrap must stay identical (same shape, the oval ear hole, the gray zigzag stitching, the head strap, the blue gel pack edge if visible), the same pose, hand positions, objects, white t-shirt, background, lighting, camera angle and framing, and any arrows or graphic lines. Only the person's face, skin and hair change. Photorealistic e-commerce lifestyle photo, no text"
+  },
+  {
+   "id": "life4",
+   "edit": "orig/life4.png",
+   "chars": [
+    "KW",
+    "KM"
+   ],
+   "size": "landscape",
+   "prompt": "Image 1 is a 2x2 collage of four photos. Replace both women (top-left cleaning glass, bottom-left on the phone) with the Korean woman from Image 2, and both men (top-right relaxing on the sofa, bottom-right at the laptop) with the Korean man from Image 3. Keep the collage layout, white gaps and rounded corners. Keep everything else exactly as in Image 1: the black neoprene jaw-and-cheek wrap must stay identical (same shape, the oval ear hole, the gray zigzag stitching, the head strap, the blue gel pack edge if visible), the same pose, hand positions, objects, white t-shirt, background, lighting, camera angle and framing, and any arrows or graphic lines. Only the person's face, skin and hair change. Photorealistic e-commerce lifestyle photo, no text"
+  }
+ ]
+}
