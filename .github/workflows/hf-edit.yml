@@ -1,0 +1,41 @@
+name: 힉스필드 사진 편집
+
+on:
+  push:
+    paths:
+      - "jobs/**/hfedit.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hf-edit
+  cancel-in-progress: false
+
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: 도구 설치
+        run: pip install -q requests
+      - name: 편집하기
+        continue-on-error: true
+        env:
+          HF_KEY: ${{ secrets.HF_KEY }}
+          HF_API_KEY_ID: ${{ secrets.HF_API_KEY_ID }}
+          HF_API_KEY_SECRET: ${{ secrets.HF_API_KEY_SECRET }}
+        run: |
+          for d in jobs/*/; do
+            [ -f "$d/hfedit.json" ] || continue
+            python3 pipeline/hf_edit.py "$d"
+          done
+      - name: 기록 올리기
+        if: always()
+        run: |
+          git config user.name "news-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add jobs/*/hf_edit/ 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "힉스필드 사진 편집" && git pull --rebase && git push)
