@@ -50,5 +50,26 @@
    "aspect_ratio": "5:4",
    "prompt": "the first image is a 2x2 collage of four photos. Replace both women (top-left cleaning glass, bottom-left on the phone) with the Korean woman from the second image, and both men (top-right relaxing on the sofa, bottom-right at the laptop) with the Korean man from the third image. Keep the collage layout, white gaps and rounded corners. Keep everything else exactly as in the first image: the black neoprene jaw-and-cheek wrap must stay identical (same shape, the oval ear hole, the gray zigzag stitching, the head strap, the blue gel pack edge if visible), the same pose, hand positions, objects, white t-shirt, background, lighting, camera angle and framing, and any arrows or graphic lines. Only the person's face, skin and hair change. Photorealistic e-commerce lifestyle photo, no text"
   }
+ ],
+ "endpoints": [
+  "/nano-banana",
+  "/nano-banana-pro",
+  "/nano-banana-2",
+  "/nano-banana-3",
+  "/nano-banana-3/edit",
+  "/nano-banana-pro/edit",
+  "/gpt-image-2/edit",
+  "/openai/gpt-image-2/edit",
+  "/gpt-image/edit",
+  "/seedream/v5/edit",
+  "/bytedance/seedream/v5/edit",
+  "/seedream-5/edit",
+  "/flux-kontext/max",
+  "/flux-pro/kontext/max",
+  "/black-forest-labs/flux-kontext-max",
+  "/kling/o1/edit",
+  "/kling-o1/edit",
+  "/higgsfield-ai/soul/i2i",
+  "/qwen/image-edit"
  ]
 }
