@@ -1,0 +1,651 @@
+{
+ "style": "Photorealistic cinematic film still from a Korean TV drama, real Korean people, natural skin texture, 35mm lens, shallow depth of field, soft cinematic lighting, contemporary South Korea, no text, no letters, no logos, no watermark",
+ "aspect_ratio": "16:9",
+ "strength": 1,
+ "chars": {
+  "MOM": {
+   "desc": "64-year-old Korean woman with short permed gray hair, small build, tired kind face, plain dark cardigan"
+  },
+  "BIL": {
+   "desc": "43-year-old Korean man with side-parted black hair and thin gold-rimmed glasses, casual navy jacket"
+  }
+ },
+ "out": "images",
+ "shots": [
+  {
+   "id": "1.1",
+   "char": null,
+   "prompt": "Black background, a single dramatic spotlight on an old ledger book and a white teacup, dark moody"
+  },
+  {
+   "id": "1.2",
+   "char": null,
+   "prompt": "Low-angle shot of an old four-story Korean commercial building in a market district, pharmacy and snack shop on the ground floor at dusk, orange sky, melancholic"
+  },
+  {
+   "id": "1.4",
+   "char": null,
+   "prompt": "A modest Korean living room on the fourth floor at evening, three cold teacups on a low table, a funeral portrait of an elderly man with a black ribbon on a cabinet"
+  },
+  {
+   "id": "1.5",
+   "char": "MOM",
+   "prompt": "sitting by a window in backlight, side profile, holding a teacup, calm but firm expression"
+  },
+  {
+   "id": "1.6",
+   "char": "MOM",
+   "prompt": "looking straight ahead with a quiet determined face, evening living room"
+  },
+  {
+   "id": "1.7",
+   "char": null,
+   "prompt": "a 47-year-old Korean woman with shoulder-length black hair tied back, beige knit sweater, in a living room at evening, frozen in shock, holding a teacup mid-air"
+  },
+  {
+   "id": "1.8",
+   "char": "MOM",
+   "prompt": "speaking softly but insistently, hands folded on her lap, evening living room"
+  },
+  {
+   "id": "1.9",
+   "char": null,
+   "prompt": "Close-up of a woman's hand putting a teacup down on a wooden table, tense"
+  },
+  {
+   "id": "1.10",
+   "char": null,
+   "prompt": "a 47-year-old Korean woman with shoulder-length black hair tied back, beige knit sweater, glaring with tears welling, evening living room, emotional close-up"
+  },
+  {
+   "id": "1.11",
+   "char": "BIL",
+   "prompt": "clenching his fist on his knee, jaw tight, sitting on a living room floor cushion"
+  },
+  {
+   "id": "1.13",
+   "char": null,
+   "prompt": "A Korean court building exterior at dusk, gray sky, cinematic"
+  },
+  {
+   "id": "1.15",
+   "char": null,
+   "prompt": "An old faded photo-like image of a tiny Korean hardware shop in a 1980s market alley"
+  },
+  {
+   "id": "2.1",
+   "char": null,
+   "prompt": "1982 Korean traditional market alley, warm faded film colors, people blurred, nostalgic"
+  },
+  {
+   "id": "2.2",
+   "char": null,
+   "prompt": "A tiny 1980s Korean hardware store packed with tools and nails, a young couple's backs at the counter, faded colors"
+  },
+  {
+   "id": "2.3",
+   "char": null,
+   "prompt": "Close-up of a young Korean woman's hands counting nails into small paper bags on a shop floor, 1980s, warm light"
+  },
+  {
+   "id": "2.4",
+   "char": null,
+   "prompt": "A young Korean woman in her 30s in a 1980s hardware shop writing in a household account book with a pencil, smiling, faded film look"
+  },
+  {
+   "id": "2.5",
+   "char": null,
+   "prompt": "A small empty plot of land at the edge of a Korean market in the late 1980s, a couple standing far away, seen from behind"
+  },
+  {
+   "id": "2.6",
+   "char": null,
+   "prompt": "1994 construction of a four-story building in a Korean market district, scaffolding, a middle-aged couple from behind looking up"
+  },
+  {
+   "id": "2.7",
+   "char": null,
+   "prompt": "an old four-story Korean commercial building in a market district, pharmacy and snack shop on the ground floor, 1990s, signs on each floor blurred and unreadable, bright day"
+  },
+  {
+   "id": "2.9",
+   "char": null,
+   "prompt": "An old bank passbook and a stack of repayment receipts on a table, 1990s style, warm lamp"
+  },
+  {
+   "id": "3.1",
+   "char": null,
+   "prompt": "Narrow concrete staircase inside an old Korean commercial building, 1990s, afternoon light"
+  },
+  {
+   "id": "3.2",
+   "char": null,
+   "prompt": "A Korean middle-school girl mopping the stairs of an old building, seen from behind, a little boy carrying a bucket behind her, 1990s"
+  },
+  {
+   "id": "3.3",
+   "char": null,
+   "prompt": "A Korean man in his 50s in a work vest standing on a staircase pointing at the steps, seen from the side, 1990s, warm light"
+  },
+  {
+   "id": "3.4",
+   "char": null,
+   "prompt": "Close-up of a young woman's hand writing rent amounts in a thick paper ledger, 1990s"
+  },
+  {
+   "id": "3.6",
+   "char": null,
+   "prompt": "a 47-year-old Korean woman with shoulder-length black hair tied back, beige knit sweater, answering a phone call at night in an apartment, worried, holding a flashlight"
+  },
+  {
+   "id": "3.7",
+   "char": null,
+   "prompt": "Twenty-seven old thick ledger books lined up on a bookshelf, worn spines, soft light"
+  },
+  {
+   "id": "4.1",
+   "char": null,
+   "prompt": "A Korean funeral hall altar with white chrysanthemums and a portrait of a woman in her 60s, winter 2018"
+  },
+  {
+   "id": "4.2",
+   "char": null,
+   "prompt": "a 78-year-old thin Korean man with short white hair, sitting alone on a plastic chair in front of a pharmacy on a winter day, hands in his lap, vacant gaze"
+  },
+  {
+   "id": "4.3",
+   "char": null,
+   "prompt": "Inside a refrigerator: untouched Korean side-dish containers stacked, cold light"
+  },
+  {
+   "id": "4.4",
+   "char": null,
+   "prompt": "A small Korean home-style restaurant (baekban) inside a market, steam rising, lunchtime, warm light"
+  },
+  {
+   "id": "5.1",
+   "char": "MOM",
+   "prompt": "in a white apron ladling soup in a small busy restaurant kitchen, steam, tired but diligent"
+  },
+  {
+   "id": "5.3",
+   "char": null,
+   "prompt": "A tiny shabby rented room behind a restaurant, a folded blanket and a small rice cooker, dim"
+  },
+  {
+   "id": "5.4",
+   "char": null,
+   "prompt": "A Korean apartment living room in spring 2020, an old man sitting at the head of a table, two adult children seen from behind"
+  },
+  {
+   "id": "5.5",
+   "char": null,
+   "prompt": "a 78-year-old thin Korean man with short white hair, at a kitchen table speaking firmly to his adult children, spring daylight"
+  },
+  {
+   "id": "5.6",
+   "char": null,
+   "prompt": "a 47-year-old Korean woman with shoulder-length black hair tied back, beige knit sweater, at a kitchen table looking at her father with a worried face"
+  },
+  {
+   "id": "5.8",
+   "char": null,
+   "prompt": "Close-up of two wrinkled hands stamping a seal on a marriage registration form at a Korean district office counter"
+  },
+  {
+   "id": "5.9",
+   "char": "MOM",
+   "prompt": "smiling shyly at a family dinner table, serving rice, awkward atmosphere"
+  },
+  {
+   "id": "5.10",
+   "char": null,
+   "prompt": "Four people at a dinner table, the old couple facing camera blurred, two adult children from behind, quiet tension"
+  },
+  {
+   "id": "6.1",
+   "char": null,
+   "prompt": "A Korean university hospital emergency entrance at night in winter, ambulance lights"
+  },
+  {
+   "id": "6.3",
+   "char": null,
+   "prompt": "a 78-year-old thin Korean man with short white hair, lying in a nursing hospital bed by a window with an oxygen tube, side profile"
+  },
+  {
+   "id": "6.4",
+   "char": null,
+   "prompt": "a 47-year-old Korean woman with shoulder-length black hair tied back, beige knit sweater, in a hospital corridor speaking gently, holding a paper bag"
+  },
+  {
+   "id": "6.5",
+   "char": "MOM",
+   "prompt": "in a hospital corridor holding her lower back, apologetic, lowering her eyes"
+  },
+  {
+   "id": "6.7",
+   "char": null,
+   "prompt": "A professional caregiver in a uniform seen from behind adjusting a blanket for an elderly patient, hospital room"
+  },
+  {
+   "id": "6.9",
+   "char": "BIL",
+   "prompt": "on a phone call in his car, serious, offering to share costs"
+  },
+  {
+   "id": "6.10",
+   "char": null,
+   "prompt": "Close-up of a smartphone banking app showing transfer complete glow, screen text unreadable, monthly stacking"
+  },
+  {
+   "id": "6.12",
+   "char": "MOM",
+   "prompt": "standing at a hospital room door holding a plastic side-dish container, hand on her back"
+  },
+  {
+   "id": "6.13",
+   "char": null,
+   "prompt": "An empty hospital bed with a neatly folded blanket, morning light from the window, February 2026"
+  },
+  {
+   "id": "7.2",
+   "char": null,
+   "prompt": "a 47-year-old Korean woman with shoulder-length black hair tied back, beige knit sweater, at her apartment door receiving a registered mail envelope, puzzled"
+  },
+  {
+   "id": "7.3",
+   "char": null,
+   "prompt": "A formal Korean legal letter on a dining table, text blurred, four numbered points highlighted"
+  },
+  {
+   "id": "7.8",
+   "char": "BIL",
+   "prompt": "standing up angrily in a living room, pointing, furious"
+  },
+  {
+   "id": "7.9",
+   "char": null,
+   "prompt": "a 47-year-old Korean woman with shoulder-length black hair tied back, beige knit sweater, holding the letter, calming her brother, tired eyes"
+  },
+  {
+   "id": "7.10",
+   "char": null,
+   "prompt": "Exterior of a modern Korean law office building on a gray morning"
+  },
+  {
+   "id": "8.1",
+   "char": null,
+   "prompt": "Close-up of a pen writing '1.5 : 1 : 1' on white paper on a desk"
+  },
+  {
+   "id": "8.2",
+   "char": null,
+   "prompt": "a 52-year-old Korean female lawyer in a dark suit, seen from behind or over the shoulder, face not visible, speaking across a desk in a law office consultation room"
+  },
+  {
+   "id": "8.3",
+   "char": "BIL",
+   "prompt": "in a law office, shocked and frustrated, leaning forward"
+  },
+  {
+   "id": "8.5",
+   "char": null,
+   "prompt": "A simple pie chart drawn on paper split into three slices, one larger, on a desk"
+  },
+  {
+   "id": "8.7",
+   "char": null,
+   "prompt": "an old four-story Korean commercial building in a market district, pharmacy and snack shop on the ground floor in daylight, viewed from across the street"
+  },
+  {
+   "id": "8.8",
+   "char": null,
+   "prompt": "a 47-year-old Korean woman with shoulder-length black hair tied back, beige knit sweater, and her brother sitting side by side in a law office, both stunned, faces pale"
+  },
+  {
+   "id": "8.10",
+   "char": null,
+   "prompt": "a 52-year-old Korean female lawyer in a dark suit, seen from behind or over the shoulder, face not visible, shaking her head slightly, a law book open on the desk"
+  },
+  {
+   "id": "9.1",
+   "char": null,
+   "prompt": "Three yellow sticky notes laid on a desk one by one, handwritten Korean words blurred"
+  },
+  {
+   "id": "9.3",
+   "char": null,
+   "prompt": "A caregiver agency contract and bank transfer printouts on a desk, close-up"
+  },
+  {
+   "id": "9.5",
+   "char": null,
+   "prompt": "An old bankbook opened on a desk next to a printed transaction history, close-up"
+  },
+  {
+   "id": "9.7",
+   "char": "BIL",
+   "prompt": "looking down at a sticky note, guilty expression"
+  },
+  {
+   "id": "9.11",
+   "char": "BIL",
+   "prompt": "looking at his sister with a guilty face in a law office"
+  },
+  {
+   "id": "9.12",
+   "char": null,
+   "prompt": "a 47-year-old Korean woman with shoulder-length black hair tied back, beige knit sweater, putting a hand on her brother's arm, determined"
+  },
+  {
+   "id": "10.1",
+   "char": null,
+   "prompt": "A living room floor at night covered with organized piles of documents and receipts, top-down view"
+  },
+  {
+   "id": "10.4",
+   "char": null,
+   "prompt": "Close-up of a Korean hospital payment certificate, text blurred, a woman's finger pointing at a name field"
+  },
+  {
+   "id": "10.6",
+   "char": null,
+   "prompt": "Twenty-seven ledgers laid in a row on a living room floor, top-down view, lamp light"
+  },
+  {
+   "id": "10.7",
+   "char": null,
+   "prompt": "a 47-year-old Korean woman with shoulder-length black hair tied back, beige knit sweater, sitting on the floor turning pages of an old ledger, then freezing, lamp light"
+  },
+  {
+   "id": "10.9",
+   "char": null,
+   "prompt": "Close-up of a handwritten ledger line with a number, Korean handwriting blurred, a pencil beside it"
+  },
+  {
+   "id": "10.12",
+   "char": null,
+   "prompt": "a 47-year-old Korean woman with shoulder-length black hair tied back, beige knit sweater, covering her mouth, remembering, uneasy expression, night"
+  },
+  {
+   "id": "10.13",
+   "char": "MOM",
+   "prompt": "on a building rooftop in summer looking at new waterproof coating, from a distance"
+  },
+  {
+   "id": "11.1",
+   "char": null,
+   "prompt": "A Korean bank counter, a clerk's hands passing a thick transaction statement, faces not visible"
+  },
+  {
+   "id": "11.3",
+   "char": null,
+   "prompt": "A highlighter marking one line on a printed bank statement, close-up, text unreadable"
+  },
+  {
+   "id": "11.7",
+   "char": null,
+   "prompt": "Simple split-screen diagram style: two bank passbooks with an arrow between them, clean infographic look"
+  },
+  {
+   "id": "11.8",
+   "char": "BIL",
+   "prompt": "staring at a bank statement in disbelief, glasses reflecting the paper"
+  },
+  {
+   "id": "11.9",
+   "char": null,
+   "prompt": "a 52-year-old Korean female lawyer in a dark suit, seen from behind or over the shoulder, face not visible, explaining calmly, holding a document, office window light"
+  },
+  {
+   "id": "11.12",
+   "char": null,
+   "prompt": "a 47-year-old Korean woman with shoulder-length black hair tied back, beige knit sweater, standing by an office window, not relieved, complicated feelings"
+  },
+  {
+   "id": "11.14",
+   "char": null,
+   "prompt": "a 52-year-old Korean female lawyer in a dark suit, seen from behind or over the shoulder, face not visible, closing a folder, looking out the window"
+  },
+  {
+   "id": "12.1",
+   "char": "BIL",
+   "prompt": "leaning on an apartment balcony railing at night, city lights, lonely"
+  },
+  {
+   "id": "12.2",
+   "char": "BIL",
+   "prompt": "the same man about 18 years younger, 25 years old, slim, pulling a suitcase at an airport departure hall in 2008, seen from behind and side"
+  },
+  {
+   "id": "12.4",
+   "char": "BIL",
+   "prompt": "on a balcony at night speaking quietly on the phone, guilty face"
+  },
+  {
+   "id": "12.6",
+   "char": null,
+   "prompt": "Old tax return documents and a 2008 ledger side by side on a table, close-up"
+  },
+  {
+   "id": "12.9",
+   "char": null,
+   "prompt": "a 52-year-old Korean female lawyer in a dark suit, seen from behind or over the shoulder, face not visible, pointing at a calculation on paper"
+  },
+  {
+   "id": "12.10",
+   "char": "BIL",
+   "prompt": "nodding with resolve at a law office table"
+  },
+  {
+   "id": "13.1",
+   "char": null,
+   "prompt": "Exterior of a Korean family court building in summer, bright harsh light"
+  },
+  {
+   "id": "13.4",
+   "char": null,
+   "prompt": "A laptop and a small speaker on a law office desk, an audio waveform on screen"
+  },
+  {
+   "id": "13.5",
+   "char": null,
+   "prompt": "Close-up of an oxygen mask and a nursing hospital bed in dim light, memory-like blur"
+  },
+  {
+   "id": "13.7",
+   "char": null,
+   "prompt": "a 47-year-old Korean woman with shoulder-length black hair tied back, beige knit sweater, with wide shocked eyes listening, law office, close-up"
+  },
+  {
+   "id": "13.8",
+   "char": "BIL",
+   "prompt": "gripping the back of a chair, shocked, law office"
+  },
+  {
+   "id": "13.12",
+   "char": null,
+   "prompt": "a 52-year-old Korean female lawyer in a dark suit, seen from behind or over the shoulder, face not visible, holding up three fingers while explaining legal requirements"
+  },
+  {
+   "id": "13.16",
+   "char": null,
+   "prompt": "A caregiver contract and payment receipts spread out on a law office table"
+  },
+  {
+   "id": "14.1",
+   "char": null,
+   "prompt": "a 47-year-old Korean woman with shoulder-length black hair tied back, beige knit sweater, alone at a kitchen table at night wearing one earphone, phone playback bar moving"
+  },
+  {
+   "id": "14.5",
+   "char": "MOM",
+   "prompt": "sitting beside a hospital bed at night, holding an old man's hand, anxious, dim light"
+  },
+  {
+   "id": "14.6",
+   "char": null,
+   "prompt": "a 78-year-old thin Korean man with short white hair, in a hospital bed with an oxygen cannula, eyes half closed, speaking weakly, dim night light"
+  },
+  {
+   "id": "14.9",
+   "char": "MOM",
+   "prompt": "by a hospital bed at night, pleading gently, tears in her eyes"
+  },
+  {
+   "id": "14.11",
+   "char": null,
+   "prompt": "The fourth-floor home of an old building at night, empty living room, moonlight"
+  },
+  {
+   "id": "14.14",
+   "char": null,
+   "prompt": "A blank sheet of paper and a pen on a hospital bedside table, untouched"
+  },
+  {
+   "id": "14.16",
+   "char": null,
+   "prompt": "a 47-year-old Korean woman with shoulder-length black hair tied back, beige knit sweater, taking out her earphone, tears rolling down, kitchen at night"
+  },
+  {
+   "id": "15.1",
+   "char": null,
+   "prompt": "A long bench in a Korean family court hallway, autumn light, empty"
+  },
+  {
+   "id": "15.2",
+   "char": "MOM",
+   "prompt": "sitting alone on one side of a long mediation table, small and tense, facing camera"
+  },
+  {
+   "id": "15.3",
+   "char": null,
+   "prompt": "Documents placed one by one on a mediation table, hands only"
+  },
+  {
+   "id": "15.5",
+   "char": "MOM",
+   "prompt": "at a mediation table, eyes down, gripping a handkerchief"
+  },
+  {
+   "id": "15.6",
+   "char": "MOM",
+   "prompt": "remembering a rooftop leak, speaking softly at the mediation table"
+  },
+  {
+   "id": "15.8",
+   "char": "MOM",
+   "prompt": "at a mediation table admitting with a trembling voice, touching her lower back"
+  },
+  {
+   "id": "15.9",
+   "char": "MOM",
+   "prompt": "at a mediation table, raising her face, eyes wet, honest and afraid"
+  },
+  {
+   "id": "15.11",
+   "char": "MOM",
+   "prompt": "close-up, frightened eyes, holding the handkerchief to her chest"
+  },
+  {
+   "id": "15.13",
+   "char": null,
+   "prompt": "a 47-year-old Korean woman with shoulder-length black hair tied back, beige knit sweater, looking straight across the mediation table, her expression softening"
+  },
+  {
+   "id": "15.16",
+   "char": "BIL",
+   "prompt": "beside his sister at the mediation table, conflicted"
+  },
+  {
+   "id": "15.17",
+   "char": null,
+   "prompt": "Flashback faded image: a young woman's hands counting nails in a 1980s hardware shop"
+  },
+  {
+   "id": "16.1",
+   "char": null,
+   "prompt": "End of a court hallway by a window, three people standing close, faces in shadow"
+  },
+  {
+   "id": "16.3",
+   "char": null,
+   "prompt": "Simple illustration of a building drawing split into three pieces on paper"
+  },
+  {
+   "id": "16.7",
+   "char": null,
+   "prompt": "Simple illustration: the three pieces of a building drawing joined back together and a cash envelope placed beside it"
+  },
+  {
+   "id": "16.10",
+   "char": "BIL",
+   "prompt": "in a court hallway counting on his fingers, serious"
+  },
+  {
+   "id": "16.11",
+   "char": null,
+   "prompt": "a 47-year-old Korean woman with shoulder-length black hair tied back, beige knit sweater, in a court hallway smiling bitterly"
+  },
+  {
+   "id": "16.12",
+   "char": "BIL",
+   "prompt": "giving a small reassuring smile to his sister in a hallway"
+  },
+  {
+   "id": "17.1",
+   "char": null,
+   "prompt": "Close-up of three red seals being stamped one after another on a court mediation document, text blurred"
+  },
+  {
+   "id": "17.8",
+   "char": null,
+   "prompt": "Three people walking down wide court steps separately, seen from behind and far away, autumn leaves"
+  },
+  {
+   "id": "17.10",
+   "char": "MOM",
+   "prompt": "at the bottom of court steps, turning back to look over her shoulder, autumn leaves"
+  },
+  {
+   "id": "17.12",
+   "char": null,
+   "prompt": "a 47-year-old Korean woman with shoulder-length black hair tied back, beige knit sweater, on court steps lowering her head, autumn"
+  },
+  {
+   "id": "18.1",
+   "char": null,
+   "prompt": "A small moving truck leaving a market street in early winter morning"
+  },
+  {
+   "id": "18.2",
+   "char": null,
+   "prompt": "a 47-year-old Korean woman with shoulder-length black hair tied back, beige knit sweater, mopping the stairs of an old building in the early morning, hair tied back"
+  },
+  {
+   "id": "18.3",
+   "char": "BIL",
+   "prompt": "standing at the bottom of the stairs with two coffees, smiling slightly"
+  },
+  {
+   "id": "18.5",
+   "char": null,
+   "prompt": "an old four-story Korean commercial building in a market district, pharmacy and snack shop on the ground floor in winter morning sunlight, peaceful"
+  },
+  {
+   "id": "18.7",
+   "char": null,
+   "prompt": "An old household account book and a ledger on a sunny windowsill in an empty room"
+  },
+  {
+   "id": "18.10",
+   "char": null,
+   "prompt": "A notary office desk with a pen and a will document, text blurred, calm light"
+  },
+  {
+   "id": "18.13",
+   "char": null,
+   "prompt": "Wide shot of an old four-story Korean commercial building in a market district, pharmacy and snack shop on the ground floor at sunset, camera pulling away"
+  }
+ ]
+}
