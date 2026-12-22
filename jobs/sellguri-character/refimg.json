@@ -33,6 +33,18 @@
    "id": "f_simple_box_blue",
    "size": "square",
    "prompt": "the raccoon dog waving one stubby arm and holding one small plain parcel box under the other arm, wearing a plain sky-blue t-shirt, no shorts"
+  },
+  {
+   "id": "g_glasses_calc",
+   "size": "square",
+   "edit": "orig/d.png",
+   "prompt": "Keep exactly the same character, face, proportions, thick rounded brown outline, sky-blue t-shirt, yellow shorts, pose and flat minimal style as image 1. Add big round glasses with a thick dark-brown frame and very light cream-white lenses, so the dot eyes are clearly visible inside the lenses and the brown eye patches still show around the glasses; glasses sit neatly on the nose. The arm on the right side of the picture now holds up a simple chunky calculator facing the viewer: white body, one mint-green blank screen, 3x3 blank rounded buttons, no digits or symbols. The other arm still waves. Smart, clever, friendly look. Keep it very simple, no extra details"
+  },
+  {
+   "id": "h_glasses_calc_bright",
+   "size": "square",
+   "edit": "orig/d.png",
+   "prompt": "Keep exactly the same character, face, proportions, thick rounded brown outline, sky-blue t-shirt, yellow shorts, pose and flat minimal style as image 1. Add big round glasses with a thick dark-brown frame and very light cream-white lenses, so the dot eyes are clearly visible inside the lenses and the brown eye patches still show around the glasses; glasses sit neatly on the nose. The arm on the right side of the picture now holds up a simple chunky calculator facing the viewer: white body, one mint-green blank screen, 3x3 blank rounded buttons, no digits or symbols. The other arm still waves. Smart, clever, friendly look. Keep it very simple, no extra details. Also change the fur to a brighter, warmer light caramel-yellow brown, while keeping the eye patches a clearly darker medium brown"
   }
  ]
 }
