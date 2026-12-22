@@ -2,6 +2,9 @@
  "shots": {
   "a_hoodie": "gpt-image-2",
   "b_tshirt": "gpt-image-2",
-  "c_boss": "gpt-image-2"
+  "c_boss": "gpt-image-2",
+  "d_simple_tshirt": "gpt-image-2",
+  "e_simple_box": "gpt-image-2",
+  "f_simple_box_blue": "gpt-image-2"
  }
 }
