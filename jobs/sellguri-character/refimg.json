@@ -1,0 +1,23 @@
+{
+ "style": "Original mascot character design. Cute Korean sticker-style 2D flat illustration, thick rounded dark-brown outline with slightly hand-drawn line, flat pastel fills, no gradients, oversized round head with a small chubby body (about 2 heads tall), simple small oval eyes, tiny nose, soft smile. The animal is clearly a raccoon dog / raccoon: gray-brown fur, dark mask patches around both eyes, cream muzzle, small rounded ears, fluffy tail with dark rings. NOT a fox, NOT orange fur. Full body, front facing, centered, generous margin, plain solid white background. Reads clearly when shrunk to a tiny circular profile picture. No text, no letters, no numbers, no logos, no watermark, no leaf, no apron, no vest. Must not resemble any existing game, anime or brand character",
+ "size": "portrait",
+ "quality": "medium",
+ "chars": {},
+ "shots": [
+  {
+   "id": "a_hoodie",
+   "size": "square",
+   "prompt": "a cheerful raccoon online seller waving one paw, wearing an orange hoodie, hugging a plain blank cardboard parcel box with the other arm, a pen tucked behind one ear"
+  },
+  {
+   "id": "b_tshirt",
+   "size": "square",
+   "prompt": "a cheerful raccoon online seller waving one paw, wearing a sky-blue t-shirt with a simple small parcel-box icon on the chest and yellow shorts, holding a small calculator with blank keys in the other paw"
+  },
+  {
+   "id": "c_boss",
+   "size": "square",
+   "prompt": "a clever, confident raccoon online seller with a sly friendly smile, wearing a mustard-yellow knit sweater and round glasses, sitting on top of a plain blank cardboard parcel box, one paw giving a thumbs up"
+  }
+ ]
+}
