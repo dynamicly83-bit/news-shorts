@@ -40,9 +40,9 @@ def main():
     im = Image.alpha_composite(im, ov); d = ImageDraw.Draw(im)
     y = 250
     if t.get("tag"):
-        f = font(52); w = d.textlength(t["tag"], font=f)
-        d.rounded_rectangle(((W - w) / 2 - 26, y, (W + w) / 2 + 26, y + 84), 16, fill=R)
-        d.text((W / 2, y + 40), t["tag"], font=f, fill=WH, anchor="mm"); y += 130
+        f = font(78); w = d.textlength(t["tag"], font=f)   # 시니어용: 꼬리표 크게
+        d.rounded_rectangle(((W - w) / 2 - 40, y, (W + w) / 2 + 40, y + 124), 22, fill=R, outline=WH, width=6)
+        d.text((W / 2, y + 60), t["tag"], font=f, fill=WH, anchor="mm"); y += 170
     sz = fit_line(d, lines[0], 96)
     d.text((W / 2, y + sz / 2), lines[0], font=font(sz), fill=WH, anchor="mm", stroke_width=9, stroke_fill=K); y += sz + 50
     sz = fit_line(d, lines[1], 132)

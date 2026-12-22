@@ -27,8 +27,10 @@ def panel(pairs):
     for y in range(H//2,H): od.line([(0,y),(W,y)],fill=(0,0,0,int(230*(y-H//2)/(H//2))))
     return Image.alpha_composite(im.convert("RGBA"),ov)
 Y,WH,R,K=(255,226,40),(255,255,255),(255,52,52),(0,0,0)
-def tag(d,txt,x,y,bg=(255,52,52)):
-    f=font(40); w=d.textlength(txt,font=f); d.rounded_rectangle((x,y,x+w+36,y+64),12,fill=bg); d.text((x+18,y+4),txt,font=f,fill=WH)
+def tag(d,txt,x=None,y=None,bg=(230,30,30)):
+    # 시니어용: 꼬리표를 화면 가운데에 크게 (뒤 그림은 가려져도 됨)
+    f=font(66); w=d.textlength(txt,font=f); x=(W-w)/2-40; y=270
+    d.rounded_rectangle((x,y,x+w+80,y+104),20,fill=bg,outline=(255,255,255),width=5); d.text((W/2,y+50),txt,font=f,fill=WH,anchor="mm")
 # A: 새어머니 + 건물
 im=panel([("s1_l6",640,0.55,0.3),("s1_l2",640,0.5,0.3)]); d=ImageDraw.Draw(im)
 tag(d,"사십구재 날 저녁",30,30)
