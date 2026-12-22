@@ -1,5 +1,5 @@
 {
- "style": "Original mascot character design. Cute Korean sticker-style 2D flat illustration, thick rounded dark-brown outline with slightly hand-drawn line, flat pastel fills, no gradients, oversized round head with a small chubby body (about 2 heads tall), simple small oval eyes, tiny nose, soft smile. The animal is clearly a raccoon dog / raccoon: gray-brown fur, dark mask patches around both eyes, cream muzzle, small rounded ears, fluffy tail with dark rings. NOT a fox, NOT orange fur. Full body, front facing, centered, generous margin, plain solid white background. Reads clearly when shrunk to a tiny circular profile picture. No text, no letters, no numbers, no logos, no watermark, no leaf, no apron, no vest. Must not resemble any existing game, anime or brand character",
+ "style": "Original mascot character, EXTREMELY SIMPLE minimal kawaii sticker doodle, as if drawn with very few strokes. Thick smooth rounded warm-brown outline (not black), completely flat colors, only 4 to 5 colors in total, no gradients, no shading, no texture, no fur strands, no hair tuft, no fingers, no paw pads, no wrinkles. Very big wide rounded head, tiny simple body with stubby mitten arms and legs. The animal is a raccoon dog in BRIGHT WARM LIGHT BROWN / caramel-beige fur, cream lower face, two simple soft medium-brown oval patches around the eyes (medium brown, not black, not gray), small dark-brown dot eyes, tiny oval nose, small smile, soft peach blush, small round ears, chubby tail with just two simple brown stripes. Clearly a raccoon dog, not a fox, not a bear. Cheerful bright look. Full body, front facing, centered, generous margin, plain solid white background. Readable as a tiny circular profile picture. No text, letters, numbers, logos, watermark, leaf, apron or vest. Must not resemble any existing game, anime or brand character",
  "size": "portrait",
  "quality": "medium",
  "chars": {},
@@ -18,6 +18,21 @@
    "id": "c_boss",
    "size": "square",
    "prompt": "a clever, confident raccoon online seller with a sly friendly smile, wearing a mustard-yellow knit sweater and round glasses, sitting on top of a plain blank cardboard parcel box, one paw giving a thumbs up"
+  },
+  {
+   "id": "d_simple_tshirt",
+   "size": "square",
+   "prompt": "the raccoon dog waving one stubby arm, wearing a plain sky-blue t-shirt and yellow shorts, nothing in its hands"
+  },
+  {
+   "id": "e_simple_box",
+   "size": "square",
+   "prompt": "the raccoon dog hugging one plain simple parcel box in front of its body with both stubby arms, wearing a plain orange t-shirt"
+  },
+  {
+   "id": "f_simple_box_blue",
+   "size": "square",
+   "prompt": "the raccoon dog waving one stubby arm and holding one small plain parcel box under the other arm, wearing a plain sky-blue t-shirt, no shorts"
   }
  ]
 }
