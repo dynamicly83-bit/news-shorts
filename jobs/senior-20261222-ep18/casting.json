@@ -1,0 +1,58 @@
+{
+ "narrator": {
+  "name": "해설",
+  "voice_id": "ksaI0TCD9BstzEzlxj4q",
+  "heygen_name": "Seulki - Inviting, Calm and Measured",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "jeongmin": {
+  "name": "정민(47)",
+  "voice_id": "8MwPLtBplylvbrksiBOC",
+  "heygen_name": "Chungman - Meditative, Clear and Soft",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "youngsook": {
+  "name": "영숙(64)",
+  "voice_id": "ZjAPD4f11zlnEnZpKDgo",
+  "heygen_name": "",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "jeongwoo": {
+  "name": "정우(43)",
+  "voice_id": "ZJCNdZEjYwkOElxugmW2",
+  "heygen_name": "",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "sangcheol": {
+  "name": "상철(78)",
+  "voice_id": "UmYoqGlufKxhJ6NCx5Mv",
+  "heygen_name": "Jang Ho - Serious, Husky and Measured",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "lawyer": {
+  "name": "윤변호사(52)",
+  "voice_id": "ETPP7D0aZVdEj12Aa7ho",
+  "heygen_name": "Selly Han - Warm, Calm and Steady",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "mother": {
+  "name": "어머니(30대 회상)",
+  "voice_id": "uyVNoMrnUku1dZyVEXwD",
+  "heygen_name": "Anna Kim - Tender, Calm and Clear",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "mediator": {
+  "name": "조정위원(62)",
+  "voice_id": "5ON5Fnz24cnOozEQfGAm",
+  "heygen_name": "Namchun - Encouraging and Natural",
+  "provider": "elevenlabs",
+  "preview": ""
+ }
+}
