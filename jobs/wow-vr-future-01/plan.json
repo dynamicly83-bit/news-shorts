@@ -1,0 +1,439 @@
+{
+ "name": "와우_VR_찐낭만_롱폼",
+ "sources": {
+  "fx1": {
+   "file": "fx_01.mp4",
+   "credit": "영상: Ready Player One 공식 예고편 © Warner Bros. · Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx2": {
+   "file": "fx_02.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx3": {
+   "file": "fx_03.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx4": {
+   "file": "fx_04.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx5": {
+   "file": "fx_05.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx6": {
+   "file": "fx_06.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx7": {
+   "file": "fx_07.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx8": {
+   "file": "fx_08.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx9": {
+   "file": "fx_09.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx10": {
+   "file": "fx_10.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx11": {
+   "file": "fx_11.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx12": {
+   "file": "fx_12.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx13": {
+   "file": "fx_13.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx14": {
+   "file": "fx_14.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx15": {
+   "file": "fx_15.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx16": {
+   "file": "fx_16.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx17": {
+   "file": "fx_17.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx18": {
+   "file": "fx_18.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx19": {
+   "file": "fx_19.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx20": {
+   "file": "fx_20.mp4",
+   "credit": "영상: LunarGaming · CC BY",
+   "kind": "video"
+  },
+  "fx21": {
+   "file": "fx_21.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx22": {
+   "file": "fx_22.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx23": {
+   "file": "fx_23.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx24": {
+   "file": "fx_24.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx25": {
+   "file": "fx_25.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx26": {
+   "file": "fx_26.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx27": {
+   "file": "fx_27.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx28": {
+   "file": "fx_28.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx29": {
+   "file": "fx_29.mp4",
+   "credit": "영상: Itsfred_ttv · CC BY · Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx30": {
+   "file": "fx_30.mp4",
+   "credit": "영상: Itsfred_ttv · CC BY · Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx31": {
+   "file": "fx_31.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx32": {
+   "file": "fx_32.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx33": {
+   "file": "fx_33.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx34": {
+   "file": "fx_34.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx35": {
+   "file": "fx_35.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx36": {
+   "file": "fx_36.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx37": {
+   "file": "fx_37.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx38": {
+   "file": "fx_38.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx39": {
+   "file": "fx_39.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx40": {
+   "file": "fx_40.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx41": {
+   "file": "fx_41.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx42": {
+   "file": "fx_42.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx43": {
+   "file": "fx_43.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  }
+ },
+ "shots": [
+  {
+   "src": "fx1",
+   "ss": 0,
+   "chapter": "오프닝",
+   "fade": "in"
+  },
+  {
+   "src": "fx2",
+   "ss": 0,
+   "chapter": "오프닝"
+  },
+  {
+   "src": "fx3",
+   "ss": 0,
+   "chapter": "오프닝"
+  },
+  {
+   "src": "fx4",
+   "ss": 0,
+   "chapter": "오프닝"
+  },
+  {
+   "src": "fx5",
+   "ss": 0,
+   "chapter": "왜 아직도 와우인가"
+  },
+  {
+   "src": "fx6",
+   "ss": 0,
+   "chapter": "왜 아직도 와우인가"
+  },
+  {
+   "src": "fx7",
+   "ss": 0,
+   "chapter": "왜 아직도 와우인가"
+  },
+  {
+   "src": "fx8",
+   "ss": 0,
+   "chapter": "왜 아직도 와우인가"
+  },
+  {
+   "src": "fx9",
+   "ss": 0,
+   "chapter": "왜 아직도 와우인가"
+  },
+  {
+   "src": "fx10",
+   "ss": 0,
+   "chapter": "왜 아직도 와우인가"
+  },
+  {
+   "src": "fx11",
+   "ss": 0,
+   "chapter": "왜 아직도 와우인가"
+  },
+  {
+   "src": "fx12",
+   "ss": 0,
+   "chapter": "① 눈"
+  },
+  {
+   "src": "fx13",
+   "ss": 0,
+   "chapter": "① 눈"
+  },
+  {
+   "src": "fx14",
+   "ss": 0,
+   "chapter": "① 눈"
+  },
+  {
+   "src": "fx15",
+   "ss": 0,
+   "chapter": "① 눈"
+  },
+  {
+   "src": "fx16",
+   "ss": 0,
+   "chapter": "① 눈"
+  },
+  {
+   "src": "fx17",
+   "ss": 0,
+   "chapter": "② 머리"
+  },
+  {
+   "src": "fx18",
+   "ss": 0,
+   "chapter": "② 머리"
+  },
+  {
+   "src": "fx19",
+   "ss": 0,
+   "chapter": "② 머리"
+  },
+  {
+   "src": "fx20",
+   "ss": 0,
+   "chapter": "② 머리"
+  },
+  {
+   "src": "fx21",
+   "ss": 0,
+   "chapter": "② 머리"
+  },
+  {
+   "src": "fx22",
+   "ss": 0,
+   "chapter": "② 머리"
+  },
+  {
+   "src": "fx23",
+   "ss": 0,
+   "chapter": "③ 영혼"
+  },
+  {
+   "src": "fx24",
+   "ss": 0,
+   "chapter": "③ 영혼"
+  },
+  {
+   "src": "fx25",
+   "ss": 0,
+   "chapter": "③ 영혼"
+  },
+  {
+   "src": "fx26",
+   "ss": 0,
+   "chapter": "③ 영혼"
+  },
+  {
+   "src": "fx27",
+   "ss": 0,
+   "chapter": "③ 영혼"
+  },
+  {
+   "src": "fx28",
+   "ss": 0,
+   "chapter": "③ 영혼"
+  },
+  {
+   "src": "fx29",
+   "ss": 0,
+   "chapter": "④ 몸"
+  },
+  {
+   "src": "fx30",
+   "ss": 0,
+   "chapter": "④ 몸"
+  },
+  {
+   "src": "fx31",
+   "ss": 0,
+   "chapter": "④ 몸"
+  },
+  {
+   "src": "fx32",
+   "ss": 0,
+   "chapter": "④ 몸"
+  },
+  {
+   "src": "fx33",
+   "ss": 0,
+   "chapter": "조각은 이미 다 나왔다"
+  },
+  {
+   "src": "fx34",
+   "ss": 0,
+   "chapter": "조각은 이미 다 나왔다"
+  },
+  {
+   "src": "fx35",
+   "ss": 0,
+   "chapter": "조각은 이미 다 나왔다"
+  },
+  {
+   "src": "fx36",
+   "ss": 0,
+   "chapter": "찐 낭만의 시대"
+  },
+  {
+   "src": "fx37",
+   "ss": 0,
+   "chapter": "찐 낭만의 시대"
+  },
+  {
+   "src": "fx38",
+   "ss": 0,
+   "chapter": "찐 낭만의 시대"
+  },
+  {
+   "src": "fx39",
+   "ss": 0,
+   "chapter": "찐 낭만의 시대"
+  },
+  {
+   "src": "fx40",
+   "ss": 0,
+   "chapter": "찐 낭만의 시대"
+  },
+  {
+   "src": "fx41",
+   "ss": 0,
+   "chapter": "찐 낭만의 시대"
+  },
+  {
+   "src": "fx42",
+   "ss": 0,
+   "chapter": "여러분은?"
+  },
+  {
+   "src": "fx43",
+   "ss": 0,
+   "chapter": "여러분은?",
+   "fade": "out"
+  }
+ ]
+}
