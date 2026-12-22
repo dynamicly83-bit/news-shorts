@@ -56,6 +56,18 @@
    "id": "j_angular_navy",
    "size": "square",
    "prompt": "HEAD SHAPE: not round. A wide, slightly flattened head with a gently domed top whose sides flare out into one soft pointed cheek corner on each side at mouth level, then taper to a soft narrower chin, like a wide rounded pentagon. EARS: larger triangular ears with softly rounded tips, set wide apart on the upper corners, dark-brown tips. Bright caramel light-brown fur, cream lower face. Medium-brown raccoon eye patches slanting outward toward the cheek corners, small oval eyes placed wide apart, small nose, tiny gentle smile, plain peach oval blush. Big round thin dark-brown glasses with cream lenses. Chubby striped raccoon tail (clearly a raccoon, not a fox). Small simple body with stubby limbs. Wearing a plain navy t-shirt with a small simple parcel-box icon on the chest and beige shorts, holding a small simple white calculator with a blank screen and blank buttons in one stubby hand, other arm waving"
+  },
+  {
+   "id": "k_round_patch",
+   "size": "square",
+   "edit": "orig/i.png",
+   "prompt": "Keep the character of image 1: same hood, mint-green hoodie, calculator, waving arm, ringed raccoon tail and simple flat style. Changes: fur becomes warm milk-tea brown (clearly brown, not orange, not yellow); ears a little shorter and rounder like a raccoon; cheek corners softer. EYE AREA: only a soft round darker-brown shaded circle around each eye, like two neat round patches, not a band and not reaching the cheeks; simple small dark oval eyes with a tiny white highlight inside. BLUSH: replace the oval blush with two or three short loose crayon strokes in soft coral pink on each cheek, hand-drawn feeling. Outline slightly wobbly and hand-drawn, warm brown. Even simpler and cuter. Remove the glasses completely"
+  },
+  {
+   "id": "l_round_patch_glasses",
+   "size": "square",
+   "edit": "orig/i.png",
+   "prompt": "Keep the character of image 1: same hood, mint-green hoodie, calculator, waving arm, ringed raccoon tail and simple flat style. Changes: fur becomes warm milk-tea brown (clearly brown, not orange, not yellow); ears a little shorter and rounder like a raccoon; cheek corners softer. EYE AREA: only a soft round darker-brown shaded circle around each eye, like two neat round patches, not a band and not reaching the cheeks; simple small dark oval eyes with a tiny white highlight inside. BLUSH: replace the oval blush with two or three short loose crayon strokes in soft coral pink on each cheek, hand-drawn feeling. Outline slightly wobbly and hand-drawn, warm brown. Even simpler and cuter. Keep the glasses but make them thin-framed with fully transparent lenses, slightly larger than the round patches, so the round patches and eyes are clearly visible inside"
   }
  ]
 }
