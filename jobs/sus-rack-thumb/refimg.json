@@ -1,0 +1,29 @@
+{
+ "style": "",
+ "size": "portrait",
+ "quality": "high",
+ "chars": {},
+ "shots": [
+  {
+   "id": "a_white_items",
+   "size": "square",
+   "quality": "high",
+   "prompt": "Edit this product photo. The product is ONLY the LEFT, longer stainless steel wire rack. Remove the second, shorter empty rack on the right completely. Keep the left rack's real construction and proportions exactly: long narrow rectangle, one flat steel band rail around all four sides with rounded corners, a raised round-wire handle loop at each short end that continues down into the legs, four short legs with small steel cap feet, bottom grid of thin parallel cross wires with one wire running lengthwise under them inside a rounded wire frame. Do not add tiers, hooks, extra rails or change its length. The small engraving on the front band reads exactly 'SUS 304', small and crisp. No other text, no logos, blank bottle labels. Photorealistic premium e-commerce product photography, razor sharp thin wires, clean bright neutral white balance, crisp steel reflections. Square image. The whole rack is fully in frame, centered, filling about 88 percent of the image width, nothing cropped. Pure white #FFFFFF seamless background, no tiles, no sink, only a soft contact shadow. Three-quarter high angle like the original. The rack holds the same items as the original: a white round pump bottle, a dark olive-brown glass pump bottle with a blank cream label, a white square pump bottle, and a white cup with a makeup brush and a toothbrush. Give the white bottles gentle grey edge shading so they separate from the white background.",
+   "edit": "orig/src.png"
+  },
+  {
+   "id": "b_white_empty",
+   "size": "square",
+   "quality": "high",
+   "prompt": "Edit this product photo. The product is ONLY the LEFT, longer stainless steel wire rack. Remove the second, shorter empty rack on the right completely. Keep the left rack's real construction and proportions exactly: long narrow rectangle, one flat steel band rail around all four sides with rounded corners, a raised round-wire handle loop at each short end that continues down into the legs, four short legs with small steel cap feet, bottom grid of thin parallel cross wires with one wire running lengthwise under them inside a rounded wire frame. Do not add tiers, hooks, extra rails or change its length. The small engraving on the front band reads exactly 'SUS 304', small and crisp. No other text, no logos, blank bottle labels. Photorealistic premium e-commerce product photography, razor sharp thin wires, clean bright neutral white balance, crisp steel reflections. Square image. The whole rack is fully in frame, centered, filling about 88 percent of the image width, nothing cropped. Pure white #FFFFFF seamless background, no tiles, no sink, only a soft contact shadow. Remove all bottles, cup and brushes: the rack is empty so the whole bottom grid is visible. Three-quarter high angle like the original.",
+   "edit": "orig/src.png"
+  },
+  {
+   "id": "c_bath",
+   "size": "square",
+   "quality": "high",
+   "prompt": "Edit this product photo. The product is ONLY the LEFT, longer stainless steel wire rack. Remove the second, shorter empty rack on the right completely. Keep the left rack's real construction and proportions exactly: long narrow rectangle, one flat steel band rail around all four sides with rounded corners, a raised round-wire handle loop at each short end that continues down into the legs, four short legs with small steel cap feet, bottom grid of thin parallel cross wires with one wire running lengthwise under them inside a rounded wire frame. Do not add tiers, hooks, extra rails or change its length. The small engraving on the front band reads exactly 'SUS 304', small and crisp. No other text, no logos, blank bottle labels. Photorealistic premium e-commerce product photography, razor sharp thin wires, clean bright neutral white balance, crisp steel reflections. Square image. The whole rack is fully in frame, centered, filling about 88 percent of the image width, nothing cropped. Bright bathroom scene: the rack stands on a clean white counter in front of softly blurred warm light-grey large tiles, gentle morning daylight from the left, a hint of blurred green eucalyptus at the edge of the background. The rack holds the same items as the original: white round pump bottle, dark olive-brown glass pump bottle with a blank label, white square pump bottle, white cup with makeup brush and toothbrush.",
+   "edit": "orig/src.png"
+  }
+ ]
+}
