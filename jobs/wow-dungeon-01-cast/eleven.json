@@ -1,0 +1,119 @@
+{
+ "voice_id": "ORfDxGni2FpVI9mXoZhY",
+ "voice_name": "Ji-hwan",
+ "model": "eleven_v4",
+ "lines": [
+  {
+   "text": "어리석은 것들! 우린 정의의 수호자란 말이다!",
+   "voice_id": "ORfDxGni2FpVI9mXoZhY",
+   "model": "eleven_v4",
+   "stability": 0.3,
+   "style": 0.8,
+   "speed": 1.0
+  },
+  {
+   "text": "왕국이 우릴 잊었다면, 우리 땅은 우리가 지킬 수밖에.",
+   "voice_id": "UmYoqGlufKxhJ6NCx5Mv",
+   "model": "eleven_v4",
+   "stability": 0.45,
+   "style": 0.5,
+   "speed": 1.0
+  },
+  {
+   "text": "에드윈 밴클리프… 석공 조합의 그 밴클리프 말인가.",
+   "voice_id": "ZJCNdZEjYwkOElxugmW2",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "style": 0.4,
+   "speed": 0.98
+  },
+  {
+   "text": "살려만 주면… 두목이 숨은 곳까지 데려다줄게.",
+   "voice_id": "nrHAD53jYEGsNyVoQiv6",
+   "model": "eleven_v4",
+   "stability": 0.3,
+   "style": 0.7,
+   "speed": 1.05
+  },
+  {
+   "text": "저 아래야. 죽음의 폐광.",
+   "voice_id": "nrHAD53jYEGsNyVoQiv6",
+   "model": "eleven_v4",
+   "stability": 0.3,
+   "style": 0.7,
+   "speed": 1.05
+  },
+  {
+   "text": "감히 데피아즈단에 맞서려 하다니!",
+   "voice_id": "ORfDxGni2FpVI9mXoZhY",
+   "model": "eleven_v4",
+   "stability": 0.3,
+   "style": 0.8,
+   "speed": 1.0
+  },
+  {
+   "text": "에드윈… 결국 이렇게 됐구먼. 그 친구가 바란 건 그저 일한 만큼의 대가였는데.",
+   "voice_id": "jB1Cifc2UQbq1gR3wnb0",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "style": 0.5,
+   "speed": 0.97
+  },
+  {
+   "text": "몇 년 동안 아무도 안 찾아오던 놈한테, 요즘 매주 찾아오는 손님이 있었소.",
+   "voice_id": "5ON5Fnz24cnOozEQfGAm",
+   "model": "eleven_v4",
+   "stability": 0.4,
+   "style": 0.5,
+   "speed": 1.0
+  },
+  {
+   "text": "그래, 서부 몰락지대에선 무슨 소식인가.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.45,
+   "style": 0.6,
+   "speed": 0.97
+  },
+  {
+   "text": "밴클리프 님의 계획은 차질 없이 진행되고 있습니다.",
+   "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "style": 0.4,
+   "speed": 0.95
+  },
+  {
+   "text": "이 보고서를 폐하께 꼭 직접 전해 주게.",
+   "voice_id": "jB1Cifc2UQbq1gR3wnb0",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "style": 0.5,
+   "speed": 0.97
+  },
+  {
+   "text": "폐하께서는 자리를 비우셨어요. 당신이 한 일은… 제가 잘 기억해 두죠.",
+   "voice_id": "ETPP7D0aZVdEj12Aa7ho",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "style": 0.6,
+   "speed": 0.95
+  },
+  {
+   "text": "어리석은 것들! 우린 정의의 수호자란 말이다!",
+   "voice_id": "ORfDxGni2FpVI9mXoZhY",
+   "model": "eleven_v4",
+   "stability": 0.3,
+   "style": 0.8,
+   "speed": 1.0
+  },
+  {
+   "text": "어리석은 것들! 우린 정의의 수호자란 말이다!",
+   "voice_id": "ORfDxGni2FpVI9mXoZhY",
+   "model": "eleven_v4",
+   "stability": 0.3,
+   "style": 0.8,
+   "speed": 1.0
+  }
+ ]
+}
