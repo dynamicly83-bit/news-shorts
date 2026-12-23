@@ -1,0 +1,819 @@
+{
+ "name": "와우_스토리_총정리_롱폼",
+ "sources": {
+  "fx1": {
+   "file": "fx_01.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx2": {
+   "file": "fx_02.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx3": {
+   "file": "fx_03.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx4": {
+   "file": "fx_04.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx5": {
+   "file": "fx_05.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx6": {
+   "file": "fx_06.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx7": {
+   "file": "fx_07.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx8": {
+   "file": "fx_08.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx9": {
+   "file": "fx_09.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx10": {
+   "file": "fx_10.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx11": {
+   "file": "fx_11.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx12": {
+   "file": "fx_12.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx13": {
+   "file": "fx_13.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx14": {
+   "file": "fx_14.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx15": {
+   "file": "fx_15.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx16": {
+   "file": "fx_16.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx17": {
+   "file": "fx_17.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx18": {
+   "file": "fx_18.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx19": {
+   "file": "fx_19.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx20": {
+   "file": "fx_20.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx21": {
+   "file": "fx_21.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx22": {
+   "file": "fx_22.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx23": {
+   "file": "fx_23.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx24": {
+   "file": "fx_24.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx25": {
+   "file": "fx_25.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx26": {
+   "file": "fx_26.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx27": {
+   "file": "fx_27.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx28": {
+   "file": "fx_28.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx29": {
+   "file": "fx_29.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx30": {
+   "file": "fx_30.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx31": {
+   "file": "fx_31.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx32": {
+   "file": "fx_32.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx33": {
+   "file": "fx_33.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx34": {
+   "file": "fx_34.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx35": {
+   "file": "fx_35.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx36": {
+   "file": "fx_36.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx37": {
+   "file": "fx_37.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx38": {
+   "file": "fx_38.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx39": {
+   "file": "fx_39.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx40": {
+   "file": "fx_40.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx41": {
+   "file": "fx_41.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx42": {
+   "file": "fx_42.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx43": {
+   "file": "fx_43.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx44": {
+   "file": "fx_44.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx45": {
+   "file": "fx_45.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx46": {
+   "file": "fx_46.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx47": {
+   "file": "fx_47.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx48": {
+   "file": "fx_48.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx49": {
+   "file": "fx_49.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx50": {
+   "file": "fx_50.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx51": {
+   "file": "fx_51.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx52": {
+   "file": "fx_52.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx53": {
+   "file": "fx_53.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx54": {
+   "file": "fx_54.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx55": {
+   "file": "fx_55.mp4",
+   "credit": "영상: Esfand (CC BY)",
+   "kind": "video"
+  },
+  "fx56": {
+   "file": "fx_56.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx57": {
+   "file": "fx_57.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx58": {
+   "file": "fx_58.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx59": {
+   "file": "fx_59.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx60": {
+   "file": "fx_60.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx61": {
+   "file": "fx_61.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx62": {
+   "file": "fx_62.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx63": {
+   "file": "fx_63.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx64": {
+   "file": "fx_64.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx65": {
+   "file": "fx_65.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx66": {
+   "file": "fx_66.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx67": {
+   "file": "fx_67.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx68": {
+   "file": "fx_68.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx69": {
+   "file": "fx_69.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx70": {
+   "file": "fx_70.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx71": {
+   "file": "fx_71.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx72": {
+   "file": "fx_72.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx73": {
+   "file": "fx_73.mp4",
+   "credit": "영상: Esfand (CC BY) · Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx74": {
+   "file": "fx_74.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx75": {
+   "file": "fx_75.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx76": {
+   "file": "fx_76.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx77": {
+   "file": "fx_77.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx78": {
+   "file": "fx_78.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx79": {
+   "file": "fx_79.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx80": {
+   "file": "fx_80.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  },
+  "fx81": {
+   "file": "fx_81.mp4",
+   "credit": "영상: Blizzard Entertainment",
+   "kind": "video"
+  }
+ },
+ "shots": [
+  {
+   "src": "fx1",
+   "ss": 0,
+   "chapter": "오프닝",
+   "fade": "in"
+  },
+  {
+   "src": "fx2",
+   "ss": 0,
+   "chapter": "오프닝"
+  },
+  {
+   "src": "fx3",
+   "ss": 0,
+   "chapter": "오프닝"
+  },
+  {
+   "src": "fx4",
+   "ss": 0,
+   "chapter": "오프닝"
+  },
+  {
+   "src": "fx5",
+   "ss": 0,
+   "chapter": "오프닝"
+  },
+  {
+   "src": "fx6",
+   "ss": 0,
+   "chapter": "1막 · 두 세계의 충돌"
+  },
+  {
+   "src": "fx7",
+   "ss": 0,
+   "chapter": "1막 · 두 세계의 충돌"
+  },
+  {
+   "src": "fx8",
+   "ss": 0,
+   "chapter": "1막 · 두 세계의 충돌"
+  },
+  {
+   "src": "fx9",
+   "ss": 0,
+   "chapter": "1막 · 두 세계의 충돌"
+  },
+  {
+   "src": "fx10",
+   "ss": 0,
+   "chapter": "1막 · 두 세계의 충돌"
+  },
+  {
+   "src": "fx11",
+   "ss": 0,
+   "chapter": "1막 · 두 세계의 충돌"
+  },
+  {
+   "src": "fx12",
+   "ss": 0,
+   "chapter": "1막 · 두 세계의 충돌"
+  },
+  {
+   "src": "fx13",
+   "ss": 0,
+   "chapter": "1막 · 두 세계의 충돌"
+  },
+  {
+   "src": "fx14",
+   "ss": 0,
+   "chapter": "1막 · 두 세계의 충돌"
+  },
+  {
+   "src": "fx15",
+   "ss": 0,
+   "chapter": "1막 · 두 세계의 충돌"
+  },
+  {
+   "src": "fx16",
+   "ss": 0,
+   "chapter": "1막 · 두 세계의 충돌"
+  },
+  {
+   "src": "fx17",
+   "ss": 0,
+   "chapter": "1막 · 두 세계의 충돌"
+  },
+  {
+   "src": "fx18",
+   "ss": 0,
+   "chapter": "1막 · 두 세계의 충돌"
+  },
+  {
+   "src": "fx19",
+   "ss": 0,
+   "chapter": "1막 · 두 세계의 충돌"
+  },
+  {
+   "src": "fx20",
+   "ss": 0,
+   "chapter": "1막 · 두 세계의 충돌"
+  },
+  {
+   "src": "fx21",
+   "ss": 0,
+   "chapter": "1막 · 두 세계의 충돌"
+  },
+  {
+   "src": "fx22",
+   "ss": 0,
+   "chapter": "1막 · 두 세계의 충돌"
+  },
+  {
+   "src": "fx23",
+   "ss": 0,
+   "chapter": "1막 · 두 세계의 충돌"
+  },
+  {
+   "src": "fx24",
+   "ss": 0,
+   "chapter": "1막 · 두 세계의 충돌"
+  },
+  {
+   "src": "fx25",
+   "ss": 0,
+   "chapter": "1막 · 두 세계의 충돌"
+  },
+  {
+   "src": "fx26",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx27",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx28",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx29",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx30",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx31",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx32",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx33",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx34",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx35",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx36",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx37",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx38",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx39",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx40",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx41",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx42",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx43",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx44",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx45",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx46",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx47",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx48",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx49",
+   "ss": 0,
+   "chapter": "2막 · 왕자의 타락"
+  },
+  {
+   "src": "fx50",
+   "ss": 0,
+   "chapter": "3막 · 우리가 기억하는 와우"
+  },
+  {
+   "src": "fx51",
+   "ss": 0,
+   "chapter": "3막 · 우리가 기억하는 와우"
+  },
+  {
+   "src": "fx52",
+   "ss": 0,
+   "chapter": "3막 · 우리가 기억하는 와우"
+  },
+  {
+   "src": "fx53",
+   "ss": 0,
+   "chapter": "3막 · 우리가 기억하는 와우"
+  },
+  {
+   "src": "fx54",
+   "ss": 0,
+   "chapter": "3막 · 우리가 기억하는 와우"
+  },
+  {
+   "src": "fx55",
+   "ss": 0,
+   "chapter": "3막 · 우리가 기억하는 와우"
+  },
+  {
+   "src": "fx56",
+   "ss": 0,
+   "chapter": "분기점"
+  },
+  {
+   "src": "fx57",
+   "ss": 0,
+   "chapter": "분기점"
+  },
+  {
+   "src": "fx58",
+   "ss": 0,
+   "chapter": "분기점"
+  },
+  {
+   "src": "fx59",
+   "ss": 0,
+   "chapter": "분기점"
+  },
+  {
+   "src": "fx60",
+   "ss": 0,
+   "chapter": "4막 · 문을 넘어간 아제로스"
+  },
+  {
+   "src": "fx61",
+   "ss": 0,
+   "chapter": "4막 · 문을 넘어간 아제로스"
+  },
+  {
+   "src": "fx62",
+   "ss": 0,
+   "chapter": "4막 · 문을 넘어간 아제로스"
+  },
+  {
+   "src": "fx63",
+   "ss": 0,
+   "chapter": "4막 · 문을 넘어간 아제로스"
+  },
+  {
+   "src": "fx64",
+   "ss": 0,
+   "chapter": "4막 · 문을 넘어간 아제로스"
+  },
+  {
+   "src": "fx65",
+   "ss": 0,
+   "chapter": "4막 · 문을 넘어간 아제로스"
+  },
+  {
+   "src": "fx66",
+   "ss": 0,
+   "chapter": "4막 · 문을 넘어간 아제로스"
+  },
+  {
+   "src": "fx67",
+   "ss": 0,
+   "chapter": "4막 · 문을 넘어간 아제로스"
+  },
+  {
+   "src": "fx68",
+   "ss": 0,
+   "chapter": "4막 · 문을 넘어간 아제로스"
+  },
+  {
+   "src": "fx69",
+   "ss": 0,
+   "chapter": "4막 · 문을 넘어간 아제로스"
+  },
+  {
+   "src": "fx70",
+   "ss": 0,
+   "chapter": "5막 · 문 앞에 남은 아제로스"
+  },
+  {
+   "src": "fx71",
+   "ss": 0,
+   "chapter": "5막 · 문 앞에 남은 아제로스"
+  },
+  {
+   "src": "fx72",
+   "ss": 0,
+   "chapter": "5막 · 문 앞에 남은 아제로스"
+  },
+  {
+   "src": "fx73",
+   "ss": 0,
+   "chapter": "5막 · 문 앞에 남은 아제로스"
+  },
+  {
+   "src": "fx74",
+   "ss": 0,
+   "chapter": "5막 · 문 앞에 남은 아제로스"
+  },
+  {
+   "src": "fx75",
+   "ss": 0,
+   "chapter": "5막 · 문 앞에 남은 아제로스"
+  },
+  {
+   "src": "fx76",
+   "ss": 0,
+   "chapter": "5막 · 문 앞에 남은 아제로스"
+  },
+  {
+   "src": "fx77",
+   "ss": 0,
+   "chapter": "5막 · 문 앞에 남은 아제로스"
+  },
+  {
+   "src": "fx78",
+   "ss": 0,
+   "chapter": "5막 · 문 앞에 남은 아제로스"
+  },
+  {
+   "src": "fx79",
+   "ss": 0,
+   "chapter": "엔딩"
+  },
+  {
+   "src": "fx80",
+   "ss": 0,
+   "chapter": "엔딩"
+  },
+  {
+   "src": "fx81",
+   "ss": 0,
+   "chapter": "엔딩",
+   "fade": "out"
+  }
+ ]
+}
