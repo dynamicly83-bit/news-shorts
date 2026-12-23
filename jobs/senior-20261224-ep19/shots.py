@@ -1,0 +1,245 @@
+"""19화 컷 목록 → hf.json(일반 생성, 전속 배우 없음) / longform.draft.json
+id 는 "장면.대사" (hf_out/<id>.jpg → images/s{장면}_l{대사}.jpg). 그림 없는 대사는 렌더러가 앞 컷을 다른 카메라 움직임으로 이어 씀.
+사용: python3 shots.py"""
+import json, re
+
+CHARS = {
+ "MIG": "a 52-year-old Korean woman with shoulder-length black hair tied low, a few gray strands, plain gray knit cardigan, tired gentle eyes",
+ "MIGY": "a 19-year-old Korean girl in early 1990s, straight black hair to the shoulders, simple sweater, thin, earnest face",
+ "MIGC": "an 8-year-old Korean girl in early 1980s, bob haircut, faded hand-knitted sweater",
+ "SH": "a 56-year-old Korean man with short graying hair, slightly heavy build, dark padded jacket, stern tired face",
+ "SHC": "a 10-year-old Korean boy in early 1980s, new holiday clothes, neat haircut",
+ "BS": "an 80-year-old thin Korean man with sparse white hair, sunken cheeks, old brown jumper",
+ "BSM": "a 45-year-old Korean man bus driver in the 1980s-90s, short black hair, weathered face, stern eyes",
+ "HJ": "a 54-year-old Korean woman with a short practical perm, simple padded vest, rough hands, warm modest face",
+ "MOM": "a 38-year-old Korean housewife in the 1980s-90s, hair tied back, apron, gentle worried face",
+ "LAW": "a 55-year-old Korean male lawyer with silver-rimmed glasses and a navy suit, calm face",
+ "MED": "a 63-year-old Korean woman court mediator, short gray hair, dark blazer, composed face",
+}
+APT = "an old 1990s Korean apartment complex in outer Seoul, 15-story beige buildings"
+SHOTS = {
+ # 0 콜드 오프닝
+ "1.1": "Black background, a single white official document falls onto a wooden dining table under a spotlight, dramatic, text unreadable",
+ "1.2": "Close-up of a home printer pushing out one printed property registration document at night, text blurred",
+ "1.4": f"Exterior of {APT} on a winter Saturday afternoon, gray sky",
+ "1.5": "An old Korean apartment living room half packed with moving boxes and clothes bundles tied with string, slanted winter afternoon sunlight, an old bus driver cap hanging on the wall",
+ "1.6": "Close-up of MIG placing a printed document on a dining table with her finger pressing it, tense",
+ "1.7": "MIG at a dining table looking up with hurt, demanding eyes, winter afternoon living room",
+ "1.8": "SH standing with his back to a bright window, face in shadow, backlit silhouette, living room with boxes",
+ "1.9": "MIG close-up, eyes welling with tears, voice trembling, living room",
+ "1.10": "Close-up of a man's hand flipping a document face down on a wooden table",
+ "1.11": "SH turning his face away, jaw tight, half in shadow",
+ "1.13": "MIG pushing an elderly man in a wheelchair through a hospital entrance at dawn, seen from behind, cold blue light",
+ "1.15": "Exterior of a Korean courthouse at dusk, gray sky, cinematic",
+ "1.17": "Faded 1980s photo-like image of a small single-story Korean house in a Seoul outskirts alley, warm faded colors",
+ # 1 큰 상과 작은 상
+ "2.1": "1982 outer Seoul alley with small single-story western-style Korean houses, warm faded film colors, morning",
+ "2.2": "A Korean family holiday morning in the 1980s, a big low wooden table full of food in the main room, faded warm film look",
+ "2.3": "BSM and several Korean men in their 40s with SHC seated around a big table in a main room, holiday food, 1980s, warm faded colors",
+ "2.4": "MOM and MIGC eating at a small dented aluminum tray table on a narrow wooden floor next to a kitchen, 1980s, dim light, side profiles",
+ "2.5": "Split composition: the middle cut of a grilled yellow croaker on a big table versus a fish head and tail on a small aluminum plate, close-up, 1980s",
+ "2.6": "MIGC looking up at her mother with a curious sad face, holding chopsticks, 1980s kitchen floor",
+ "2.7": "MOM stroking her daughter's hair while looking away, 1980s kitchen, faded warm light",
+ "2.8": "BSM driving a 1980s Korean city bus, seen from behind the driver seat, his stern eyes reflected in the rear-view mirror",
+ "2.9": "BSM handing an unopened pay envelope to MOM at the door of a small house, evening, 1980s",
+ "2.11": "BSM sitting cross-legged in a main room speaking firmly, 1980s, warm lamp light",
+ "2.13": "Faded 1960s photo-like image of a 16-year-old Korean boy carrying a heavy load in a Seoul market, black and white tint",
+ "2.14": "Rice paddies in a Korean countryside village in the 1960s, faded film colors",
+ "2.16": "BSM handing a schoolbag to SHC while MIGC watches from behind a door, 1980s",
+ "2.18": "MIGC washing dishes on a stool in a small 1980s Korean kitchen, faded warm light",
+ "2.19": "A snowy winter night outside a small Korean house, early 1990s, a single lit window",
+ # 2 등록금
+ "3.1": "A university acceptance letter and a tuition bill on a low table, 1993, text unreadable, warm lamp",
+ "3.2": "MIGY kneeling in a main room holding papers, facing her father, early 1990s",
+ "3.3": "BSM sitting against the wall, not looking at his daughter, speaking flatly, early 1990s",
+ "3.4": "MIGY pleading with her head bowed, holding a tuition bill, early 1990s main room",
+ "3.5": "BSM close-up, calm cold expression, early 1990s",
+ "3.7": "MIGY's hands gripping the paper on her knees, close-up",
+ "3.9": "A small 1990s Korean kitchen at night, a mother calling softly from the doorway, dim bulb",
+ "3.10": "MOM pressing folded banknotes into MIGY's hand in a dark kitchen, secretive, tender",
+ "3.11": "Close-up of ten old Korean ten-thousand-won bills folded in a worn hand, 1990s",
+ "3.12": "MIGY washing dishes in the back of a small snack bar, steam, early 1990s",
+ "3.13": "MIGY delivering newspapers on foot in a snowy alley before dawn, breath visible",
+ "3.14": "MIGY in a graduation gown alone in front of a university gate, 1999, faded colors",
+ "3.16": "A young Korean man in his 20s in a cozy boarding house room with snacks and books, 1990s",
+ "3.17": "A 1998 Korean wedding hall, a young groom in a tuxedo, BSM proudly shaking hands with guests",
+ "3.18": "Close-up of a bank savings book being closed and a jeonse lease contract on a table, 1998",
+ "3.20": "MIGY in a white wedding dress in a small room on her wedding morning, 2000, soft light",
+ "3.21": "Close-up of an old man's hand giving a thin white envelope, 2000",
+ "3.23": "MIGY in a wedding dress bowing deeply to her father, emotional, 2000",
+ # 3 화요일, 목요일, 토요일
+ "4.1": "A Korean funeral altar with white chrysanthemums and a portrait of a woman in her 60s, winter 2012",
+ "4.2": "BS sitting alone on a sofa in a quiet old apartment living room, vacant gaze, winter",
+ "4.3": f"Exterior of {APT}, ordinary afternoon",
+ "4.4": "A highway at evening with traffic lights, Yongin signs blurred, cars streaming",
+ "4.5": "A Korean hospital dialysis room with reclining chairs and machines, BS lying with tubes in his arm, side profile",
+ "4.7": "A wall calendar with Tuesday, Thursday and Saturday circled in red over many weeks, close-up",
+ "4.9": "MIG helping BS into the passenger seat of a small car before dawn in an apartment parking lot, winter breath visible",
+ "4.10": "MIG stirring rice porridge in a small apartment kitchen in the morning, then checking her watch",
+ "4.11": "A montage-like image of many mornings: hospital corridor clock showing 6 AM, empty chairs, cold light",
+ "4.13": "SH visiting at a holiday, bringing a fruit gift box into his father's apartment, polite smile",
+ "4.14": "BS buying fish-shaped bungeoppang from a street stall in front of a hospital in winter, steam rising",
+ "4.15": "BS holding out a paper bag of bungeoppang to MIG in a car, awkward gentle smile",
+ "4.16": "MIG smiling bitterly while holding a bungeoppang in a car",
+ "4.18": "View from inside a car on a winter morning, frosted window, an old man looking outside",
+ "4.19": "BS in the passenger seat looking out the window, speaking without turning, winter morning",
+ "4.22": "BS turning his head slightly toward his daughter in a car, hesitating, mouth half open",
+ "4.24": "BS looking away out the window again, close-up, swallowing his words",
+ "4.26": "An intensive care unit bed with monitors at night, an elderly man's hand on a white blanket",
+ # 4 천 원짜리 서류 한 장
+ "5.1": "A Korean community service center counter, a woman in black mourning clothes filling out a form, staff hands only",
+ "5.3": "Close-up of an application form on a counter with a pen, text blurred",
+ "5.5": "MIG at a kitchen table at night with a laptop, glowing screen, reading glasses",
+ "5.8": "Close-up of a laptop screen showing a results table with one row highlighted, text unreadable, dim room",
+ "5.9": "MIG frowning at a laptop screen, confused, kitchen at night",
+ "5.11": "Close-up of a laptop screen showing an online document being printed, night",
+ "5.13": "Close-up of a printed registration document with a name column blurred, a finger stopping on one line",
+ "5.16": "Extreme close-up of a document where only one stamped word box glows, everything else blurred, ominous",
+ "5.18": "BS sitting alone in the apartment living room in the evening, TV light on his face, years passing mood",
+ "5.19": "A property tax notice envelope in a mailbox of another apartment, close-up",
+ "5.20": f"Exterior of {APT} with a real estate office window in front, listings blurred",
+ "5.24": "MIG standing up from the table, shocked and angry, living room with boxes",
+ "5.25": "SH speaking firmly with his arms crossed, living room with boxes",
+ "5.27": "SH looking down, rubbing his neck, uneasy",
+ "5.30": "Flashback faded image: an old man's back turned in a 1990s main room",
+ "5.31": "MIG walking out of an apartment entrance alone in winter, holding her bag tightly",
+ # 5 일 년
+ "6.1": "MIG lying awake in bed at night, staring at the ceiling, dim room",
+ "6.3": "A Korean college student daughter in her 20s placing a tuition bill on a kitchen table, casual clothes",
+ "6.5": "MIG at the kitchen table unable to answer, looking at the tuition bill, close-up",
+ "6.7": "Exterior of a modern Korean law office building on a January morning",
+ "6.8": "MIG sitting across a desk in a law office consultation room, holding a folder",
+ "6.9": "LAW explaining across a desk in a consultation room, hands open",
+ "6.11": "LAW speaking seriously, legal books on a shelf behind",
+ "6.14": "Close-up of a pen writing two price numbers on a notepad, one crossed out, numbers blurred",
+ "6.16": "LAW shaking his head gently, careful expression",
+ "6.18": "Close-up of a desk calendar being turned toward the client across a desk",
+ "6.20": "LAW tapping a date on a desk calendar with a pen, serious",
+ "6.23": "MIG nodding slowly, determined, law office",
+ # 6 설날
+ "7.1": "Korean Lunar New Year morning, a modest apartment with an ancestral ritual table set with food, a portrait of an old man",
+ "7.3": "MIG and HJ frying jeon pancakes side by side on the kitchen floor, holiday",
+ "7.4": "MIG and SH standing on an apartment balcony in winter, laundry rack behind, tense distance",
+ "7.6": "SH on a balcony looking out, cigarette-less hands on the railing, thinking",
+ "7.7": "SH holding up five fingers while talking, balcony",
+ "7.8": "MIG staring at her brother in disbelief, balcony, winter",
+ "7.10": "SH raising his voice, annoyed, balcony",
+ "7.12": "MIG with tears welling, voice breaking, balcony",
+ "7.14": "Children in a living room turning their heads toward the balcony, holiday decorations",
+ "7.15": "SH lowering his voice, leaning closer, persuading",
+ "7.17": "Close-up of a calendar with November circled, a red line counting months",
+ "7.20": "HJ handing a plastic side-dish container to MIG at an apartment door, apologetic eyes",
+ # 7 장남
+ "8.2": "A registered mail envelope with an official stamp in a post office, close-up",
+ "8.5": "SH standing in an underground apartment parking lot at evening under fluorescent light, holding an envelope",
+ "8.6": "SH waving a letter angrily, parking lot",
+ "8.8": "SH shouting with a reddened face, parking lot",
+ "8.9": "Close-up of a fist hitting a concrete pillar in a parking lot",
+ "8.11": "SH speaking with pained eyes, parking lot fluorescent light",
+ "8.12": "Flashback: BSM scolding a young man in his 20s at a table, 1990s, faded",
+ "8.14": "HJ alone setting a large ancestral ritual table late at night, tired, warm light",
+ "8.16": "Close-up of loan repayment statements stacked on a table",
+ "8.17": "SH carrying a small cardboard box of office belongings out of a company building",
+ "8.19": "SH's aged face under harsh fluorescent light, close-up, eyes tired",
+ "8.20": "Flashback faded image: SHC sitting stiffly at the big holiday table, not eating",
+ "8.23": "MIG speaking quietly with softened eyes, parking lot",
+ "8.25": "MIG close-up, firm and tearful",
+ "8.26": "SH getting into his car and closing the door, parking lot",
+ # 8 칠억이냐 십오억이냐
+ "9.2": "A Korean courthouse civil affairs counter, a woman submitting documents, May",
+ "9.5": "A long hallway of a Korean courthouse in July, bright light, benches",
+ "9.6": "SH sitting alone at a mediation table holding a paper envelope, no lawyer",
+ "9.7": "SH speaking stubbornly at a mediation table",
+ "9.9": "SH placing two receipts on a mediation table",
+ "9.11": "Flashback: workers replacing window frames and a boiler in an old apartment",
+ "9.13": "LAW placing printed price charts of several apartment complexes on the table, charts unreadable",
+ "9.14": "LAW pointing at a chart, explaining calmly, mediation room",
+ "9.17": "MED speaking gently across the table, mediation room",
+ "9.18": "SH silent, looking down at his hands",
+ "9.20": "SH close-up, voice cracking, holding onto his father's words",
+ "9.22": "Two people walking down two different staircases in a courthouse, seen from above",
+ # 9 올케의 전화
+ "10.1": "MIG stopping in an alley at evening with a study-materials bag on her shoulder, phone to her ear",
+ "10.4": "A small neighborhood cafe corner, MIG and HJ sitting face to face, cups of tea",
+ "10.5": "HJ speaking hesitantly, holding a teacup with rough hands",
+ "10.6": "HJ lowering her head, apologetic",
+ "10.8": "Faded flashback: a small Korean legal scrivener office in 2013, an old man taking out a seal stamp",
+ "10.10": "Faded flashback: BS speaking to his son and daughter-in-law in an office, side profile in window light",
+ "10.12": "Faded flashback: BS putting his hand on his son's shoulder, serious",
+ "10.14": "MIG close-up, holding her breath, hands trembling around a teacup",
+ "10.17": "MIG asking with confused eyes, cafe",
+ "10.18": "HJ smiling sadly, cafe",
+ "10.20": "HJ speaking firmly, eyes wet, cafe",
+ "10.21": "MIG sitting alone on a bus stop bench at night, buses passing with light streaks",
+ "10.23": "A sheet of blank paper on an empty table under a lamp, symbolic",
+ "10.26": "Faded memory: an old man in a car turning his head as if to say something, winter",
+ "10.28": "MIG watching a bus leave, tears in her eyes, night",
+ # 10 도장
+ "11.1": "HJ sitting on a courthouse hallway bench looking at a mediation room door, late August",
+ "11.2": "Inside a mediation room, MIG and SH meeting eyes across the table for the first time",
+ "11.3": "MIG speaking calmly but firmly, mediation room",
+ "11.6": "SH covering his face with both hands, close-up",
+ "11.8": "MIG with tears, voice steady, mediation room",
+ "11.10": "SH speaking quietly, shoulders slumped",
+ "11.14": "MED speaking gently, a document in front of her",
+ "11.15": "LAW sliding a calculation sheet across the table, numbers blurred",
+ "11.17": "SH looking at the sheet, troubled",
+ "11.18": "MIG shaking her head softly, mediation room",
+ "11.21": "Close-up of two red seals being stamped on a court mediation document, text blurred",
+ "11.26": "Wide courthouse steps, a man calling out to a woman walking ahead, late summer",
+ "11.27": "SH on courthouse steps speaking awkwardly, looking away",
+ "11.30": "MIG turning back on the steps with a faint nod",
+ # 11 마무리
+ "12.1": f"Exterior of {APT} in November evening",
+ "12.3": "An ancestral memorial table set in an apartment living room, a portrait of an old man, candles",
+ "12.4": "MIG standing at the kitchen doorway in an apron, habitually staying back",
+ "12.6": "SH turning back toward the kitchen, motioning with his hand",
+ "12.8": "MIG taking off her apron and stepping beside her brother at the memorial table",
+ "12.9": "Close-up of a woman's hands offering a cup of rice wine at an ancestral memorial table, candlelight",
+ "12.10": "One single dinner table with the whole family seated together, warm light",
+ "12.11": "HJ placing the middle cut of a grilled yellow croaker on MIG's plate, smiling",
+ "12.13": "SH paying a loan at a bank kiosk; MIG looking at a bank app notification, two separate small scenes",
+ "12.14": "MIG at a bank counter paying off a student loan, relieved small smile",
+ "12.16": "A will document and a pen on a table by a window, text blurred, calm light",
+ "12.23": "The old apartment building at sunset, warm light, camera pulling away",
+ "12.25": "A small aluminum tray table and a big wooden table side by side in an empty room, symbolic, soft light",
+}
+
+SP = {"미경": "migyeong", "성호": "sungho", "병수": "byungsu", "현주": "hyunju", "한변호사": "lawyer", "어머니": "mother", "조정위원": "mediator"}
+VOICES = {
+ "narrator": {"name": "해설", "desc": "슬기 고정 해설", "fixed": "narrator", "gender": "female", "age": 52, "provider": "elevenlabs"},
+ "migyeong": {"name": "미경(52)", "gender": "female", "age": 52, "provider": "elevenlabs"},
+ "sungho": {"name": "성호(56)", "gender": "male", "age": 56, "provider": "elevenlabs"},
+ "byungsu": {"name": "병수(81)", "gender": "male", "age": 78, "provider": "elevenlabs"},
+ "hyunju": {"name": "현주(54)", "gender": "female", "age": 54, "provider": "elevenlabs"},
+ "lawyer": {"name": "한변호사(55)", "gender": "male", "age": 55, "provider": "elevenlabs"},
+ "mother": {"name": "어머니(30대 회상)", "gender": "female", "age": 38, "provider": "elevenlabs"},
+ "mediator": {"name": "조정위원(63)", "gender": "female", "age": 63, "provider": "elevenlabs"},
+}
+
+def lines():
+    sc, cur = [], None
+    for raw in open("script.txt", encoding="utf-8"):
+        l = raw.strip()
+        if not l or l.startswith("# ") or l.startswith("※"): continue
+        if l.startswith("## "):
+            cur = {"title": re.sub(r"^## \d+ ", "", l), "lines": []}; sc.append(cur); continue
+        m = re.match(r"^([^\s:]{1,5}): (.+)$", l)
+        cur["lines"].append({"speaker": SP[m.group(1)], "text": m.group(2)} if m and m.group(1) in SP else {"speaker": "narrator", "text": l})
+    return sc
+
+if __name__ == "__main__":
+    scenes = lines()
+    ids = {f"{si}.{li}" for si, s in enumerate(scenes, 1) for li in range(1, len(s["lines"]) + 1)}
+    bad = [k for k in SHOTS if k not in ids]; assert not bad, bad
+    assert {k for k in ids if k.endswith(".1") and k.split(".")[0] == "1"} <= set(SHOTS)
+    style = "Photorealistic cinematic film still from a Korean TV drama, real Korean people, natural skin texture, 35mm lens, shallow depth of field, soft natural cinematic lighting, South Korea, no text, no letters, no subtitles, no logos, no watermark"
+    json.dump({"image_model": "soul/cinema", "resolution": "1080p", "style": style, "chars": CHARS,
+               "items": [{"id": k, "prompt": p} for k, p in SHOTS.items()]},
+              open("hf.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    lf = {"name": "senior-20261224-ep19",
+          "title": "\"아버지 뜻이었어. 넌 관여하지 마\" 아버지 장례 한 달 뒤, 천 원짜리 서류 한 장",
+          "size": [1920, 1080], "notice": "실화를 바탕으로 재구성하였습니다. 인물·지명 등은 실제 인물과는 상관없습니다.",
+          "motif": "실화 재구성", "voices": VOICES, "images": "higgsfield", "render": 2, "scenes": scenes}
+    json.dump(lf, open("longform.draft.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(len(SHOTS), "컷 /", sum(len(s["lines"]) for s in scenes), "문장")

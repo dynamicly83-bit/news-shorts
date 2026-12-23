@@ -1,0 +1,712 @@
+{
+ "image_model": "soul/cinema",
+ "resolution": "1080p",
+ "style": "Photorealistic cinematic film still from a Korean TV drama, real Korean people, natural skin texture, 35mm lens, shallow depth of field, soft natural cinematic lighting, South Korea, no text, no letters, no subtitles, no logos, no watermark",
+ "chars": {
+  "MIG": "a 52-year-old Korean woman with shoulder-length black hair tied low, a few gray strands, plain gray knit cardigan, tired gentle eyes",
+  "MIGY": "a 19-year-old Korean girl in early 1990s, straight black hair to the shoulders, simple sweater, thin, earnest face",
+  "MIGC": "an 8-year-old Korean girl in early 1980s, bob haircut, faded hand-knitted sweater",
+  "SH": "a 56-year-old Korean man with short graying hair, slightly heavy build, dark padded jacket, stern tired face",
+  "SHC": "a 10-year-old Korean boy in early 1980s, new holiday clothes, neat haircut",
+  "BS": "an 80-year-old thin Korean man with sparse white hair, sunken cheeks, old brown jumper",
+  "BSM": "a 45-year-old Korean man bus driver in the 1980s-90s, short black hair, weathered face, stern eyes",
+  "HJ": "a 54-year-old Korean woman with a short practical perm, simple padded vest, rough hands, warm modest face",
+  "MOM": "a 38-year-old Korean housewife in the 1980s-90s, hair tied back, apron, gentle worried face",
+  "LAW": "a 55-year-old Korean male lawyer with silver-rimmed glasses and a navy suit, calm face",
+  "MED": "a 63-year-old Korean woman court mediator, short gray hair, dark blazer, composed face"
+ },
+ "items": [
+  {
+   "id": "1.1",
+   "prompt": "Black background, a single white official document falls onto a wooden dining table under a spotlight, dramatic, text unreadable"
+  },
+  {
+   "id": "1.2",
+   "prompt": "Close-up of a home printer pushing out one printed property registration document at night, text blurred"
+  },
+  {
+   "id": "1.4",
+   "prompt": "Exterior of an old 1990s Korean apartment complex in outer Seoul, 15-story beige buildings on a winter Saturday afternoon, gray sky"
+  },
+  {
+   "id": "1.5",
+   "prompt": "An old Korean apartment living room half packed with moving boxes and clothes bundles tied with string, slanted winter afternoon sunlight, an old bus driver cap hanging on the wall"
+  },
+  {
+   "id": "1.6",
+   "prompt": "Close-up of MIG placing a printed document on a dining table with her finger pressing it, tense"
+  },
+  {
+   "id": "1.7",
+   "prompt": "MIG at a dining table looking up with hurt, demanding eyes, winter afternoon living room"
+  },
+  {
+   "id": "1.8",
+   "prompt": "SH standing with his back to a bright window, face in shadow, backlit silhouette, living room with boxes"
+  },
+  {
+   "id": "1.9",
+   "prompt": "MIG close-up, eyes welling with tears, voice trembling, living room"
+  },
+  {
+   "id": "1.10",
+   "prompt": "Close-up of a man's hand flipping a document face down on a wooden table"
+  },
+  {
+   "id": "1.11",
+   "prompt": "SH turning his face away, jaw tight, half in shadow"
+  },
+  {
+   "id": "1.13",
+   "prompt": "MIG pushing an elderly man in a wheelchair through a hospital entrance at dawn, seen from behind, cold blue light"
+  },
+  {
+   "id": "1.15",
+   "prompt": "Exterior of a Korean courthouse at dusk, gray sky, cinematic"
+  },
+  {
+   "id": "1.17",
+   "prompt": "Faded 1980s photo-like image of a small single-story Korean house in a Seoul outskirts alley, warm faded colors"
+  },
+  {
+   "id": "2.1",
+   "prompt": "1982 outer Seoul alley with small single-story western-style Korean houses, warm faded film colors, morning"
+  },
+  {
+   "id": "2.2",
+   "prompt": "A Korean family holiday morning in the 1980s, a big low wooden table full of food in the main room, faded warm film look"
+  },
+  {
+   "id": "2.3",
+   "prompt": "BSM and several Korean men in their 40s with SHC seated around a big table in a main room, holiday food, 1980s, warm faded colors"
+  },
+  {
+   "id": "2.4",
+   "prompt": "MOM and MIGC eating at a small dented aluminum tray table on a narrow wooden floor next to a kitchen, 1980s, dim light, side profiles"
+  },
+  {
+   "id": "2.5",
+   "prompt": "Split composition: the middle cut of a grilled yellow croaker on a big table versus a fish head and tail on a small aluminum plate, close-up, 1980s"
+  },
+  {
+   "id": "2.6",
+   "prompt": "MIGC looking up at her mother with a curious sad face, holding chopsticks, 1980s kitchen floor"
+  },
+  {
+   "id": "2.7",
+   "prompt": "MOM stroking her daughter's hair while looking away, 1980s kitchen, faded warm light"
+  },
+  {
+   "id": "2.8",
+   "prompt": "BSM driving a 1980s Korean city bus, seen from behind the driver seat, his stern eyes reflected in the rear-view mirror"
+  },
+  {
+   "id": "2.9",
+   "prompt": "BSM handing an unopened pay envelope to MOM at the door of a small house, evening, 1980s"
+  },
+  {
+   "id": "2.11",
+   "prompt": "BSM sitting cross-legged in a main room speaking firmly, 1980s, warm lamp light"
+  },
+  {
+   "id": "2.13",
+   "prompt": "Faded 1960s photo-like image of a 16-year-old Korean boy carrying a heavy load in a Seoul market, black and white tint"
+  },
+  {
+   "id": "2.14",
+   "prompt": "Rice paddies in a Korean countryside village in the 1960s, faded film colors"
+  },
+  {
+   "id": "2.16",
+   "prompt": "BSM handing a schoolbag to SHC while MIGC watches from behind a door, 1980s"
+  },
+  {
+   "id": "2.18",
+   "prompt": "MIGC washing dishes on a stool in a small 1980s Korean kitchen, faded warm light"
+  },
+  {
+   "id": "2.19",
+   "prompt": "A snowy winter night outside a small Korean house, early 1990s, a single lit window"
+  },
+  {
+   "id": "3.1",
+   "prompt": "A university acceptance letter and a tuition bill on a low table, 1993, text unreadable, warm lamp"
+  },
+  {
+   "id": "3.2",
+   "prompt": "MIGY kneeling in a main room holding papers, facing her father, early 1990s"
+  },
+  {
+   "id": "3.3",
+   "prompt": "BSM sitting against the wall, not looking at his daughter, speaking flatly, early 1990s"
+  },
+  {
+   "id": "3.4",
+   "prompt": "MIGY pleading with her head bowed, holding a tuition bill, early 1990s main room"
+  },
+  {
+   "id": "3.5",
+   "prompt": "BSM close-up, calm cold expression, early 1990s"
+  },
+  {
+   "id": "3.7",
+   "prompt": "MIGY's hands gripping the paper on her knees, close-up"
+  },
+  {
+   "id": "3.9",
+   "prompt": "A small 1990s Korean kitchen at night, a mother calling softly from the doorway, dim bulb"
+  },
+  {
+   "id": "3.10",
+   "prompt": "MOM pressing folded banknotes into MIGY's hand in a dark kitchen, secretive, tender"
+  },
+  {
+   "id": "3.11",
+   "prompt": "Close-up of ten old Korean ten-thousand-won bills folded in a worn hand, 1990s"
+  },
+  {
+   "id": "3.12",
+   "prompt": "MIGY washing dishes in the back of a small snack bar, steam, early 1990s"
+  },
+  {
+   "id": "3.13",
+   "prompt": "MIGY delivering newspapers on foot in a snowy alley before dawn, breath visible"
+  },
+  {
+   "id": "3.14",
+   "prompt": "MIGY in a graduation gown alone in front of a university gate, 1999, faded colors"
+  },
+  {
+   "id": "3.16",
+   "prompt": "A young Korean man in his 20s in a cozy boarding house room with snacks and books, 1990s"
+  },
+  {
+   "id": "3.17",
+   "prompt": "A 1998 Korean wedding hall, a young groom in a tuxedo, BSM proudly shaking hands with guests"
+  },
+  {
+   "id": "3.18",
+   "prompt": "Close-up of a bank savings book being closed and a jeonse lease contract on a table, 1998"
+  },
+  {
+   "id": "3.20",
+   "prompt": "MIGY in a white wedding dress in a small room on her wedding morning, 2000, soft light"
+  },
+  {
+   "id": "3.21",
+   "prompt": "Close-up of an old man's hand giving a thin white envelope, 2000"
+  },
+  {
+   "id": "3.23",
+   "prompt": "MIGY in a wedding dress bowing deeply to her father, emotional, 2000"
+  },
+  {
+   "id": "4.1",
+   "prompt": "A Korean funeral altar with white chrysanthemums and a portrait of a woman in her 60s, winter 2012"
+  },
+  {
+   "id": "4.2",
+   "prompt": "BS sitting alone on a sofa in a quiet old apartment living room, vacant gaze, winter"
+  },
+  {
+   "id": "4.3",
+   "prompt": "Exterior of an old 1990s Korean apartment complex in outer Seoul, 15-story beige buildings, ordinary afternoon"
+  },
+  {
+   "id": "4.4",
+   "prompt": "A highway at evening with traffic lights, Yongin signs blurred, cars streaming"
+  },
+  {
+   "id": "4.5",
+   "prompt": "A Korean hospital dialysis room with reclining chairs and machines, BS lying with tubes in his arm, side profile"
+  },
+  {
+   "id": "4.7",
+   "prompt": "A wall calendar with Tuesday, Thursday and Saturday circled in red over many weeks, close-up"
+  },
+  {
+   "id": "4.9",
+   "prompt": "MIG helping BS into the passenger seat of a small car before dawn in an apartment parking lot, winter breath visible"
+  },
+  {
+   "id": "4.10",
+   "prompt": "MIG stirring rice porridge in a small apartment kitchen in the morning, then checking her watch"
+  },
+  {
+   "id": "4.11",
+   "prompt": "A montage-like image of many mornings: hospital corridor clock showing 6 AM, empty chairs, cold light"
+  },
+  {
+   "id": "4.13",
+   "prompt": "SH visiting at a holiday, bringing a fruit gift box into his father's apartment, polite smile"
+  },
+  {
+   "id": "4.14",
+   "prompt": "BS buying fish-shaped bungeoppang from a street stall in front of a hospital in winter, steam rising"
+  },
+  {
+   "id": "4.15",
+   "prompt": "BS holding out a paper bag of bungeoppang to MIG in a car, awkward gentle smile"
+  },
+  {
+   "id": "4.16",
+   "prompt": "MIG smiling bitterly while holding a bungeoppang in a car"
+  },
+  {
+   "id": "4.18",
+   "prompt": "View from inside a car on a winter morning, frosted window, an old man looking outside"
+  },
+  {
+   "id": "4.19",
+   "prompt": "BS in the passenger seat looking out the window, speaking without turning, winter morning"
+  },
+  {
+   "id": "4.22",
+   "prompt": "BS turning his head slightly toward his daughter in a car, hesitating, mouth half open"
+  },
+  {
+   "id": "4.24",
+   "prompt": "BS looking away out the window again, close-up, swallowing his words"
+  },
+  {
+   "id": "4.26",
+   "prompt": "An intensive care unit bed with monitors at night, an elderly man's hand on a white blanket"
+  },
+  {
+   "id": "5.1",
+   "prompt": "A Korean community service center counter, a woman in black mourning clothes filling out a form, staff hands only"
+  },
+  {
+   "id": "5.3",
+   "prompt": "Close-up of an application form on a counter with a pen, text blurred"
+  },
+  {
+   "id": "5.5",
+   "prompt": "MIG at a kitchen table at night with a laptop, glowing screen, reading glasses"
+  },
+  {
+   "id": "5.8",
+   "prompt": "Close-up of a laptop screen showing a results table with one row highlighted, text unreadable, dim room"
+  },
+  {
+   "id": "5.9",
+   "prompt": "MIG frowning at a laptop screen, confused, kitchen at night"
+  },
+  {
+   "id": "5.11",
+   "prompt": "Close-up of a laptop screen showing an online document being printed, night"
+  },
+  {
+   "id": "5.13",
+   "prompt": "Close-up of a printed registration document with a name column blurred, a finger stopping on one line"
+  },
+  {
+   "id": "5.16",
+   "prompt": "Extreme close-up of a document where only one stamped word box glows, everything else blurred, ominous"
+  },
+  {
+   "id": "5.18",
+   "prompt": "BS sitting alone in the apartment living room in the evening, TV light on his face, years passing mood"
+  },
+  {
+   "id": "5.19",
+   "prompt": "A property tax notice envelope in a mailbox of another apartment, close-up"
+  },
+  {
+   "id": "5.20",
+   "prompt": "Exterior of an old 1990s Korean apartment complex in outer Seoul, 15-story beige buildings with a real estate office window in front, listings blurred"
+  },
+  {
+   "id": "5.24",
+   "prompt": "MIG standing up from the table, shocked and angry, living room with boxes"
+  },
+  {
+   "id": "5.25",
+   "prompt": "SH speaking firmly with his arms crossed, living room with boxes"
+  },
+  {
+   "id": "5.27",
+   "prompt": "SH looking down, rubbing his neck, uneasy"
+  },
+  {
+   "id": "5.30",
+   "prompt": "Flashback faded image: an old man's back turned in a 1990s main room"
+  },
+  {
+   "id": "5.31",
+   "prompt": "MIG walking out of an apartment entrance alone in winter, holding her bag tightly"
+  },
+  {
+   "id": "6.1",
+   "prompt": "MIG lying awake in bed at night, staring at the ceiling, dim room"
+  },
+  {
+   "id": "6.3",
+   "prompt": "A Korean college student daughter in her 20s placing a tuition bill on a kitchen table, casual clothes"
+  },
+  {
+   "id": "6.5",
+   "prompt": "MIG at the kitchen table unable to answer, looking at the tuition bill, close-up"
+  },
+  {
+   "id": "6.7",
+   "prompt": "Exterior of a modern Korean law office building on a January morning"
+  },
+  {
+   "id": "6.8",
+   "prompt": "MIG sitting across a desk in a law office consultation room, holding a folder"
+  },
+  {
+   "id": "6.9",
+   "prompt": "LAW explaining across a desk in a consultation room, hands open"
+  },
+  {
+   "id": "6.11",
+   "prompt": "LAW speaking seriously, legal books on a shelf behind"
+  },
+  {
+   "id": "6.14",
+   "prompt": "Close-up of a pen writing two price numbers on a notepad, one crossed out, numbers blurred"
+  },
+  {
+   "id": "6.16",
+   "prompt": "LAW shaking his head gently, careful expression"
+  },
+  {
+   "id": "6.18",
+   "prompt": "Close-up of a desk calendar being turned toward the client across a desk"
+  },
+  {
+   "id": "6.20",
+   "prompt": "LAW tapping a date on a desk calendar with a pen, serious"
+  },
+  {
+   "id": "6.23",
+   "prompt": "MIG nodding slowly, determined, law office"
+  },
+  {
+   "id": "7.1",
+   "prompt": "Korean Lunar New Year morning, a modest apartment with an ancestral ritual table set with food, a portrait of an old man"
+  },
+  {
+   "id": "7.3",
+   "prompt": "MIG and HJ frying jeon pancakes side by side on the kitchen floor, holiday"
+  },
+  {
+   "id": "7.4",
+   "prompt": "MIG and SH standing on an apartment balcony in winter, laundry rack behind, tense distance"
+  },
+  {
+   "id": "7.6",
+   "prompt": "SH on a balcony looking out, cigarette-less hands on the railing, thinking"
+  },
+  {
+   "id": "7.7",
+   "prompt": "SH holding up five fingers while talking, balcony"
+  },
+  {
+   "id": "7.8",
+   "prompt": "MIG staring at her brother in disbelief, balcony, winter"
+  },
+  {
+   "id": "7.10",
+   "prompt": "SH raising his voice, annoyed, balcony"
+  },
+  {
+   "id": "7.12",
+   "prompt": "MIG with tears welling, voice breaking, balcony"
+  },
+  {
+   "id": "7.14",
+   "prompt": "Children in a living room turning their heads toward the balcony, holiday decorations"
+  },
+  {
+   "id": "7.15",
+   "prompt": "SH lowering his voice, leaning closer, persuading"
+  },
+  {
+   "id": "7.17",
+   "prompt": "Close-up of a calendar with November circled, a red line counting months"
+  },
+  {
+   "id": "7.20",
+   "prompt": "HJ handing a plastic side-dish container to MIG at an apartment door, apologetic eyes"
+  },
+  {
+   "id": "8.2",
+   "prompt": "A registered mail envelope with an official stamp in a post office, close-up"
+  },
+  {
+   "id": "8.5",
+   "prompt": "SH standing in an underground apartment parking lot at evening under fluorescent light, holding an envelope"
+  },
+  {
+   "id": "8.6",
+   "prompt": "SH waving a letter angrily, parking lot"
+  },
+  {
+   "id": "8.8",
+   "prompt": "SH shouting with a reddened face, parking lot"
+  },
+  {
+   "id": "8.9",
+   "prompt": "Close-up of a fist hitting a concrete pillar in a parking lot"
+  },
+  {
+   "id": "8.11",
+   "prompt": "SH speaking with pained eyes, parking lot fluorescent light"
+  },
+  {
+   "id": "8.12",
+   "prompt": "Flashback: BSM scolding a young man in his 20s at a table, 1990s, faded"
+  },
+  {
+   "id": "8.14",
+   "prompt": "HJ alone setting a large ancestral ritual table late at night, tired, warm light"
+  },
+  {
+   "id": "8.16",
+   "prompt": "Close-up of loan repayment statements stacked on a table"
+  },
+  {
+   "id": "8.17",
+   "prompt": "SH carrying a small cardboard box of office belongings out of a company building"
+  },
+  {
+   "id": "8.19",
+   "prompt": "SH's aged face under harsh fluorescent light, close-up, eyes tired"
+  },
+  {
+   "id": "8.20",
+   "prompt": "Flashback faded image: SHC sitting stiffly at the big holiday table, not eating"
+  },
+  {
+   "id": "8.23",
+   "prompt": "MIG speaking quietly with softened eyes, parking lot"
+  },
+  {
+   "id": "8.25",
+   "prompt": "MIG close-up, firm and tearful"
+  },
+  {
+   "id": "8.26",
+   "prompt": "SH getting into his car and closing the door, parking lot"
+  },
+  {
+   "id": "9.2",
+   "prompt": "A Korean courthouse civil affairs counter, a woman submitting documents, May"
+  },
+  {
+   "id": "9.5",
+   "prompt": "A long hallway of a Korean courthouse in July, bright light, benches"
+  },
+  {
+   "id": "9.6",
+   "prompt": "SH sitting alone at a mediation table holding a paper envelope, no lawyer"
+  },
+  {
+   "id": "9.7",
+   "prompt": "SH speaking stubbornly at a mediation table"
+  },
+  {
+   "id": "9.9",
+   "prompt": "SH placing two receipts on a mediation table"
+  },
+  {
+   "id": "9.11",
+   "prompt": "Flashback: workers replacing window frames and a boiler in an old apartment"
+  },
+  {
+   "id": "9.13",
+   "prompt": "LAW placing printed price charts of several apartment complexes on the table, charts unreadable"
+  },
+  {
+   "id": "9.14",
+   "prompt": "LAW pointing at a chart, explaining calmly, mediation room"
+  },
+  {
+   "id": "9.17",
+   "prompt": "MED speaking gently across the table, mediation room"
+  },
+  {
+   "id": "9.18",
+   "prompt": "SH silent, looking down at his hands"
+  },
+  {
+   "id": "9.20",
+   "prompt": "SH close-up, voice cracking, holding onto his father's words"
+  },
+  {
+   "id": "9.22",
+   "prompt": "Two people walking down two different staircases in a courthouse, seen from above"
+  },
+  {
+   "id": "10.1",
+   "prompt": "MIG stopping in an alley at evening with a study-materials bag on her shoulder, phone to her ear"
+  },
+  {
+   "id": "10.4",
+   "prompt": "A small neighborhood cafe corner, MIG and HJ sitting face to face, cups of tea"
+  },
+  {
+   "id": "10.5",
+   "prompt": "HJ speaking hesitantly, holding a teacup with rough hands"
+  },
+  {
+   "id": "10.6",
+   "prompt": "HJ lowering her head, apologetic"
+  },
+  {
+   "id": "10.8",
+   "prompt": "Faded flashback: a small Korean legal scrivener office in 2013, an old man taking out a seal stamp"
+  },
+  {
+   "id": "10.10",
+   "prompt": "Faded flashback: BS speaking to his son and daughter-in-law in an office, side profile in window light"
+  },
+  {
+   "id": "10.12",
+   "prompt": "Faded flashback: BS putting his hand on his son's shoulder, serious"
+  },
+  {
+   "id": "10.14",
+   "prompt": "MIG close-up, holding her breath, hands trembling around a teacup"
+  },
+  {
+   "id": "10.17",
+   "prompt": "MIG asking with confused eyes, cafe"
+  },
+  {
+   "id": "10.18",
+   "prompt": "HJ smiling sadly, cafe"
+  },
+  {
+   "id": "10.20",
+   "prompt": "HJ speaking firmly, eyes wet, cafe"
+  },
+  {
+   "id": "10.21",
+   "prompt": "MIG sitting alone on a bus stop bench at night, buses passing with light streaks"
+  },
+  {
+   "id": "10.23",
+   "prompt": "A sheet of blank paper on an empty table under a lamp, symbolic"
+  },
+  {
+   "id": "10.26",
+   "prompt": "Faded memory: an old man in a car turning his head as if to say something, winter"
+  },
+  {
+   "id": "10.28",
+   "prompt": "MIG watching a bus leave, tears in her eyes, night"
+  },
+  {
+   "id": "11.1",
+   "prompt": "HJ sitting on a courthouse hallway bench looking at a mediation room door, late August"
+  },
+  {
+   "id": "11.2",
+   "prompt": "Inside a mediation room, MIG and SH meeting eyes across the table for the first time"
+  },
+  {
+   "id": "11.3",
+   "prompt": "MIG speaking calmly but firmly, mediation room"
+  },
+  {
+   "id": "11.6",
+   "prompt": "SH covering his face with both hands, close-up"
+  },
+  {
+   "id": "11.8",
+   "prompt": "MIG with tears, voice steady, mediation room"
+  },
+  {
+   "id": "11.10",
+   "prompt": "SH speaking quietly, shoulders slumped"
+  },
+  {
+   "id": "11.14",
+   "prompt": "MED speaking gently, a document in front of her"
+  },
+  {
+   "id": "11.15",
+   "prompt": "LAW sliding a calculation sheet across the table, numbers blurred"
+  },
+  {
+   "id": "11.17",
+   "prompt": "SH looking at the sheet, troubled"
+  },
+  {
+   "id": "11.18",
+   "prompt": "MIG shaking her head softly, mediation room"
+  },
+  {
+   "id": "11.21",
+   "prompt": "Close-up of two red seals being stamped on a court mediation document, text blurred"
+  },
+  {
+   "id": "11.26",
+   "prompt": "Wide courthouse steps, a man calling out to a woman walking ahead, late summer"
+  },
+  {
+   "id": "11.27",
+   "prompt": "SH on courthouse steps speaking awkwardly, looking away"
+  },
+  {
+   "id": "11.30",
+   "prompt": "MIG turning back on the steps with a faint nod"
+  },
+  {
+   "id": "12.1",
+   "prompt": "Exterior of an old 1990s Korean apartment complex in outer Seoul, 15-story beige buildings in November evening"
+  },
+  {
+   "id": "12.3",
+   "prompt": "An ancestral memorial table set in an apartment living room, a portrait of an old man, candles"
+  },
+  {
+   "id": "12.4",
+   "prompt": "MIG standing at the kitchen doorway in an apron, habitually staying back"
+  },
+  {
+   "id": "12.6",
+   "prompt": "SH turning back toward the kitchen, motioning with his hand"
+  },
+  {
+   "id": "12.8",
+   "prompt": "MIG taking off her apron and stepping beside her brother at the memorial table"
+  },
+  {
+   "id": "12.9",
+   "prompt": "Close-up of a woman's hands offering a cup of rice wine at an ancestral memorial table, candlelight"
+  },
+  {
+   "id": "12.10",
+   "prompt": "One single dinner table with the whole family seated together, warm light"
+  },
+  {
+   "id": "12.11",
+   "prompt": "HJ placing the middle cut of a grilled yellow croaker on MIG's plate, smiling"
+  },
+  {
+   "id": "12.13",
+   "prompt": "SH paying a loan at a bank kiosk; MIG looking at a bank app notification, two separate small scenes"
+  },
+  {
+   "id": "12.14",
+   "prompt": "MIG at a bank counter paying off a student loan, relieved small smile"
+  },
+  {
+   "id": "12.16",
+   "prompt": "A will document and a pen on a table by a window, text blurred, calm light"
+  },
+  {
+   "id": "12.23",
+   "prompt": "The old apartment building at sunset, warm light, camera pulling away"
+  },
+  {
+   "id": "12.25",
+   "prompt": "A small aluminum tray table and a big wooden table side by side in an empty room, symbolic, soft light"
+  }
+ ]
+}

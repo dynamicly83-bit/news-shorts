@@ -1,0 +1,50 @@
+{
+ "narrator": {
+  "name": "해설",
+  "voice_id": "ksaI0TCD9BstzEzlxj4q",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "migyeong": {
+  "name": "미경(52)",
+  "voice_id": "8MwPLtBplylvbrksiBOC",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "sungho": {
+  "name": "성호(56)",
+  "voice_id": "jB1Cifc2UQbq1gR3wnb0",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "byungsu": {
+  "name": "병수(81)",
+  "voice_id": "UmYoqGlufKxhJ6NCx5Mv",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "hyunju": {
+  "name": "현주(54)",
+  "voice_id": "ETPP7D0aZVdEj12Aa7ho",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "lawyer": {
+  "name": "한변호사(55)",
+  "voice_id": "YBRudLRm83BV5Mazcr42",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "mother": {
+  "name": "어머니(30대 회상)",
+  "voice_id": "uyVNoMrnUku1dZyVEXwD",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "mediator": {
+  "name": "조정위원(63)",
+  "voice_id": "ZjAPD4f11zlnEnZpKDgo",
+  "provider": "elevenlabs",
+  "preview": ""
+ }
+}
