@@ -20,50 +20,43 @@
    "name": "미경(52)",
    "gender": "female",
    "age": 52,
-   "provider": "elevenlabs",
-   "voice_id": "8MwPLtBplylvbrksiBOC"
+   "provider": "elevenlabs"
   },
   "sungho": {
    "name": "성호(56)",
    "gender": "male",
    "age": 56,
-   "provider": "elevenlabs",
-   "voice_id": "jB1Cifc2UQbq1gR3wnb0"
+   "provider": "elevenlabs"
   },
   "byungsu": {
    "name": "병수(81)",
    "gender": "male",
    "age": 78,
-   "provider": "elevenlabs",
-   "voice_id": "UmYoqGlufKxhJ6NCx5Mv"
+   "provider": "elevenlabs"
   },
   "hyunju": {
    "name": "현주(54)",
    "gender": "female",
    "age": 54,
-   "provider": "elevenlabs",
-   "voice_id": "ETPP7D0aZVdEj12Aa7ho"
+   "provider": "elevenlabs"
   },
   "lawyer": {
    "name": "한변호사(55)",
    "gender": "male",
    "age": 55,
-   "provider": "elevenlabs",
-   "voice_id": "YBRudLRm83BV5Mazcr42"
+   "provider": "elevenlabs"
   },
   "mother": {
    "name": "어머니(30대 회상)",
    "gender": "female",
    "age": 38,
-   "provider": "elevenlabs",
-   "voice_id": "uyVNoMrnUku1dZyVEXwD"
+   "provider": "elevenlabs"
   },
   "mediator": {
    "name": "조정위원(63)",
    "gender": "female",
    "age": 63,
-   "provider": "elevenlabs",
-   "voice_id": "ZjAPD4f11zlnEnZpKDgo"
+   "provider": "elevenlabs"
   }
  },
  "images": "higgsfield",

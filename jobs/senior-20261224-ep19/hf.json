@@ -4,12 +4,12 @@
  "style": "Photorealistic cinematic film still from a Korean TV drama, real Korean people, natural skin texture, 35mm lens, shallow depth of field, soft natural cinematic lighting, South Korea, no text, no letters, no subtitles, no logos, no watermark",
  "chars": {
   "MIG": "a 52-year-old Korean woman with shoulder-length black hair tied low, a few gray strands, plain gray knit cardigan, tired gentle eyes",
-  "MIGY": "a 19-year-old Korean girl in early 1990s, straight black hair to the shoulders, simple sweater, thin, earnest face",
-  "MIGC": "an 8-year-old Korean girl in early 1980s, bob haircut, faded hand-knitted sweater",
+  "GIRL19": "a 19-year-old Korean girl in early 1990s, straight black hair to the shoulders, simple sweater, thin, earnest face",
+  "GIRL8": "an 8-year-old Korean girl in early 1980s, bob haircut, faded hand-knitted sweater",
   "SH": "a 56-year-old Korean man with short graying hair, slightly heavy build, dark padded jacket, stern tired face",
-  "SHC": "a 10-year-old Korean boy in early 1980s, new holiday clothes, neat haircut",
+  "BOY10": "a 10-year-old Korean boy in early 1980s, new holiday clothes, neat haircut",
   "BS": "an 80-year-old thin Korean man with sparse white hair, sunken cheeks, old brown jumper",
-  "BSM": "a 45-year-old Korean man bus driver in the 1980s-90s, short black hair, weathered face, stern eyes",
+  "FATHER45": "a 45-year-old Korean man bus driver in the 1980s-90s, short black hair, weathered face, stern eyes",
   "HJ": "a 54-year-old Korean woman with a short practical perm, simple padded vest, rough hands, warm modest face",
   "MOM": "a 38-year-old Korean housewife in the 1980s-90s, hair tied back, apron, gentle worried face",
   "LAW": "a 55-year-old Korean male lawyer with silver-rimmed glasses and a navy suit, calm face",
@@ -26,11 +26,11 @@
   },
   {
    "id": "1.4",
-   "prompt": "Exterior of an old 1990s Korean apartment complex in outer Seoul, 15-story beige buildings on a winter Saturday afternoon, gray sky"
+   "prompt": "Exterior of an old 1990s Korean apartment complex in outer Seoul, 15-story beige buildings on a winter Saturday afternoon, gray sky, no people"
   },
   {
    "id": "1.5",
-   "prompt": "An old Korean apartment living room half packed with moving boxes and clothes bundles tied with string, slanted winter afternoon sunlight, an old bus driver cap hanging on the wall"
+   "prompt": "An old Korean apartment living room half packed with cardboard moving boxes and clothes bundles tied with string, slanted winter afternoon sunlight, an old bus driver cap hanging on the wall, no people"
   },
   {
    "id": "1.6",
@@ -38,7 +38,7 @@
   },
   {
    "id": "1.7",
-   "prompt": "MIG at a dining table looking up with hurt, demanding eyes, winter afternoon living room"
+   "prompt": "MIG sitting at a dining table looking up with hurt, demanding eyes, winter afternoon living room with boxes"
   },
   {
    "id": "1.8",
@@ -62,11 +62,11 @@
   },
   {
    "id": "1.15",
-   "prompt": "Exterior of a Korean courthouse at dusk, gray sky, cinematic"
+   "prompt": "Exterior of a modern Korean courthouse building at dusk, gray sky, wide shot, no people"
   },
   {
    "id": "1.17",
-   "prompt": "Faded 1980s photo-like image of a small single-story Korean house in a Seoul outskirts alley, warm faded colors"
+   "prompt": "Faded 1980s-style photo of a small single-story Korean house with a tiled roof in a narrow Seoul outskirts alley, warm faded colors, no people"
   },
   {
    "id": "2.1",
@@ -78,19 +78,19 @@
   },
   {
    "id": "2.3",
-   "prompt": "BSM and several Korean men in their 40s with SHC seated around a big table in a main room, holiday food, 1980s, warm faded colors"
+   "prompt": "FATHER45 and several Korean men in their 40s with BOY10 seated around a big table in a main room, holiday food, 1980s, warm faded colors"
   },
   {
    "id": "2.4",
-   "prompt": "MOM and MIGC eating at a small dented aluminum tray table on a narrow wooden floor next to a kitchen, 1980s, dim light, side profiles"
+   "prompt": "MOM and GIRL8 eating at a small dented aluminum tray table on a narrow wooden floor next to a kitchen, 1980s, dim light, side profiles"
   },
   {
    "id": "2.5",
-   "prompt": "Split composition: the middle cut of a grilled yellow croaker on a big table versus a fish head and tail on a small aluminum plate, close-up, 1980s"
+   "prompt": "Close-up of a grilled yellow croaker fish on a plate, the middle part cut, warm 1980s home light"
   },
   {
    "id": "2.6",
-   "prompt": "MIGC looking up at her mother with a curious sad face, holding chopsticks, 1980s kitchen floor"
+   "prompt": "GIRL8 looking up at her mother with a curious sad face, holding chopsticks, 1980s kitchen floor"
   },
   {
    "id": "2.7",
@@ -98,15 +98,15 @@
   },
   {
    "id": "2.8",
-   "prompt": "BSM driving a 1980s Korean city bus, seen from behind the driver seat, his stern eyes reflected in the rear-view mirror"
+   "prompt": "FATHER45 driving a 1980s Korean city bus, seen from behind the driver seat, his stern eyes reflected in the rear-view mirror"
   },
   {
    "id": "2.9",
-   "prompt": "BSM handing an unopened pay envelope to MOM at the door of a small house, evening, 1980s"
+   "prompt": "FATHER45 handing an unopened pay envelope to MOM at the door of a small house, evening, 1980s"
   },
   {
    "id": "2.11",
-   "prompt": "BSM sitting cross-legged in a main room speaking firmly, 1980s, warm lamp light"
+   "prompt": "FATHER45 sitting cross-legged in a main room speaking firmly, 1980s, warm lamp light"
   },
   {
    "id": "2.13",
@@ -118,11 +118,11 @@
   },
   {
    "id": "2.16",
-   "prompt": "BSM handing a schoolbag to SHC while MIGC watches from behind a door, 1980s"
+   "prompt": "FATHER45 handing a schoolbag to BOY10 while GIRL8 watches from behind a door, 1980s"
   },
   {
    "id": "2.18",
-   "prompt": "MIGC washing dishes on a stool in a small 1980s Korean kitchen, faded warm light"
+   "prompt": "GIRL8 washing dishes on a stool in a small 1980s Korean kitchen, faded warm light"
   },
   {
    "id": "2.19",
@@ -134,23 +134,23 @@
   },
   {
    "id": "3.2",
-   "prompt": "MIGY kneeling in a main room holding papers, facing her father, early 1990s"
+   "prompt": "GIRL19 kneeling in a main room holding papers, facing her father, early 1990s"
   },
   {
    "id": "3.3",
-   "prompt": "BSM sitting against the wall, not looking at his daughter, speaking flatly, early 1990s"
+   "prompt": "FATHER45 sitting against the wall, not looking at his daughter, speaking flatly, early 1990s"
   },
   {
    "id": "3.4",
-   "prompt": "MIGY pleading with her head bowed, holding a tuition bill, early 1990s main room"
+   "prompt": "GIRL19 pleading with her head bowed, holding a tuition bill, early 1990s main room"
   },
   {
    "id": "3.5",
-   "prompt": "BSM close-up, calm cold expression, early 1990s"
+   "prompt": "FATHER45 close-up, calm cold expression, early 1990s"
   },
   {
    "id": "3.7",
-   "prompt": "MIGY's hands gripping the paper on her knees, close-up"
+   "prompt": "GIRL19's hands gripping the paper on her knees, close-up"
   },
   {
    "id": "3.9",
@@ -158,7 +158,7 @@
   },
   {
    "id": "3.10",
-   "prompt": "MOM pressing folded banknotes into MIGY's hand in a dark kitchen, secretive, tender"
+   "prompt": "MOM pressing folded banknotes into GIRL19's hand in a dark kitchen, secretive, tender"
   },
   {
    "id": "3.11",
@@ -166,15 +166,15 @@
   },
   {
    "id": "3.12",
-   "prompt": "MIGY washing dishes in the back of a small snack bar, steam, early 1990s"
+   "prompt": "GIRL19 washing dishes in the back of a small snack bar, steam, early 1990s"
   },
   {
    "id": "3.13",
-   "prompt": "MIGY delivering newspapers on foot in a snowy alley before dawn, breath visible"
+   "prompt": "GIRL19 delivering newspapers on foot in a snowy alley before dawn, breath visible"
   },
   {
    "id": "3.14",
-   "prompt": "MIGY in a graduation gown alone in front of a university gate, 1999, faded colors"
+   "prompt": "GIRL19 in a graduation gown alone in front of a university gate, 1999, faded colors"
   },
   {
    "id": "3.16",
@@ -182,15 +182,15 @@
   },
   {
    "id": "3.17",
-   "prompt": "A 1998 Korean wedding hall, a young groom in a tuxedo, BSM proudly shaking hands with guests"
+   "prompt": "A 1998 Korean wedding hall, a young groom in a tuxedo, FATHER45 proudly shaking hands with guests"
   },
   {
    "id": "3.18",
-   "prompt": "Close-up of a bank savings book being closed and a jeonse lease contract on a table, 1998"
+   "prompt": "Close-up of hands closing a bank passbook on a wooden table, 1998, warm light, no visible writing"
   },
   {
    "id": "3.20",
-   "prompt": "MIGY in a white wedding dress in a small room on her wedding morning, 2000, soft light"
+   "prompt": "GIRL19 in a white wedding dress in a small room on her wedding morning, 2000, soft light"
   },
   {
    "id": "3.21",
@@ -198,7 +198,7 @@
   },
   {
    "id": "3.23",
-   "prompt": "MIGY in a wedding dress bowing deeply to her father, emotional, 2000"
+   "prompt": "GIRL19 in a wedding dress bowing deeply to her father, emotional, 2000"
   },
   {
    "id": "4.1",
@@ -254,7 +254,7 @@
   },
   {
    "id": "4.18",
-   "prompt": "View from inside a car on a winter morning, frosted window, an old man looking outside"
+   "prompt": "View from inside a car on a winter morning, frosted windshield, an old man's silhouette in the passenger seat"
   },
   {
    "id": "4.19",
@@ -294,7 +294,7 @@
   },
   {
    "id": "5.11",
-   "prompt": "Close-up of a laptop screen showing an online document being printed, night"
+   "prompt": "Close-up of a home printer printing a single sheet at night, dim room, blue light"
   },
   {
    "id": "5.13",
@@ -302,7 +302,7 @@
   },
   {
    "id": "5.16",
-   "prompt": "Extreme close-up of a document where only one stamped word box glows, everything else blurred, ominous"
+   "prompt": "Extreme close-up of a red official seal stamp mark on white paper, shallow focus, ominous dark light"
   },
   {
    "id": "5.18",
@@ -458,7 +458,7 @@
   },
   {
    "id": "8.12",
-   "prompt": "Flashback: BSM scolding a young man in his 20s at a table, 1990s, faded"
+   "prompt": "Flashback: FATHER45 scolding a young man in his 20s at a table, 1990s, faded"
   },
   {
    "id": "8.14",
@@ -478,7 +478,7 @@
   },
   {
    "id": "8.20",
-   "prompt": "Flashback faded image: SHC sitting stiffly at the big holiday table, not eating"
+   "prompt": "Flashback faded image: BOY10 sitting stiffly at the big holiday table, not eating"
   },
   {
    "id": "8.23",
@@ -538,7 +538,7 @@
   },
   {
    "id": "9.22",
-   "prompt": "Two people walking down two different staircases in a courthouse, seen from above"
+   "prompt": "A Korean courthouse lobby with two staircases, a middle-aged man and a middle-aged woman walking down different staircases apart, seen from above"
   },
   {
    "id": "10.1",
@@ -594,7 +594,7 @@
   },
   {
    "id": "10.26",
-   "prompt": "Faded memory: an old man in a car turning his head as if to say something, winter"
+   "prompt": "Faded memory image: an elderly thin man in the passenger seat of a car turning his head toward the driver as if to say something, winter light"
   },
   {
    "id": "10.28",
@@ -646,7 +646,7 @@
   },
   {
    "id": "11.26",
-   "prompt": "Wide courthouse steps, a man calling out to a woman walking ahead, late summer"
+   "prompt": "Wide courthouse steps in late summer, a middle-aged Korean man in a dark jacket calling out to a 52-year-old woman walking ahead"
   },
   {
    "id": "11.27",
@@ -702,11 +702,11 @@
   },
   {
    "id": "12.23",
-   "prompt": "The old apartment building at sunset, warm light, camera pulling away"
+   "prompt": "The old an old 1990s Korean apartment complex in outer Seoul, 15-story beige buildings at sunset, warm light, wide shot, no people"
   },
   {
    "id": "12.25",
-   "prompt": "A small aluminum tray table and a big wooden table side by side in an empty room, symbolic, soft light"
+   "prompt": "Symbolic still life: a small dented aluminum tray table and a large low wooden dining table side by side in an empty Korean room, soft light"
   }
  ]
 }
