@@ -1,0 +1,47 @@
+[
+ {
+  "track": "impact_prelude",
+  "offset": 0,
+  "from": 0,
+  "to": 23.8
+ },
+ {
+  "track": "floating_cities",
+  "offset": 0,
+  "from": 23.3,
+  "to": 153.8,
+  "gain": -1
+ },
+ {
+  "track": "five_armies",
+  "offset": 0,
+  "from": 153.3,
+  "to": 220.6,
+  "gain": -3
+ },
+ {
+  "track": "sad_trio",
+  "offset": 0,
+  "from": 220.1,
+  "to": 292.6
+ },
+ {
+  "track": "interloper",
+  "offset": 0,
+  "from": 292.1,
+  "to": 349.4
+ },
+ {
+  "track": "crossing_the_chasm",
+  "offset": 0,
+  "from": 348.9,
+  "to": 411.4,
+  "gain": -2.5
+ },
+ {
+  "track": "dreamer",
+  "offset": 0,
+  "from": 410.9,
+  "to": 431.37
+ }
+]

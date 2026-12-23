@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""장면표 → fx.json, plan.json (던전 스토리 1편 폐광)"""
+import json, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+GW = [0.1, 0.0, 0.8, 0.6]
+GW6 = [0.14, 0.0, 0.76, 0.52]      # 호위 영상은 워터마크가 더 위에 있음            # GM Wolf: 왼쪽 워터마크·아래 UI 잘라냄
+DMC = [0.13, 0.08, 0.74, 0.70]          # 폐광 영상: 파티 창·미니맵·UI 잘라냄
+S = {  # 별명: (파일, crop, 출처)
+    "G1": ("iuVdvL53r7c_00000_00334.mp4", GW, "GM Wolf (CC BY)"),
+    "G2": ("FIoqV-c-HrU_00000_00336.mp4", GW, "GM Wolf (CC BY)"),
+    "G3": ("fbfa6xPs9DM_00000_00320.mp4", GW, "GM Wolf (CC BY)"),
+    "G4": ("p029qn8T_ng_00000_00306.mp4", GW, "GM Wolf (CC BY)"),
+    "G5": ("HDMX9JrJlQs_00000_00750.mp4", GW, "GM Wolf (CC BY)"),
+    "G6": ("r0anCo3A44E_00000_00811.mp4", GW6, "GM Wolf (CC BY)"),
+    "DM": ("Meh2V4N8WAw_00000_04952.mp4", DMC, "BE happy (CC BY)"),
+    "SWT": ("vnMliwf0HeU_00000_01631.mp4", [0.14, 0.09, 0.68, 0.58], "HarryMahnster (CC BY)"),
+    "LEG": ("eYNCCu0y-Is_00000_00406.mp4", [0, 0.1222, 1, 0.7556], "Blizzard Entertainment"),
+    "STK": ("5iZUquDZoeg_00338_00900.mp4", [0.12, 0.05, 0.76, 0.6], "Riyani (CC BY)"),
+    "ONY": ("npd1MOIRCfY_00000_00600.mp4", [0.42, 0.09, 0.5, 0.46], "pipi gaming (CC BY)"),
+    "VCF": ("KIhKL_PWrqA_00000_00214.mp4", [0.04, 0.12, 0.92, 0.62], "Dag Thomas Olsen (CC BY)"),
+    "W3I": ("c2vm-QjK2xQ_00000_00300.mp4", None, "Blizzard Entertainment"),
+    "MAP": ("map_azeroth_vanilla.jpg", None, "Blizzard Entertainment"),
+    "FGP": ("dvueCoFTkCk_00001_00445.mp4", None, "Blizzard Entertainment"),
+}
+BR = {"DM": -0.06, "ONY": -0.03, "STK": -0.03}   # 어두운 영상 밝히기
+CARDS = {
+    "c_vc": {"type": "name", "nm": "에드윈 밴클리프", "role": "데피아즈단 두목", "col": "red"},
+    "q_why": {"type": "slam", "head": "도적이 정의?", "size": 120, "y": 470, "col": "gold"},
+    "title": {"type": "quote", "lines": [["죽음의 폐광", "gold"], ["도시를 세운 도적", "white"]], "y": 470},
+    "c_defias": {"type": "name", "nm": "데피아즈단", "role": "붉은 두건의 도적단", "col": "red"},
+    "t_hill": {"type": "tag", "s": "감시의 언덕", "x": 1700, "y": 230, "col": "gold"},
+    "c_gryan": {"type": "name", "nm": "그라이언 스타우트맨틀", "role": "백성의 민병대 대장", "col": "gold"},
+    "c_shaw": {"type": "name", "nm": "단장 마티아스 쇼", "role": "스톰윈드 첩보 책임자", "col": "blue"},
+    "q_mason": {"type": "slam", "head": "두목 = 석공", "size": 120, "y": 470, "col": "gold"},
+    "steps": {"type": "checklist", "items": ["품삯을 못 받음", "폭동, 그리고 왕비의 죽음", "자기가 지은 도시에서 쫓겨남"]},
+    "i_letter": {"type": "item", "items": [["수수께끼의 전갈", "quest"]]},
+    "c_traitor": {"type": "name", "nm": "데피아즈단 변절자", "role": "붙잡힌 도적", "col": "red"},
+    "t_moon": {"type": "tag", "s": "문브룩", "x": 1720, "y": 230, "col": "red"},
+    "b_rhak": {"type": "name", "nm": "라크조르", "role": "광산 작업반장", "col": "purple"},
+    "b_sneed": {"type": "name", "nm": "스니드", "role": "벌목기를 모는 고블린", "col": "purple"},
+    "b_gilnid": {"type": "name", "nm": "길니드", "role": "주물 공장 책임자", "col": "purple"},
+    "q_ship": {"type": "slam", "head": "광산이 아니라 조선소", "size": 104, "y": 470, "col": "white"},
+    "b_smite": {"type": "name", "nm": "미스터 스마이트", "role": "일등항해사", "col": "purple"},
+    "b_crew": {"type": "item", "items": [["선장 그린스킨", "white"], ["쿠키", "white"]], "y": 250},
+    "i_drops": {"type": "item", "items": [["밴클리프의 가면", "quest"], ["부치지 않은 편지", "quest"]]},
+    "c_baros": {"type": "name", "nm": "바로스 알렉스턴", "role": "스톰윈드 도시 건축가", "col": "gold"},
+    "c_bazil": {"type": "name", "nm": "바질 스레드", "role": "밴클리프의 오른팔", "col": "red"},
+    "i_riot": {"type": "item", "items": [["감옥 폭동", "quest"]]},
+    "c_thel": {"type": "name", "nm": "교도소장 델워터", "role": "스톰윈드 감옥", "col": "gold"},
+    "i_marzon": {"type": "item", "items": [["소리없는검객 마르존", "white"], ["그레골 라스코발 경", "purple"]], "y": 250},
+    "c_lesco": {"type": "name", "nm": "그레골 라스코발 경", "role": "스톰윈드 귀족", "col": "purple"},
+    "c_marzon": {"type": "name", "nm": "소리없는검객 마르존", "role": "암살자", "col": "red"},
+    "i_attack": {"type": "item", "items": [["공격!", "quest"]]},
+    "i_king": {"type": "item", "items": [["국왕 알현", "quest"]]},
+    "c_prestor": {"type": "name", "nm": "여군주 카트라나 프레스톨", "role": "왕궁의 귀부인", "col": "purple"},
+    "q_ony": {"type": "slam", "head": "검은용 오닉시아", "size": 120, "y": 470, "col": "red"},
+    "q_noble": {"type": "quote", "lines": [["귀족에게 한 말", "gold"]], "y": 300},
+    "q_mason2": {"type": "quote", "lines": [["석공에게 한 말", "gold"]], "y": 300},
+    "sp_vs": {"type": "split", "left": "밴클리프", "right": "오닉시아"},
+    "c_windsor": {"type": "name", "nm": "치안대장 레지널드 윈저", "role": "다음 편의 주인공", "col": "blue"},
+    "next": {"type": "quote", "lines": [["던전 스토리 2편", "gold"], ["오닉시아의 둥지", "white"]], "y": 470},
+}
+# 문장별: [배경 (별명, 시작초)], [카드 (카드, 등장초, 끝초|None, 방식)]
+L = {
+ 1: ([("VCF", 14)], [("c_vc", 0.2, None, "fade")]),
+ 2: ([("DM", 0.5)], []),
+ 3: ([("DM", 330)], [("q_why", 1.0)]),
+ 4: ([("G6", 30)], [("title", 0.4, None, "fade")]),
+ 5: ([("G4", 130)], []),
+ 6: ([("G4", 150)], []),
+ 7: ([("G1", 40)], []),
+ 8: ([("G5", 390)], [("c_defias", 1.2, None, "fade")]),
+ 9: ([("G1", 3)], [("t_hill", 2.0)]),
+ 10: ([("G1", 8)], [("c_gryan", 0.2, None, "fade")]),
+ 11: ([("G1", 50)], []),
+ 12: ([("G4", 8)], [("c_shaw", 2.5, None, "fade")]),
+ 13: ([("G4", 12)], [("c_shaw", 0.0, None, "static")]),
+ 14: ([("G3", 130)], [("q_mason", 1.6)]),
+ 15: ([("W3I", 100), ("W3I", 124)], []),
+ 16: ([("G3", 125), ("G4", 72)], []),
+ 17: ([("G4", 30)], []),
+ 18: ([("W3I", 118)], []),
+ 19: ([("G4", 90)], [("steps", 0.3, None, "fade")]),
+ 20: ([("G1", 45)], []),
+ 21: ([("G5", 350)], []),
+ 22: ([("G5", 395)], [("i_letter", 1.5)]),
+ 23: ([("G5", 420), ("G5", 300)], []),
+ 24: ([("G6", 10)], []),
+ 25: ([("G6", 20)], [("c_traitor", 0.2, None, "fade")]),
+ 26: ([("G6", 100), ("G6", 270)], [("t_moon", 4.0)]),
+ 27: ([("G6", 460)], [("c_traitor", 0.0, None, "static")]),
+ 28: ([("DM", 0.5), ("DM", 410)], []),
+ 29: ([("DM", 330)], [("b_rhak", 1.2, None, "fade")]),
+ 30: ([("DM", 800)], [("b_sneed", 1.6, None, "fade")]),
+ 31: ([("DM", 1150)], [("b_gilnid", 1.0, None, "fade")]),
+ 32: ([("DM", 1225)], []),
+ 33: ([("DM", 950)], []),
+ 34: ([("DM", 975), ("DM", 2500)], []),
+ 35: ([("DM", 2505)], [("q_ship", 1.0)]),
+ 36: ([("DM", 1500)], [("b_smite", 1.0, None, "fade")]),
+ 37: ([("DM", 1575), ("DM", 2075)], [("b_crew", 0.6, None, "fade")]),
+ 38: ([("VCF", 40)], []),
+ 39: ([("VCF", 46)], [("c_vc", 0.0, None, "static")]),
+ 40: ([("VCF", 100)], [("i_drops", 2.5)]),
+ 41: ([("G1", 5)], []),
+ 42: ([("SWT", 120)], [("c_baros", 2.0, None, "fade")]),
+ 43: ([("SWT", 140)], []),
+ 44: ([("SWT", 150)], [("c_baros", 0.0, None, "static")]),
+ 45: ([("SWT", 375)], []),
+ 46: ([("STK", 250)], [("c_bazil", 2.0, None, "fade")]),
+ 47: ([("STK", 232)], []),
+ 48: ([("STK", 244)], [("i_riot", 1.0)]),
+ 49: ([("STK", 270)], []),
+ 50: ([("STK", 290)], [("c_thel", 0.0, None, "fade")]),
+ 51: ([("SWT", 500)], [("i_marzon", 2.5, None, "fade")]),
+ 52: ([("SWT", 580)], []),
+ 53: ([("SWT", 730)], []),
+ 54: ([("SWT", 742)], []),
+ 55: ([("SWT", 752)], [("c_lesco", 0.0, None, "fade")]),
+ 56: ([("SWT", 758)], [("c_marzon", 0.0, None, "fade")]),
+ 57: ([("SWT", 765)], [("i_attack", 2.5)]),
+ 58: ([("SWT", 165)], []),
+ 59: ([("SWT", 170)], [("c_baros", 0.0, None, "static")]),
+ 60: ([("LEG", 70)], [("i_king", 0.6)]),
+ 61: ([("SWT", 2)], []),
+ 62: ([("SWT", 12)], [("c_prestor", 0.2, None, "fade")]),
+ 63: ([("SWT", 22)], [("c_prestor", 0.0, None, "static")]),
+ 64: ([("SWT", 28)], []),
+ 65: ([("ONY", 10)], [("q_ony", 1.8)]),
+ 66: ([("ONY", 65)], []),
+ 67: ([("SWT", 385)], []),
+ 68: ([("SWT", 245)], [("q_noble", 0.3, None, "fade")]),
+ 69: ([("G5", 200)], [("q_mason2", 0.3, None, "fade")]),
+ 70: ([("W3I", 118), ("STK", 256)], []),
+ 71: ([("ONY", 100)], []),
+ 72: ([("VCF", 46)], [("c_vc", 0.0, None, "static")]),
+ 73: ([("G5", 250)], []),
+ 74: ([("G5", 150), ("G6", 300)], []),
+ 75: ([("DM", 2510)], [("sp_vs", 0.6, None, "fade")]),
+ 76: ([("ONY", 140)], []),
+ 77: ([("SWT", 395)], [("c_windsor", 2.0, None, "fade")]),
+ 78: ([("SWT", 355)], [("next", 0.3, None, "fade")]),
+ 79: ([("G6", 480)], []),
+}
+DARK = {72: 0.12, 62: 0.08, 63: 0.08, 64: 0.05}   # 회상 장면은 어둡게
+assert len(L) == 79
+lines = {}
+for n, (bgs, ovs) in L.items():
+    bg = [[S[a][0], ss, S[a][1], DARK.get(n, BR.get(a, 0)), 0] for a, ss in bgs]
+    lines[str(n)] = {"bg": bg, "ov": [list(o) for o in ovs]}
+json.dump({"cards": CARDS, "lines": lines}, open(os.path.join(HERE, "fx.json"), "w"), ensure_ascii=False, indent=1)
+CH = [(1, "폐광의 외침"), (5, "붉은 두건을 쓴 사람들"), (12, "두목의 정체"), (21, "수상한 편지와 배신자"), (28, "폐광에 숨겨진 것"),
+      (41, "부치지 못한 편지"), (47, "감옥에 찾아온 손님"), (53, "정원에서 들린 대화"), (58, "국왕에게 보내는 보고서"), (65, "왕궁에 숨은 용"), (76, "다음 이야기")]
+def chap(n): return [c for s, c in CH if s <= n][-1]
+srcs = {}
+for n in L:
+    cr = sorted({S[a][2] for a, _ in L[n][0]})
+    srcs[f"fx{n}"] = {"file": f"fx_{n:02d}.mp4", "credit": "영상: " + " · ".join(x.replace(" (CC BY)", "") for x in cr) + (" (CC BY)" if any("CC BY" in x for x in cr) else ""), "kind": "video"}
+plan = {"name": "던전스토리_죽음의폐광_롱폼", "sources": srcs,
+        "shots": [{"src": f"fx{n}", "ss": 0, "chapter": chap(n), **({"fade": "in"} if n == 1 else {}), **({"fade": "out"} if n == 79 else {})} for n in L]}
+json.dump(plan, open(os.path.join(HERE, "plan.json"), "w"), ensure_ascii=False, indent=1)
+print("ok")

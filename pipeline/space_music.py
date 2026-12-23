@@ -14,7 +14,7 @@ def build(target, only_music, dst):
     for k,c in enumerate(cues):
         f,off,a,b=c["track"],c["offset"],c["from"],c["to"]
         a0=max(0,a-X/2); dur=b-a0+X/2 if b<T-0.1 else T-a0
-        g=target-rms(f,off,dur)+(2 if f=="heroic_age" else 0)
+        g=target-rms(f,off,dur)+(2 if f=="heroic_age" else 0)+c.get("gain",0)
         ins+=["-i",f"music/{f}.mp3"]
         fo=f"afade=t=out:st={dur-X:.2f}:d={X}" if b<T-0.1 else f"afade=t=out:st={dur-3:.2f}:d=3"
         fc.append(f"[{k+1}:a]atrim={off}:{off+dur:.2f},asetpts=PTS-STARTPTS,aresample=48000,volume={g:.1f}dB,afade=t=in:st=0:d={X if a>0 else 2},{fo},adelay={int(a0*1000)}|{int(a0*1000)}[m{k}]")
