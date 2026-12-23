@@ -28,6 +28,9 @@ def panel(pairs):
     return Image.alpha_composite(im.convert("RGBA"),ov)
 Y,WH,R,K=(255,226,40),(255,255,255),(255,52,52),(0,0,0)
 def tag(d,txt,x=None,y=None,bg=(230,30,30)):
+    # 시니어용: 꼬리표를 화면 가운데에 크게 (뒤 그림은 가려져도 됨)
+    f=font(66); w=d.textlength(txt,font=f); x=(W-w)/2-40; y=270
+    d.rounded_rectangle((x,y,x+w+80,y+104),20,fill=bg,outline=(255,255,255),width=5); d.text((W/2,y+50),txt,font=f,fill=WH,anchor="mm")
 # A: 딸 + 오빠
 im=panel([("s1_l9",640,0.5,0.3),("s1_l11",640,0.5,0.3)]); d=ImageDraw.Draw(im)
 tag(d,"아버지 장례 한 달 뒤")
