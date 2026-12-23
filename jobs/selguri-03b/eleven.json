@@ -1,0 +1,17 @@
+{
+ "voice_id": "HvCQYI15cbdFVC9pSBfb",
+ "voice_name": "Mr.J - Korean Creator",
+ "model": "eleven_v4",
+ "stability": 0.4,
+ "style": 0.5,
+ "speed": 1.08,
+ "lines": [
+  "그런데 팔아보니, 남는 게 없습니다.",
+  "그런데 막상 팔아 보니, 남는 게 없습니다.",
+  "바로, 반품률입니다!",
+  "바로, 반품뉼입니다.",
+  "네. 바로 반품률입니다.",
+  "반품비가 무료여도요!",
+  "반품비가, 무료여도요."
+ ]
+}
