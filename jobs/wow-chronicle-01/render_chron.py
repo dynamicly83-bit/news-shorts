@@ -33,9 +33,9 @@ L = {
  3: ("W3R", 27, -1, -0.10, None, None),
  4: ("WC", 2, 1, -0.05, "TITLE", None),
  5: ("WOW", 9, 1, -0.02, None, None),
- 6: ("art_llane_chess", 0, 1, 0.0, "레인 린 · 안두인 로서 · 메디브", "STREET"),
+ 6: ("WOW", 9, 1, 0.0, "레인 린 · 메디브", None),
  7: ("W3R", 45, 1, -0.03, None, None),
- 8: ("art_llane", 0, 1, 0.0, "레인 린|스톰윈드의 왕", "KEEP"),
+ 8: ("W3R", 30, 1, 0.0, "레인 린|스톰윈드의 왕", None),
  9: ("W3I", 60, 1, -0.05, None, None),
  10: ("WOD", 33, 1, 0.0, "드레노어|오크의 고향", None),
  11: ("art_bloodcurse", 0, 1, 0.0, None, None),
@@ -43,22 +43,22 @@ L = {
  13: ("W3R", 63, 1, 0.0, None, None),
  14: ("W3R", 48, 1, 0.0, None, None),
  15: ("W3I", 24, 1, 0.0, "카라잔|수호자 메디브의 탑", "KARA"),
- 16: ("art_medivh", 0, 1, 0.0, None, "KARA"),
+ 16: ("W3I", 24, 1, 0.0, None, None),
  17: ("art_khadgar", 0, -1, 0.0, "카드가|메디브의 견습 마법사", None),
- 18: ("art_medivh_corrupted", 0, 1, -0.02, "BIG:문을 연 사람은|수호자였다", None),
+ 18: ("W3I", 62, 1, -0.02, "BIG:문을 연 사람은|수호자였다", None),
  19: ("art_sargeras", 0, 1, 0.0, "사르게라스|불타는 군단의 우두머리", None),
- 20: ("art_medivh_betrayal", 0, 1, 0.0, None, "KARA"),
+ 20: ("W3I", 100, 1, 0.0, None, None),
  21: ("art_lothar_khadgar", 0, 1, 0.0, "안두인 로서|스톰윈드의 기사", None),
- 22: ("art_medivh", 0, -1, -0.04, "메디브|수호자", None),
+ 22: ("W3I", 76, 1, -0.02, "메디브|수호자", None),
  23: ("W3R", 15, 1, 0.0, None, None),
  24: ("W3R", 93, -1, -0.06, None, None),
- 25: ("art_garona_hs", 0, 1, 0.0, "가로나|인간도 오크도 아닌 첩자", None),
- 26: ("art_garona", 0, -1, 0.0, None, None),
+ 25: ("W3I", 36, 1, 0.0, "가로나|인간도 오크도 아닌 첩자", None),
+ 26: ("W3I", 28, 1, 0.0, None, None),
  27: ("W3I", 36, 1, 0.0, None, None),
- 28: ("art_llane", 0, -1, 0.0, None, "KEEP"),
- 29: ("W3R", 30, -1, -0.02, None, "KEEP"),
- 30: ("art_guldan", 0, 1, 0.0, "굴단|오크 흑마법사", None),
- 31: ("art_doomhammer", 0, 1, 0.0, "오그림 둠해머|호드의 새 대족장", None),
+ 28: ("CUL", 40, 1, 0.0, None, None),
+ 29: ("W3R", 30, 1, -0.02, None, None),
+ 30: ("WOD", 40, 1, 0.0, "굴단|오크 흑마법사", None),
+ 31: ("WOD", 160, 1, 0.0, "오그림 둠해머|호드의 새 대족장", None),
  32: ("WOD", 112, 1, 0.0, None, None),
  33: ("CANDLE", 0, 0, 0, None, "KEEP"),
  34: ("CANDLE", 0, 0, 0, None, None),
@@ -72,10 +72,24 @@ L = {
  42: ("WOW", 18, 1, 0.0, None, "STREET"),
  43: ("W3R", 48, -1, 0.0, None, "STREET"),
  44: ("CANDLE", 0, 0, 0, None, None),
- 45: ("art_garona_hs", 0, -1, -0.06, None, None),
+ 45: ("W3R", 27, 1, -0.04, None, None),
  46: ("W3I", 72, 1, -0.05, None, None),
  47: ("W3I", 24, -1, 0.0, None, None),
  48: ("W3I", 28, -1, 0.0, None, None),
+}
+CHARS = {   # 줄 번호 → [(누끼 이름, 위치 L/R/C, 화면 높이 비율)]
+ 6: [("npc_llane1", "L", 0.86), ("npc_medivh1", "R", 0.86)],
+ 8: [("npc_llane2", "R", 0.9)],
+ 16: [("npc_medivh1", "R", 0.9)],
+ 18: [("npc_medivh1", "L", 0.9)],
+ 22: [("npc_medivh1", "R", 0.92)],
+ 25: [("npc_garona3", "R", 0.9)],
+ 26: [("npc_garona4", "L", 0.88)],
+ 28: [("npc_llane1", "R", 0.88)],
+ 29: [("npc_llane2", "L", 0.9)],
+ 30: [("npc_guldan1", "R", 0.92)],
+ 31: [("npc_doomhammer1", "R", 0.9)],
+ 45: [("npc_garona3", "R", 0.88)],
 }
 LEAD = {1: 0.6, 5: 0.5, 10: 0.5, 15: 0.6, 25: 0.6, 34: 1.4, 36: 0.6, 42: 0.6, 44: 0.8}
 PAD = {3: 2.2, 4: 3.2, 9: 1.0, 14: 0.8, 18: 1.0, 24: 1.2, 34: 1.2, 35: 1.8, 41: 1.0, 46: 1.2, 48: 2.0}
@@ -106,7 +120,9 @@ def shot(n, d, out):
     br = br + 0.07
     rf = rec_file(rk) if rk else None
     z = f"(1.0+0.07*t/{d:.2f})" if zd >= 0 else f"(1.07-0.07*t/{d:.2f})"
-    zoom = f"scale=w='trunc({W}*{z}/2)*2':h='trunc({PH}*{z}/2)*2':eval=frame,crop={W}:{PH}"
+    zoom = (f"scale={W*2}:{PH*2},scale=w='trunc({W*2}*{z}/2)*2':h='trunc({PH*2}*{z}/2)*2':eval=frame,"
+            f"crop={W*2}:{PH*2},scale={W}:{PH}:flags=lanczos")   # 2배로 키운 뒤 확대 → 흔들림 줄임
+    still = "null"   # 영상 소스는 확대 안 함 (영상 자체 움직임만)
     tail = f"{GRADE.format(br=br)},fade=t=in:st=0:d=0.5,fade=t=out:st={d-0.45:.2f}:d=0.45"
     if ov == "GRAY": tail = "hue=s=0," + tail
     if src == "CANDLE" and not rf:
@@ -123,7 +139,7 @@ def shot(n, d, out):
             r = max(W / iw, H / ih); fw, fh = int(iw * r) // 2 * 2 + 2, int(ih * r) // 2 * 2 + 2
         run(["ffmpeg", "-y", "-loop", "1", "-framerate", "30", "-i", path, "-t", f"{d:.2f}", "-filter_complex",
              f"[0]split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=28:2,eq=brightness=-0.18:saturation=0.8[bg];"
-             f"[b]scale={fw}:{fh},scale=w='trunc({fw}*{z}/2)*2':h='trunc({fh}*{z}/2)*2':eval=frame[fg];"
+             f"[b]scale={fw}:{fh}[fg];"
              f"[bg][fg]overlay=x='({W}-w)/2':y='({H}-h)/2',crop={W}:{H},setsar=1,format=yuv420p,{tail}",
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", out]); return
     if src in ("MAP", "MAPROUTE") and not rf:
@@ -138,11 +154,27 @@ def shot(n, d, out):
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", out]); return
     if rf:
         run(["ffmpeg", "-y", "-ss", "1", "-i", rf, "-t", f"{d:.2f}", "-vf",
-             f"scale={W}:{PH}:force_original_aspect_ratio=increase,crop={W}:{PH},fps=30,{zoom},setsar=1,{tail}",
+             f"scale={W}:{PH}:force_original_aspect_ratio=increase,crop={W}:{PH},fps=30,setsar=1,{tail}",
              "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", out]); return
     f, (x, y, w, h) = S[src]
+    if n in CHARS:
+        from PIL import Image as _I
+        ins, fl, last = [], [f"[0]crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},scale={W}:{PH}:force_original_aspect_ratio=increase,crop={W}:{PH},fps=30,setsar=1,"
+                              f"eq=brightness=-0.10:saturation=0.85,gblur=sigma=3,format=rgba[bg0]"], "bg0"
+        for k, (nm, side, hr) in enumerate(CHARS[n], 1):
+            p = f"{TMP}/cut_{nm}.png"
+            if not os.path.exists(p):
+                im = _I.open(f"{JOB}/cutout/out/{nm}.png").convert("RGBA"); im = im.crop(im.getbbox()); im.save(p)
+            iw, ih = _I.open(p).size; ch = int(H * hr) // 2 * 2; cw = int(iw * ch / ih) // 2 * 2
+            cx = {"L": 0.25, "R": 0.75, "C": 0.5}[side]; px = int(W * cx - cw / 2); py = H - ch + int(H * 0.04)
+            ins += ["-loop", "1", "-framerate", "30", "-i", p]
+            fl.append(f"[{k}]scale={cw}:{ch},format=rgba,fade=t=in:st=0.15:d=0.6:alpha=1[c{k}]")
+            fl.append(f"[{last}][c{k}]overlay={px}:{py}:shortest=1[o{k}]"); last = f"o{k}"
+        fl.append(f"[{last}]format=yuv420p,{tail}")
+        run(["ffmpeg", "-y", "-ss", str(ss), "-i", C + f] + ins + ["-t", f"{d:.2f}", "-filter_complex", ";".join(fl),
+             "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", out]); return
     run(["ffmpeg", "-y", "-ss", str(ss), "-i", C + f, "-t", f"{d:.2f}", "-vf",
-         f"crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},scale={W}:{PH}:force_original_aspect_ratio=increase,crop={W}:{PH},fps=30,{zoom},setsar=1,{tail}",
+         f"crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},scale={W}:{PH}:force_original_aspect_ratio=increase,crop={W}:{PH},fps=30,setsar=1,{tail}",
          "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", out])
 
 # 1) 시간표
@@ -185,10 +217,12 @@ for s in segs:
             dr.append(f"drawtext=fontfile={SERIF}:text='{esc(l2)}':fontsize=96:fontcolor=0xe8c77a:x=(w-tw)/2:y=h/2-10:shadowcolor=black:shadowx=3:shadowy=3:{al}:enable='between(t,{st:.2f},{en:.2f})'")
         else:
             nm, role = (ov.split("|") + [""])[:2]
-            dr.append(f"drawbox=x=110:y={H-470}:w=6:h=110:c=0xe8c77a@0.9:t=fill:enable='between(t,{st:.2f},{en:.2f})'")
-            dr.append(f"drawtext=fontfile={SERIF}:text='{esc(nm)}':fontsize=62:fontcolor=white:x=140:y={H-476}:shadowcolor=black:shadowx=3:shadowy=3:{al}:enable='between(t,{st:.2f},{en:.2f})'")
+            rt = any(c[1] == "L" for c in CHARS.get(s["n"], [])) and not any(c[1] == "R" for c in CHARS.get(s["n"], []))
+            bx = W - 116 if rt else 110; tx = f"w-tw-146" if rt else "140"; rx = f"w-tw-148" if rt else "142"
+            dr.append(f"drawbox=x={bx}:y={H-470}:w=6:h=110:c=0xe8c77a@0.9:t=fill:enable='between(t,{st:.2f},{en:.2f})'")
+            dr.append(f"drawtext=fontfile={SERIF}:text='{esc(nm)}':fontsize=62:fontcolor=white:x={tx}:y={H-476}:shadowcolor=black:shadowx=3:shadowy=3:{al}:enable='between(t,{st:.2f},{en:.2f})'")
             if role:
-                dr.append(f"drawtext=fontfile={SERIF}:text='{esc(role)}':fontsize=32:fontcolor=0xe8c77a:x=142:y={H-398}:shadowcolor=black:shadowx=2:shadowy=2:{al}:enable='between(t,{st:.2f},{en:.2f})'")
+                dr.append(f"drawtext=fontfile={SERIF}:text='{esc(role)}':fontsize=32:fontcolor=0xe8c77a:x={rx}:y={H-398}:shadowcolor=black:shadowx=2:shadowy=2:{al}:enable='between(t,{st:.2f},{en:.2f})'")
     if s["n"] in CHAP and CHAP[s["n"]]:
         st = s["t"] + 0.3; en = st + 3.2
         al = f"alpha='min(1,(t-{st:.2f})/0.7)*min(1,({en:.2f}-t)/0.7)'"
