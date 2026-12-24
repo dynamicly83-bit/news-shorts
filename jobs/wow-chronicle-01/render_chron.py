@@ -1,0 +1,227 @@
+"""와우 연대기 1편 시네마틱 렌더러
+화면 2.39:1 레터박스, 색보정·필름 질감, 장면 사이 페이드, 세리프 자막, 인물 이름, 장 제목,
+장별 음악(반전 직전 끊김), 심장박동·저음 충격 효과.
+사용: python3 render_chron.py <출력.mp4> [녹화 폴더]"""
+import json, os, subprocess, sys
+W, H, BAR = 1920, 1080, 138
+PH = H - 2 * BAR
+C = "/mnt/user-data/uploads/뉴스쇼츠/클립/"
+MUS = "/home/claude/news-shorts/music/"
+SERIF = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc"
+JOB = os.path.dirname(os.path.abspath(__file__))
+TMP = "/tmp/chron1"; os.makedirs(TMP, exist_ok=True)
+REC = sys.argv[2] if len(sys.argv) > 2 else None
+
+S = {  # 별명: (파일, 유효 화면 비율 crop[x,y,w,h])
+ "WC":  ("ryZ2jiW95qo_00000_00141.mp4", [0, 0, 1, 1]),
+ "W3I": ("c2vm-QjK2xQ_00000_00300.mp4", [0, 0, 1, 1]),
+ "W3R": ("72UbFQO5-m0_00000_00219.mp4", [0, 0.1306, 1, 0.739]),
+ "CUL": ("ICMpPrg77g0_00000_00131.mp4", [0, 0, 1, 1]),
+ "WOW": ("vlVSJ0AvZe0_00000_00257.mp4", [0, 0.0944, 1, 0.811]),
+ "WOD": ("TLzhlsEFcVQ_00000_00453.mp4", [0, 0.1222, 1, 0.7556]),
+ "LEG": ("eYNCCu0y-Is_00000_00406.mp4", [0, 0.1222, 1, 0.7556]),
+}
+MAP = C + "map_azeroth_vanilla.jpg"
+# 녹화 장면 (있으면 이걸로 교체): 키 → 파일 이름 앞부분
+RECS = {"KARA": "카라잔", "MORASS": "검은늪", "KEEP": "A3", "STREET": "A1"}
+
+# 줄 번호 → (소스, 시작초, 확대방향, 밝기, 이름/큰글자, 녹화대체키)
+#  소스 "CANDLE" = 촛불만 있는 어둠, "MAP" = 실제 게임 지도
+L = {
+ 1: ("W3R", 96, 1, 0.06, None, None),
+ 2: ("W3R", 9, 1, -0.02, None, None),
+ 3: ("W3R", 27, -1, -0.10, None, None),
+ 4: ("WC", 2, 1, -0.05, "TITLE", None),
+ 5: ("WOW", 9, 1, -0.02, None, None),
+ 6: ("MAP", (0.47, 0.76), 1, -0.02, "레인 린 · 안두인 로서 · 메디브", "STREET"),
+ 7: ("W3R", 45, 1, -0.03, None, None),
+ 8: ("W3R", 30, 1, -0.02, "레인 린|스톰윈드의 왕", "KEEP"),
+ 9: ("W3I", 60, 1, -0.05, None, None),
+ 10: ("WOD", 33, 1, 0.0, "드레노어|오크의 고향", None),
+ 11: ("WOD", 85, 1, 0.0, None, None),
+ 12: ("WOD", 28, -1, 0.0, "어둠의 문|슬픔의 늪, 검은 늪", "MORASS"),
+ 13: ("W3R", 63, 1, 0.0, None, None),
+ 14: ("W3R", 48, 1, 0.0, None, None),
+ 15: ("W3I", 24, 1, 0.0, "카라잔|수호자 메디브의 탑", "KARA"),
+ 16: ("W3I", 66, 1, -0.02, None, "KARA"),
+ 17: ("W3I", 75, -1, -0.02, "카드가|메디브의 견습 마법사", None),
+ 18: ("W3I", 62, 1, -0.05, "BIG:문을 연 사람은|수호자였다", None),
+ 19: ("WOD", 135, 1, 0.0, "BIG:사르게라스|불타는 군단의 우두머리", None),
+ 20: ("W3I", 100, 1, 0.0, None, "KARA"),
+ 21: ("W3R", 33, 1, -0.02, "안두인 로서|스톰윈드의 기사", None),
+ 22: ("W3I", 76, 1, -0.08, "메디브|수호자", None),
+ 23: ("W3R", 15, 1, 0.0, None, None),
+ 24: ("W3R", 93, -1, -0.06, None, None),
+ 25: ("WOD", 20, 1, 0.02, "가로나|인간도 오크도 아닌 첩자", None),
+ 26: ("WOD", 45, 1, -0.03, None, None),
+ 27: ("W3I", 36, 1, 0.0, None, None),
+ 28: ("CUL", 40, 1, -0.05, None, "KEEP"),
+ 29: ("W3R", 30, -1, -0.02, None, "KEEP"),
+ 30: ("WOD", 40, 1, 0.0, "굴단|오크 흑마법사", None),
+ 31: ("WOD", 160, 1, 0.0, "오그림 둠해머|호드의 새 대족장", None),
+ 32: ("WOD", 112, 1, 0.0, None, None),
+ 33: ("CANDLE", 0, 0, 0, None, "KEEP"),
+ 34: ("CANDLE", 0, 0, 0, None, None),
+ 35: ("W3R", 97, 1, 0.08, "GRAY", None),
+ 36: ("WOW", 126, 1, 0.0, None, None),
+ 37: ("W3R", 69, 1, 0.0, None, None),
+ 38: ("W3R", 99, -1, -0.05, None, None),
+ 39: ("MAPROUTE", 0, 1, 0, None, None),
+ 40: ("LEG", 30, 1, 0.0, "바리안 린|레인의 아들", None),
+ 41: ("LEG", 70, 1, 0.0, None, None),
+ 42: ("WOW", 18, 1, 0.0, None, "STREET"),
+ 43: ("W3R", 48, -1, 0.0, None, "STREET"),
+ 44: ("CANDLE", 0, 0, 0, None, None),
+ 45: ("WOD", 20, -1, 0.0, None, None),
+ 46: ("W3I", 72, 1, -0.05, None, None),
+ 47: ("W3I", 24, -1, 0.0, None, None),
+ 48: ("W3I", 28, -1, 0.0, None, None),
+}
+LEAD = {1: 0.6, 5: 0.5, 10: 0.5, 15: 0.6, 25: 0.6, 34: 1.4, 36: 0.6, 42: 0.6, 44: 0.8}
+PAD = {3: 2.2, 4: 3.2, 9: 1.0, 14: 0.8, 18: 1.0, 24: 1.2, 34: 1.2, 35: 1.8, 41: 1.0, 46: 1.2, 48: 2.0}
+# 장 시작 줄 → 음악 (트랙, 볼륨)
+MUSIC = [(1, "lightless_dawn", 0.30), (4, "impact_prelude", 0.40), (5, "dreamer", 0.26), (10, "five_armies", 0.30),
+         (15, "interloper", 0.30), (25, "dark_fog", 0.30), (35, "volatile_reaction", 0.30), (36, "crossing_the_chasm", 0.30),
+         (42, "sad_trio", 0.28), (47, "impact_prelude", 0.34)]
+SILENT = {(3, 4), (33, 35)}   # 이 줄 사이 음악 끊고 심장박동
+CHAP = {1: None, 5: "1  세 친구", 10: "2  다른 세계에서 온 손님", 15: "3  첫 번째 배신", 25: "4  두 번째 배신", 36: "5  불타는 스톰윈드", 42: "6  끝나지 않은 질문"}
+
+def dur(f): return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]))
+def run(a):
+    r = subprocess.run(a, capture_output=True, text=True)
+    if r.returncode: raise RuntimeError(r.stderr[-1500:])
+def esc(t): return t.replace("\\", "\\\\").replace(":", "\\:").replace("'", "’").replace(",", "\\,").replace("%", "\\%")
+def rec_file(key):
+    if not REC or key not in RECS: return None
+    for f in sorted(os.listdir(REC)):
+        if f.startswith(RECS[key]) and f.lower().endswith((".mov", ".mp4")): return os.path.join(REC, f)
+    return None
+
+lines = json.load(open(f"{JOB}/lines.json"))
+voices = [f"{JOB}/voice/voice_{i:02d}.wav" for i in range(1, len(lines) + 1)]
+GRADE = "eq=contrast=1.12:brightness={br}:saturation=0.82,colorbalance=bs=0.06:bm=0.02:bh=-0.03,vignette=PI/4.3,noise=alls=4:allf=t"
+
+def shot(n, d, out):
+    src, ss, zd, br, ov, rk = L[n]
+    rf = rec_file(rk) if rk else None
+    z = f"(1.0+0.07*t/{d:.2f})" if zd >= 0 else f"(1.07-0.07*t/{d:.2f})"
+    zoom = f"scale=w='trunc({W}*{z}/2)*2':h='trunc({PH}*{z}/2)*2':eval=frame,crop={W}:{PH}"
+    tail = f"{GRADE.format(br=br)},fade=t=in:st=0:d=0.5,fade=t=out:st={d-0.45:.2f}:d=0.45"
+    if ov == "GRAY": tail = "hue=s=0," + tail
+    if src == "CANDLE" and not rf:
+        run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"color=c=black:s={W}x{PH}:d={d:.2f}:r=30", "-filter_complex",
+             f"[0]format=rgba,geq=r='58':g='26':b='8':a='255*exp(-((X-{W/2})*(X-{W/2})+(Y-{PH*0.55})*(Y-{PH*0.55}))/90000)*(0.7+0.3*sin(T*9))'[c];"
+             f"color=c=black:s={W}x{PH}:d={d:.2f}:r=30[b];[b][c]overlay,format=yuv420p,noise=alls=9:allf=t,fade=t=in:st=0:d=0.5,fade=t=out:st={d-0.45:.2f}:d=0.45",
+             "-t", f"{d:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", out]); return
+    if src in ("MAP", "MAPROUTE") and not rf:
+        cx, cy = (0.47, 0.76) if src == "MAPROUTE" else ss
+        extra = ""
+        if src == "MAPROUTE":  # 스톰윈드 → 로데론 점선 화살표 (지도 위 상대 좌표)
+            extra = (f",drawbox=x='iw*0.455':y='ih*0.29+(ih*0.47)*(1-min(1,t/{d*0.7:.2f}))':w=8:h='ih*0.47*min(1,t/{d*0.7:.2f})':c=0xd9b25f@0.9:t=fill")
+        run(["ffmpeg", "-y", "-loop", "1", "-i", MAP, "-t", f"{d:.2f}", "-vf",
+             f"scale={W*1.6:.0f}:-2,crop={W}:{PH}:'max(0,min(iw-{W},iw*{cx}-{W/2}))':'max(0,min(ih-{PH},ih*{cy}-{PH/2}))'{extra},"
+             f"fps=30,{zoom},setsar=1,{tail}" if src == "MAP" else
+             f"scale={W}:-2{extra},crop={W}:{PH}:0:'(ih-{PH})/2',fps=30,setsar=1,{tail}",
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", out]); return
+    if rf:
+        run(["ffmpeg", "-y", "-ss", "1", "-i", rf, "-t", f"{d:.2f}", "-vf",
+             f"scale={W}:{PH}:force_original_aspect_ratio=increase,crop={W}:{PH},fps=30,{zoom},setsar=1,{tail}",
+             "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", out]); return
+    f, (x, y, w, h) = S[src]
+    run(["ffmpeg", "-y", "-ss", str(ss), "-i", C + f, "-t", f"{d:.2f}", "-vf",
+         f"crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},scale={W}:{PH}:force_original_aspect_ratio=increase,crop={W}:{PH},fps=30,{zoom},setsar=1,{tail}",
+         "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", out])
+
+# 1) 시간표
+T, segs = 0.0, []
+for i, ln in enumerate(lines, 1):
+    lead = LEAD.get(i, 0.15); pad = PAD.get(i, 0.45 if ln["who"] == "해설" else 0.35)
+    d = lead + dur(voices[i - 1]) + pad
+    segs.append({"n": i, "t": T, "d": d, "vt": T + lead, "who": ln["who"], "text": ln["text"]}); T += d
+TOTAL = T
+# 2) 장면
+import hashlib
+for s in segs:
+    p = f"{TMP}/s{s['n']:02d}.mp4"; key = hashlib.md5(repr((L[s['n']], round(s['d'], 3), rec_file(L[s['n']][5]) if L[s['n']][5] else None, GRADE)).encode()).hexdigest()
+    if not (os.path.exists(p) and os.path.exists(p + ".key") and open(p + ".key").read() == key):
+        shot(s["n"], s["d"], p); open(p + ".key", "w").write(key)
+    s["file"] = p
+open(f"{TMP}/l.txt", "w").write("".join(f"file '{s['file']}'\n" for s in segs))
+# 3) 레터박스 + 자막 + 이름 + 장 제목
+dr = [f"pad={W}:{H}:0:{BAR}:black"]
+for s in segs:
+    a, b = s["vt"], s["t"] + s["d"] - 0.3
+    gold = s["who"] != "해설"
+    txt = s["text"]
+    # 자막 줄바꿈 (32자 넘으면 둘로)
+    parts = [txt]
+    if len(txt) > 32:
+        mid = len(txt) // 2; k = txt.rfind(" ", 0, mid + 6)
+        parts = [txt[:k], txt[k + 1:]] if k > 0 else [txt]
+    for j, p in enumerate(parts):
+        y = H - BAR + 30 + j * 48
+        dr.append(f"drawtext=fontfile={SERIF}:text='{esc(p)}':fontsize=38:fontcolor={'0xe8c77a' if gold else 'white'}:x=(w-tw)/2:y={y}:"
+                  f"enable='between(t,{a:.2f},{b:.2f})'")
+    ov = L[s["n"]][4]
+    if ov and ov not in ("TITLE", "GRAY"):
+        st, en = s["t"] + 0.5, s["t"] + s["d"] - 0.5
+        al = f"alpha='min(1,(t-{st:.2f})/0.6)*min(1,({en:.2f}-t)/0.5)'"
+        if ov.startswith("BIG:"):
+            l1, l2 = ov[4:].split("|")
+            dr.append(f"drawtext=fontfile={SERIF}:text='{esc(l1)}':fontsize=64:fontcolor=white:x=(w-tw)/2:y=h/2-90:shadowcolor=black:shadowx=3:shadowy=3:{al}:enable='between(t,{st:.2f},{en:.2f})'")
+            dr.append(f"drawtext=fontfile={SERIF}:text='{esc(l2)}':fontsize=96:fontcolor=0xe8c77a:x=(w-tw)/2:y=h/2-10:shadowcolor=black:shadowx=3:shadowy=3:{al}:enable='between(t,{st:.2f},{en:.2f})'")
+        else:
+            nm, role = (ov.split("|") + [""])[:2]
+            dr.append(f"drawbox=x=110:y={BAR+PH-190}:w=6:h=110:c=0xe8c77a@0.9:t=fill:enable='between(t,{st:.2f},{en:.2f})'")
+            dr.append(f"drawtext=fontfile={SERIF}:text='{esc(nm)}':fontsize=62:fontcolor=white:x=140:y={BAR+PH-196}:shadowcolor=black:shadowx=3:shadowy=3:{al}:enable='between(t,{st:.2f},{en:.2f})'")
+            if role:
+                dr.append(f"drawtext=fontfile={SERIF}:text='{esc(role)}':fontsize=32:fontcolor=0xe8c77a:x=142:y={BAR+PH-118}:shadowcolor=black:shadowx=2:shadowy=2:{al}:enable='between(t,{st:.2f},{en:.2f})'")
+    if s["n"] in CHAP and CHAP[s["n"]]:
+        st = s["t"] + 0.3; en = st + 3.2
+        al = f"alpha='min(1,(t-{st:.2f})/0.7)*min(1,({en:.2f}-t)/0.7)'"
+        dr.append(f"drawtext=fontfile={SERIF}:text='{esc(CHAP[s['n']])}':fontsize=46:fontcolor=0xe8c77a:x=w-tw-120:y={BAR+60}:shadowcolor=black:shadowx=2:shadowy=2:{al}:enable='between(t,{st:.2f},{en:.2f})'")
+t4 = segs[3]["vt"] + dur(voices[3]) - 0.3
+dr.append(f"drawtext=fontfile={SERIF}:text='와우 연대기 1':fontsize=40:fontcolor=0xd9b25f:x=(w-tw)/2:y=h/2-130:alpha='min(1,max(0,(t-{t4:.2f})/0.8))':enable='between(t,{t4:.2f},{segs[4]['t']:.2f})'")
+dr.append(f"drawtext=fontfile={SERIF}:text='스톰윈드 함락':fontsize=120:fontcolor=white:x=(w-tw)/2:y=h/2-70:shadowcolor=black:shadowx=3:shadowy=3:alpha='min(1,max(0,(t-{t4+0.3:.2f})/1.0))':enable='between(t,{t4+0.3:.2f},{segs[4]['t']:.2f})'")
+dr.append(f"drawtext=fontfile={SERIF}:text='영상\\: Blizzard Entertainment':fontsize=22:fontcolor=white@0.55:x=w-tw-40:y=h-{BAR}+{BAR-40}")
+vid = f"{TMP}/v.mp4"
+open(f"{TMP}/vf.txt", "w").write(",".join(dr))
+run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", f"{TMP}/l.txt", "-filter_complex_script", f"{TMP}/vf.txt",
+     "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-maxrate", "16M", "-bufsize", "32M", "-pix_fmt", "yuv420p", vid])
+# 4) 오디오
+ins, flt = [], []
+k = 1
+for s in segs:
+    v = 1.35 if s["who"] == "가로나" else 1.0
+    ins += ["-i", voices[s["n"] - 1]]
+    flt.append(f"[{k}:a]aresample=48000,volume={v},adelay={int(s['vt']*1000)}:all=1[v{k}]"); k += 1
+nv = k - 1
+mlabels = []
+for j, (start, trk, vol) in enumerate(MUSIC):
+    t0 = segs[start - 1]["t"] if start != 4 else segs[3]["vt"] + dur(voices[3]) - 0.6
+    t1 = segs[MUSIC[j + 1][0] - 1]["t"] if j + 1 < len(MUSIC) else TOTAL
+    if MUSIC[j + 1:] and MUSIC[j + 1][0] == 4: t1 = segs[2]["vt"] + dur(voices[2]) + 0.3
+    if start == 25: t1 = segs[32]["vt"] + dur(voices[32]) + 0.2   # 가로나 앞 정적
+    if start == 35: t0 = segs[34]["vt"]
+    d = max(0.5, t1 - t0)
+    ins += ["-stream_loop", "-1", "-i", MUS + trk + ".mp3"]
+    fi = 0.3 if start in (4, 35, 47) else 1.5
+    flt.append(f"[{k}:a]aresample=48000,atrim=0:{d:.2f},volume={vol},afade=t=in:d={fi},afade=t=out:st={max(0,d-1.2):.2f}:d=1.2,adelay={int(t0*1000)}:all=1[m{j}]")
+    mlabels.append(f"[m{j}]"); k += 1
+# 심장박동 (정적 구간) + 저음 충격
+hb = []
+for a, b in [(segs[2]["vt"] + dur(voices[2]) + 0.2, segs[3]["vt"]), (segs[32]["vt"] + dur(voices[32]) + 0.1, segs[34]["vt"])]:
+    hb.append((a, b - a))
+for j, (a, d) in enumerate(hb):
+    flt.append(f"aevalsrc='0.9*sin(2*PI*52*t)*exp(-18*mod(t,0.85))+0.6*sin(2*PI*48*t)*exp(-22*mod(t-0.22,0.85))*gte(mod(t,0.85),0.22)':s=48000:d={d:.2f},volume=0.5,afade=t=in:d=0.3,adelay={int(a*1000)}:all=1[hb{j}]")
+for j, a in enumerate([segs[3]["vt"] + dur(voices[3]) - 0.6, segs[34]["vt"] - 0.1, segs[17]["vt"] - 0.1]):
+    flt.append(f"aevalsrc='sin(2*PI*(38+30*exp(-3*t))*t)*exp(-1.6*t)':s=48000:d=3,volume=0.85,adelay={int(a*1000)}:all=1[bm{j}]")
+allin = "".join(f"[v{i}]" for i in range(1, nv + 1)) + "".join(mlabels) + "[hb0][hb1][bm0][bm1][bm2]"
+cnt = nv + len(mlabels) + 5
+flt.append(f"{allin}amix=inputs={cnt}:normalize=0,alimiter=limit=0.95[a]")
+open(f"{TMP}/af.txt", "w").write(";".join(flt))
+out = sys.argv[1]
+run(["ffmpeg", "-y", "-i", vid] + ins + ["-filter_complex_script", f"{TMP}/af.txt", "-map", "0:v", "-map", "[a]",
+     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{TOTAL:.2f}", out])
+json.dump([{k2: s[k2] for k2 in ("n", "t", "d", "vt", "who", "text")} for s in segs], open(f"{JOB}/timeline.json", "w"), ensure_ascii=False, indent=1)
+print("완성", out, f"{TOTAL/60:.1f}분")
