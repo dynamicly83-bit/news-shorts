@@ -1,0 +1,28 @@
+name: 배경 제거 누끼 (jobs/**/cutout/in/*)
+on:
+  workflow_dispatch:
+  push:
+    paths: ["jobs/**/cutout/in/**"]
+permissions:
+  contents: write
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "jobs", sparse-checkout-cone-mode: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q "rembg[cpu,cli]" pillow
+      - run: |
+          for d in $(find jobs -type d -path "*/cutout/in"); do
+            out="$(dirname "$d")/out"; mkdir -p "$out"
+            for f in "$d"/*; do
+              b=$(basename "${f%.*}"); [ -f "$out/$b.png" ] && continue
+              rembg i -m birefnet-general "$f" "$out/$b.png" || rembg i -m isnet-general-use "$f" "$out/$b.png"
+            done
+          done
+      - run: |
+          git config user.name "news-shorts-bot"; git config user.email "actions@users.noreply.github.com"
+          git add jobs; git diff --cached --quiet && exit 0
+          git commit -m "누끼 이미지"; for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
