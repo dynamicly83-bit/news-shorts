@@ -53,7 +53,7 @@ L = {
  23: ("W3R", 15, 1, 0.0, None, None),
  24: ("W3R", 93, -1, -0.06, None, None),
  25: ("W3I", 36, 1, 0.0, "가로나|인간도 오크도 아닌 첩자", None),
- 26: ("W3I", 28, 1, 0.0, None, None),
+ 26: ("W3I", 38, 1, 0.0, None, None),
  27: ("W3I", 36, 1, 0.0, None, None),
  28: ("CUL", 40, 1, 0.0, None, None),
  29: ("W3R", 30, 1, -0.02, None, None),
@@ -75,7 +75,7 @@ L = {
  45: ("W3R", 27, 1, -0.04, None, None),
  46: ("W3I", 72, 1, -0.05, None, None),
  47: ("W3I", 24, -1, 0.0, None, None),
- 48: ("W3I", 28, -1, 0.0, None, None),
+ 48: ("W3I", 24.5, -1, 0.0, None, None),
 }
 CHARS = {   # 줄 번호 → [(누끼 이름, 위치 L/R/C, 화면 높이 비율)]
  6: [("npc_llane1", "L", 0.86), ("npc_medivh1", "R", 0.86)],
@@ -114,6 +114,19 @@ def rec_file(key):
 lines = json.load(open(f"{JOB}/lines.json"))
 voices = [f"{JOB}/voice/voice_{i:02d}.wav" for i in range(1, len(lines) + 1)]
 GRADE = "eq=contrast=1.06:brightness={br}:saturation=0.95:gamma=1.12,colorbalance=bs=0.03:bh=-0.02,vignette=PI/6,noise=alls=3:allf=t"
+
+def has_black(path, ss, d):
+    import numpy as _np
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(ss), "-i", path, "-t", f"{d:.2f}", "-vf", "fps=2,scale=64:36,format=gray",
+                        "-f", "rawvideo", "-"], capture_output=True)
+    a = _np.frombuffer(r.stdout, _np.uint8)
+    if a.size == 0: return True
+    fr = a[: a.size // 2304 * 2304].reshape(-1, 2304).mean(1)
+    return fr.min() < 14
+
+def freeze(path, ss, out):
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(ss), "-i", path, "-frames:v", "1", out], check=True)
+    return out
 
 def shot(n, d, out):
     src, ss, zd, br, ov, rk = L[n]
@@ -157,6 +170,9 @@ def shot(n, d, out):
              f"scale={W}:{PH}:force_original_aspect_ratio=increase,crop={W}:{PH},fps=30,setsar=1,{tail}",
              "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", out]); return
     f, (x, y, w, h) = S[src]
+    inp = ["-ss", str(ss), "-i", C + f]
+    if has_black(C + f, ss, d):   # 중간에 검은 화면이 끼면 첫 장면을 멈춘 화면으로 사용
+        fz = freeze(C + f, ss, f"{TMP}/fz{n:02d}.png"); inp = ["-loop", "1", "-framerate", "30", "-i", fz]
     if n in CHARS:
         from PIL import Image as _I
         ins, fl, last = [], [f"[0]crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},scale={W}:{PH}:force_original_aspect_ratio=increase,crop={W}:{PH},fps=30,setsar=1,"
@@ -164,16 +180,22 @@ def shot(n, d, out):
         for k, (nm, side, hr) in enumerate(CHARS[n], 1):
             p = f"{TMP}/cut_{nm}.png"
             if not os.path.exists(p):
-                im = _I.open(f"{JOB}/cutout/out/{nm}.png").convert("RGBA"); im = im.crop(im.getbbox()); im.save(p)
+                import numpy as _np, cv2 as _cv
+                im = _I.open(f"{JOB}/cutout/out/{nm}.png").convert("RGBA"); a = _np.array(im)
+                n_, lab, st_, _c = _cv.connectedComponentsWithStats((a[:, :, 3] > 24).astype(_np.uint8), 8)
+                if n_ > 2:   # 떨어진 작은 조각 제거
+                    big = st_[1:, 4].max(); keep = [i for i in range(1, n_) if st_[i, 4] >= big * 0.08]
+                    a[~_np.isin(lab, keep), 3] = 0
+                im = _I.fromarray(a); im = im.crop(im.getbbox()); im.save(p)
             iw, ih = _I.open(p).size; ch = int(H * hr) // 2 * 2; cw = int(iw * ch / ih) // 2 * 2
             cx = {"L": 0.25, "R": 0.75, "C": 0.5}[side]; px = int(W * cx - cw / 2); py = H - ch + int(H * 0.04)
             ins += ["-loop", "1", "-framerate", "30", "-i", p]
             fl.append(f"[{k}]scale={cw}:{ch},format=rgba,fade=t=in:st=0.15:d=0.6:alpha=1[c{k}]")
             fl.append(f"[{last}][c{k}]overlay={px}:{py}:shortest=1[o{k}]"); last = f"o{k}"
         fl.append(f"[{last}]format=yuv420p,{tail}")
-        run(["ffmpeg", "-y", "-ss", str(ss), "-i", C + f] + ins + ["-t", f"{d:.2f}", "-filter_complex", ";".join(fl),
+        run(["ffmpeg", "-y"] + inp + ins + ["-t", f"{d:.2f}", "-filter_complex", ";".join(fl),
              "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", out]); return
-    run(["ffmpeg", "-y", "-ss", str(ss), "-i", C + f, "-t", f"{d:.2f}", "-vf",
+    run(["ffmpeg", "-y"] + inp + ["-t", f"{d:.2f}", "-vf",
          f"crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},scale={W}:{PH}:force_original_aspect_ratio=increase,crop={W}:{PH},fps=30,setsar=1,{tail}",
          "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", out])
 

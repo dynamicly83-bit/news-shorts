@@ -15,9 +15,9 @@ def run(a):
 def esc(t): return t.replace("\\", "\\\\").replace(":", "\\:").replace("'", "’").replace(",", "\\,").replace("%", "\\%")
 # (목소리, 자막 줄들, 소스, 시작초, 중심x, 밝기, 앞 쉼, 뒤 쉼, 금색)
 SEQ = [
- (f"{LJ}/voice/voice_01.wav", ["스톰윈드의 왕, 레인 린.", "그는 자기 왕좌 앞에서 쓰러졌습니다.", "등에 단검이 꽂힌 채로."], "art_llane_chess", 0, 0.5, 0.0, 0.4, 0.3, False),
- (f"{J}/voice/voice_01.wav", ["오크 군대가 성문을 두드리던 그때,", "왕은 이미 한 번 배신당한 뒤였습니다.", "문을 열어 준 자가", "왕의 오랜 친구 메디브였거든요."], "art_medivh_corrupted", 0, 0.5, 0.0, 0.1, 0.4, False),
- (f"{J}/voice/voice_02.wav", ["그리고 두 번째 배신.", "모두가 반대했지만,", "왕이 끝까지 믿어 준 사람."], "art_garona_hs", 0, 0.5, -0.03, 0.1, 0.6, False),
+ (f"{LJ}/voice/voice_01.wav", ["스톰윈드의 왕, 레인 린.", "그는 자기 왕좌 앞에서 쓰러졌습니다.", "등에 단검이 꽂힌 채로."], "cut:72UbFQO5-m0_00000_00219.mp4:npc_llane2", 30, 0.5, 0.0, 0.4, 0.3, False),
+ (f"{J}/voice/voice_01.wav", ["오크 군대가 성문을 두드리던 그때,", "왕은 이미 한 번 배신당한 뒤였습니다.", "문을 열어 준 자가", "왕의 오랜 친구 메디브였거든요."], "cut:c2vm-QjK2xQ_00000_00300.mp4:npc_medivh1", 62, 0.3, 0.0, 0.1, 0.4, False),
+ (f"{J}/voice/voice_02.wav", ["그리고 두 번째 배신.", "모두가 반대했지만,", "왕이 끝까지 믿어 준 사람."], "cut:c2vm-QjK2xQ_00000_00300.mp4:npc_garona3", 36, 0.5, 0.0, 0.1, 0.6, False),
  (f"{LJ}/voice/voice_34.wav", ["…용서하세요, 폐하."], "CANDLE", 0, 0.5, 0, 0.8, 0.8, True),
  (f"{J}/voice/voice_03.wav", ["그날 밤 그녀가 왜 왕을 찔렀는지는", "본편에서."], "c2vm-QjK2xQ_00000_00300.mp4", 75, 0.5, -0.02, 0.2, 1.6, False),
 ]
@@ -31,6 +31,23 @@ for i, (v, sub, src, ss, cx, br, lead, pad, gold) in enumerate(SEQ):
              f"[0]format=rgba,geq=r='58':g='26':b='8':a='255*exp(-((X-{W/2})*(X-{W/2})+(Y-{H*0.45})*(Y-{H*0.45}))/120000)*(0.7+0.3*sin(T*9))'[c];"
              f"color=c=black:s={W}x{H}:d={d:.2f}:r=30[b];[b][c]overlay,format=yuv420p,noise=alls=8:allf=t,fade=t=in:st=0:d=0.4,fade=t=out:st={d-0.35:.2f}:d=0.35",
              "-t", f"{d:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", p])
+    elif src.startswith("cut:"):
+        from PIL import Image as _I
+        import numpy as _np, cv2 as _cv
+        _, bgf, nm = src.split(":")
+        pp = f"{TMP}/cut_{nm}.png"
+        im = _I.open(f"{LJ}/cutout/out/{nm}.png").convert("RGBA"); a = _np.array(im)
+        n_, lab, st_, _c = _cv.connectedComponentsWithStats((a[:, :, 3] > 24).astype(_np.uint8), 8)
+        if n_ > 2:
+            big = st_[1:, 4].max(); keep = [i for i in range(1, n_) if st_[i, 4] >= big * 0.08]; a[~_np.isin(lab, keep), 3] = 0
+        im = _I.fromarray(a); im = im.crop(im.getbbox()); im.save(pp)
+        iw, ih = im.size; ch = int(H * 0.56) // 2 * 2; cw = int(iw * ch / ih) // 2 * 2
+        if cw > W * 0.95: cw = int(W * 0.95) // 2 * 2; ch = int(ih * cw / iw) // 2 * 2
+        px = (W - cw) // 2; py = int(H * 0.62) - ch
+        run(["ffmpeg", "-y", "-ss", str(ss), "-i", C + bgf, "-loop", "1", "-framerate", "30", "-i", pp, "-t", f"{d:.2f}", "-filter_complex",
+             f"[0]scale=-2:{H},crop={W}:{H}:'(iw-{W})*{cx}':0,fps=30,setsar=1,eq=brightness=-0.08:saturation=0.85,gblur=sigma=4,format=rgba[bg];"
+             f"[1]scale={cw}:{ch},format=rgba,fade=t=in:st=0.1:d=0.5:alpha=1[c];[bg][c]overlay={px}:{py}:shortest=1,format=yuv420p,{tail}",
+             "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", p])
     elif src.startswith("art_"):
         from PIL import Image as _I
         path = C + src + (".png" if src.endswith("_hs") else ".jpg"); iw, ih = _I.open(path).size
@@ -44,7 +61,7 @@ for i, (v, sub, src, ss, cx, br, lead, pad, gold) in enumerate(SEQ):
     else:
         z = f"(1.0+0.08*t/{d:.2f})"
         run(["ffmpeg", "-y", "-ss", str(ss), "-i", C + src, "-t", f"{d:.2f}", "-vf",
-             f"scale=-2:{H},crop={W}:{H}:'(iw-{W})*{cx}':0,scale=w='trunc({W}*{z}/2)*2':h='trunc({H}*{z}/2)*2':eval=frame,crop={W}:{H},fps=30,setsar=1,{tail}",
+             f"scale=-2:{H},crop={W}:{H}:'(iw-{W})*{cx}':0,fps=30,setsar=1,{tail}",
              "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", p])
     segs.append((p, t, d, t + lead, v, sub, gold)); t += d
 TOTAL = t
