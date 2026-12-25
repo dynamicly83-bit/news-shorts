@@ -76,8 +76,8 @@ L = {
  43: ("INT", 4, 1, 0.0, None, None),
  44: ("CANDLE", 0, 0, 0, None, None),
  45: ("AZ2", 1032, 1, -0.02, None, None),
- 46: ("AZ2", 1017, 0, -0.03, None, None),
- 47: ("INT", 4, 1, 0.0, None, None),
+ 46: ("AZ2", 1003, 0, -0.03, None, None),
+ 47: ("AZ2", 1017, 0, 0.0, None, None),
  48: ("AZ1", 109, 0, 0.0, None, None),
 }
 for _k in (8, 17, 21, 22, 29, 34, 39): L[_k] = ("CANDLE", 0, 0, 0, None, None)   # 빠진 대사 자리
