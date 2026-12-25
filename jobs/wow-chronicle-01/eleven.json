@@ -164,19 +164,19 @@
   },
   {
    "text": "[pained, disbelieving, low] 메디브… 우리가 알던 너는 어디 간 거냐.",
-   "voice_id": "UmYoqGlufKxhJ6NCx5Mv",
+   "voice_id": "ORfDxGni2FpVI9mXoZhY",
    "model": "eleven_v4",
    "stability": 0.3,
    "style": 0.85,
    "speed": 0.92
   },
   {
-   "text": "[cold, low, slow, menacing] 너희가 알던 메디브는, 처음부터 없었다.",
-   "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+   "text": "[old wise wizard, deep and slow, calm but chilling] 너희가 알던 메디브는, 처음부터 없었다.",
+   "voice_id": "UmYoqGlufKxhJ6NCx5Mv",
    "model": "eleven_v4",
-   "stability": 0.3,
-   "style": 0.85,
-   "speed": 0.92
+   "stability": 0.45,
+   "style": 0.6,
+   "speed": 0.9
   },
   {
    "text": "[somber] 왕의 기사와 어린 견습생이, 왕의 오랜 친구를 쓰러뜨립니다.",
@@ -308,7 +308,7 @@
   },
   {
    "text": "[through gritted teeth, holding back grief, commanding] 배를 띄워라. 우리는 바다를 건너 북쪽 로데론으로 간다.",
-   "voice_id": "UmYoqGlufKxhJ6NCx5Mv",
+   "voice_id": "ORfDxGni2FpVI9mXoZhY",
    "model": "eleven_v4",
    "stability": 0.3,
    "style": 0.85,
