@@ -20,6 +20,12 @@ S = {  # 별명: (파일, 유효 화면 비율 crop[x,y,w,h])
  "WOW": ("vlVSJ0AvZe0_00000_00257.mp4", [0, 0.0944, 1, 0.811]),
  "WOD": ("TLzhlsEFcVQ_00000_00453.mp4", [0, 0.1222, 1, 0.7556]),
  "LEG": ("eYNCCu0y-Is_00000_00406.mp4", [0, 0.1222, 1, 0.7556]),
+ # 워크래프트 1 (1994) — Old Nerd Playing Old PC Games, CC BY
+ "INT": ("2cfScxCX47A_00000_00128.mp4", [0, 0.125, 1, 0.75]),
+ "H1": ("rN7-TNuQ6rM_00210_00340.mp4", [0.235, 0.03, 0.76, 0.94]),
+ "O12": ("rN7-TNuQ6rM_81100_81820.mp4", [0.235, 0.03, 0.76, 0.94]),
+ "O1B": ("rN7-TNuQ6rM_33809_34040.mp4", [0, 0, 1, 0.62]),
+ "H11B": ("rN7-TNuQ6rM_30830_31209.mp4", [0, 0, 1, 0.6]),
 }
 MAP = C + "map_azeroth_vanilla.jpg"
 # 녹화 장면 (있으면 이걸로 교체): 키 → 파일 이름 앞부분
@@ -28,27 +34,27 @@ RECS = {"KARA": "카라잔", "MORASS": "검은늪", "KEEP": "A3", "STREET": "A1"
 # 줄 번호 → (소스, 시작초, 확대방향, 밝기, 이름/큰글자, 녹화대체키)
 #  소스 "CANDLE" = 촛불만 있는 어둠, "MAP" = 실제 게임 지도
 L = {
- 1: ("W3R", 96, 1, 0.06, None, None),
- 2: ("W3R", 9, 1, -0.02, None, None),
- 3: ("W3R", 27, -1, -0.10, None, None),
+ 1: ("INT", 55, 1, 0.0, None, None),
+ 2: ("O12", 32, 1, 0.0, None, None),
+ 3: ("INT", 37, 1, -0.02, None, None),
  4: ("WC", 2, 1, -0.05, "TITLE", None),
- 5: ("WOW", 9, 1, -0.02, None, None),
+ 5: ("INT", 4, 1, 0.0, None, None),
  6: ("WOW", 9, 1, 0.0, "레인 린 · 메디브", None),
- 7: ("W3R", 45, 1, -0.03, None, None),
+ 7: ("H1", 12, 1, 0.0, None, None),
  8: ("W3R", 30, 1, 0.0, "레인 린|스톰윈드의 왕", None),
  9: ("W3I", 60, 1, -0.05, None, None),
- 10: ("WOD", 33, 1, 0.0, "드레노어|오크의 고향", None),
+ 10: ("O1B", 1, 0, 0.0, "호드|드레노어에서 온 오크 군대", None),
  11: ("art_bloodcurse", 0, 1, 0.0, None, None),
  12: ("art_darkportal", 0, -1, 0.0, "어둠의 문|슬픔의 늪, 검은 늪", "MORASS"),
- 13: ("W3R", 63, 1, 0.0, None, None),
- 14: ("W3R", 48, 1, 0.0, None, None),
+ 13: ("O12", 104, 1, 0.0, None, None),
+ 14: ("INT", 9, 1, 0.0, None, None),
  15: ("W3I", 24, 1, 0.0, "카라잔|수호자 메디브의 탑", "KARA"),
  16: ("W3I", 24, 1, 0.0, None, None),
  17: ("art_khadgar", 0, -1, 0.0, "카드가|메디브의 견습 마법사", None),
  18: ("W3I", 62, 1, -0.02, "BIG:문을 연 사람은|수호자였다", None),
  19: ("art_sargeras", 0, 1, 0.0, "사르게라스|불타는 군단의 우두머리", None),
  20: ("W3I", 100, 1, 0.0, None, None),
- 21: ("art_lothar_khadgar", 0, 1, 0.0, "안두인 로서|스톰윈드의 기사", None),
+ 21: ("H11B", 170, 1, 0.0, "안두인 로서|스톰윈드의 기사", None),
  22: ("W3I", 76, 1, -0.02, "메디브|수호자", None),
  23: ("W3R", 15, 1, 0.0, None, None),
  24: ("W3R", 93, -1, -0.06, None, None),
@@ -59,13 +65,13 @@ L = {
  29: ("W3R", 30, 1, -0.02, None, None),
  30: ("WOD", 40, 1, 0.0, "굴단|오크 흑마법사", None),
  31: ("WOD", 160, 1, 0.0, "오그림 둠해머|호드의 새 대족장", None),
- 32: ("WOD", 112, 1, 0.0, None, None),
+ 32: ("O12", 72, 1, 0.0, None, None),
  33: ("CANDLE", 0, 0, 0, None, "KEEP"),
  34: ("CANDLE", 0, 0, 0, None, None),
  35: ("art_llane_assassination", 0, 1, 0.0, "GRAY", None),
- 36: ("WOW", 126, 1, 0.0, None, None),
- 37: ("W3R", 69, 1, 0.0, None, None),
- 38: ("W3R", 99, -1, -0.05, None, None),
+ 36: ("O12", 128, 1, 0.0, None, None),
+ 37: ("O12", 176, 1, 0.0, None, None),
+ 38: ("INT", 30, 1, -0.02, None, None),
  39: ("art_refugees", 0, 1, 0.0, None, None),
  40: ("art_varian_young", 0, 1, 0.0, "바리안 린|레인의 아들", None),
  41: ("LEG", 30, 1, 0.0, "바리안 린|훗날 스톰윈드의 왕", None),
@@ -171,7 +177,7 @@ def shot(n, d, out):
              "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", out]); return
     f, (x, y, w, h) = S[src]
     inp = ["-ss", str(ss), "-i", C + f]
-    if has_black(C + f, ss, d):   # 중간에 검은 화면이 끼면 첫 장면을 멈춘 화면으로 사용
+    if zd == 0 or has_black(C + f, ss, d):   # 중간에 검은 화면이 끼면 첫 장면을 멈춘 화면으로 사용
         fz = freeze(C + f, ss, f"{TMP}/fz{n:02d}.png"); inp = ["-loop", "1", "-framerate", "30", "-i", fz]
     if n in CHARS:
         from PIL import Image as _I
@@ -252,7 +258,7 @@ for s in segs:
 t4 = segs[3]["vt"] + dur(voices[3]) - 0.3
 dr.append(f"drawtext=fontfile={SERIF}:text='와우 연대기 1':fontsize=40:fontcolor=0xd9b25f:x=(w-tw)/2:y=h/2-130:alpha='min(1,max(0,(t-{t4:.2f})/0.8))':enable='between(t,{t4:.2f},{segs[4]['t']:.2f})'")
 dr.append(f"drawtext=fontfile={SERIF}:text='스톰윈드 함락':fontsize=120:fontcolor=white:x=(w-tw)/2:y=h/2-70:shadowcolor=black:shadowx=3:shadowy=3:alpha='min(1,max(0,(t-{t4+0.3:.2f})/1.0))':enable='between(t,{t4+0.3:.2f},{segs[4]['t']:.2f})'")
-dr.append(f"drawtext=fontfile={SERIF}:text='영상·그림\\: Blizzard Entertainment':fontsize=22:fontcolor=white@0.6:x=40:y=36")
+dr.append(f"drawtext=fontfile={SERIF}:text='영상·그림\\: Blizzard Entertainment · 워크래프트 1 플레이 영상\\: Old Nerd Playing Old PC Games (CC BY)':fontsize=22:fontcolor=white@0.6:x=40:y=36")
 vid = f"{TMP}/v.mp4"
 open(f"{TMP}/vf.txt", "w").write(",".join(dr))
 run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", f"{TMP}/l.txt", "-filter_complex_script", f"{TMP}/vf.txt",
