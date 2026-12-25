@@ -49,7 +49,14 @@ def clip(job, tmp, n, img, voice, total, lead, draw, zoom_in=True):
          f"[1]adelay={int(lead*1000)}|{int(lead*1000)},apad[x];[0][x]amix=inputs=2:duration=longest:normalize=0,"
          f"atrim=0:{total:.3f}", "-ar", "44100", "-ac", "2", aud])
     out = os.path.join(tmp, f"c{n:02d}.mp4")
-    run(["ffmpeg", "-y", "-framerate", str(FPS), "-i", img, "-i", aud, "-filter_complex", fc, "-map", "[v]", "-map", "1:a",
+    vin = ["-framerate", str(FPS), "-i", img]
+    if img.endswith(".mp4"):       # 움직이는 영상 컷: 한 번 재생 후 마지막 장면 정지
+        vin = ["-i", img]
+        fc = (f"[0]fps={FPS},tpad=stop_mode=clone:stop_duration=60,format=yuv420p,split[a][b];"
+              f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=28:2,eq=brightness=-0.28[bg];"
+              f"[b]scale={W}:{IMG_H}:force_original_aspect_ratio=increase,crop={W}:{IMG_H}[fg];"
+              f"[bg][fg]overlay=0:{IMG_Y}," + ",".join(draw) + "[v]")
+    run(["ffmpeg", "-y", *vin, "-i", aud, "-filter_complex", fc, "-map", "[v]", "-map", "1:a",
          "-t", f"{total:.3f}", *VENC, *AENC, out])
     return out
 
@@ -57,6 +64,9 @@ def clip(job, tmp, n, img, voice, total, lead, draw, zoom_in=True):
 def img_for(job, key):
     """그 대사의 컷 그림, 없으면 같은 장면의 앞 컷 그림"""
     si, li = key[1:].split("_l")
+    v = os.path.join(job, "images", key + ".mp4")
+    if os.path.exists(v):
+        return v
     for k in list(range(int(li), 0, -1)) + list(range(int(li) + 1, int(li) + 6)):
         for ext in (".png", ".jpg"):
             p = os.path.join(job, "images", f"s{si}_l{k}{ext}")
@@ -109,6 +119,12 @@ def main():
     lst = os.path.join(tmp, "list.txt")
     open(lst, "w").write("".join(f"file '{os.path.abspath(c)}'\n" for c in clips))
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", "-movflags", "+faststart", dst])
+    if sp.get("bgm"):              # 배경음악: 처음부터 끝까지 한 번에 깔아 대사 사이에서 끊기지 않게
+        t = dur(dst); mus = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "music", sp["bgm"]); mx = dst + ".bgm.mp4"
+        run(["ffmpeg", "-y", "-i", dst, "-stream_loop", "-1", "-ss", str(sp.get("bgm_start", 0)), "-i", mus, "-filter_complex",
+             f"[1:a]volume={sp.get('bgm_volume', 0.16)},atrim=0:{t:.2f},afade=t=in:d=0.4,afade=t=out:st={t-1.5:.2f}:d=1.5[b];"
+             f"[0:a][b]amix=inputs=2:duration=first:normalize=0[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy", *AENC, "-movflags", "+faststart", mx])
+        os.replace(mx, dst)
     print("완성", dst, round(dur(dst), 1), "초")
 
 

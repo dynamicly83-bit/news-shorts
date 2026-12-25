@@ -53,9 +53,10 @@ def main():
     tmp = os.path.join(job, "tmp"); out = os.environ.get("LF_OUT") or os.path.join(job, "out")
     os.makedirs(tmp, exist_ok=True); os.makedirs(out, exist_ok=True)
     clips, cut_no, last_img = [], 0, None
+    scene_len = []
 
     for si, sc in enumerate(ep["scenes"], 1):
-        n = len(sc["lines"])
+        n = len(sc["lines"]); scene_len.append(0.0)
         for li, ln in enumerate(sc["lines"], 1):
             cut_no += 1
             # 1) 음성: (장면 첫 컷이면 앞 여유) + 대사 + 뒤 쉼
@@ -70,7 +71,7 @@ def main():
             vd = dur(voice)
             pre = LEAD if li == 1 else 0.0
             post = TAIL if li == n else GAP
-            total = pre + vd + post
+            total = pre + vd + post; scene_len[-1] += round(total * FPS) / FPS
             parts = []
             if pre:
                 p = os.path.join(tmp, "pre.wav"); silence(p, pre); parts.append(p)
@@ -148,13 +149,33 @@ def main():
     for c in clips:   # 디스크 확보: 이어 붙인 뒤 조각 삭제
         try: os.remove(c)
         except OSError: pass
-    credits = add_bgm(ep, dst, tmp)
+    credits = add_bgm(ep, dst, tmp, scene_len)
     if credits:
         open(os.path.join(out, ep["name"] + ".music.txt"), "w", encoding="utf-8").write("\n".join(credits))
     print("완성:", dst, f"{dur(dst)/60:.1f}분, 컷 {len(clips)}개")
 
 
-def add_bgm(ep, dst, tmp):
+def scene_bgm(ep, tmp, mdir, meta, scene_len, total, bgm):
+    """장면마다 지정한 곡(scene.bgm)을 2초씩 겹쳐 이어 한 줄기로 만든다(중간에 끊기지 않음)."""
+    seg, t0 = [], 0.0
+    k = total / max(sum(scene_len), 1)
+    for sc, L in zip(ep["scenes"], scene_len):
+        f = sc.get("bgm") or (seg[-1][0] if seg else ep["scenes"][0].get("bgm"))
+        if seg and seg[-1][0] == f: seg[-1][2] += L * k
+        else: seg.append([f, t0, L * k])
+        t0 += L * k
+    vin, fc = [], []
+    for i, (f, st, L) in enumerate(seg):
+        vin += ["-stream_loop", "-1", "-i", os.path.join(mdir, f)]
+        a = max(st - 1, 0); n = L + 2; fc.append(f"[{i}:a]atrim=0:{n:.2f},loudnorm=I=-18:TP=-2,aresample=44100,"
+                  f"afade=t=in:d=2,afade=t=out:st={n-2:.2f}:d=2,adelay={int(a*1000)}|{int(a*1000)}[s{i}]")
+    fc.append("".join(f"[s{i}]" for i in range(len(seg))) + f"amix=inputs={len(seg)}:duration=longest:normalize=0[o]")
+    run(["ffmpeg", "-y", *vin, "-filter_complex", ";".join(fc), "-map", "[o]", "-t", f"{total + 2:.2f}", "-ac", "2", "-c:a", "aac", "-b:a", "192k", bgm])
+    cr = {t["file"]: t["credit"] for t in meta}
+    return list(dict.fromkeys(cr.get(f, "") for f, _, _ in seg))
+
+
+def add_bgm(ep, dst, tmp, scene_len=None):
     """배경음악 깔기: music/ 의 곡을 이어 붙여 영상 길이만큼 반복, 말할 때는 자동으로 작아짐(덕킹)."""
     if ep.get("bgm") is False:
         return []
@@ -162,6 +183,9 @@ def add_bgm(ep, dst, tmp):
     tracks = []
     tj = os.path.join(mdir, "tracks.json")
     meta = json.load(open(tj, encoding="utf-8")) if os.path.exists(tj) else []
+    if ep.get("bgm_tracks"):      # 회차에 맞는 곡만, 적힌 순서대로
+        by = {t["file"]: t for t in meta}
+        meta = [by[f] for f in ep["bgm_tracks"] if f in by]
     for t in meta:
         p = os.path.join(mdir, t["file"])
         if os.path.exists(p):
@@ -174,8 +198,12 @@ def add_bgm(ep, dst, tmp):
     lst = os.path.join(tmp, "bgm.txt")
     open(lst, "w").write("".join(f"file '{os.path.abspath(p)}'\n" for p, _ in tracks))
     bgm = os.path.join(tmp, "bgm_all.m4a")
-    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-t", f"{total + 2:.2f}",
-         "-ar", "44100", "-ac", "2", "-c:a", "aac", "-b:a", "192k", bgm])
+    by_scene = None
+    if scene_len and any(sc.get("bgm") for sc in ep["scenes"]):
+        by_scene = scene_bgm(ep, tmp, mdir, meta, scene_len, total, bgm)
+    else:
+        run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-t", f"{total + 2:.2f}",
+             "-ar", "44100", "-ac", "2", "-c:a", "aac", "-b:a", "192k", bgm])
     vol = ep.get("bgm_volume", 0.18)
     mixed = dst.replace(".mp4", ".bgm.mp4")
     fc = (f"[0:a]asplit[v1][v2];"
@@ -185,7 +213,7 @@ def add_bgm(ep, dst, tmp):
     run(["ffmpeg", "-y", "-i", dst, "-stream_loop", "-1", "-i", bgm, "-filter_complex", fc,
          "-map", "0:v", "-map", "[a]", "-c:v", "copy", *AENC, "-movflags", "+faststart", mixed])
     os.replace(mixed, dst)
-    return [c for _, c in tracks if c]
+    return [c for c in (by_scene or [c for _, c in tracks]) if c]
 
 
 if __name__ == "__main__":

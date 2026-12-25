@@ -272,6 +272,9 @@ VID = {
  "13.12": ("the purple cloth flutters gently in the wind on the clothesline, clouds drift, slow push-in", "dolly_in"),
 }
 SP = {"영숙": "youngsook", "기철": "kicheol", "미라": "mira", "수진": "sujin", "준호": "junho", "윤변호사": "lawyer", "상대변호사": "opplawyer", "재판장": "judge"}
+# 장면별 배경음악 (렌더러가 2초씩 겹쳐 이어 끊기지 않음)
+BGM = [f + ".mp3" for f in ("dark_fog dreamer sad_trio gymnopedie1 lightless_dawn sad_trio lightless_dawn gymnopedie1 "
+                            "interloper dark_fog long_note_four inspired heartwarming").split()]
 def V(n, g, a): return {"name": n, "gender": g, "age": a, "provider": "elevenlabs"}
 VOICES = {
  "narrator": {"name": "해설", "desc": "슬기 고정 해설", "fixed": "narrator", "gender": "female", "age": 52, "provider": "elevenlabs"},
@@ -290,6 +293,7 @@ def lines():
     return sc
 if __name__ == "__main__":
     scenes = lines()
+    for sc, b in zip(scenes, BGM): sc["bgm"] = b
     ids = {f"{si}.{li}" for si, s in enumerate(scenes, 1) for li in range(1, len(s["lines"]) + 1)}
     bad = [k for k in list(SHOTS) + GRAPHIC + list(VID) if k not in ids]; assert not bad, bad
     assert not set(SHOTS) & set(GRAPHIC); assert set(VID) <= set(SHOTS)

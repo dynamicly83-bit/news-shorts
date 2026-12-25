@@ -143,7 +143,8 @@
      "speaker": "narrator",
      "text": "그리고 그 보자기가, 언젠가 법정 한가운데서 풀리게 되리라는 것을."
     }
-   ]
+   ],
+   "bgm": "dark_fog.mp3"
   },
   {
    "title": "영숙주방",
@@ -224,7 +225,8 @@
      "speaker": "narrator",
      "text": "반찬이 겹치지 않게, 삼 년을 그렇게 쌌습니다."
     }
-   ]
+   ],
+   "bgm": "dreamer.mp3"
   },
   {
    "title": "다 식은 도시락",
@@ -317,7 +319,8 @@
      "speaker": "narrator",
      "text": "그 며칠이, 끝내 돌아오지 않는 날들이 되었습니다."
     }
-   ]
+   ],
+   "bgm": "sad_trio.mp3"
   },
   {
    "title": "첫 번째 소장",
@@ -418,7 +421,8 @@
      "speaker": "narrator",
      "text": "딸이 대학에 가고 아들이 군대에 가는 동안, 보자기는 조금씩 두꺼워졌습니다."
     }
-   ]
+   ],
+   "bgm": "gymnopedie1.mp3"
   },
   {
    "title": "다섯 번째 소장",
@@ -539,7 +543,8 @@
      "speaker": "narrator",
      "text": "두 달 뒤, 남편은 다섯 번째 소송도 스스로 거두어 갔습니다."
     }
-   ]
+   ],
+   "bgm": "lightless_dawn.mp3"
   },
   {
    "title": "상견례",
@@ -652,7 +657,8 @@
      "speaker": "narrator",
      "text": "종이에만 적혀 있던 거짓말이, 이제는 딸의 앞길까지 막고 있었습니다."
     }
-   ]
+   ],
+   "bgm": "sad_trio.mp3"
   },
   {
    "title": "따질 의미가 없다",
@@ -777,7 +783,8 @@
      "speaker": "narrator",
      "text": "만난 적도 연락한 적도 없다던, 그 직원이었습니다."
     }
-   ]
+   ],
+   "bgm": "lightless_dawn.mp3"
   },
   {
    "title": "보자기를 풀다",
@@ -882,7 +889,8 @@
      "speaker": "youngsook",
      "text": "오래된 거면요, 변호사님. 저는 자신 있어요."
     }
-   ]
+   ],
+   "bgm": "gymnopedie1.mp3"
   },
   {
    "title": "의심하는 여자",
@@ -983,7 +991,8 @@
      "speaker": "narrator",
      "text": "영숙은 매운 파 탓을 하며 눈가를 훔쳤습니다."
     }
-   ]
+   ],
+   "bgm": "interloper.mp3"
   },
   {
    "title": "증거가 없습니다",
@@ -1072,7 +1081,8 @@
      "speaker": "lawyer",
      "text": "네, 재판장님. 한 가지만 확인하겠습니다."
     }
-   ]
+   ],
+   "bgm": "dark_fog.mp3"
   },
   {
    "title": "종이 한 장",
@@ -1229,7 +1239,8 @@
      "speaker": "narrator",
      "text": "아무도, 영숙의 말을 끊지 않았습니다."
     }
-   ]
+   ],
+   "bgm": "long_note_four.mp3"
   },
   {
    "title": "끝난 날부터",
@@ -1366,7 +1377,8 @@
      "speaker": "narrator",
      "text": "한 번도 뒤돌아보지 않았습니다."
     }
-   ]
+   ],
+   "bgm": "inspired.mp3"
   },
   {
    "title": "마무리",
@@ -1475,7 +1487,8 @@
      "speaker": "narrator",
      "text": "오늘 사연극장은 여기까지입니다."
     }
-   ]
+   ],
+   "bgm": "heartwarming.mp3"
   }
  ]
 }
