@@ -21,12 +21,16 @@ S = {  # 별명: (파일, 유효 화면 비율 crop[x,y,w,h])
  "WOD": ("TLzhlsEFcVQ_00000_00453.mp4", [0, 0.1222, 1, 0.7556]),
  "LEG": ("eYNCCu0y-Is_00000_00406.mp4", [0, 0.1222, 1, 0.7556]),
  # 워크래프트 1 (1994) — Old Nerd Playing Old PC Games, CC BY
+ "AZ1": ("xVxksquqRDs_00000_01300.mp4", [0.11, 0, 0.78, 0.78]),
+ "AZ2": ("gVpj3bgPCdk_00000_01822.mp4", [0.11, 0, 0.78, 0.78]),
+ "BM": ("u-AaWuQojRU_00000_00210.mp4", [0.11, 0, 0.78, 0.78]),
  "INT": ("2cfScxCX47A_00000_00128.mp4", [0, 0.125, 1, 0.75]),
  "H1": ("rN7-TNuQ6rM_00210_00340.mp4", [0.235, 0.03, 0.76, 0.94]),
  "O12": ("rN7-TNuQ6rM_81100_81820.mp4", [0.235, 0.03, 0.76, 0.94]),
  "O1B": ("rN7-TNuQ6rM_33809_34040.mp4", [0, 0, 1, 0.62]),
  "H11B": ("rN7-TNuQ6rM_30830_31209.mp4", [0, 0, 1, 0.6]),
 }
+DL = {"AZ1": "delogo=x=2:y=2:w=204:h=162,", "AZ2": "delogo=x=2:y=2:w=204:h=162,", "BM": "delogo=x=2:y=2:w=236:h=122,"}   # 원본 채널 로고 지우기
 MAP = C + "map_azeroth_vanilla.jpg"
 # 녹화 장면 (있으면 이걸로 교체): 키 → 파일 이름 앞부분
 RECS = {"KARA": "카라잔", "MORASS": "검은늪", "KEEP": "A3", "STREET": "A1"}
@@ -34,68 +38,51 @@ RECS = {"KARA": "카라잔", "MORASS": "검은늪", "KEEP": "A3", "STREET": "A1"
 # 줄 번호 → (소스, 시작초, 확대방향, 밝기, 이름/큰글자, 녹화대체키)
 #  소스 "CANDLE" = 촛불만 있는 어둠, "MAP" = 실제 게임 지도
 L = {
- 1: ("INT", 55, 1, 0.0, None, None),
+ 1: ("AZ2", 1021, 0, 0.0, None, None),
  2: ("O12", 32, 1, 0.0, None, None),
- 3: ("INT", 37, 1, -0.02, None, None),
+ 3: ("INT", 57, 1, -0.02, None, None),
  4: ("WC", 2, 1, -0.05, "TITLE", None),
- 5: ("INT", 4, 1, 0.0, None, None),
- 6: ("WOW", 9, 1, 0.0, "레인 린 · 메디브", None),
- 7: ("H1", 12, 1, 0.0, None, None),
- 8: ("W3R", 30, 1, 0.0, "레인 린|스톰윈드의 왕", None),
- 9: ("W3I", 60, 1, -0.05, None, None),
- 10: ("O1B", 1, 0, 0.0, "호드|드레노어에서 온 오크 군대", None),
- 11: ("art_bloodcurse", 0, 1, 0.0, None, None),
- 12: ("art_darkportal", 0, -1, 0.0, "어둠의 문|슬픔의 늪, 검은 늪", "MORASS"),
+ 5: ("AZ1", 108, 1, 0.0, None, None),
+ 6: ("AZ1", 59, 0, 0.0, "세 친구|레인 · 로서 · 메디브", None),
+ 7: ("AZ1", 87, 0, 0.0, None, None),
+ 9: ("AZ1", 306.5, 1, 0.0, None, None),
+ 10: ("AZ1", 410, 1, 0.0, "호드|드레노어에서 온 오크 군대", None),
+ 11: ("AZ1", 468, 1, 0.0, None, None),
+ 12: ("BM", 12.5, 1, 0.0, "어둠의 문|슬픔의 늪, 검은 늪", None),
  13: ("O12", 104, 1, 0.0, None, None),
- 14: ("INT", 9, 1, 0.0, None, None),
- 15: ("W3I", 24, 1, 0.0, "카라잔|수호자 메디브의 탑", "KARA"),
- 16: ("W3I", 24, 1, 0.0, None, None),
- 17: ("art_khadgar", 0, -1, 0.0, "카드가|메디브의 견습 마법사", None),
- 18: ("W3I", 62, 1, -0.02, "BIG:문을 연 사람은|수호자였다", None),
- 19: ("art_sargeras", 0, 1, 0.0, "사르게라스|불타는 군단의 우두머리", None),
- 20: ("H11B", 170, 1, 0.0, "안두인 로서|스톰윈드의 기사", None),
- 21: ("H11B", 170, 1, 0.0, "안두인 로서|스톰윈드의 기사", None),
- 22: ("W3I", 76, 1, -0.02, "메디브|수호자", None),
- 23: ("W3R", 15, 1, 0.0, None, None),
- 24: ("W3R", 93, -1, -0.06, None, None),
- 25: ("W3I", 36, 1, 0.0, "가로나|인간도 오크도 아닌 첩자", None),
- 26: ("W3I", 38, 1, 0.0, None, None),
- 27: ("W3I", 36, 1, 0.0, None, None),
- 28: ("CUL", 40, 1, 0.0, None, None),
- 29: ("W3R", 30, 1, -0.02, None, None),
- 30: ("WOD", 40, 1, 0.0, "굴단|오크 흑마법사", None),
- 31: ("WOD", 160, 1, 0.0, "오그림 둠해머|호드의 새 대족장", None),
- 32: ("O12", 72, 1, 0.0, None, None),
- 33: ("CANDLE", 0, 0, 0, None, "KEEP"),
- 34: ("CANDLE", 0, 0, 0, None, None),
- 35: ("art_llane_assassination", 0, 1, 0.0, "GRAY", None),
- 36: ("O12", 128, 1, 0.0, None, None),
- 37: ("O12", 176, 1, 0.0, None, None),
- 38: ("INT", 30, 1, -0.02, None, None),
- 39: ("art_refugees", 0, 1, 0.0, None, None),
- 40: ("art_varian_young", 0, 1, 0.0, "바리안 린|레인의 아들", None),
- 41: ("LEG", 30, 1, 0.0, "바리안 린|훗날 스톰윈드의 왕", None),
- 42: ("WOW", 18, 1, 0.0, None, "STREET"),
- 43: ("W3R", 48, -1, 0.0, None, "STREET"),
+ 14: ("AZ2", 488, 1, 0.0, None, None),
+ 15: ("AZ2", 244, 1, 0.0, "카라잔|수호자 메디브의 탑", None),
+ 16: ("AZ2", 720, 1, 0.0, "카드가|메디브의 견습 마법사", None),
+ 18: ("AZ2", 777, 1, 0.0, "BIG:문을 연 사람은|수호자였다", None),
+ 19: ("AZ1", 665, 1, 0.0, "사르게라스|불타는 군단의 우두머리", None),
+ 20: ("AZ2", 811, 1, 0.0, "안두인 로서|스톰윈드의 기사", None),
+ 23: ("AZ2", 861, 1, 0.0, None, None),
+ 24: ("AZ2", 716, 1, -0.02, None, None),
+ 25: ("AZ2", 17, 0, 0.0, "가로나|인간도 오크도 아닌 첩자", None),
+ 26: ("AZ2", 126, 1, 0.0, None, None),
+ 27: ("AZ2", 116, 1, 0.0, None, None),
+ 28: ("AZ2", 492, 1, 0.0, None, None),
+ 30: ("AZ2", 884, 1, 0.0, "굴단|오크 흑마법사", None),
+ 31: ("AZ2", 900, 1, 0.0, "오그림 둠해머|호드의 새 대족장", None),
+ 32: ("AZ2", 660, 1, 0.0, None, None),
+ 33: ("AZ2", 1003, 1, -0.03, None, None),
+ 35: ("AZ2", 1023, 1, 0.0, None, None),
+ 36: ("AZ2", 1043, 0, 0.0, None, None),
+ 37: ("O12", 128, 1, 0.0, None, None),
+ 38: ("AZ2", 1053, 0, 0.0, None, None),
+ 40: ("AZ2", 1065, 0, 0.0, "바리안 린|레인의 아들", None),
+ 41: ("LEG", 30.5, 0, 0.0, "바리안 린|훗날 스톰윈드의 왕", None),
+ 42: ("AZ2", 496, 0, 0.0, None, None),
+ 43: ("INT", 4, 1, 0.0, None, None),
  44: ("CANDLE", 0, 0, 0, None, None),
- 45: ("W3R", 27, 1, -0.04, None, None),
- 46: ("W3I", 72, 1, -0.05, None, None),
- 47: ("W3I", 24, -1, 0.0, None, None),
- 48: ("W3I", 24.5, -1, 0.0, None, None),
+ 45: ("AZ2", 1032, 1, -0.02, None, None),
+ 46: ("AZ2", 1017, 0, -0.03, None, None),
+ 47: ("AZ2", 1076, 0, 0.0, None, None),
+ 48: ("AZ1", 109, 0, 0.0, None, None),
 }
+for _k in (8, 17, 21, 22, 29, 34, 39): L[_k] = ("CANDLE", 0, 0, 0, None, None)   # 빠진 대사 자리
 CHARS = {   # 줄 번호 → [(누끼 이름, 위치 L/R/C, 화면 높이 비율)]
- 6: [("npc_llane1", "L", 0.86), ("npc_medivh1", "R", 0.86)],
- 8: [("npc_llane2", "R", 0.9)],
- 16: [("npc_medivh1", "R", 0.9)],
- 18: [("npc_medivh1", "L", 0.9)],
- 22: [("npc_medivh1", "R", 0.92)],
- 25: [("npc_garona3", "R", 0.9)],
- 26: [("npc_garona4", "L", 0.88)],
- 28: [("npc_llane1", "R", 0.88)],
- 29: [("npc_llane2", "L", 0.9)],
- 30: [("npc_guldan1", "R", 0.92)],
- 31: [("npc_doomhammer1", "R", 0.9)],
- 45: [("npc_garona3", "R", 0.88)],
+ 28: [("npc_llane1", "L", 0.86), ("npc_garona3", "R", 0.86)],
 }
 LEAD = {1: 0.6, 5: 0.5, 10: 0.5, 15: 0.6, 25: 0.6, 34: 1.4, 36: 0.6, 42: 0.6, 44: 0.8}
 PAD = {3: 1.0, 4: 3.2, 9: 1.0, 14: 0.8, 18: 1.0, 24: 1.2, 34: 1.2, 35: 1.8, 41: 1.0, 46: 1.2, 48: 2.0}
@@ -181,7 +168,7 @@ def shot(n, d, out):
         fz = freeze(C + f, ss, f"{TMP}/fz{n:02d}.png"); inp = ["-loop", "1", "-framerate", "30", "-i", fz]
     if n in CHARS:
         from PIL import Image as _I
-        ins, fl, last = [], [f"[0]crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},scale={W}:{PH}:force_original_aspect_ratio=increase,crop={W}:{PH},fps=30,setsar=1,"
+        ins, fl, last = [], [f"[0]{DL.get(src, '')}crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},scale={W}:{PH}:force_original_aspect_ratio=increase,crop={W}:{PH},fps=30,setsar=1,"
                               f"eq=brightness=-0.10:saturation=0.85,gblur=sigma=3,format=rgba[bg0]"], "bg0"
         for k, (nm, side, hr) in enumerate(CHARS[n], 1):
             p = f"{TMP}/cut_{nm}.png"
@@ -202,7 +189,8 @@ def shot(n, d, out):
         run(["ffmpeg", "-y"] + inp + ins + ["-t", f"{d:.2f}", "-filter_complex", ";".join(fl),
              "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", out]); return
     run(["ffmpeg", "-y"] + inp + ["-t", f"{d:.2f}", "-vf",
-         f"crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},scale={W}:{PH}:force_original_aspect_ratio=increase,crop={W}:{PH},fps=30,setsar=1,{tail}",
+         f"{DL.get(src, '')}crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},scale={W}:{PH}:force_original_aspect_ratio=increase,crop={W}:{PH},fps=30,"
+         + (f"{zoom}," if inp[0] == "-loop" else "") + f"setsar=1,{tail}",
          "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", out])
 
 # 1) 시간표
@@ -217,7 +205,7 @@ TOTAL = T
 # 2) 장면
 import hashlib
 for s in segs:
-    p = f"{TMP}/s{s['n']:02d}.mp4"; key = hashlib.md5(repr((L[s['n']], round(s['d'], 3), rec_file(L[s['n']][5]) if L[s['n']][5] else None, GRADE)).encode()).hexdigest()
+    p = f"{TMP}/s{s['n']:02d}.mp4"; key = hashlib.md5(repr((S.get(L[s['n']][0]), DL.get(L[s['n']][0]), L[s['n']], round(s['d'], 3), rec_file(L[s['n']][5]) if L[s['n']][5] else None, GRADE)).encode()).hexdigest()
     if not (os.path.exists(p) and os.path.exists(p + ".key") and open(p + ".key").read() == key):
         shot(s["n"], s["d"], p); open(p + ".key", "w").write(key)
     s["file"] = p

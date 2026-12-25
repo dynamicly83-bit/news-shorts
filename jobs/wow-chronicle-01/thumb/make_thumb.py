@@ -68,7 +68,7 @@ def make(path):
     d = ImageDraw.Draw(im); d.rounded_rectangle((470, 80, 810, 144), 32, outline=(235, 90, 70), width=2)
     white_text(im, (640, 111), "스톰윈드 함락", sans("Bold", 36), sp=6, blur=4, sh=0.5)
     white_text(im, (640, 420), "왕을 죽인 건", serif("Black", 84), sp=6)
-    gold_text(im, (640, 545), "가장 믿던 사람", serif("Black", 116), sp=4)
+    gold_text(im, (640, 545), "왕이 품어 준 사람", serif("Black", 100), sp=4)
     d = ImageDraw.Draw(im); d.line([(440, 628), (840, 628)], fill=GOLD2, width=1)
     white_text(im, (640, 666), "인간 왕국이 처음 무너진 날", sans("Medium", 30), sp=3, fill=(230, 232, 240), blur=4)
     im.convert("RGB").save(path, quality=93); print(path)

@@ -15,10 +15,10 @@ def run(a):
 def esc(t): return t.replace("\\", "\\\\").replace(":", "\\:").replace("'", "’").replace(",", "\\,").replace("%", "\\%")
 # (목소리, 자막 줄들, 소스, 시작초, 중심x, 밝기, 앞 쉼, 뒤 쉼, 금색)
 SEQ = [
- (f"{LJ}/voice/voice_01.wav", ["스톰윈드의 왕, 레인 린.", "그는 자기 왕좌 앞에서 쓰러졌습니다.", "등에 단검이 꽂힌 채로."], "cut:72UbFQO5-m0_00000_00219.mp4:npc_llane2", 30, 0.5, 0.0, 0.4, 0.3, False),
- (f"{J}/voice/voice_01.wav", ["오크 군대가 성문을 두드리던 그때,", "왕은 이미 한 번 배신당한 뒤였습니다.", "문을 열어 준 자가", "왕의 오랜 친구 메디브였거든요."], "cut:c2vm-QjK2xQ_00000_00300.mp4:npc_medivh1", 62, 0.3, 0.0, 0.1, 0.4, False),
- (f"{J}/voice/voice_02.wav", ["그리고 두 번째 배신.", "모두가 반대했지만,", "왕이 끝까지 믿어 준 사람."], "cut:c2vm-QjK2xQ_00000_00300.mp4:npc_garona3", 36, 0.5, 0.0, 0.1, 0.6, False),
- (f"{J}/voice/voice_03.wav", ["그날 밤 그녀가 왜 왕을 찔렀는지는", "본편에서."], "c2vm-QjK2xQ_00000_00300.mp4", 75, 0.5, -0.02, 0.2, 1.6, False),
+ (f"{LJ}/voice/voice_01.wav", ["스톰윈드의 왕, 레인 린.", "그는 자기 성 안에서,", "믿었던 사람의 손에", "목숨을 잃었습니다."], "cut:gVpj3bgPCdk_00000_01822.mp4:npc_llane2", 493, 0.5, 0.0, 0.4, 0.3, False),
+ (f"{J}/voice/voice_01.wav", ["오크 군대가 성문을 두드리던 그때,", "왕은 이미 한 번 배신당한 뒤였습니다.", "오크에게 문을 열어 준 자가", "왕의 오랜 친구 메디브였거든요."], "cut:u-AaWuQojRU_00000_00210.mp4:npc_medivh1", 14, 0.5, 0.0, 0.1, 0.4, False),
+ (f"{J}/voice/voice_02.wav", ["그리고 두 번째 배신.", "왕이 따뜻하게", "품어 주었던 사람."], "cut:gVpj3bgPCdk_00000_01822.mp4:npc_garona3", 1017, 0.5, 0.0, 0.1, 0.6, False),
+ (f"{J}/voice/voice_03.wav", ["그날 밤 그녀가 왜 왕을 죽였는지는", "본편에서."], "cut:gVpj3bgPCdk_00000_01822.mp4:npc_garona4", 1004, 0.5, -0.02, 0.2, 1.6, False),
 ]
 segs, t = [], 0.5   # 맨 앞 0.5초는 썸네일
 for i, (v, sub, src, ss, cx, br, lead, pad, gold) in enumerate(SEQ):
@@ -44,7 +44,7 @@ for i, (v, sub, src, ss, cx, br, lead, pad, gold) in enumerate(SEQ):
         if cw > W * 0.95: cw = int(W * 0.95) // 2 * 2; ch = int(ih * cw / iw) // 2 * 2
         px = (W - cw) // 2; py = int(H * 0.62) - ch
         run(["ffmpeg", "-y", "-ss", str(ss), "-i", C + bgf, "-loop", "1", "-framerate", "30", "-i", pp, "-t", f"{d:.2f}", "-filter_complex",
-             f"[0]scale=-2:{H},crop={W}:{H}:'(iw-{W})*{cx}':0,fps=30,setsar=1,eq=brightness=-0.08:saturation=0.85,gblur=sigma=4,format=rgba[bg];"
+             f"[0]crop=iw:ih*0.78:0:0,scale=-2:{H},crop={W}:{H}:'(iw-{W})*{cx}':0,fps=30,setsar=1,eq=brightness=-0.08:saturation=0.85,gblur=sigma=4,format=rgba[bg];"
              f"[1]scale={cw}:{ch},format=rgba,fade=t=in:st=0.1:d=0.5:alpha=1[c];[bg][c]overlay={px}:{py}:shortest=1,format=yuv420p,{tail}",
              "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", p])
     elif src.startswith("art_"):
@@ -78,7 +78,7 @@ a, b = segs[0][1], segs[1][1] + 1.5
 dr.append(f"drawbox=x=150:y=330:w=780:h=86:c=0x5a0e0e@0.85:t=fill:enable='between(t,{a:.2f},{b:.2f})'")
 dr.append(f"drawtext=fontfile={SERIF}:text='와우 연대기 1 · 스톰윈드 함락':fontsize=44:fontcolor=white:x=(w-tw)/2:y=350:enable='between(t,{a:.2f},{b:.2f})'")
 dr.append(f"drawtext=fontfile={SERIFB}:text='왕을 죽인 건':fontsize=96:fontcolor=white:x=(w-tw)/2:y=470:borderw=4:bordercolor=black@0.7:enable='between(t,{a:.2f},{b:.2f})'")
-dr.append(f"drawtext=fontfile={SERIFB}:text='가장 믿던 사람':fontsize=118:fontcolor=0xe8c77a:x=(w-tw)/2:y=590:borderw=4:bordercolor=black@0.7:enable='between(t,{a:.2f},{b:.2f})'")
+dr.append(f"drawtext=fontfile={SERIFB}:text='왕이 품어 준 사람':fontsize=102:fontcolor=0xe8c77a:x=(w-tw)/2:y=590:borderw=4:bordercolor=black@0.7:enable='between(t,{a:.2f},{b:.2f})'")
 dr.append(f"drawtext=fontfile={SERIF}:text='영상·그림\\: Blizzard Entertainment':fontsize=26:fontcolor=white@0.55:x=(w-tw)/2:y=1580:enable='gte(t,0.5)'")
 open(f"{TMP}/vf.txt", "w").write(",".join(dr))
 run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", f"{TMP}/l.txt", "-filter_complex_script", f"{TMP}/vf.txt",

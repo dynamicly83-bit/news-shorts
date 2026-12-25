@@ -23,5 +23,5 @@ f=S("Bold",58); t="와우 연대기 1 · 스톰윈드 함락"; w=d.textlength(t,
 d.rounded_rectangle(((W-w)/2-40,700,(W+w)/2+40,800),46,fill=(90,14,14),outline=(235,90,70),width=4)
 d.text((W/2,750),t,font=f,fill="white",anchor="mm")
 ct(900,"왕을 죽인 건",S("Black",130),"white")
-ct(1060,"가장 믿던 사람",S("Black",150),(232,199,122))
+ct(1060,"왕이 품어 준 사람",S("Black",118),(232,199,122))
 im.convert("RGB").save(sys.argv[1],quality=92)
