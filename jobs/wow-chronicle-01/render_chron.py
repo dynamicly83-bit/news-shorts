@@ -77,7 +77,7 @@ L = {
  44: ("CANDLE", 0, 0, 0, None, None),
  45: ("AZ2", 1032, 1, -0.02, None, None),
  46: ("AZ2", 1017, 0, -0.03, None, None),
- 47: ("AZ2", 1076, 0, 0.0, None, None),
+ 47: ("INT", 4, 1, 0.0, None, None),
  48: ("AZ1", 109, 0, 0.0, None, None),
 }
 for _k in (8, 17, 21, 22, 29, 34, 39): L[_k] = ("CANDLE", 0, 0, 0, None, None)   # 빠진 대사 자리
@@ -195,7 +195,7 @@ def shot(n, d, out):
 
 # 1) 시간표
 T, segs = 0.0, []
-DROP = {8, 17, 21, 22, 29, 34, 39}   # 인물 대사 제외
+DROP = {8, 17, 21, 22, 29, 34, 39, 43}   # 인물 대사 제외
 for i, ln in enumerate(lines, 1):
     if i in DROP: continue
     lead = LEAD.get(i, 0.15); pad = PAD.get(i, 0.45 if ln["who"] == "해설" else 0.35)
