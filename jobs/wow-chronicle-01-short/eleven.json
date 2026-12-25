@@ -3,28 +3,28 @@
  "model": "eleven_v4",
  "lines": [
   {
-   "text": "[tense] 오크 군대가 성문을 두드리던 그때, 왕은 이미 한 번 배신당한 뒤였습니다. [lower] 오크에게 문을 열어 준 자가, 왕의 오랜 친구 메디브였거든요.",
+   "text": "오크 군대가 성문을 두드리던 그때, 왕은 이미 한 번 배신당한 뒤였습니다. 오크에게 문을 열어 준 자가, 왕의 오랜 친구 메디브였거든요.",
    "voice_id": "YBRudLRm83BV5Mazcr42",
    "model": "eleven_v4",
-   "stability": 0.35,
-   "style": 0.7,
-   "speed": 1.0
+   "stability": 0.5,
+   "style": 0.3,
+   "speed": 0.95
   },
   {
-   "text": "[slow, ominous] 그리고 두 번째 배신. [quieter] 모두가 반대했지만, 왕이 끝까지 믿어 준 사람.",
+   "text": "그리고 두 번째 배신. 모두가 반대했지만, 왕이 끝까지 믿어 준 사람.",
    "voice_id": "YBRudLRm83BV5Mazcr42",
    "model": "eleven_v4",
-   "stability": 0.35,
-   "style": 0.7,
-   "speed": 1.0
+   "stability": 0.5,
+   "style": 0.3,
+   "speed": 0.95
   },
   {
-   "text": "[low, mysterious] 그날 밤 그녀가 왜 왕을 찔렀는지는, 본편에서.",
+   "text": "그날 밤 그녀가 왜 왕을 찔렀는지는, 본편에서.",
    "voice_id": "YBRudLRm83BV5Mazcr42",
    "model": "eleven_v4",
-   "stability": 0.35,
-   "style": 0.7,
-   "speed": 1.0
+   "stability": 0.5,
+   "style": 0.3,
+   "speed": 0.95
   }
  ]
 }
