@@ -80,7 +80,6 @@ dr.append(f"drawbox=x=150:y=330:w=780:h=86:c=0x5a0e0e@0.85:t=fill:enable='betwee
 dr.append(f"drawtext=fontfile={SERIF}:text='와우 연대기 1 · 정의의 수호자':fontsize=44:fontcolor=white:x=(w-tw)/2:y=350:enable='between(t,{a:.2f},{b:.2f})'")
 dr.append(f"drawtext=fontfile={SERIFB}:text='폐광 보스가 외친':fontsize=96:fontcolor=white:x=(w-tw)/2:y=470:borderw=4:bordercolor=black@0.7:enable='between(t,{a:.2f},{b:.2f})'")
 dr.append(f"drawtext=fontfile={SERIFB}:text='정의의 정체':fontsize=110:fontcolor=0xe8c77a:x=(w-tw)/2:y=590:borderw=4:bordercolor=black@0.7:enable='between(t,{a:.2f},{b:.2f})'")
-dr.append(f"drawtext=fontfile={SERIF}:text='영상·그림\\: Blizzard Entertainment (월드 오브 워크래프트·하스스톤)':fontsize=26:fontcolor=white@0.55:x=(w-tw)/2:y=1580:enable='gte(t,0.5)'")
 open(f"{TMP}/vf.txt", "w").write(",".join(dr))
 run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", f"{TMP}/l.txt", "-filter_complex_script", f"{TMP}/vf.txt",
      "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", f"{TMP}/v.mp4"])

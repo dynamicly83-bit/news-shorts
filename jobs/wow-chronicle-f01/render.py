@@ -297,7 +297,6 @@ for s in segs:
 st7 = next(x for x in segs if x["n"] == TITLE_N); t4 = st7["vt"]; t5 = st7["t"] + st7["d"]
 dr.append(f"drawtext=fontfile={SERIF}:text='{TITLE_TOP}':fontsize=40:fontcolor=0xd9b25f:x=(w-tw)/2:y=h/2-130:alpha='min(1,max(0,(t-{t4:.2f})/0.8))':enable='between(t,{t4:.2f},{t5:.2f})'")
 dr.append(f"drawtext=fontfile={SERIF}:text='{TITLE_MAIN}':fontsize=120:fontcolor=white:x=(w-tw)/2:y=h/2-70:shadowcolor=black:shadowx=3:shadowy=3:alpha='min(1,max(0,(t-{t4+0.3:.2f})/1.0))':enable='between(t,{t4+0.3:.2f},{t5:.2f})'")
-dr.append(f"drawtext=fontfile={SERIF}:text='영상·그림\\: Blizzard Entertainment (월드 오브 워크래프트·하스스톤 공식 영상) · 워크래프트 1 플레이 영상\\: Old Nerd Playing Old PC Games (CC BY)':fontsize=22:fontcolor=white@0.6:x=40:y=36")
 vid = f"{TMP}/v.mp4"
 open(f"{TMP}/vf.txt", "w").write(",".join(dr))
 run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", f"{TMP}/l.txt", "-filter_complex_script", f"{TMP}/vf.txt",
