@@ -226,7 +226,7 @@ for s in segs:
         mid = len(txt) // 2; k = txt.rfind(" ", 0, mid + 6)
         parts = [txt[:k], txt[k + 1:]] if k > 0 else [txt]
     for j, p in enumerate(parts):
-        y = H - 250 + (j - (len(parts) - 1)) * 60
+        y = H - 115 + (j - (len(parts) - 1)) * 58
         dr.append(f"drawtext=fontfile={SERIF}:text='{esc(p)}':fontsize=44:fontcolor={'0xf0d38a' if gold else 'white'}:x=(w-tw)/2:y={y}:"
                   f"box=1:boxcolor=black@0.45:boxborderw=12:enable='between(t,{a:.2f},{b:.2f})'")
     ov = L[s["n"]][4]
@@ -241,10 +241,10 @@ for s in segs:
             nm, role = (ov.split("|") + [""])[:2]
             rt = any(c[1] == "L" for c in CHARS.get(s["n"], [])) and not any(c[1] == "R" for c in CHARS.get(s["n"], []))
             bx = W - 116 if rt else 110; tx = f"w-tw-146" if rt else "140"; rx = f"w-tw-148" if rt else "142"
-            dr.append(f"drawbox=x={bx}:y={H-470}:w=6:h=110:c=0xe8c77a@0.9:t=fill:enable='between(t,{st:.2f},{en:.2f})'")
-            dr.append(f"drawtext=fontfile={SERIF}:text='{esc(nm)}':fontsize=62:fontcolor=white:x={tx}:y={H-476}:shadowcolor=black:shadowx=3:shadowy=3:{al}:enable='between(t,{st:.2f},{en:.2f})'")
+            dr.append(f"drawbox=x={bx}:y={H-340}:w=6:h=110:c=0xe8c77a@0.9:t=fill:enable='between(t,{st:.2f},{en:.2f})'")
+            dr.append(f"drawtext=fontfile={SERIF}:text='{esc(nm)}':fontsize=62:fontcolor=white:x={tx}:y={H-346}:shadowcolor=black:shadowx=3:shadowy=3:{al}:enable='between(t,{st:.2f},{en:.2f})'")
             if role:
-                dr.append(f"drawtext=fontfile={SERIF}:text='{esc(role)}':fontsize=32:fontcolor=0xe8c77a:x={rx}:y={H-398}:shadowcolor=black:shadowx=2:shadowy=2:{al}:enable='between(t,{st:.2f},{en:.2f})'")
+                dr.append(f"drawtext=fontfile={SERIF}:text='{esc(role)}':fontsize=32:fontcolor=0xe8c77a:x={rx}:y={H-268}:shadowcolor=black:shadowx=2:shadowy=2:{al}:enable='between(t,{st:.2f},{en:.2f})'")
     if s["n"] in CHAP and CHAP[s["n"]]:
         st = s["t"] + 0.3; en = st + 3.2
         al = f"alpha='min(1,(t-{st:.2f})/0.7)*min(1,({en:.2f}-t)/0.7)'"
