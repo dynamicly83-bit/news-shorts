@@ -1,0 +1,46 @@
+{
+ "voice_id": "YBRudLRm83BV5Mazcr42",
+ "model": "eleven_v4",
+ "lines": [
+  {
+   "text": "죽음의 폐광 마지막 갑판. 밴클리프는 쓰러지며 외칩니다. 우린 정의의 수호자란 말이다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "style": 0.3,
+   "speed": 0.95
+  },
+  {
+   "text": "이 도적, 원래는 불탄 스톰윈드를 다시 쌓은 석공들의 우두머리였습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "style": 0.3,
+   "speed": 0.95
+  },
+  {
+   "text": "마지막 돌을 놓은 날, 품삯 대신 돌아온 건 해산 명령이었죠.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "style": 0.3,
+   "speed": 0.95
+  },
+  {
+   "text": "그런데 이 모든 일 뒤에는, 왕좌 곁의 한 사람이 있었습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "style": 0.3,
+   "speed": 0.95
+  },
+  {
+   "text": "그 정체는 본편에서.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "style": 0.3,
+   "speed": 0.95
+  }
+ ]
+}
