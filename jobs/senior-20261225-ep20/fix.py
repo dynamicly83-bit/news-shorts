@@ -57,3 +57,13 @@ for f in range(210):
     o = cv2.remap(c, (mx + cv2.remap(dx, mx, my, 1)).astype(np.float32), (my + cv2.remap(dy, mx, my, 1)).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     sh = 1 + .10 * cv2.remap((w * np.cos(ph)).astype(np.float32), mx, my, 1); p.stdin.write(np.clip(o * sh[..., None], 0, 255).astype(np.uint8).tobytes())
 p.stdin.close(); p.wait()
+# ── 2차: 한 그림이 오래 이어지거나 말하는 사람과 화면이 다른 곳을 기존 그림으로 보강
+from_img = lambda k: cv2.resize(cv2.imread(nm(k) + ".jpg"), (1920, 1080))
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "5.6", "-i", "hf_out/1.1.mp4", "-frames:v", "1", "-vf", "scale=1920:1080:flags=lanczos", "-q:v", "2", nm("1.4") + ".jpg"], check=True)
+FILL = {"1.5": ("5.1", None), "1.8": ("1.14", (160, 0, 1500)), "3.11": ("3.3", (250, 0, 1500)), "3.15": ("3.17", (120, 0, 1700)),
+        "5.22": ("5.23", (0, 0, 1350)), "6.2": ("9.9", None), "8.13": ("8.8", (240, 0, 1450)), "8.14": ("8.18", (260, 0, 1600)), "8.24": ("8.21", (300, 0, 1500)),
+        "9.6": ("9.3", (260, 0, 1500)), "9.13": ("9.11", (420, 0, 1450)), "9.20": ("9.18", (0, 0, 1300)), "11.21": ("11.12", (420, 0, 1450)), "11.30": ("11.32", (240, 0, 1450)),
+        "12.15": ("12.7", None), "13.10": ("9.23", None), "13.11": ("13.17", (200, 0, 1600)),
+        "13.21": ("8.21", None), "13.22": ("1.16", None), "13.23": ("10.18", None)}
+for k, (src, c4) in FILL.items():
+    im = rd(src); wr(k, crop(im, *c4) if c4 else im)

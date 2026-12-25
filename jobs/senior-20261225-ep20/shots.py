@@ -307,7 +307,7 @@ if __name__ == "__main__":
     lf = {"name": "senior-20261225-ep20",
           "title": "\"남편이 여섯 번째 이혼 소장을 보냈습니다\" 아내가 장롱에서 꺼낸 보자기",
           "size": [1920, 1080], "notice": "실화를 바탕으로 재구성하였습니다. 인물·지명 등은 실제 인물과는 상관없습니다.",
-          "motif": "실화 재구성", "voices": VOICES, "images": "higgsfield", "render": 1, "scenes": scenes}
+          "motif": "실화 재구성", "voices": VOICES, "images": "higgsfield", "render": 2, "scenes": scenes}
     json.dump(lf, open("longform.draft.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(SHOTS), "컷 + 직접", len(GRAPHIC), "/", sum(len(s["lines"]) for s in scenes), "문장")
     # 같은 그림이 4줄 넘게 이어지는 곳
