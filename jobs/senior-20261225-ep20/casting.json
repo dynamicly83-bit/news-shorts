@@ -1,0 +1,65 @@
+{
+ "narrator": {
+  "name": "해설",
+  "voice_id": "ksaI0TCD9BstzEzlxj4q",
+  "heygen_name": "Seulki - Inviting, Calm and Measured",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "youngsook": {
+  "name": "영숙(64)",
+  "voice_id": "ZjAPD4f11zlnEnZpKDgo",
+  "heygen_name": "Haemi",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "kicheol": {
+  "name": "기철(67)",
+  "voice_id": "UmYoqGlufKxhJ6NCx5Mv",
+  "heygen_name": "Jang Ho - Serious, Husky and Measured",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "mira": {
+  "name": "미라(56)",
+  "voice_id": "8MwPLtBplylvbrksiBOC",
+  "heygen_name": "Chungman - Meditative, Clear and Soft",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "sujin": {
+  "name": "수진(32)",
+  "voice_id": "uyVNoMrnUku1dZyVEXwD",
+  "heygen_name": "Anna Kim - Tender, Calm and Clear",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "junho": {
+  "name": "준호(29)",
+  "voice_id": "PDoCXqBQFGsvfO0hNkEs",
+  "heygen_name": "Chris - Warm and Clear",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "lawyer": {
+  "name": "윤변호사(43)",
+  "voice_id": "ETPP7D0aZVdEj12Aa7ho",
+  "heygen_name": "Selly Han - Warm, Calm and Steady",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "opplawyer": {
+  "name": "상대변호사(52)",
+  "voice_id": "ZJCNdZEjYwkOElxugmW2",
+  "heygen_name": "Hyuk - Cold and Clear",
+  "provider": "elevenlabs",
+  "preview": ""
+ },
+ "judge": {
+  "name": "재판장(54)",
+  "voice_id": "4p0HBzAAGyju0nYfNntV",
+  "heygen_name": "Sunny - Warm, Calm and Balanced",
+  "provider": "elevenlabs",
+  "preview": ""
+ }
+}
