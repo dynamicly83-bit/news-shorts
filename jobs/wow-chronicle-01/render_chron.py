@@ -252,7 +252,7 @@ for s in segs:
 t4 = segs[3]["vt"] + dur(voices[3]) - 0.3
 dr.append(f"drawtext=fontfile={SERIF}:text='와우 연대기 1':fontsize=40:fontcolor=0xd9b25f:x=(w-tw)/2:y=h/2-130:alpha='min(1,max(0,(t-{t4:.2f})/0.8))':enable='between(t,{t4:.2f},{segs[4]['t']:.2f})'")
 dr.append(f"drawtext=fontfile={SERIF}:text='스톰윈드 함락':fontsize=120:fontcolor=white:x=(w-tw)/2:y=h/2-70:shadowcolor=black:shadowx=3:shadowy=3:alpha='min(1,max(0,(t-{t4+0.3:.2f})/1.0))':enable='between(t,{t4+0.3:.2f},{segs[4]['t']:.2f})'")
-dr.append(f"drawtext=fontfile={SERIF}:text='영상·그림\\: Blizzard Entertainment':fontsize=22:fontcolor=white@0.6:x=w-tw-40:y=40")
+dr.append(f"drawtext=fontfile={SERIF}:text='영상·그림\\: Blizzard Entertainment':fontsize=22:fontcolor=white@0.6:x=40:y=36")
 vid = f"{TMP}/v.mp4"
 open(f"{TMP}/vf.txt", "w").write(",".join(dr))
 run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", f"{TMP}/l.txt", "-filter_complex_script", f"{TMP}/vf.txt",
