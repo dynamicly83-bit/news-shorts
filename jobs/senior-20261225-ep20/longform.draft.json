@@ -1,0 +1,1481 @@
+{
+ "name": "senior-20261225-ep20",
+ "title": "\"남편이 여섯 번째 이혼 소장을 보냈습니다\" 아내가 장롱에서 꺼낸 보자기",
+ "size": [
+  1920,
+  1080
+ ],
+ "notice": "실화를 바탕으로 재구성하였습니다. 인물·지명 등은 실제 인물과는 상관없습니다.",
+ "motif": "실화 재구성",
+ "voices": {
+  "narrator": {
+   "name": "해설",
+   "desc": "슬기 고정 해설",
+   "fixed": "narrator",
+   "gender": "female",
+   "age": 52,
+   "provider": "elevenlabs"
+  },
+  "youngsook": {
+   "name": "영숙(64)",
+   "gender": "female",
+   "age": 64,
+   "provider": "elevenlabs"
+  },
+  "kicheol": {
+   "name": "기철(67)",
+   "gender": "male",
+   "age": 67,
+   "provider": "elevenlabs"
+  },
+  "mira": {
+   "name": "미라(56)",
+   "gender": "female",
+   "age": 56,
+   "provider": "elevenlabs"
+  },
+  "sujin": {
+   "name": "수진(32)",
+   "gender": "female",
+   "age": 32,
+   "provider": "elevenlabs"
+  },
+  "junho": {
+   "name": "준호(29)",
+   "gender": "male",
+   "age": 29,
+   "provider": "elevenlabs"
+  },
+  "lawyer": {
+   "name": "윤변호사(43)",
+   "gender": "female",
+   "age": 43,
+   "provider": "elevenlabs"
+  },
+  "opplawyer": {
+   "name": "상대변호사(52)",
+   "gender": "male",
+   "age": 52,
+   "provider": "elevenlabs"
+  },
+  "judge": {
+   "name": "재판장(54)",
+   "gender": "female",
+   "age": 54,
+   "provider": "elevenlabs"
+  }
+ },
+ "images": "higgsfield",
+ "render": 1,
+ "scenes": [
+  {
+   "title": "콜드 오프닝 (여섯 번째 봉투)",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "남편이 또 이혼 소장을 보냈습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이번이 여섯 번째였습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이천이십이년 봄, 예순셋의 영숙은 현관에서 법원 봉투를 받아 들었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "놀라지도, 울지도 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "봉투를 식탁에 올려놓고, 하던 설거지를 마저 끝냈습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "딸 수진이 먼저 봉투를 뜯었습니다."
+    },
+    {
+     "speaker": "sujin",
+     "text": "엄마. 또 엄마가 의부증이래."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "그 말은 이제 외웠다."
+    },
+    {
+     "speaker": "sujin",
+     "text": "십육 년이야. 십육 년째 똑같은 거짓말을 해. 엄마는 화도 안 나?"
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 대답 대신 장롱을 열었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "맨 아래 칸에서 자주색 보자기 하나를 꺼내 매듭을 풀었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "지난 십육 년 동안 남편이 보낸 소송 서류가, 다섯 묶음으로 나뉘어 있었습니다."
+    },
+    {
+     "speaker": "sujin",
+     "text": "이걸 왜 다 모아 놨어? 갖다 버리지."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "네 아버지가 나를 뭐라고 썼는지, 나라도 기억해야지."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 여섯 번째 봉투를 그 위에 올렸습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편은 몰랐습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "아내가 그 종이들을 한 장도 버리지 않았다는 것을."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 그 보자기가, 언젠가 법정 한가운데서 풀리게 되리라는 것을."
+    }
+   ]
+  },
+  {
+   "title": "영숙주방",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "두 사람은 천구백팔십팔년에 결혼했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편 기철은 싱크대 공장에서 일하던 기술자였고, 영숙은 봉제 공장에 다녔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "육 년 뒤, 두 사람은 모은 돈을 합쳐 작은 싱크대 대리점을 냈습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "간판은 기철이 달았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "아내 이름을 딴, 영숙주방이었습니다."
+    },
+    {
+     "speaker": "kicheol",
+     "text": "당신 이름 걸고 하는 거니까, 망하면 안 돼."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "망하면 당신이 내 이름 책임져야지."
+    },
+    {
+     "speaker": "narrator",
+     "text": "기철이 싱크대를 달러 나가면, 영숙은 가게를 보며 주문을 받고 장부를 적었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "점심때면 도시락을 싸 들고 현장까지 버스를 타고 갔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "딸 수진이 태어나고 아들 준호가 태어났습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "업은 아이가 잠들면, 영숙은 그 아이를 내려놓고 문짝을 닦았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "십 년 가까이 그렇게 일하자 가게는 자리를 잡았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "아파트 단지가 한꺼번에 들어서면서 주문이 밀려들었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이천삼년, 기철은 경리 직원을 한 사람 뽑았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "서른여섯 살의 정미라였습니다."
+    },
+    {
+     "speaker": "mira",
+     "text": "사모님, 잘 부탁드려요. 저는 숫자밖에 볼 줄 모르는 사람이에요."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "숫자만 잘 보면 됐지요. 밥은 내가 해 올게요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 그날부터 도시락을 하나 더 쌌습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "반찬이 겹치지 않게, 삼 년을 그렇게 쌌습니다."
+    }
+   ]
+  },
+  {
+   "title": "다 식은 도시락",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "이천오년 겨울, 기철의 귀가가 늦어졌습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "연말 정산 때문이라고 했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "어느 밤 영숙은 저녁 도시락을 싸 들고 가게로 갔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "가게 불은 꺼져 있었고, 이층 사무실 창에만 불이 켜져 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "블라인드 너머로 두 사람의 그림자가 보였습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "장부를 보는 사이라고 하기에는, 어깨가 너무 가까웠습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 올라가지 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "계단에 도시락을 내려놓고, 버스를 타고 돌아왔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이튿날 아침, 도시락은 뚜껑도 열리지 않은 채 그 자리에 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 미라를 따로 불렀습니다."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "미라 씨. 이달까지만 나와 줘요. 이유는 내가 말 안 할게요."
+    },
+    {
+     "speaker": "mira",
+     "text": "사모님, 뭘 오해하셨는지 모르겠지만요. 저를 뽑으신 분은 사장님이세요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 저녁, 기철은 밥상 앞에서 언성을 높였습니다."
+    },
+    {
+     "speaker": "kicheol",
+     "text": "당신이 뭔데 우리 직원을 나가라 마라야!"
+    },
+    {
+     "speaker": "youngsook",
+     "text": "나는 그 가게에 이름을 건 사람이야."
+    },
+    {
+     "speaker": "kicheol",
+     "text": "병이다, 그거. 멀쩡한 사람을 의심하는 거, 그게 의부증이야."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙이 그 말을 들은 것은 그날이 처음이었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "석 달 뒤, 기철은 여행 가방 하나를 들고 집을 나갔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "딸은 열다섯, 아들은 열두 살이었습니다."
+    },
+    {
+     "speaker": "junho",
+     "text": "아빠, 어디 가?"
+    },
+    {
+     "speaker": "kicheol",
+     "text": "며칠만 있다가 올게. 엄마 말 잘 듣고."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 며칠이, 끝내 돌아오지 않는 날들이 되었습니다."
+    }
+   ]
+  },
+  {
+   "title": "첫 번째 소장",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그해 가을, 첫 번째 소장이 왔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 초등학교 급식실에 막 취직한 참이었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편이 보내던 생활비가 반년 만에 끊겼기 때문입니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "소장에는 이렇게 적혀 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "아내의 병적인 의심과 폭언으로 혼인이 깨졌다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정미라는 이천육년 삼월에 그만둔 직원일 뿐이고, 그 뒤로 만난 적도 연락한 적도 없다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 그 대목을 세 번 읽었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "변호사를 살 돈이 없어서, 혼자 법정에 나갔습니다."
+    },
+    {
+     "speaker": "kicheol",
+     "text": "판사님, 저는 숨이 막혀서 나온 겁니다. 하루 종일 의심을 받는데 누가 견딥니까."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "저는 이혼 못 합니다. 저 종이에 적힌 이유로는, 못 합니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "법원은 기철의 청구를 받아들이지 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "집을 나가 생활비마저 끊은 사람이, 그 책임을 아내에게 돌릴 수는 없다는 취지였습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 이기고도 기쁘지 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "판결문을 접어, 시집올 때 이불을 쌌던 자주색 보자기에 넣었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그것으로 끝난 줄 알았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이천구년, 두 번째 소장이 왔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙이 답을 써 내기도 전에, 남편이 스스로 거두어 갔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이천십이년, 세 번째 소장이 왔습니다. 기각이었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이천십오년, 네 번째 소장이 왔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "십 년 가까이 떨어져 살았다는 증거로, 남편은 이사 다닌 주소가 적힌 서류까지 붙여 냈습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그것도 기각이었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "날짜만 바뀌었을 뿐, 첫 장은 늘 똑같았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "아내의 의부증."
+    },
+    {
+     "speaker": "narrator",
+     "text": "딸이 대학에 가고 아들이 군대에 가는 동안, 보자기는 조금씩 두꺼워졌습니다."
+    }
+   ]
+  },
+  {
+   "title": "다섯 번째 소장",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "다섯 번째 소장은 이천십팔년 초여름에 왔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이번에는 두께가 달랐습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "한 해 전, 기철은 위암 수술을 받았다고 했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "소장에는 이렇게 적혀 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "생사가 오가는 수술을 받을 때에도 아내는 병원에 얼굴 한 번 비치지 않았다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이런 사람을 부부라고 할 수 있겠는가."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 말을 증명하려고, 기철은 병원 서류를 한 뭉치 붙여 놓았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 그날 처음 알았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편이 암에 걸렸다는 것을."
+    },
+    {
+     "speaker": "narrator",
+     "text": "아무도 알려 주지 않은 수술에, 오지 않았다고 적혀 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 돋보기를 쓰고 병원 서류를 한 장씩 넘겼습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그러다 어느 장에서 손이 멈췄습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "한참 동안, 부엌에는 시계 소리만 났습니다."
+    },
+    {
+     "speaker": "junho",
+     "text": "엄마, 안 자고 뭐 해. 또 그거 봐?"
+    },
+    {
+     "speaker": "youngsook",
+     "text": "네 아버지가 아팠단다."
+    },
+    {
+     "speaker": "junho",
+     "text": "그래서, 불쌍해?"
+    },
+    {
+     "speaker": "youngsook",
+     "text": "살았으면 됐지."
+    },
+    {
+     "speaker": "narrator",
+     "text": "준호는 냉장고 문을 닫고, 식탁 맞은편에 앉았습니다."
+    },
+    {
+     "speaker": "junho",
+     "text": "엄마. 이제 그냥 도장 찍어 주면 안 돼?"
+    },
+    {
+     "speaker": "junho",
+     "text": "솔직히 엄마도 아빠 못 놓는 거잖아. 십이 년이면 할 만큼 했어."
+    },
+    {
+     "speaker": "narrator",
+     "text": "아들의 말은 남편의 소장보다 아팠습니다."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "놓는 게 뭐가 어려워. 진작 놨지."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "근데 준호야. 여기다 도장을 찍으면, 이 종이에 적힌 말이 다 맞는 말이 돼."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "엄마가 의심병 걸려서 아빠를 쫓아낸 여자가 되는 거야. 그건 못 하겠다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "준호는 아무 말도 하지 못했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 손이 멈췄던 그 종이 한 장을 따로 접었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 보자기 맨 안쪽에 넣었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "무엇을 보았는지는, 아들에게도 말하지 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "두 달 뒤, 남편은 다섯 번째 소송도 스스로 거두어 갔습니다."
+    }
+   ]
+  },
+  {
+   "title": "상견례",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "이듬해 가을, 스물여덟이 된 수진이 결혼할 사람을 데려왔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "상견례 날, 영숙은 남편에게 먼저 전화를 걸었습니다."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "오늘 하루만 수진이 아버지 노릇 해 줘. 다른 말은 안 할게."
+    },
+    {
+     "speaker": "narrator",
+     "text": "기철은 양복을 입고 나왔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "두 사람은 십삼 년 만에 나란히 앉아 밥을 먹었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "신랑 어머니가 조심스럽게 물었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "두 분은 어쩌다 따로 지내시느냐고."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙이 입을 떼기 전에, 기철이 먼저 대답했습니다."
+    },
+    {
+     "speaker": "kicheol",
+     "text": "이 사람이 좀 아픕니다. 의부증이라고, 그게 약도 없는 병이라서요."
+    },
+    {
+     "speaker": "kicheol",
+     "text": "저도 살려고 나온 겁니다. 이해해 주십시오."
+    },
+    {
+     "speaker": "narrator",
+     "text": "젓가락 소리가 멎었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙에게는 그 자리에서 되받아칠 말이 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "하지만 딸의 상견례 상 위에, 그 이야기까지 올려놓을 수는 없었습니다."
+    },
+    {
+     "speaker": "sujin",
+     "text": "아빠. 지금 그걸 말이라고 해?"
+    },
+    {
+     "speaker": "kicheol",
+     "text": "언젠가는 아실 일이잖니. 숨기면 그게 더 실례지."
+    },
+    {
+     "speaker": "narrator",
+     "text": "주차장까지 따라 나온 수진은, 비를 맞으며 아버지를 붙잡았습니다."
+    },
+    {
+     "speaker": "sujin",
+     "text": "아빠, 제발. 거짓말이었다고 한마디만 해 줘. 나 결혼해야 되잖아."
+    },
+    {
+     "speaker": "kicheol",
+     "text": "네 엄마가 도장만 찍었어도 이런 일 없었다. 원망하려면 엄마를 원망해라."
+    },
+    {
+     "speaker": "narrator",
+     "text": "보름 뒤, 그 결혼은 없던 일이 되었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "신랑 쪽에서는 다른 이유를 댔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "하지만 수진은 알았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 병이 집안 내력은 아니냐고, 신랑 어머니가 두 번이나 물었다는 것을."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 밤 수진은 어머니 방문 앞에 한참을 서 있었습니다."
+    },
+    {
+     "speaker": "sujin",
+     "text": "엄마. 나는 엄마한테 도장 찍으라고 안 해."
+    },
+    {
+     "speaker": "sujin",
+     "text": "찍지 마. 아빠가 틀렸다고 할 때까지, 절대 찍지 마."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 이불을 뒤집어쓰고, 소리가 새지 않게 울었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "종이에만 적혀 있던 거짓말이, 이제는 딸의 앞길까지 막고 있었습니다."
+    }
+   ]
+  },
+  {
+   "title": "따질 의미가 없다",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "그리고 다시, 이천이십이년."
+    },
+    {
+     "speaker": "narrator",
+     "text": "여섯 번째 재판에서 두 사람은 오랜만에 한 복도에 앉았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "기철의 머리도 하얗게 세어 있었습니다."
+    },
+    {
+     "speaker": "kicheol",
+     "text": "이제 그만하자. 당신도 지겹지 않아?"
+    },
+    {
+     "speaker": "youngsook",
+     "text": "나는 한 번도 먼저 시작한 적이 없어."
+    },
+    {
+     "speaker": "kicheol",
+     "text": "십육 년을 따로 살았어. 이게 무슨 부부야."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "그 십육 년을 누가 만들었는지, 그것만 똑바로 써. 그럼 오늘이라도 찍어 줄게."
+    },
+    {
+     "speaker": "narrator",
+     "text": "기철은 고개를 돌렸습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 말만은 끝까지 하지 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "재판은 예전과 달랐습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 이번에도 혼자였습니다."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "재판장님, 저 사람이 전에 낸 서류를 한 번만 봐 주세요. 거기에…"
+    },
+    {
+     "speaker": "judge",
+     "text": "말씀하시려는 뜻은 알겠습니다. 다만 두 분이 떨어져 사신 세월이 너무 깁니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "십이월, 판결이 나왔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "누구의 책임인지 따지는 것이 더는 의미가 없을 만큼, 혼인이 깨졌다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "두 사람은 이혼한다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 그 문장을 오래 들여다보았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "따지는 것이, 의미가 없다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이혼을 막는 데만 매달린 재판이라, 위자료 얘기는 꺼내지도 못했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 항소하지 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "더 버틸 힘이 없었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "십육 년을 지킨 것이, 종이 두 장으로 끝났습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "해가 바뀌고 일월 말, 딸 수진이 퇴근하자마자 신발도 벗지 않고 말했습니다."
+    },
+    {
+     "speaker": "sujin",
+     "text": "엄마. 낮에 고모가 전화를 했어. 아빠가… 혼인신고를 했대."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "누구랑."
+    },
+    {
+     "speaker": "narrator",
+     "text": "수진은 대답하지 못하고, 퇴근길에 떼어 온 서류를 내밀었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "아버지의 배우자 칸에, 새 이름이 올라 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정미라."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이혼이 확정되고, 꼭 열이틀 만이었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "만난 적도 연락한 적도 없다던, 그 직원이었습니다."
+    }
+   ]
+  },
+  {
+   "title": "보자기를 풀다",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "영숙은 사흘을 앓았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "나흘째 되는 날, 급식실에 나가 삼백 명분 국을 끓였습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "국을 푸는데 손이 떨려서, 국자를 두 번 떨어뜨렸습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "같이 일하는 동생이 가만히 말했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "형편이 어려운 사람 소송을 도와주는 곳이 있다고."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이튿날 영숙은 자주색 보자기를 안고 버스를 탔습니다."
+    },
+    {
+     "speaker": "lawyer",
+     "text": "어머님, 어떤 일로 오셨어요?"
+    },
+    {
+     "speaker": "youngsook",
+     "text": "이혼을 당했는데요. 제가 뭘 잘못했는지, 그걸 좀 알고 싶어서요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "윤 변호사는 펜을 내려놓았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 책상 위에 보자기를 풀었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "여섯 묶음, 십육 년이 한꺼번에 펼쳐졌습니다."
+    },
+    {
+     "speaker": "lawyer",
+     "text": "이걸 전부… 가지고 계셨어요?"
+    },
+    {
+     "speaker": "youngsook",
+     "text": "저 사람은 자기가 뭐라고 썼는지 다 잊어버렸을 거예요. 저는 못 잊어서요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "변호사는 첫 번째 소장부터 차례로 읽었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "한 시간이 넘도록 상담실에는 종이 넘기는 소리만 났습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "다섯 번째 묶음의 맨 안쪽, 따로 접힌 종이에서 변호사의 손이 멈췄습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이천십팔년 그날 밤, 영숙의 손이 멈췄던 바로 그 종이였습니다."
+    },
+    {
+     "speaker": "lawyer",
+     "text": "어머님. 이거, 지난 재판 때 말씀하셨어요?"
+    },
+    {
+     "speaker": "youngsook",
+     "text": "하려고 했는데요. 따질 의미가 없다고 하셔서요."
+    },
+    {
+     "speaker": "lawyer",
+     "text": "맞아요. 지난 재판은 누구 잘못인지를 따지지 않았어요."
+    },
+    {
+     "speaker": "lawyer",
+     "text": "그런데 어머님, 위자료 재판은요. 그것만 따지는 재판이에요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 변호사의 얼굴을 한참 바라보았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "십육 년 동안 아무도 물어 주지 않던 것을, 처음으로 물어 주겠다는 말이었습니다."
+    },
+    {
+     "speaker": "lawyer",
+     "text": "다만 쉽지는 않을 거예요. 저쪽은 증거가 없다고 할 거고, 너무 오래된 일이라고도 할 거예요."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "오래된 거면요, 변호사님. 저는 자신 있어요."
+    }
+   ]
+  },
+  {
+   "title": "의심하는 여자",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "소장이 나가고 석 달 뒤, 기철은 아들을 불러냈습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "십칠 년 만에 아버지가 먼저 건 전화였습니다."
+    },
+    {
+     "speaker": "kicheol",
+     "text": "준호야. 엄마 좀 말려라. 다 늙어서 이게 무슨 망신이냐."
+    },
+    {
+     "speaker": "kicheol",
+     "text": "이거 오백만 원이다. 엄마 드리고, 소송은 그만두시라고 해."
+    },
+    {
+     "speaker": "junho",
+     "text": "아빠. 하나만 물어볼게요. 그분이랑은 언제부터예요?"
+    },
+    {
+     "speaker": "kicheol",
+     "text": "이혼하고 나서지! 외로운 사람끼리 어쩌다 다시 연락이 닿은 거야."
+    },
+    {
+     "speaker": "kicheol",
+     "text": "네 엄마는 옛날부터 그랬다. 없는 일을 만들어서 사람을 잡아."
+    },
+    {
+     "speaker": "narrator",
+     "text": "준호는 봉투를 아버지 앞으로 도로 밀었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 저녁 영숙에게도 전화가 왔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미라였습니다."
+    },
+    {
+     "speaker": "mira",
+     "text": "형님. 저도 이제 그 집 식구예요. 서로 얼굴 붉히지 말고 정리하세요."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "내가 왜 자네 형님이야."
+    },
+    {
+     "speaker": "mira",
+     "text": "그 연세에 그렇게 의심만 하고 사시면, 본인이 제일 힘드세요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 전화를 끊지 않고 잠시 기다렸습니다."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "자네 도시락, 내가 삼 년을 쌌어. 콩자반은 안 먹더라."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "그 정도로 자네를 봤으면, 의심이 아니라 아는 거야."
+    },
+    {
+     "speaker": "narrator",
+     "text": "전화가 먼저 끊겼습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "집에 돌아온 준호는, 파를 다듬는 어머니 옆에 말없이 앉았습니다."
+    },
+    {
+     "speaker": "junho",
+     "text": "엄마. 그때… 도장 찍어 주라고 해서 미안해."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "네가 뭘 알았다고."
+    },
+    {
+     "speaker": "junho",
+     "text": "누나 결혼 깨졌을 때도, 나는 속으로 엄마 탓을 했어. 아빠 말을 반은 믿었나 봐."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "자식이 아버지 말 믿는 게 무슨 죄야. 거짓말한 사람이 죄지."
+    },
+    {
+     "speaker": "junho",
+     "text": "재판 날, 내가 데려다줄게. 보자기도 내가 들게."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 매운 파 탓을 하며 눈가를 훔쳤습니다."
+    }
+   ]
+  },
+  {
+   "title": "증거가 없습니다",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "이천이십사년 봄, 재판이 열렸습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙의 옆자리에, 처음으로 변호사가 앉았습니다."
+    },
+    {
+     "speaker": "opplawyer",
+     "text": "원고의 주장에는 증거가 없습니다. 사진도 없고, 문자도 없습니다."
+    },
+    {
+     "speaker": "opplawyer",
+     "text": "있는 것은 이십 년 가까이 이어진 원고의 의심뿐입니다."
+    },
+    {
+     "speaker": "opplawyer",
+     "text": "설령 무슨 일이 있었다고 가정하더라도, 원고는 이천육년에 이미 알았다고 합니다."
+    },
+    {
+     "speaker": "opplawyer",
+     "text": "알고도 삼 년 안에 청구하지 않았으니, 시효가 지났습니다. 이미 끝난 이야기입니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "방청석에서 수진이 숨을 들이켰습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "없었던 일이라고 하면서, 있었어도 이미 늦었다고 했습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "어느 쪽으로 가도 막힌 길 같았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미라가 법정 가운데로 나왔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "거짓을 말하지 않겠다고 선서한 뒤였습니다."
+    },
+    {
+     "speaker": "opplawyer",
+     "text": "두 분은 언제부터 교제하셨습니까?"
+    },
+    {
+     "speaker": "mira",
+     "text": "이혼 판결이 난 뒤에요. 그 무렵에 우연히 연락이 닿았습니다."
+    },
+    {
+     "speaker": "opplawyer",
+     "text": "그 전에는요?"
+    },
+    {
+     "speaker": "mira",
+     "text": "이천육년 봄에 회사를 그만두고, 한 번도 뵌 적이 없어요."
+    },
+    {
+     "speaker": "mira",
+     "text": "그동안 저도 피해자였습니다. 남의 가정 깬 여자라는 소리를 들었으니까요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "기철은 옆에서 천천히 고개를 끄덕였습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 무릎 위의 보자기 매듭을 꼭 쥐었습니다."
+    },
+    {
+     "speaker": "judge",
+     "text": "원고 대리인, 물어보실 것이 있습니까?"
+    },
+    {
+     "speaker": "narrator",
+     "text": "윤 변호사가 자리에서 일어났습니다."
+    },
+    {
+     "speaker": "lawyer",
+     "text": "네, 재판장님. 한 가지만 확인하겠습니다."
+    }
+   ]
+  },
+  {
+   "title": "종이 한 장",
+   "lines": [
+    {
+     "speaker": "lawyer",
+     "text": "정미라 씨. 이천육년 봄부터 이혼 판결이 날 때까지, 만난 적이 없다고 하셨지요?"
+    },
+    {
+     "speaker": "mira",
+     "text": "네. 없습니다."
+    },
+    {
+     "speaker": "lawyer",
+     "text": "연락하신 적도요?"
+    },
+    {
+     "speaker": "mira",
+     "text": "없다고 말씀드렸잖아요."
+    },
+    {
+     "speaker": "lawyer",
+     "text": "그러면 십육 년 만에 우연히 연락이 닿고, 두 달도 안 돼서 혼인신고를 하신 거네요."
+    },
+    {
+     "speaker": "mira",
+     "text": "…나이가 있으니까요. 서두른 것뿐입니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "변호사는 보자기에서 누렇게 바랜 종이를 꺼냈습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이천육년, 기철이 낸 첫 번째 소장이었습니다."
+    },
+    {
+     "speaker": "lawyer",
+     "text": "피고도 여기에 똑같이 쓰셨습니다. 그 뒤로 만난 적도 연락한 적도 없다고요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 따로 접혀 있던 한 장을 펼쳤습니다."
+    },
+    {
+     "speaker": "lawyer",
+     "text": "이건 이천십칠년, 피고가 위암 수술을 받으실 때 쓴 수술 동의서입니다."
+    },
+    {
+     "speaker": "lawyer",
+     "text": "원고가 몰래 구한 서류가 아닙니다. 피고가 다섯 번째 이혼 소송 때, 아내가 병원에 오지 않았다는 증거로 직접 내신 겁니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "기철의 고개가 천천히 들렸습니다."
+    },
+    {
+     "speaker": "lawyer",
+     "text": "정미라 씨. 여기 보호자 칸, 읽어 주시겠습니까?"
+    },
+    {
+     "speaker": "narrator",
+     "text": "미라는 입을 열지 못했습니다."
+    },
+    {
+     "speaker": "lawyer",
+     "text": "그럼 제가 읽겠습니다. 보호자, 정미라. 환자와의 관계…"
+    },
+    {
+     "speaker": "lawyer",
+     "text": "배우자."
+    },
+    {
+     "speaker": "narrator",
+     "text": "법정이 조용해졌습니다."
+    },
+    {
+     "speaker": "lawyer",
+     "text": "이혼하시기 오 년 전입니다. 원고가 아직 법으로 아내였던 때이고요."
+    },
+    {
+     "speaker": "mira",
+     "text": "그건… 그날 보호자가 없다고 해서, 급하게 잠깐…"
+    },
+    {
+     "speaker": "lawyer",
+     "text": "우연히 그날만 가셨다는 말씀이지요. 그러면 바로 아래, 주소도 봐 주시겠습니까?"
+    },
+    {
+     "speaker": "lawyer",
+     "text": "피고가 네 번째 소송 때, 아내와 따로 산다는 증거로 내신 주소입니다. 동도, 호수도 똑같습니다."
+    },
+    {
+     "speaker": "kicheol",
+     "text": "아니, 그건… 변호사가 병원 서류를 떼 오라고 해서, 나는 그냥…"
+    },
+    {
+     "speaker": "opplawyer",
+     "text": "피고, 말씀 멈추세요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "기철은 자기가 낸 종이를, 육 년 만에 처음으로 읽고 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "아내를 나쁜 사람으로 만들려고 붙인 서류였습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 종이가, 아내의 말이 맞았다고 말하고 있었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "재판장이 영숙을 바라보았습니다."
+    },
+    {
+     "speaker": "judge",
+     "text": "원고는 이 서류를 언제 보셨습니까?"
+    },
+    {
+     "speaker": "youngsook",
+     "text": "이천십팔년에요. 저 사람이 저한테 보냈으니까요."
+    },
+    {
+     "speaker": "judge",
+     "text": "그때 왜 말씀하지 않으셨습니까?"
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 천천히 일어섰습니다."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "그날 제가 제일 먼저 본 건, 그 이름이 아니었어요."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "수술이 잘됐는지, 그걸 먼저 찾아봤어요."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "그러고 나서 그 칸을 봤습니다. 아, 내가 병이 아니었구나. 그때 알았어요."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "저는 이혼이 억울한 게 아니에요, 재판장님. 의부증이라고 적힌 게 억울했어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "방청석에서 준호가 고개를 숙였습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "아무도, 영숙의 말을 끊지 않았습니다."
+    }
+   ]
+  },
+  {
+   "title": "끝난 날부터",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "남은 것은 시효였습니다."
+    },
+    {
+     "speaker": "opplawyer",
+     "text": "그렇더라도 원고가 안 지 삼 년이 넘었다는 사실은 달라지지 않습니다."
+    },
+    {
+     "speaker": "lawyer",
+     "text": "원고는 외도 하루하루의 값을 묻는 것이 아닙니다. 그 일로 끝내 이혼에 이른 책임을 묻는 겁니다."
+    },
+    {
+     "speaker": "lawyer",
+     "text": "이혼을 해야 비로소 다 드러나는 손해입니다. 그러니 시효도, 혼인이 끝난 날부터 셉니다."
+    },
+    {
+     "speaker": "lawyer",
+     "text": "그리고 그 날짜는, 피고가 여섯 번이나 소송을 해서 직접 정하신 겁니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "기철이 그토록 원하던 이혼이었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그 이혼이 된 날부터, 영숙의 시간이 새로 시작된 것이었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그해 늦가을, 판결이 나왔습니다."
+    },
+    {
+     "speaker": "judge",
+     "text": "두 사람의 부정행위로 혼인이 파탄에 이르렀음을 인정할 수 있습니다."
+    },
+    {
+     "speaker": "judge",
+     "text": "원고의 위자료 청구권은 혼인이 해소된 때부터 시효가 진행하므로, 피고들의 주장은 받아들이지 않습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "기철은 오천만 원."
+    },
+    {
+     "speaker": "narrator",
+     "text": "미라는 이천만 원."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙이 바란 만큼 다 받아들여진 것은 아니었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "십육 년을 돈으로 치면, 큰돈이라고 하기도 어려웠습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "하지만 영숙의 귀에 남은 것은 액수가 아니었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "두 사람의 부정행위로."
+    },
+    {
+     "speaker": "narrator",
+     "text": "아내의 의심으로, 가 아니었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "십팔 년 만에, 첫 장의 문장이 바뀐 것이었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "방청석에서 수진이 소리 내어 울었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "상견례 날부터 참아 온 울음이었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "복도로 나오자 미라는 기철을 기다리지 않고 먼저 걸어갔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "혼자 남은 기철이 영숙을 불러 세웠습니다."
+    },
+    {
+     "speaker": "kicheol",
+     "text": "이제 속이 시원해?"
+    },
+    {
+     "speaker": "youngsook",
+     "text": "시원하지."
+    },
+    {
+     "speaker": "kicheol",
+     "text": "…그 서류는, 내가 낸 줄도 몰랐다."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "알아. 당신은 읽지도 않고 냈겠지. 나는 여섯 번을 다 읽었어."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "그리고 수진이한테는 당신이 직접 말해. 엄마는 병이 아니었다고."
+    },
+    {
+     "speaker": "narrator",
+     "text": "기철은 무슨 말을 하려다, 딸이 서 있는 쪽을 보고 고개를 떨구었습니다."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "몸은 괜찮아?"
+    },
+    {
+     "speaker": "kicheol",
+     "text": "…어. 이제 병원에 자주 안 와도 된대."
+    },
+    {
+     "speaker": "youngsook",
+     "text": "그럼 됐어. 벌어서 갚아."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 돌아서서 계단을 내려갔습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "한 번도 뒤돌아보지 않았습니다."
+    }
+   ]
+  },
+  {
+   "title": "마무리",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "이듬해 봄, 영숙은 은행에 가서 통장을 하나 새로 만들었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "평생 살림 통장은 있었어도, 자기 하고 싶은 데 쓰는 통장은 처음이었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "표지에 볼펜으로 이름을 적었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "김영숙."
+    },
+    {
+     "speaker": "narrator",
+     "text": "한때 간판에 걸려 있던, 그 이름이었습니다."
+    },
+    {
+     "speaker": "sujin",
+     "text": "엄마, 그걸로 뭐 할 거야?"
+    },
+    {
+     "speaker": "youngsook",
+     "text": "바다 갈 거다. 너희 말고, 급식실 동생들이랑."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그날 저녁, 세 식구는 서류 여섯 묶음을 잘게 잘라 버렸습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 판결문 첫 장만 남겨 두었습니다."
+    },
+    {
+     "speaker": "junho",
+     "text": "엄마, 이 보자기도 버려?"
+    },
+    {
+     "speaker": "youngsook",
+     "text": "보자기가 무슨 죄야. 이리 줘."
+    },
+    {
+     "speaker": "narrator",
+     "text": "자주색 보자기는 깨끗이 빨려, 옥상 빨랫줄에 널렸습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이튿날 영숙은 그 보자기에 도시락 세 개를 쌌습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "수진이 것, 준호 것, 그리고 자기 것."
+    },
+    {
+     "speaker": "narrator",
+     "text": "이번에는 반찬에 콩자반을 넉넉히 넣었습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "남편이 버린 말들을 십육 년 동안 싸 두었던 보자기에, 이제는 밥이 담겼습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "영숙은 누구를 속이지도, 몰래 뒤를 밟지도 않았습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그저 남이 나를 뭐라고 적었는지, 버리지 않고 가지고 있었을 뿐입니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "혹시 지금 억울한 종이를 받아 들고 계신 분이 있다면, 화가 나도 버리지 마세요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "배우자의 잘못으로 이혼하게 됐을 때 위자료를 물을 수 있는 시간은, 이혼이 된 날부터 삼 년입니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "다만 사정은 집집마다 다르니, 늦기 전에 꼭 전문가와 상의하셔야 합니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "거짓말은 쓴 사람이 먼저 잊습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 진실은, 버리지 않은 사람의 손에 남습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "여러분이라면 십육 년을 버티셨을까요, 아니면 첫 번째 소장에 도장을 찍고 돌아서셨을까요?"
+    },
+    {
+     "speaker": "narrator",
+     "text": "여러분의 생각을 댓글로 들려주세요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "오늘 사연극장은 여기까지입니다."
+    }
+   ]
+  }
+ ]
+}

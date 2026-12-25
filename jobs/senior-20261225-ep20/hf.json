@@ -1,0 +1,737 @@
+{
+ "image_model": "soul/cinema",
+ "resolution": "1080p",
+ "style": "Photorealistic cinematic film still from a Korean TV drama, real Korean people, natural skin texture, 35mm lens, shallow depth of field, soft natural cinematic lighting, South Korea, no text, no letters, no subtitles, no logos, no watermark",
+ "chars": {
+  "WIFEOLD": "a 63-year-old Korean woman with short permed gray hair, thin face with deep smile lines, faded navy cardigan, calm steady eyes",
+  "WIFEMID": "a 47-year-old Korean woman with black hair tied back in a low bun, plain beige sweater, tired gentle face",
+  "WIFEYOUNG": "a 35-year-old Korean woman in the 1990s, black hair in a ponytail, simple checkered shirt, bright hopeful face",
+  "HUSBOLD": "a 67-year-old Korean man with thin white hair combed back, brown jacket, saggy cheeks, proud stubborn face",
+  "HUSBMID": "a 50-year-old Korean man with thick black hair, tanned square face, work jumper",
+  "HUSBYOUNG": "a 38-year-old Korean man in the 1990s, short black hair, tanned strong face, work clothes",
+  "MIRAOLD": "a 56-year-old Korean woman with neat short brown-dyed hair, pearl earrings, elegant ivory suit, composed cold face",
+  "MIRAYOUNG": "a 37-year-old Korean woman in 2003, shoulder-length straight hair, neat blouse and black skirt, polite smile",
+  "DAUGHTER": "a 31-year-old Korean woman with shoulder-length black hair, gray office coat, expressive worried eyes",
+  "SONMAN": "a 28-year-old Korean man with short black hair, dark hoodie, quiet serious face",
+  "BOYTEEN": "a 12-year-old Korean boy in the mid 2000s, short hair, striped t-shirt",
+  "YOONLAW": "a 43-year-old Korean woman lawyer with a neat bob haircut, thin glasses, plain dark suit, warm intelligent eyes",
+  "OPPLAW": "a 52-year-old Korean male lawyer, slicked hair, expensive dark suit, confident face",
+  "JUDGEW": "a 54-year-old Korean woman judge with short hair in a black judicial robe, composed face"
+ },
+ "items": [
+  {
+   "id": "1.1",
+   "prompt": "WIFEOLD standing in the doorway of a small old Korean villa apartment, holding a thick brown official envelope with both hands, looking straight into the camera with an eerily calm unreadable face, dramatic side light",
+   "video": {
+    "prompt": "the elderly woman slowly lowers her eyes to the brown envelope, then looks up into the camera with a calm chilling stare, slow camera push-in",
+    "model": "/lightricks/ltx-2.5/image-to-video/fast",
+    "camera": "dolly_in"
+   }
+  },
+  {
+   "id": "1.2",
+   "prompt": "Dark bedroom floor, an open dark purple wrapping cloth with five thick bundles of old yellowed documents tied with string, an old woman's hand dropping a brand-new brown envelope on top, dramatic spotlight, dust in the air",
+   "video": {
+    "prompt": "the hand drops the new envelope onto the pile, dust rises, the papers settle, slow camera push-in",
+    "model": "/lightricks/ltx-2.5/image-to-video/fast",
+    "camera": "dolly_in"
+   }
+  },
+  {
+   "id": "1.3",
+   "prompt": "Close-up of a mail carrier's hands giving a thick brown official envelope to an elderly woman's hands at an apartment door, spring morning"
+  },
+  {
+   "id": "1.6",
+   "prompt": "Close-up of a young woman's hands tearing open a brown envelope at a kitchen table"
+  },
+  {
+   "id": "1.7",
+   "prompt": "DAUGHTER at a kitchen table holding papers, angry and tearful"
+  },
+  {
+   "id": "1.9",
+   "prompt": "DAUGHTER leaning forward over the kitchen table, frustrated, eyes red"
+  },
+  {
+   "id": "1.10",
+   "prompt": "WIFEOLD opening an old wooden Korean wardrobe in a dim bedroom, seen from the side"
+  },
+  {
+   "id": "1.11",
+   "prompt": "Close-up of an elderly woman's wrinkled hands holding the tight knot of a dark purple wrapping cloth bundle on a wooden floor, soft window light",
+   "video": {
+    "prompt": "the wrinkled hands untie the knot and the purple cloth falls open revealing old papers, natural motion, slow push-in",
+    "model": "/lightricks/ltx-2.5/image-to-video/fast",
+    "camera": "dolly_in"
+   }
+  },
+  {
+   "id": "1.12",
+   "prompt": "Five bundles of old yellowed documents tied with string on an open dark purple cloth, top view, text unreadable"
+  },
+  {
+   "id": "1.13",
+   "prompt": "DAUGHTER kneeling on the bedroom floor staring at stacks of old papers in disbelief"
+  },
+  {
+   "id": "1.14",
+   "prompt": "Close-up of WIFEOLD looking down at old papers, quiet resolve"
+  },
+  {
+   "id": "1.16",
+   "prompt": "HUSBOLD sitting comfortably on a leather sofa in a bright modern living room, sipping tea, unaware"
+  },
+  {
+   "id": "1.17",
+   "prompt": "Close-up of old yellowed papers being wrapped in a dark purple cloth by wrinkled hands, warm lamp light"
+  },
+  {
+   "id": "1.18",
+   "prompt": "Wide view of an empty Korean courtroom, a dark purple cloth bundle alone on the desk, dramatic light from a window"
+  },
+  {
+   "id": "2.1",
+   "prompt": "Faded 1988 wedding photo style, a young Korean bride and groom standing in a modest wedding hall, warm film colors"
+  },
+  {
+   "id": "2.3",
+   "prompt": "1994 roadside in a Korean town, a small newly opened kitchen cabinet shop, a young couple seen from behind looking up at the store front, blank sign board, warm film look"
+  },
+  {
+   "id": "2.4",
+   "prompt": "HUSBYOUNG on a ladder fixing a blank white sign board above a small shop, sunny day"
+  },
+  {
+   "id": "2.7",
+   "prompt": "WIFEYOUNG looking up and laughing in front of a small shop, sunny 1994 street"
+  },
+  {
+   "id": "2.8",
+   "prompt": "WIFEYOUNG writing in an account ledger at a small desk among kitchen cabinet samples"
+  },
+  {
+   "id": "2.9",
+   "prompt": "WIFEYOUNG riding a crowded 1990s Korean city bus, holding a stack of lunch boxes wrapped in cloth on her lap"
+  },
+  {
+   "id": "2.11",
+   "prompt": "WIFEYOUNG wiping a cabinet door with a cloth, a baby sleeping on a blanket beside her, soft light"
+  },
+  {
+   "id": "2.14",
+   "prompt": "2003 small upstairs office with a desk, a calculator and ledgers, an empty chair, morning light"
+  },
+  {
+   "id": "2.15",
+   "prompt": "MIRAYOUNG sitting down at an office desk with a calculator, polite, side view"
+  },
+  {
+   "id": "2.16",
+   "prompt": "MIRAYOUNG bowing slightly with a polite smile in a small office"
+  },
+  {
+   "id": "2.18",
+   "prompt": "Close-up of hands packing three metal lunch boxes with Korean side dishes on a kitchen counter at dawn"
+  },
+  {
+   "id": "3.1",
+   "prompt": "Winter night 2005, a wall clock and an untouched dinner table for one in a small Korean home, dim light"
+  },
+  {
+   "id": "3.3",
+   "prompt": "WIFEMID walking on a dark cold winter street holding a thermal lunch box, breath visible"
+  },
+  {
+   "id": "3.4",
+   "prompt": "A dark closed small shop at night, only the second floor office window glowing warm yellow"
+  },
+  {
+   "id": "3.5",
+   "prompt": "Silhouettes of a man and a woman sitting close side by side behind window blinds, seen from outside at night, warm backlight, non-romantic distance but suspicious"
+  },
+  {
+   "id": "3.7",
+   "prompt": "WIFEMID standing still in the cold street looking up at a lit window, her face half lit, stunned"
+  },
+  {
+   "id": "3.8",
+   "prompt": "A thermal lunch box left alone on dark concrete stairs at night"
+  },
+  {
+   "id": "3.9",
+   "prompt": "The same thermal lunch box still closed on concrete stairs in cold morning light, frost"
+  },
+  {
+   "id": "3.12",
+   "prompt": "MIRAYOUNG close-up, polite but cold smile, chin slightly raised, office"
+  },
+  {
+   "id": "3.13",
+   "prompt": "HUSBMID shouting at a low Korean dinner table, bowls shaking"
+  },
+  {
+   "id": "3.16",
+   "prompt": "HUSBMID pointing his finger with a scornful face, warm kitchen light"
+  },
+  {
+   "id": "3.17",
+   "prompt": "WIFEMID sitting alone at the dinner table after everyone left, frozen"
+  },
+  {
+   "id": "3.18",
+   "prompt": "HUSBMID seen from behind walking out of an apartment door with a travel bag, March morning light"
+  },
+  {
+   "id": "3.19",
+   "prompt": "A 15-year-old Korean girl and BOYTEEN standing in a hallway watching the front door, seen from behind"
+  },
+  {
+   "id": "3.22",
+   "prompt": "An empty entrance of a Korean home with one missing pair of shoes, long shadow, lonely"
+  },
+  {
+   "id": "4.1",
+   "prompt": "Autumn 2006, an official envelope lying on a doormat with fallen leaves"
+  },
+  {
+   "id": "4.2",
+   "prompt": "WIFEMID in a white hygienic cap and apron stirring a huge steaming pot in a school cafeteria kitchen"
+  },
+  {
+   "id": "4.7",
+   "prompt": "WIFEMID reading a document under a yellow lamp at night, hand covering her mouth"
+  },
+  {
+   "id": "4.8",
+   "prompt": "WIFEMID sitting alone at the defendant's desk in a plain modern Korean family courtroom with light wood desks, seen from behind, small"
+  },
+  {
+   "id": "4.9",
+   "prompt": "HUSBMID in a suit speaking in a plain modern Korean family courtroom with light wood desks, hand on his chest, exaggerated suffering"
+  },
+  {
+   "id": "4.10",
+   "prompt": "WIFEMID standing in a plain modern Korean family courtroom with light wood desks, trembling but firm, holding a paper"
+  },
+  {
+   "id": "4.13",
+   "prompt": "WIFEMID walking alone out of a courthouse in autumn rain without an umbrella"
+  },
+  {
+   "id": "4.14",
+   "prompt": "Close-up of a woman's hands placing folded papers into a dark purple wrapping cloth"
+  },
+  {
+   "id": "4.16",
+   "prompt": "One thin bundle and one more bundle of documents on a dark purple cloth, snow outside the window"
+  },
+  {
+   "id": "4.18",
+   "prompt": "Three bundles of documents on a dark purple cloth, summer sunlight on the wooden floor"
+  },
+  {
+   "id": "4.19",
+   "prompt": "Four bundles of documents on a dark purple cloth, autumn light on the wooden floor"
+  },
+  {
+   "id": "4.20",
+   "prompt": "Close-up of a stack of official papers with a paper clip, an old finger pointing at a line, text blurred"
+  },
+  {
+   "id": "4.24",
+   "prompt": "Early 2010s, a mother in work clothes hugging her son in Korean military uniform at a bus terminal, daughter beside them"
+  },
+  {
+   "id": "5.1",
+   "prompt": "An early summer night, a very thick brown envelope on a small kitchen table beside reading glasses"
+  },
+  {
+   "id": "5.5",
+   "prompt": "An empty chair beside a hospital bed, evening light, lonely"
+  },
+  {
+   "id": "5.8",
+   "prompt": "WIFEOLD with reading glasses under a yellow kitchen lamp, shocked, holding a paper"
+  },
+  {
+   "id": "5.11",
+   "prompt": "Close-up of wrinkled fingers turning hospital papers one by one, yellow lamp light"
+  },
+  {
+   "id": "5.12",
+   "prompt": "Extreme close-up of an elderly finger stopped on a blurred line of a paper, dramatic shadow"
+  },
+  {
+   "id": "5.13",
+   "prompt": "WIFEOLD sitting completely still at the kitchen table at night, wall clock behind her, face slowly sinking"
+  },
+  {
+   "id": "5.14",
+   "prompt": "SONMAN standing in the kitchen doorway at night in a t-shirt, lit by the open refrigerator"
+  },
+  {
+   "id": "5.15",
+   "prompt": "WIFEOLD taking off her reading glasses, tired eyes, kitchen lamp"
+  },
+  {
+   "id": "5.18",
+   "prompt": "SONMAN sitting down across from his elderly mother at a small kitchen table at night, papers between them"
+  },
+  {
+   "id": "5.20",
+   "prompt": "SONMAN close-up speaking with frustration and pity, night kitchen"
+  },
+  {
+   "id": "5.23",
+   "prompt": "WIFEOLD tapping a document with her finger while speaking firmly to her son, night kitchen"
+  },
+  {
+   "id": "5.26",
+   "prompt": "Close-up of wrinkled hands carefully folding one sheet of paper"
+  },
+  {
+   "id": "5.27",
+   "prompt": "Close-up of a folded paper being tucked deep inside a dark purple cloth bundle"
+  },
+  {
+   "id": "6.1",
+   "prompt": "DAUGHTER in a bright dress introducing her fiance, a 30-year-old Korean man in a suit, to her elderly mother at home, happy"
+  },
+  {
+   "id": "6.5",
+   "prompt": "WIFEOLD and HUSBOLD sitting side by side stiffly at a long formal Korean restaurant table, a gap between them"
+  },
+  {
+   "id": "6.6",
+   "prompt": "Formal family meeting in a Korean restaurant private room, an elegant middle-aged Korean woman seen over the shoulder asking a question"
+  },
+  {
+   "id": "6.9",
+   "prompt": "HUSBOLD speaking with a fake pitiful face at a restaurant table, tapping his temple"
+  },
+  {
+   "id": "6.11",
+   "prompt": "Chopsticks frozen in the air over a table full of Korean dishes, everyone's hands still"
+  },
+  {
+   "id": "6.12",
+   "prompt": "WIFEOLD at the restaurant table, lips pressed tight, hand clenching her skirt under the table"
+  },
+  {
+   "id": "6.14",
+   "prompt": "DAUGHTER at the restaurant table staring at her father, pale with shock and anger"
+  },
+  {
+   "id": "6.16",
+   "prompt": "Night parking lot in heavy rain, DAUGHTER holding on to the sleeve of an old man in a suit, both soaked, car headlights behind them",
+   "video": {
+    "prompt": "heavy rain pours, the young woman pulls the old man's sleeve and pleads crying, he does not turn around, slow push-in",
+    "model": "/lightricks/ltx-2.5/image-to-video/fast",
+    "camera": "dolly_in"
+   }
+  },
+  {
+   "id": "6.18",
+   "prompt": "HUSBOLD in the rain turning his face away beside a car, cold"
+  },
+  {
+   "id": "6.19",
+   "prompt": "Close-up of a young woman's hand taking off an engagement ring at night"
+  },
+  {
+   "id": "6.23",
+   "prompt": "DAUGHTER standing in a dark hallway in front of a closed door, forehead almost touching the door"
+  },
+  {
+   "id": "6.25",
+   "prompt": "DAUGHTER close-up in the dark hallway, tears but fierce eyes"
+  },
+  {
+   "id": "6.26",
+   "prompt": "An elderly woman curled up under a blanket in the dark, seen from behind, dim moonlight"
+  },
+  {
+   "id": "7.1",
+   "prompt": "Exterior of a modern Korean courthouse in autumn, wide shot, no people"
+  },
+  {
+   "id": "7.2",
+   "prompt": "WIFEOLD and HUSBOLD sitting on the same long bench in a courthouse corridor with a wide gap between them"
+  },
+  {
+   "id": "7.5",
+   "prompt": "WIFEOLD on a courthouse bench looking straight ahead, dignified"
+  },
+  {
+   "id": "7.7",
+   "prompt": "WIFEOLD turning to face him, eyes sharp, courthouse corridor"
+  },
+  {
+   "id": "7.8",
+   "prompt": "HUSBOLD turning his head away, avoiding eyes, courthouse corridor"
+  },
+  {
+   "id": "7.11",
+   "prompt": "WIFEOLD alone at a desk in a plain modern Korean family courtroom with light wood desks, the opposite side has a lawyer and an old man"
+  },
+  {
+   "id": "7.12",
+   "prompt": "WIFEOLD half standing, holding out a hand to explain in a plain modern Korean family courtroom with light wood desks"
+  },
+  {
+   "id": "7.13",
+   "prompt": "JUDGEW speaking gently from the bench in a plain modern Korean family courtroom with light wood desks"
+  },
+  {
+   "id": "7.14",
+   "prompt": "Close-up of a hand taking an envelope from a snowy mailbox"
+  },
+  {
+   "id": "7.17",
+   "prompt": "WIFEOLD sitting on the bare living room floor reading a document, snow falling outside the window"
+  },
+  {
+   "id": "7.20",
+   "prompt": "WIFEOLD closing her eyes, leaning against the wall, exhausted, winter light"
+  },
+  {
+   "id": "7.23",
+   "prompt": "DAUGHTER standing at the entrance still in shoes and coat, out of breath, holding a phone"
+  },
+  {
+   "id": "7.26",
+   "prompt": "DAUGHTER holding out a folded official document with a trembling hand"
+  },
+  {
+   "id": "7.29",
+   "prompt": "WIFEOLD close-up, eyes wide then hardening, a single tear, dramatic low light"
+  },
+  {
+   "id": "8.2",
+   "prompt": "WIFEOLD in a white hygienic cap stirring a huge steaming soup pot in a school kitchen"
+  },
+  {
+   "id": "8.4",
+   "prompt": "A 55-year-old Korean kitchen coworker in white cap whispering kindly to WIFEOLD at the back door of a school kitchen"
+  },
+  {
+   "id": "8.6",
+   "prompt": "WIFEOLD sitting on a city bus holding a dark purple cloth bundle tightly on her lap, winter sunlight through the window"
+  },
+  {
+   "id": "8.8",
+   "prompt": "WIFEOLD sitting in a consultation office with a purple bundle on her lap, humble"
+  },
+  {
+   "id": "8.10",
+   "prompt": "Close-up of wrinkled hands untying a dark purple bundle on an office desk, a lawyer watching"
+  },
+  {
+   "id": "8.11",
+   "prompt": "Six bundles of old documents spread across an office desk on a dark purple cloth, top view, text unreadable"
+  },
+  {
+   "id": "8.12",
+   "prompt": "YOONLAW looking at piles of documents, astonished"
+  },
+  {
+   "id": "8.16",
+   "prompt": "Close-up of a woman lawyer's hand stopping on a single folded paper, her eyes in soft focus behind"
+  },
+  {
+   "id": "8.18",
+   "prompt": "YOONLAW looking up from a paper with a changed, sharp gaze"
+  },
+  {
+   "id": "8.21",
+   "prompt": "YOONLAW leaning forward speaking earnestly across the desk, winter sunlight"
+  },
+  {
+   "id": "8.22",
+   "prompt": "WIFEOLD close-up, eyes filling with tears of being understood, winter sunlight"
+  },
+  {
+   "id": "8.25",
+   "prompt": "WIFEOLD with a faint confident smile, holding the purple cloth"
+  },
+  {
+   "id": "9.1",
+   "prompt": "HUSBOLD and SONMAN sitting across from each other at a cafe window table in summer"
+  },
+  {
+   "id": "9.3",
+   "prompt": "HUSBOLD leaning in and speaking in a low voice at a cafe"
+  },
+  {
+   "id": "9.4",
+   "prompt": "Close-up of an old man's hand pushing a white envelope across a cafe table"
+  },
+  {
+   "id": "9.5",
+   "prompt": "SONMAN close-up asking seriously at a cafe"
+  },
+  {
+   "id": "9.8",
+   "prompt": "Close-up of a young man's hand pushing a white envelope back across a cafe table"
+  },
+  {
+   "id": "9.9",
+   "prompt": "WIFEOLD answering a phone in an alley under a street lamp at dusk"
+  },
+  {
+   "id": "9.11",
+   "prompt": "MIRAOLD on the phone by luxurious curtains in a spacious living room, seen half from behind, cold smile"
+  },
+  {
+   "id": "9.12",
+   "prompt": "WIFEOLD on the phone under a street lamp, unshaken"
+  },
+  {
+   "id": "9.15",
+   "prompt": "WIFEOLD on the phone under a street lamp, sharp calm eyes, slight smile"
+  },
+  {
+   "id": "9.18",
+   "prompt": "WIFEOLD trimming green onions on the kitchen floor, SONMAN sitting down quietly beside her"
+  },
+  {
+   "id": "9.19",
+   "prompt": "SONMAN close-up with lowered eyes, apologetic, kitchen"
+  },
+  {
+   "id": "9.23",
+   "prompt": "Close-up of a young man's hands tying a dark purple cloth bundle"
+  },
+  {
+   "id": "10.1",
+   "prompt": "Spring, cherry blossoms in front of a modern Korean courthouse, no people"
+  },
+  {
+   "id": "10.2",
+   "prompt": "WIFEOLD and YOONLAW sitting side by side at the plaintiff's desk in a plain modern Korean family courtroom with light wood desks, a purple bundle on the desk"
+  },
+  {
+   "id": "10.3",
+   "prompt": "OPPLAW standing and speaking confidently in a plain modern Korean family courtroom with light wood desks"
+  },
+  {
+   "id": "10.7",
+   "prompt": "DAUGHTER and SONMAN in the courtroom gallery, tense, DAUGHTER covering her mouth"
+  },
+  {
+   "id": "10.10",
+   "prompt": "MIRAOLD standing in the center of a plain modern Korean family courtroom with light wood desks, elegant and composed"
+  },
+  {
+   "id": "10.13",
+   "prompt": "MIRAOLD answering calmly in a plain modern Korean family courtroom with light wood desks, hands folded, a ring on her finger"
+  },
+  {
+   "id": "10.15",
+   "prompt": "MIRAOLD close-up shaking her head with an innocent face"
+  },
+  {
+   "id": "10.17",
+   "prompt": "HUSBOLD nodding slowly at the defendant's desk in a plain modern Korean family courtroom with light wood desks"
+  },
+  {
+   "id": "10.18",
+   "prompt": "Close-up of wrinkled hands gripping the knot of a dark purple bundle on a lap"
+  },
+  {
+   "id": "10.20",
+   "prompt": "YOONLAW standing up from the plaintiff's desk, determined, low angle, a plain modern Korean family courtroom with light wood desks"
+  },
+  {
+   "id": "11.1",
+   "prompt": "YOONLAW standing face to face with MIRAOLD in a plain modern Korean family courtroom with light wood desks, wide shot, tension"
+  },
+  {
+   "id": "11.2",
+   "prompt": "MIRAOLD close-up, confident cold eyes, court"
+  },
+  {
+   "id": "11.6",
+   "prompt": "MIRAOLD slightly uneasy, touching her pearl earring, court"
+  },
+  {
+   "id": "11.7",
+   "prompt": "Close-up of a hand taking a yellowed old document out of a purple cloth bundle on a courtroom desk"
+  },
+  {
+   "id": "11.10",
+   "prompt": "Close-up of a woman lawyer's hands slowly unfolding a single folded sheet of paper in a silent courtroom, dramatic light",
+   "video": {
+    "prompt": "the hands slowly unfold the folded sheet of paper completely, slow camera push-in",
+    "model": "/lightricks/ltx-2.5/image-to-video/fast",
+    "camera": "dolly_in"
+   }
+  },
+  {
+   "id": "11.12",
+   "prompt": "YOONLAW pointing toward the defendant's desk with a paper in her other hand, a plain modern Korean family courtroom with light wood desks"
+  },
+  {
+   "id": "11.13",
+   "prompt": "HUSBOLD slowly raising his head, confused then alarmed, court"
+  },
+  {
+   "id": "11.15",
+   "prompt": "MIRAOLD close-up, color draining from her face, lips parted, court"
+  },
+  {
+   "id": "11.18",
+   "prompt": "Wide silent courtroom, everyone frozen, one sheet of paper held in the center"
+  },
+  {
+   "id": "11.20",
+   "prompt": "MIRAOLD stammering, hand shaking, court"
+  },
+  {
+   "id": "11.23",
+   "prompt": "HUSBOLD half standing, flustered, waving his hand, court"
+  },
+  {
+   "id": "11.24",
+   "prompt": "OPPLAW grabbing the old man's sleeve to stop him, panicked, court"
+  },
+  {
+   "id": "11.25",
+   "prompt": "HUSBOLD holding a sheet of paper with trembling hands, reading, court"
+  },
+  {
+   "id": "11.28",
+   "prompt": "JUDGEW looking warmly but seriously at someone, court"
+  },
+  {
+   "id": "11.32",
+   "prompt": "WIFEOLD standing up slowly at the plaintiff's desk in a plain modern Korean family courtroom with light wood desks"
+  },
+  {
+   "id": "11.34",
+   "prompt": "Flashback in blue tone, an elderly woman under a kitchen lamp anxiously searching through hospital papers at night"
+  },
+  {
+   "id": "11.35",
+   "prompt": "WIFEOLD close-up in court, tears welling but voice steady"
+  },
+  {
+   "id": "11.36",
+   "prompt": "WIFEOLD close-up looking straight ahead, dignified tears, court"
+  },
+  {
+   "id": "11.37",
+   "prompt": "SONMAN in the courtroom gallery bowing his head, crying silently"
+  },
+  {
+   "id": "12.3",
+   "prompt": "YOONLAW arguing passionately in a plain modern Korean family courtroom with light wood desks"
+  },
+  {
+   "id": "12.7",
+   "prompt": "WIFEOLD looking up at a high courtroom window with sunlight"
+  },
+  {
+   "id": "12.8",
+   "prompt": "Late autumn, yellow ginkgo leaves in front of a Korean courthouse after rain"
+  },
+  {
+   "id": "12.9",
+   "prompt": "JUDGEW reading a decision from the bench in a plain modern Korean family courtroom with light wood desks"
+  },
+  {
+   "id": "12.11",
+   "prompt": "HUSBOLD with his head down at the defendant's desk, court"
+  },
+  {
+   "id": "12.13",
+   "prompt": "WIFEOLD side profile listening to the decision, court"
+  },
+  {
+   "id": "12.16",
+   "prompt": "WIFEOLD close-up, eyes closed, a tear falling, relief"
+  },
+  {
+   "id": "12.19",
+   "prompt": "DAUGHTER sobbing in the courtroom gallery, SONMAN hugging her shoulder"
+  },
+  {
+   "id": "12.21",
+   "prompt": "MIRAOLD walking away alone down a courthouse corridor, HUSBOLD left behind in the background"
+  },
+  {
+   "id": "12.22",
+   "prompt": "HUSBOLD and WIFEOLD standing face to face in a courthouse corridor, distance between them"
+  },
+  {
+   "id": "12.25",
+   "prompt": "HUSBOLD speaking weakly, eyes down, courthouse corridor"
+  },
+  {
+   "id": "12.26",
+   "prompt": "WIFEOLD holding a purple bundle, looking at him calmly, courthouse corridor"
+  },
+  {
+   "id": "12.28",
+   "prompt": "HUSBOLD bowing his head deeply, DAUGHTER standing far behind in the corridor out of focus"
+  },
+  {
+   "id": "12.29",
+   "prompt": "WIFEOLD asking softly, a trace of pity, courthouse corridor"
+  },
+  {
+   "id": "12.32",
+   "prompt": "An elderly woman walking down wide courthouse steps with her adult daughter and son, seen from behind, yellow leaves"
+  },
+  {
+   "id": "13.1",
+   "prompt": "WIFEOLD at a bank counter in spring, receiving a new blank bankbook with both hands, bright"
+  },
+  {
+   "id": "13.7",
+   "prompt": "WIFEOLD laughing brightly at a kitchen table, spring sunlight"
+  },
+  {
+   "id": "13.8",
+   "prompt": "An elderly mother and two adult children cutting old papers into small pieces together on a living room floor, laughing"
+  },
+  {
+   "id": "13.12",
+   "prompt": "A clean dark purple cloth hanging on a rooftop clothesline under a clear blue sky, Korean low-rise neighborhood behind",
+   "video": {
+    "prompt": "the purple cloth flutters gently in the wind on the clothesline, clouds drift, slow push-in",
+    "model": "/lightricks/ltx-2.5/image-to-video/fast",
+    "camera": "dolly_in"
+   }
+  },
+  {
+   "id": "13.13",
+   "prompt": "Close-up of wrinkled hands packing three lunch boxes with Korean side dishes on a sunny kitchen table"
+  },
+  {
+   "id": "13.15",
+   "prompt": "Close-up of glossy black soybean side dish being spooned generously into a lunch box"
+  },
+  {
+   "id": "13.16",
+   "prompt": "Close-up of three lunch boxes being wrapped in a dark purple cloth, warm sunlight"
+  },
+  {
+   "id": "13.17",
+   "prompt": "WIFEOLD sitting by a sunny window, peaceful side profile"
+  },
+  {
+   "id": "13.19",
+   "prompt": "A brown envelope and a pair of reading glasses on a clean table, soft light"
+  },
+  {
+   "id": "13.24",
+   "prompt": "WIFEOLD and two kitchen coworkers walking happily along a Korean beach, seen from behind, wide shot"
+  },
+  {
+   "id": "13.26",
+   "prompt": "A purple cloth lunch bundle on a bench facing the calm sea at sunset, no people"
+  }
+ ]
+}
