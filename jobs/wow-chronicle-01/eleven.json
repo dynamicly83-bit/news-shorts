@@ -59,12 +59,12 @@
    "speed": 0.95
   },
   {
-   "text": "[regal, deep, dignified, commanding king, slow] 메디브가 탑에 있고, 로서가 내 곁에 있는 한. 스톰윈드는 무너지지 않는다.",
-   "voice_id": "5ON5Fnz24cnOozEQfGAm",
+   "text": "[as an aged king, deep and proud, commanding, slow] 메디브가 탑에 있고, 로서가 내 곁에 있는 한. 스톰윈드는 무너지지 않는다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
    "model": "eleven_v4",
-   "stability": 0.5,
-   "style": 0.55,
-   "speed": 0.88
+   "stability": 0.35,
+   "style": 0.85,
+   "speed": 0.86
   },
   {
    "text": "[ominous, slow] 하지만 그 셋 중 한 명은, 처음부터 친구가 아니었습니다.",
@@ -227,12 +227,12 @@
    "speed": 0.95
   },
   {
-   "text": "[regal, deep, warm but dignified king, slow] 네가 어디서 왔는지는 중요하지 않다. 지금 어디에 서 있는지가 중요하지.",
-   "voice_id": "5ON5Fnz24cnOozEQfGAm",
+   "text": "[as an aged king, deep, solemn, gentle but full of authority, slow] 네가 어디서 왔는지는 중요하지 않다. 지금 어디에 서 있는지가 중요하지.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
    "model": "eleven_v4",
-   "stability": 0.5,
-   "style": 0.55,
-   "speed": 0.88
+   "stability": 0.35,
+   "style": 0.85,
+   "speed": 0.86
   },
   {
    "text": "[grave, measured] 한편 메디브가 쓰러지던 순간, 그의 머릿속에 들어가 있던 굴단은 정신을 잃고 쓰러집니다.",
