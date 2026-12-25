@@ -44,7 +44,7 @@ L = {
  4: ("QUOTE:어리석은 것들!|우린 정의의 수호자란 말이다!", 0, 0, 0, None, None),
  5: ("HSC", 16, 1, 0.0, None, None),
  6: ("SWC", 6, 0, 0.0, None, None),
- 7: ("WC", 2, 1, -0.05, "TITLE", None),
+ 7: ("WC", 2, 0, -0.05, "TITLE", None),
  8: ("O12", 128, 1, 0.0, None, None),
  9: ("AZ1", 108, 0, 0.0, None, None),
  10: ("img:vc_tcg", 0, 1, 0.0, "에드윈 밴클리프|석공 조합의 우두머리", None),
@@ -54,20 +54,20 @@ L = {
  14: ("AZ1", 109, 0, -0.05, None, None),
  15: ("AZ2", 494, 0, -0.08, None, None),
  16: ("AZ2", 498, 0, -0.16, "BIG:돌아온 대답은|조합 해산 명령", None),
- 17: ("SWC", 12, 1, -0.06, None, None),
+ 17: ("SWC", 12.3, 0, -0.06, None, None),
  18: ("img:tiffin", 0, 1, 0.0, "티핀 린|스톰윈드의 왕비", None),
  19: ("img:varian_tiffin", 0, 1, 0.0, None, None),
  20: ("AZ2", 1076, -1, -0.04, None, None),
  21: ("SPLIT:baros|vc_tcg", 0, 0, 0, None, None),
  22: ("SPLIT:baros|vc_tcg|R", 0, 0, 0, None, None),
- 23: ("HSD", 62, 1, 0.0, "서부 몰락지대|스톰윈드 서쪽", None),
- 24: ("HSD", 93, 1, 0.0, None, None),
+ 23: ("HSD", 62, 0, 0.0, "서부 몰락지대|스톰윈드 서쪽", None),
+ 24: ("HSD", 94, 0, 0.0, None, None),
  25: ("img:defias_pirate", 0, 1, 0.0, None, None),
  26: ("HSD", 100, 0, 0.0, None, None),
  27: ("HSD", 69.5, 0, 0.0, None, None),
  28: ("img:gryan", 0, 1, 0.0, "그라이언 스타우트맨틀|감시의 언덕 민병대", None),
  29: ("img:defias_tcg", 0, 1, -0.05, None, None),
- 30: ("HSD", 120, 1, 0.0, None, None),
+ 30: ("HSD", 121, 0, 0.0, None, None),
  31: ("PARCH:바다가 우리를|기다리고 있다", 0, 0, 0, None, None),
  32: ("HSD", 135.3, 0, 0.0, "죽음의 폐광|문브룩 아래 버려진 광산", None),
  33: ("HSD", 125, 1, 0.04, None, None),
@@ -211,7 +211,7 @@ def shot(n, d, out):
              "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", out]); return
     f, (x, y, w, h) = S[src]
     inp = ["-ss", str(ss), "-i", C + f]
-    if (zd == 0 or has_black(C + f, ss, d)) and n not in CHARS:   # 멈춘 화면: 잘라서 cv2로 천천히 확대
+    if (zd <= 0 or has_black(C + f, ss, d)) and n not in CHARS:   # 멈춘 화면: 잘라서 cv2로 천천히 확대
         fz = freeze(C + f, ss, f"{TMP}/fz{n:02d}.png"); fc = f"{TMP}/fzc{n:02d}.png"
         run(["ffmpeg", "-y", "-v", "error", "-i", fz, "-vf", f"{DL.get(src, '')}crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},scale={W}:{PH}:force_original_aspect_ratio=increase,crop={W}:{PH}", fc])
         anim(fc, d, out, zd, tail); return
