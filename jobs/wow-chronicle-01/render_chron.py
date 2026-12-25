@@ -53,7 +53,7 @@ L = {
  17: ("art_khadgar", 0, -1, 0.0, "카드가|메디브의 견습 마법사", None),
  18: ("W3I", 62, 1, -0.02, "BIG:문을 연 사람은|수호자였다", None),
  19: ("art_sargeras", 0, 1, 0.0, "사르게라스|불타는 군단의 우두머리", None),
- 20: ("W3I", 100, 1, 0.0, None, None),
+ 20: ("H11B", 170, 1, 0.0, "안두인 로서|스톰윈드의 기사", None),
  21: ("H11B", 170, 1, 0.0, "안두인 로서|스톰윈드의 기사", None),
  22: ("W3I", 76, 1, -0.02, "메디브|수호자", None),
  23: ("W3R", 15, 1, 0.0, None, None),
@@ -98,7 +98,7 @@ CHARS = {   # 줄 번호 → [(누끼 이름, 위치 L/R/C, 화면 높이 비율
  45: [("npc_garona3", "R", 0.88)],
 }
 LEAD = {1: 0.6, 5: 0.5, 10: 0.5, 15: 0.6, 25: 0.6, 34: 1.4, 36: 0.6, 42: 0.6, 44: 0.8}
-PAD = {3: 2.2, 4: 3.2, 9: 1.0, 14: 0.8, 18: 1.0, 24: 1.2, 34: 1.2, 35: 1.8, 41: 1.0, 46: 1.2, 48: 2.0}
+PAD = {3: 1.0, 4: 3.2, 9: 1.0, 14: 0.8, 18: 1.0, 24: 1.2, 34: 1.2, 35: 1.8, 41: 1.0, 46: 1.2, 48: 2.0}
 # 장 시작 줄 → 음악 (트랙, 볼륨)
 MUSIC = [(1, "lightless_dawn", 0.30), (4, "impact_prelude", 0.40), (5, "dreamer", 0.26), (10, "five_armies", 0.30),
          (15, "interloper", 0.30), (25, "dark_fog", 0.30), (35, "volatile_reaction", 0.30), (36, "crossing_the_chasm", 0.30),
@@ -207,7 +207,9 @@ def shot(n, d, out):
 
 # 1) 시간표
 T, segs = 0.0, []
+DROP = {8, 17, 21, 22, 29, 34, 39}   # 인물 대사 제외
 for i, ln in enumerate(lines, 1):
+    if i in DROP: continue
     lead = LEAD.get(i, 0.15); pad = PAD.get(i, 0.45 if ln["who"] == "해설" else 0.35)
     d = lead + dur(voices[i - 1]) + pad
     segs.append({"n": i, "t": T, "d": d, "vt": T + lead, "who": ln["who"], "text": ln["text"]}); T += d
@@ -271,28 +273,10 @@ for s in segs:
     ins += ["-i", voices[s["n"] - 1]]
     flt.append(f"[{k}:a]aresample=48000,volume={v},adelay={int(s['vt']*1000)}:all=1[v{k}]"); k += 1
 nv = k - 1
-mlabels = []
-for j, (start, trk, vol) in enumerate(MUSIC):
-    t0 = segs[start - 1]["t"] if start != 4 else segs[3]["vt"] + dur(voices[3]) - 0.6
-    t1 = segs[MUSIC[j + 1][0] - 1]["t"] if j + 1 < len(MUSIC) else TOTAL
-    if MUSIC[j + 1:] and MUSIC[j + 1][0] == 4: t1 = segs[2]["vt"] + dur(voices[2]) + 0.3
-    if start == 25: t1 = segs[32]["vt"] + dur(voices[32]) + 0.2   # 가로나 앞 정적
-    if start == 35: t0 = segs[34]["vt"]
-    d = max(0.5, t1 - t0)
-    ins += ["-stream_loop", "-1", "-i", MUS + trk + ".mp3"]
-    fi = 0.3 if start in (4, 35, 47) else 1.5
-    flt.append(f"[{k}:a]aresample=48000,atrim=0:{d:.2f},volume={vol},afade=t=in:d={fi},afade=t=out:st={max(0,d-1.2):.2f}:d=1.2,adelay={int(t0*1000)}:all=1[m{j}]")
-    mlabels.append(f"[m{j}]"); k += 1
-# 심장박동 (정적 구간) + 저음 충격
-hb = []
-for a, b in [(segs[2]["vt"] + dur(voices[2]) + 0.2, segs[3]["vt"]), (segs[32]["vt"] + dur(voices[32]) + 0.1, segs[34]["vt"])]:
-    hb.append((a, b - a))
-for j, (a, d) in enumerate(hb):
-    flt.append(f"aevalsrc='0.9*sin(2*PI*52*t)*exp(-18*mod(t,0.85))+0.6*sin(2*PI*48*t)*exp(-22*mod(t-0.22,0.85))*gte(mod(t,0.85),0.22)':s=48000:d={d:.2f},volume=0.5,afade=t=in:d=0.3,adelay={int(a*1000)}:all=1[hb{j}]")
-for j, a in enumerate([segs[3]["vt"] + dur(voices[3]) - 0.6, segs[34]["vt"] - 0.1, segs[17]["vt"] - 0.1]):
-    flt.append(f"aevalsrc='sin(2*PI*(38+30*exp(-3*t))*t)*exp(-1.6*t)':s=48000:d=3,volume=0.85,adelay={int(a*1000)}:all=1[bm{j}]")
-allin = "".join(f"[v{i}]" for i in range(1, nv + 1)) + "".join(mlabels) + "[hb0][hb1][bm0][bm1][bm2]"
-cnt = nv + len(mlabels) + 5
+ins += ["-i", MUS + "lightless_dawn.mp3"]   # 한 곡으로 끝까지
+flt.append(f"[{k}:a]aresample=48000,atrim=0:{TOTAL:.2f},volume=0.28,afade=t=in:d=2,afade=t=out:st={TOTAL-4:.2f}:d=4[m0]")
+allin = "".join(f"[v{i}]" for i in range(1, nv + 1)) + "[m0]"
+cnt = nv + 1
 flt.append(f"{allin}amix=inputs={cnt}:normalize=0,alimiter=limit=0.95[a]")
 open(f"{TMP}/af.txt", "w").write(";".join(flt))
 out = sys.argv[1]

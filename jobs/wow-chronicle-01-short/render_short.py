@@ -18,7 +18,6 @@ SEQ = [
  (f"{LJ}/voice/voice_01.wav", ["스톰윈드의 왕, 레인 린.", "그는 자기 왕좌 앞에서 쓰러졌습니다.", "등에 단검이 꽂힌 채로."], "cut:72UbFQO5-m0_00000_00219.mp4:npc_llane2", 30, 0.5, 0.0, 0.4, 0.3, False),
  (f"{J}/voice/voice_01.wav", ["오크 군대가 성문을 두드리던 그때,", "왕은 이미 한 번 배신당한 뒤였습니다.", "문을 열어 준 자가", "왕의 오랜 친구 메디브였거든요."], "cut:c2vm-QjK2xQ_00000_00300.mp4:npc_medivh1", 62, 0.3, 0.0, 0.1, 0.4, False),
  (f"{J}/voice/voice_02.wav", ["그리고 두 번째 배신.", "모두가 반대했지만,", "왕이 끝까지 믿어 준 사람."], "cut:c2vm-QjK2xQ_00000_00300.mp4:npc_garona3", 36, 0.5, 0.0, 0.1, 0.6, False),
- (f"{LJ}/voice/voice_34.wav", ["…용서하세요, 폐하."], "CANDLE", 0, 0.5, 0, 0.8, 0.8, True),
  (f"{J}/voice/voice_03.wav", ["그날 밤 그녀가 왜 왕을 찔렀는지는", "본편에서."], "c2vm-QjK2xQ_00000_00300.mp4", 75, 0.5, -0.02, 0.2, 1.6, False),
 ]
 segs, t = [], 0.5   # 맨 앞 0.5초는 썸네일
@@ -88,15 +87,13 @@ ins, fl = [], []
 for k, s in enumerate(segs, 1):
     ins += ["-i", s[4]]; fl.append(f"[{k}:a]aresample=48000,volume={1.35 if s[6] else 1.0},adelay={int(s[3]*1000)}:all=1[v{k}]")
 n = len(segs)
-# 음악: 끊지 않고 이어짐 (대사 구간 낮춤은 sidechain), 가로나 앞뒤 저음 충격
+# 음악: 끊지 않고 이어짐 (대사 구간 낮춤은 sidechain)
 ins += ["-stream_loop", "-1", "-i", MUS + "lightless_dawn.mp3"]
 fl.append(f"[{n+1}:a]aresample=48000,atrim=0:{TOTAL:.2f},volume=0.34,afade=t=in:d=0.6,afade=t=out:st={TOTAL-1.5:.2f}:d=1.5[mus]")
 vo = "".join(f"[v{k}]" for k in range(1, n + 1))
 fl.append(f"{vo}amix=inputs={n}:normalize=0,asplit=2[vox][sc]")
 fl.append("[mus][sc]sidechaincompress=threshold=0.04:ratio=4:attack=20:release=400[duck]")
-bt = segs[3][3] - 0.15
-fl.append(f"aevalsrc='sin(2*PI*(38+30*exp(-3*t))*t)*exp(-1.6*t)':s=48000:d=3,volume=0.8,adelay={int(bt*1000)}:all=1[bm]")
-fl.append("[vox][duck][bm]amix=inputs=3:normalize=0,alimiter=limit=0.95[a]")
+fl.append("[vox][duck]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]")
 open(f"{TMP}/af.txt", "w").write(";".join(fl))
 run(["ffmpeg", "-y", "-i", f"{TMP}/v.mp4"] + ins + ["-filter_complex_script", f"{TMP}/af.txt", "-map", "0:v", "-map", "[a]",
      "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{TOTAL:.2f}", sys.argv[1]])
