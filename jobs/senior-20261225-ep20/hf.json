@@ -698,12 +698,7 @@
   },
   {
    "id": "13.12",
-   "prompt": "A clean dark purple cloth hanging on a rooftop clothesline under a clear blue sky, Korean low-rise neighborhood behind",
-   "video": {
-    "prompt": "the purple cloth flutters gently in the wind on the clothesline, clouds drift, slow push-in",
-    "model": "/lightricks/ltx-2.5/image-to-video/fast",
-    "camera": "dolly_in"
-   }
+   "prompt": "A clean dark purple cloth hanging on a rooftop clothesline under a clear blue sky, Korean low-rise neighborhood behind"
   },
   {
    "id": "13.13",

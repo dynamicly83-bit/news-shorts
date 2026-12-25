@@ -269,7 +269,6 @@ VID = {
  "1.11": ("the wrinkled hands untie the knot and the purple cloth falls open revealing old papers, natural motion, slow push-in", "dolly_in"),
  "6.16": ("heavy rain pours, the young woman pulls the old man's sleeve and pleads crying, he does not turn around, slow push-in", "dolly_in"),
  "11.10": ("the hands slowly unfold the folded sheet of paper completely, slow camera push-in", "dolly_in"),
- "13.12": ("the purple cloth flutters gently in the wind on the clothesline, clouds drift, slow push-in", "dolly_in"),
 }
 SP = {"영숙": "youngsook", "기철": "kicheol", "미라": "mira", "수진": "sujin", "준호": "junho", "윤변호사": "lawyer", "상대변호사": "opplawyer", "재판장": "judge"}
 # 장면별 배경음악 (렌더러가 2초씩 겹쳐 이어 끊기지 않음)
