@@ -1,0 +1,46 @@
+{
+ "voice_id": "YBRudLRm83BV5Mazcr42",
+ "model": "eleven_v4",
+ "lines": [
+  {
+   "text": "호드 퀘스트 중에, 대족장이 인간 여인의 목걸이를 찾아오라는 부탁이 있습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "심부름을 시킨 오크조차 이해를 못 하죠. 왜 이런 하찮은 물건에 집착하시는지.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그 목걸이의 주인은, 노예로 자란 어린 스랄에게 처음 손을 내민 인간 소녀였습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그리고 그녀는, 그를 도운 대가로 목숨을 잃었죠.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그 이야기는, 연대기 본편에서 이어집니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  }
+ ]
+}
