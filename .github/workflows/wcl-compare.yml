@@ -22,7 +22,7 @@ jobs:
         run: |
           set -a; . jobs/game-wowf-rotation-long/request.env; set +a
           set -o pipefail
-          python3 -u pipeline/wcl_compare.py jobs/game-wowf-rotation-long 2>&1 | tee jobs/game-wowf-rotation-long/log.txt
+          python3 -u ${WCL_SCRIPT:-pipeline/wcl_compare.py} jobs/game-wowf-rotation-long 2>&1 | tee jobs/game-wowf-rotation-long/log.txt
       - name: 결과 올리기
         if: always()
         run: |
