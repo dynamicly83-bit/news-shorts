@@ -54,25 +54,27 @@ def detail(x):
     tot = sum(z.get("total", 0) for z in g("dmg").get("entries", [])) or 1
     return {"dps": x["dps"], "ilvl": x["ilvl"], "pct": x.get("pct"), "min": mins, "active": me.get("activeTime", 0) / ms, "cpm": cnt("casts", lambda z: z.get("total", 0) / mins), "share": cnt("dmg", lambda z: z.get("total", 0) / tot), "buffs": aura("buffs"), "debuffs": aura("deb"),
             "talents": x.get("talents") or me.get("talents"), "points": x.get("points"), "gear": [z.get("name") for z in (me.get("gear") or [])]}
-res = {"encounter": ENC, "date": time.strftime("%Y-%m-%d"), "low_pct": [LO, HI], "specs": {}}; low = {sp: [] for sp in SPECS}; tops = {}
+res = {"encounter": ENC, "date": time.strftime("%Y-%m-%d"), "low_pct": [LO, HI], "low_basis": "지역 순위 안에서의 백분위(캐릭터별 최고 기록)", "specs": {}}; low = {sp: [] for sp in SPECS}; tops = {}
 for c, s in SPECS:
     r = ((gql(RANK, '순위', e=ENC, c=c, s=s).get("worldData") or {}).get("encounter") or {}).get("characterRankings") or {}
     tops[c, s] = [{"name": x["name"], "code": x["report"]["code"], "fight": x["report"]["fightID"], "dps": x["amount"], "ilvl": x.get("bracketData") or 0, "dur": x["duration"], "talents": x.get("talents"), "points": x.get("talent_points"), "pct": 99} for x in r.get("rankings", []) if not x.get("hidden")]
-nrep = 0; WANT = 4 * N
-for p in range(1, 41):
-    data = ((gql(LIST, '공대', z=ZONE, p=p, e=ENC).get("reportData") or {}).get("reports") or {}).get("data") or []
-    if not data: break
-    for rp in data:
-        nrep += 1
-        for f in ((rp.get("rankings") or {}).get("data") or []):
-            for role in (f.get("roles") or {}).values():
-                for ch in role.get("characters") or []:
-                    key = (ch.get("class"), ch.get("spec")); pc = ch.get("rankPercent")
-                    if key in low and isinstance(pc, (int, float)) and LO <= pc <= HI and ch["name"] not in seen:
-                        seen.add(ch["name"]); low[key].append({"name": ch["name"], "code": rp["code"], "fight": f["fightID"], "dps": ch["amount"], "ilvl": ch.get("bracketData") or 0, "dur": f.get("duration") or 0, "pct": pc})
-    if p % 3 == 1: print("공대", nrep, {k[1]: len(v) for k, v in low.items()}, flush=True)
-    if all(len(v) >= WANT for v in low.values()) or nrep >= 70: break
-print("공대", nrep, {k[1]: len(v) for k, v in low.items()}, flush=True); res["reports"] = nrep
+REG = "query($e:Int!,$c:String,$s:String,$g:String,$p:Int){worldData{encounter(id:$e){characterRankings(className:$c,specName:$s,metric:dps,serverRegion:$g,page:$p)}}}"
+def region(c, s, g):                   # 지역 순위 전체. 20쪽(2,000명)에서 잘리면 진짜 하위가 없으므로 버린다
+    L = []
+    for p in range(1, 21):
+        r = ((gql(REG, "지역", e=ENC, c=c, s=s, g=g, p=p).get("worldData") or {}).get("encounter") or {}).get("characterRankings") or {}; x = r.get("rankings") or []; L += x
+        if not r.get("hasMorePages") or not x: return L
+    return None
+res["pool"] = {}
+for sp in SPECS:
+    for g in ("KR", "TW", "CN", "EU", "US"):
+        L = region(*sp, g); n = len(L or []); print(sp[1], g, "잘림" if L is None else n, flush=True)
+        if n < 60: continue
+        for k, x in enumerate(L):
+            pc = 100 * (1 - (k + 1) / n)
+            if LO <= pc <= HI and not x.get("hidden"): low[sp].append({"name": x["name"], "code": x["report"]["code"], "fight": x["report"]["fightID"], "dps": x["amount"], "ilvl": x.get("bracketData") or 0, "dur": x["duration"], "talents": x.get("talents"), "points": x.get("talent_points"), "pct": round(pc)})
+        res["pool"].setdefault(sp[1], []).append([g, n])
+        if len(low[sp]) >= 60: break
 st8 = {sp: {"A": [], "B": [], "used": set(), "top": iter(tops[sp])} for sp in SPECS}
 def one(sp):
     q = st8[sp]
