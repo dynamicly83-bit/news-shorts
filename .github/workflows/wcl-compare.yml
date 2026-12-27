@@ -18,11 +18,11 @@ jobs:
         env:
           WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
           WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
-          WCL_BOSS: ${{ github.event.inputs.boss }}
+
         run: |
           set -a; . jobs/game-wowf-rotation-long/request.env; set +a
           set -o pipefail
-          python3 -u ${WCL_SCRIPT:-pipeline/wcl_compare.py} jobs/game-wowf-rotation-long 2>&1 | tee jobs/game-wowf-rotation-long/log.txt
+          python3 -u ${WCL_SCRIPT:-pipeline/wcl_compare.py} jobs/game-wowf-rotation-long 2>&1 | grep -v 구조 | tee jobs/game-wowf-rotation-long/log.txt
       - name: 결과 올리기
         if: always()
         run: |

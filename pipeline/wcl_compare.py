@@ -1,7 +1,7 @@
 """워크래프트 로그 공식 API(v2)로 전문화별 상위/하위 유저를 같은 아이템 레벨끼리 비교한다.
 사용: python3 pipeline/wcl_compare.py <결과 폴더>   (환경변수 WCL_CLIENT_ID, WCL_CLIENT_SECRET)
 결과: <폴더>/compare.json — 전문화별 분당 시전, 피해 비중, 활동 시간, 특성, 표본 정보. 캐릭터 이름은 저장하지 않는다."""
-import base64, json, os, statistics as st, sys, time, urllib.error, urllib.parse, urllib.request
+import base64, json, os, random, statistics as st, sys, time, urllib.error, urllib.parse, urllib.request
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 API = "https://forever.warcraftlogs.com/api/v2/client"; AUTH = "https://www.warcraftlogs.com/oauth/token"
 ZONE = int(os.environ.get("WCL_ZONE", "3002")); N = int(os.environ.get("WCL_N", "10"))
@@ -31,10 +31,10 @@ def gql(q, tag="", **v):
             if u > x["limitPerHour"] * .88: print("리셋까지 대기", time.strftime("%H:%M"), x, {a: round(sum(b) / len(b), 1) for a, b in cost.items()}, flush=True); time.sleep(x["pointsResetIn"] + 20); last[0] = 0
         time.sleep(.3); return d
     return {}
-ENC = int(os.environ.get("WCL_BOSS") or 3337); LO, HI = 5, 40     # 하위: 전체 백분위 5~40
+AUTO = os.environ.get("WCL_BOSS") == "auto"; ENC = 3337 if AUTO else int(os.environ.get("WCL_BOSS") or 3337); LO, HI = 5, 40     # 하위: 전체 백분위 5~40
 RANK = "query($e:Int!,$c:String,$s:String){worldData{encounter(id:$e){name characterRankings(className:$c,specName:$s,metric:dps,page:1)}}}"
 LIST = "query($z:Int!,$p:Int,$e:Int!){reportData{reports(zoneID:$z,page:$p,limit:10){data{code rankings(encounterID:$e,playerMetric:dps)}}}}"
-ALL = """query($r:String!,$f:[Int]!){reportData{report(code:$r){fights(fightIDs:$f){startTime endTime} all:table(dataType:DamageDone,fightIDs:$f)}}}"""
+ALL = """query($r:String!,$f:[Int]!){reportData{report(code:$r){fights(fightIDs:$f){startTime endTime} all:table(dataType:DamageDone,fightIDs:$f) who:playerDetails(fightIDs:$f,includeCombatantInfo:true)}}}"""
 TAB = """query($r:String!,$f:[Int]!,$i:Int!){reportData{report(code:$r){casts:table(dataType:Casts,fightIDs:$f,sourceID:$i) dmg:table(dataType:DamageDone,fightIDs:$f,sourceID:$i) buffs:table(dataType:Buffs,fightIDs:$f,sourceID:$i) deb:table(dataType:Debuffs,fightIDs:$f,sourceID:$i,hostilityType:Enemies)}}}"""
 seen = set(); shown = [0]
 def rep(d): return ((d.get("reportData") or {}).get("report")) or {}
@@ -43,9 +43,11 @@ def detail(x):
     me = [z for z in es if z.get("name") == x["name"]]
     if not me or not a.get("fights"): return None
     me = me[0]; ms = a["fights"][0]["endTime"] - a["fights"][0]["startTime"]; mins = ms / 60000
+    pd = a.get("who") or {}; pd = (pd.get("data") or pd).get("playerDetails") or {}; ci = next((z.get("combatantInfo") for g in (pd.values() if isinstance(pd, dict) else []) for z in g if z.get("name") == x["name"]), None) or {}
+    if isinstance(ci, list): ci = {}
     t = rep(gql(TAB, '상세', r=x["code"], f=[x["fight"]], i=me["id"])); g = lambda k: ((t.get(k) or {}).get("data") or {})
     if not shown[0]:
-        shown[0] = 1; print("구조", {k: (v if not isinstance(v, (list, dict)) else str(v)[:300]) for k, v in me.items() if k != "name"}, "\n시전", str(g("casts").get("entries", [])[:1])[:500], "\n디버프", str(g("deb"))[:500], flush=True)
+        shown[0] = 1; print("구조", {k: (v if not isinstance(v, (list, dict)) else str(v)[:300]) for k, v in me.items() if k != "name"}, "\n장비정보", list(ci), str(ci.get("talentTree") or ci.get("talents"))[:300], "\n디버프", str(g("deb"))[:500], flush=True)
     def cnt(k, f): 
         o = {}
         for z in g(k).get("entries", []): o[z["name"]] = o.get(z["name"], 0) + f(z)
@@ -53,7 +55,16 @@ def detail(x):
     def aura(k): return {z["name"]: min(1, z.get("totalUptime", 0) / ms) for z in g(k).get("auras", [])}
     tot = sum(z.get("total", 0) for z in g("dmg").get("entries", [])) or 1
     return {"dps": x["dps"], "ilvl": x["ilvl"], "pct": x.get("pct"), "min": mins, "active": me.get("activeTime", 0) / ms, "cpm": cnt("casts", lambda z: z.get("total", 0) / mins), "share": cnt("dmg", lambda z: z.get("total", 0) / tot), "buffs": aura("buffs"), "debuffs": aura("deb"),
-            "talents": x.get("talents") or me.get("talents"), "points": x.get("points"), "gear": [z.get("name") for z in (me.get("gear") or [])]}
+            "talents": ci.get("talentTree") or ci.get("talents") or x.get("talents"), "points": x.get("points"), "boss": sum(z["total"] for z in me.get("targets", []) if z.get("type") == "Boss") / max(1, sum(z["total"] for z in me.get("targets", []))), "gear": [z.get("name") for z in (me.get("gear") or [])]}
+if AUTO:                                # 딜이 우두머리 하나에 몰리는 보스를 고른다
+    zq = gql("query($z:Int!){worldData{zone(id:$z){encounters{id name}}}}", "보스", z=ZONE)["worldData"]["zone"]["encounters"]; best = []
+    for e in zq:
+        r = ((gql(RANK, "순위", e=e["id"], c="Hunter", s="Marksmanship").get("worldData") or {}).get("encounter") or {}).get("characterRankings") or {}; L = [x for x in r.get("rankings", []) if not x.get("hidden")]
+        if len(L) < 60: print(e["name"], "기록 부족", len(L), flush=True); continue
+        x = L[20]; a = rep(gql(ALL, "피해", r=x["report"]["code"], f=[x["report"]["fightID"]])); m = [z for z in ((a.get("all") or {}).get("data") or {}).get("entries", []) if z.get("name") == x["name"]]
+        if not m: continue
+        T = m[0].get("targets", []); tot = sum(z["total"] for z in T) or 1; top = max([z["total"] for z in T] or [0]) / tot; best.append((round(top, 3), e["id"], e["name"], round(x["duration"] / 60000, 1))); print("보스 비중", best[-1], flush=True)
+    best.sort(reverse=True); ENC = next(b for b in best if b[3] >= 1.3)[1]; print("고른 보스", ENC, flush=True)
 res = {"encounter": ENC, "date": time.strftime("%Y-%m-%d"), "low_pct": [LO, HI], "low_basis": "지역 순위 안에서의 백분위(캐릭터별 최고 기록)", "specs": {}}; low = {sp: [] for sp in SPECS}; tops = {}
 for c, s in SPECS:
     r = ((gql(RANK, '순위', e=ENC, c=c, s=s).get("worldData") or {}).get("encounter") or {}).get("characterRankings") or {}
@@ -75,6 +86,7 @@ for sp in SPECS:
             if LO <= pc <= HI and not x.get("hidden"): low[sp].append({"name": x["name"], "code": x["report"]["code"], "fight": x["report"]["fightID"], "dps": x["amount"], "ilvl": x.get("bracketData") or 0, "dur": x["duration"], "talents": x.get("talents"), "points": x.get("talent_points"), "pct": round(pc)})
         res["pool"].setdefault(sp[1], []).append([g, n])
         if len(low[sp]) >= 60: break
+for sp in SPECS: random.Random(7).shuffle(low[sp])
 st8 = {sp: {"A": [], "B": [], "used": set(), "top": iter(tops[sp])} for sp in SPECS}
 def one(sp):
     q = st8[sp]
