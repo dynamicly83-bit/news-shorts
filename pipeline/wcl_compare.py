@@ -38,7 +38,7 @@ def ilvl(x): return x.get("bracketData") or 0
 def detail(x):
     code, fid = x["report"]["code"], x["report"]["fightID"]; r = ((gql(REP, r=code, f=[fid]).get("reportData") or {}).get("report")) or {}
     a = [z["id"] for z in ((r.get("masterData") or {}).get("actors") or []) if z["name"] == x["name"]]
-    if not a or not r.get("fights"): return None
+    if not a or not r.get("fights"): print("캐릭터 못 찾음", flush=True); return None
     t = ((gql(TAB, r=code, f=[fid], i=a[0]).get("reportData") or {}).get("report")) or {}; g = lambda k: ((t.get(k) or {}).get("data") or {}); mins = (r["fights"][0]["endTime"] - r["fights"][0]["startTime"]) / 60000
     if not mins: return None
     tot = sum(z.get("total", 0) for z in g("dmg").get("entries", [])) or 1
