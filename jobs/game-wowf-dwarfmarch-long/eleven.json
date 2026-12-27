@@ -1,0 +1,670 @@
+{
+ "voice_id": "YBRudLRm83BV5Mazcr42",
+ "model": "eleven_v4",
+ "lines": [
+  {
+   "text": "이번 던전은, 몇 분 만에 끝났을까요.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "내 딜은, 몇 등이었을까요.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "우리는 언제부턴가, 숫자를 보며 달리고 있습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "더 빠르게. 더 강하게. 더 효율적으로.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그런데 여기, 달리지 않는 사람들이 있습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "이백오십 명이, 줄을 맞춰, 걷고 있습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "이길 수 없는 전쟁을 향해서요.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "이 행렬에는, 이상한 점이 하나 있습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "이제 막 레벨 십이 된 사람이, 섞여 있다는 겁니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "평균 레벨은 사십일.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "기다리는 적은, 상당수가 육십 레벨이었습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "이들은 정말, 이길 수 있다고 믿었을까요?",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "답을 찾으려면, 이십 년쯤 거슬러 올라가야 합니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "이천오년, 게임이 갓 나왔던 때입니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "전사들이 화가 났습니다. 직업이 너무 약해졌다는 거였죠.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그래서 이들이 만든 건, 레벨 일짜리 노움이었습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "작은 노움들은 아이언포지를 향해, 함께 걸었습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "너무 많이 모이는 바람에, 서버가 흔들렸습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "끝까지 남은 사람들은, 계정이 정지됐죠.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "바뀐 건 없었습니다. 그런데 사람들은, 그날을 아직도 이야기합니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "이런 일도 있었습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "외딴 땅을 지키던 거대한 악마를, 누군가 끌고 걷기 시작합니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "목적지는, 스톰윈드였습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "도시는 난장판이 됐고, 결국 운영자가 나서야 했죠.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "전리품은 없었습니다. 남은 건, 잊지 못할 하루였습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그리고 이천십년. 이번엔 머리가 분홍색인 노움들입니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "백오십 명쯤이 모여, 대륙 끝까지 달렸습니다. 유방암 환자를 돕기 위해서요.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "삼 년 뒤에는, 천 명이 됐습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "훗날 개발사는 이 달리기를, 정식 행사로 만들어 줍니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "아무도 시키지 않았습니다. 보상도 없었습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그래도 사람들은, 걸었습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "이천구년. 한 사람이, 이 달리기에 지쳐 버립니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "길드에 들어와, 좋은 장비를 얻고, 떠나는 사람들.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "남겨진 자리를 보며, 그는 다른 걸 꿈꿨습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "오래 함께할 사람들이 있는 곳.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그는 스스로를 왕이라 불렀습니다. 브루노르 왕.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그리고 규칙을 하나 정합니다. 드워프만 받는다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그렇게, 배틀해머 클랜이 태어났습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "십칠 년이 지난, 올해 겨울.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그 드워프들이 다시, 아이언포지에 모였습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "먼저 이백 명이, 오그리마로 향했습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그리고 십이월. 이번엔 이백오십 명입니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "목적지는 썬더 블러프. 높은 절벽 위, 타우렌의 도시죠.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "이들은 몰래 가지 않았습니다. 간다고, 미리 알렸습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그래서 호드도, 이백오십 명이 기다리고 있었습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "싸움이 시작되고, 하필 그때, 왕의 접속이 끊겼다고 합니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그래도 드워프들은, 물러서지 않았습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "누가 이겼는지는, 지금도 말이 엇갈립니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "다만 드워프들은 이 싸움을, 이렇게 불렀습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "영광스러운 죽음.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "일주일쯤 뒤, 달빛 아래에서 작은 의식이 열립니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "함께 싸워 온 엘프들이, 드워프의 왕에게 투구를 바칩니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "사자심장 투구.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "숲이 위험할 때마다 곁에 서 준 친구에게, 보내는 선물이었죠.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그리고 드워프들은, 다시 길을 나섭니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "이번엔 한 가지를 바꿨습니다. 소문을 흘린 겁니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "다음 목표는, 언더시티다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "호드가 엉뚱한 도시를 지키는 동안, 드워프들은 바다 건너에 있었습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "텅 빈 썬더 블러프. 이들에게 주어진 시간은, 이십 분쯤이었습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그리고 육십 레벨 지원군이 도착합니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "결과는, 또 전멸이었습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그런데 이상하죠. 아무도, 아쉬워하는 것 같지 않습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "여기, 이 길드의 숫자가 있습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "지금은 구백 명이 넘습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "하지만 이 이야기에는, 다른 숫자가 하나 더 있습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "다섯.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "한때 이 길드에 접속하던 사람은, 다섯 명 남짓까지 줄었습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "길드를 만든 왕도, 이천이십이년에 자리에서 물러났죠.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그래도 남은 사람들은, 불을 끄지 않았습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그중에는, 일흔을 넘긴 길드원도 있습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "컴퓨터를 쓸 수 없게 되는 날까지, 함께하겠다고 했죠.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그 다섯 명 뒤로, 한 명씩, 다시 줄을 서기 시작합니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그 줄이, 이백오십 명이 된 겁니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "이제, 처음의 질문으로 돌아가 볼까요.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "이길 수 없는 걸 알면서, 왜 걸었을까요.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "어쩌면 이들은, 이기러 간 게 아니었는지도 모릅니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "함께 걸으러 간 거죠.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "빠르게 달리는 것도, 분명 즐거운 일입니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "하지만 이십 년 뒤에 떠오르는 건, 그날의 딜 순위가 아닐 겁니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "그 길을, 누구와 함께 걸었는지겠죠.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "오늘은 딜미터기를 잠시 끄고, 천천히 걸어 보세요.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "길 위에서 만난 이야기들을, 저희도 계속 전해 드리겠습니다.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  },
+  {
+   "text": "팔로우하고, 함께 걸어 주세요.",
+   "voice_id": "YBRudLRm83BV5Mazcr42",
+   "model": "eleven_v4",
+   "stability": 0.75,
+   "style": 0.0,
+   "speed": 0.95
+  }
+ ]
+}
