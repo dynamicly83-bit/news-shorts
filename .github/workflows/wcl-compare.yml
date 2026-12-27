@@ -1,0 +1,25 @@
+name: 워크래프트 로그 상위·하위 비교
+on:
+  workflow_dispatch:
+    inputs:
+      boss: {description: "보스 번호 (비우면 첫 보스)", required: false, default: ""}
+permissions:
+  contents: write
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: 비교하기
+        env:
+          WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
+          WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
+          WCL_BOSS: ${{ github.event.inputs.boss }}
+        run: python3 pipeline/wcl_compare.py jobs/game-wowf-rotation-long
+      - name: 결과 올리기
+        run: |
+          git config user.name "news-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add jobs/game-wowf-rotation-long
+          git diff --cached --quiet || (git commit -m "딜사이클 비교 결과" && git pull --rebase && git push)
