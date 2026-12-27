@@ -1,0 +1,10 @@
+Fury 6
+Retribution 6
+Marksmanship 6
+Subtlety 6
+Shadow 6
+Enhancement 6
+Arcane 6
+Affliction 6
+Feral 6
+{'순위': 24.1, '정보': 1.0, '순서': 2.0}
