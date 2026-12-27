@@ -20,28 +20,35 @@ def thumbs():
     txt(d, 640, 245, "비밀퀘로 에픽 검을", font("Black", 118), sw=12); txt(d, 640, 398, "얻을 수 있다고?", font("Black", 118), (255, 221, 70), sw=12)
     t = tooltip("tor", upto=8, fs=30, w=640).crop((0, 0, 820, 400)); t = tooltip("tor", (10,), 1, fs=62, w=640)
     k = Image.new("RGBA", (900, 190), (0, 0, 0, 0)); e = ImageDraw.Draw(k); e.rounded_rectangle((180, 6, 890, 182), 16, fill=(7, 11, 33, 240), outline=(183, 82, 255), width=5); k.paste(Image.open(C + r.TIPS["tor"][2]).convert("RGB").resize((166, 166), Image.LANCZOS), (6, 11)); e.rectangle((4, 9, 174, 179), outline=(183, 82, 255), width=5)
-    e.text((215, 22), "[Eluvi'tor]", font=font("Black", 66), fill=(200, 110, 255)); e.text((215, 112), "아이템 레벨 52 · 요구 레벨 55", font=font("Bold", 42), fill=GOLD); im.alpha_composite(k, (190, 500))
+    e.text((215, 22), "[Eluvi'tor]", font=font("Black", 66), fill=(200, 110, 255)); e.text((215, 112), "아이템 레벨 52 · 요구 레벨 55", font=font("Bold", 42), fill=GOLD); r.cent(im, r.big("tor", 780, 0, (130, 50, 230)), 650, 572)
     im.convert("RGB").save(J + "/../game-wowf-eluvitor-long/thumb.jpg", quality=93)
     im = cover(b, W, H).convert("RGBA"); d = ImageDraw.Draw(im); pillc(d, 540, 420, "숨겨진 비밀 퀘스트", font("Black", 60), (25, 110, 215))
-    txt(d, 540, 600, "비밀퀘로", font("Black", 180), sw=14); txt(d, 540, 800, "에픽 검?!", font("Black", 180), (255, 221, 70), sw=14); s = k.resize((860, 182), Image.LANCZOS); im.alpha_composite(s, (110, 1010)); pillc(d, 540, 1300, "1분 공략", font("Black", 72), (0, 0, 0, 200), (255, 221, 70)); txt(d, 540, 1440, "횃불 하나로 시작", font("Black", 74), (255, 80, 70), sw=8)
+    txt(d, 540, 600, "비밀퀘로", font("Black", 180), sw=14); txt(d, 540, 800, "에픽 검?!", font("Black", 180), (255, 221, 70), sw=14); r.cent(im, r.big("tor", 940, 0, (130, 50, 230)), 540, 1090); pillc(d, 540, 1345, "1분 공략", font("Black", 72), (0, 0, 0, 200), (255, 221, 70)); txt(d, 540, 1480, "횃불 하나로 시작", font("Black", 74), (255, 80, 70), sw=8)
     im.convert("RGB").save(J + "/thumb.jpg", quality=93)
 def tipc(k, hi=()):
     im = Image.new("RGBA", (W, PH), (0, 0, 0, 0)); t = tooltip(k, hi, fs=35, w=740); m = min(960 / t.width, 960 / t.height); t = t.resize((int(t.width * m), int(t.height * m)), Image.LANCZOS); im.alpha_composite(t, ((W - t.width) // 2, (PH - t.height) // 2)); return im
+def sword():
+    im = Image.new("RGBA", (W, PH), (0, 0, 0, 0)); d = ImageDraw.Draw(im); r.cent(im, r.big("tor", 960, 0, (130, 60, 225)), 540, 380); txt(d, 540, 720, "엘루비토르", serif("Black", 150), (205, 130, 255), 5); return im
 def lab(s):
     im = Image.new("RGBA", (W, PH), (0, 0, 0, 0)); pillc(ImageDraw.Draw(im), 540, 70, s, font("Black", 50), (10, 12, 24, 220), GOLD); return im
+def pic(k):
+    im = Image.new("RGBA", (W, PH), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if k == "wisp": r.cent(im, r.big("wisp", 820), 540, 430); txt(d, 540, 850, "셴도레이 위습", serif("Black", 92), (200, 243, 255), 4)
+    else: r.cent(im, r.big("wisp", 480), 540, 280); r.cent(im, r.big("tor", 900, 0, (120, 50, 210)), 540, 640)
+    return im
 def dia():
     a = r.diagram(1).crop((230, 210, 1690, 810)); a = a.resize((1040, int(600 * 1040 / 1460)), Image.LANCZOS); im = Image.new("RGBA", (W, PH), (0, 0, 0, 0)); im.alpha_composite(a, (20, 270)); return im
 #  문장: [(원본, 초, 중심x, y시작, 덮는 그림, 흐리게, 밝기)]
 S = {2: [("KL", 1482, .5, .02, lambda: tipc("tor", (10,)), 1, 1)], 3: [("DC", 230, .5, .06, lambda: lab("그늘숲 · 비운의 최후"), 0, 1.15), ("DC", 263, .5, .06, lambda: lab("밤의 감시자의 횃불"), 0, 1.1)],
  4: [("HS", 197, .5, .1, lambda: lab("제프라스 섬 폐허"), 0, 1.3), ("HS", 245.5, .45, .1, lambda: lab("고대의 칼자루"), 0, 1.3)], 5: [("HS", 440, .5, .05, lambda: tipc("ana"), 1, 1)],
  6: [("KL", 566, .5, .02, lambda: lab("명가 영혼"), 0, 1.1), ("KL", 730, .5, .02, lambda: lab("네 명이 동시에!"), 0, 1.1)], 7: [("KL", 1198, .5, .02, lambda: lab("하이잘 산"), 0, 1), ("KL", 1332, .5, .02, lambda: lab("혈투의 전장"), 0, 1.1)],
- 8: [("KL", 1476, .5, .02, lambda: lab("용 · 알타이루스"), 0, 1.4)], 9: [("KL", 1464, .5, .02, dia, 1, 1)], 10: [("KL", 1484, .5, .02, lambda: tipc("tor", (0,)), 1, 1)], 11: [("KL", 1512, .5, .02, lambda: lab("좌표와 순서는 본편에서"), 0, 1.2)]}
+ 8: [("KL", 1476, .5, .02, lambda: lab("용 · 알타이루스"), 0, 1.4)], 9: [("KL", 1464, .5, .02, dia, 1, 1)], 10: [("KL", 1484, .5, .02, lambda: sword(), 1, 1)], 11: [("KL", 1200, .5, .02, lambda: pic("wisp"), 1, 1)], 12: [("HS", 199, .5, .05, lambda: pic("both"), 1, 1)]}
 CAP = json.load(open(J + "/caps.json"))
 ENC = ["-c:v", "libx264", "-preset", "fast", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "30"]
 def main(out):
-    thumbs(); vs = [f"{J}/voice/voice_{i:02d}.wav" for i in range(1, 12)]; t = 0; segs = []; ev = []; au = []
+    thumbs(); vs = [f"{J}/voice/voice_{i:02d}.wav" for i in range(1, 13)]; t = 0; segs = []; ev = []; au = []
     for n, v in enumerate(vs, 1):
-        vd = dur(v); d = round((.1 + vd + (1.8 if n == 11 else .22)) * 30) / 30; left = round(d * 30)
+        vd = dur(v); d = round((.1 + vd + (1.8 if n == 12 else .22)) * 30) / 30; left = round(d * 30)
         if n == 1:
             p = T + "/01.mp4"; sh(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", "30", "-i", J + "/thumb.jpg", "-vf", "setsar=1", "-frames:v", str(left), *ENC, p]); segs.append(p)
         else:

@@ -22,6 +22,14 @@ TIPS = {
  "hilt": ("고대의 칼자루", 2, ic("trade_archaeology_engravedscimitarpommel"), [("고대의 칼자루", Q[2]), ("아이템 레벨 1", GOLD), ("퀘스트 아이템", WHT), ('"부서지기 전에는 분명 걸작이었을 무기입니다."', GOLD)]),
  "wisp": ("셴도레이 위습", 1, ic("inv_misc_orb_01"), [("셴도레이 위습", Q[1]), ("전투 애완동물", (157, 157, 157))]),
 }
+def big(n, w, rot=0, glow=None):
+    """실제 게임 모델 이미지(와우헤드)를 크게. glow: 뒤에 깔 빛 색"""
+    a = Image.open(C + f"ev_big_{n}.png").convert("RGBA"); a = a.resize((w, int(a.height * w / a.width)), Image.LANCZOS)
+    if rot: a = a.rotate(rot, Image.BICUBIC, expand=True)
+    if not glow: return a
+    m = 90; o = Image.new("RGBA", (a.width + 2 * m, a.height + 2 * m), (0, 0, 0, 0)); al = Image.new("L", o.size, 0); al.paste(a.getchannel("A"), (m, m)); al = al.filter(ImageFilter.GaussianBlur(34)).point(lambda v: min(255, int(v * 1.5)))
+    o.paste(Image.new("RGBA", o.size, glow + (255,)), (0, 0), al); o.alpha_composite(a, (m, m)); return o
+def cent(im, a, cx, cy): im.alpha_composite(a, (max(0, int(cx - a.width / 2)), max(0, int(cy - a.height / 2))))
 def wrap(d, s, f, w):
     out, cur = [], ""
     for wd in s.split(" "):
@@ -40,7 +48,10 @@ def tooltip(key, hi=(), upto=99, fs=36, w=880):
     else: iw = 0
     im = Image.new("RGBA", (w + iw + 20, max(h, 170)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     if iw:
-        im.paste(Image.open(C + icon).convert("RGB").resize((132, 132), Image.LANCZOS), (6, 6)); d.rounded_rectangle((3, 3, 141, 141), 8, outline=Q[q], width=4)
+        if key in ("tor", "ana"):
+            d.rectangle((6, 6, 138, 138), fill=(16, 12, 34)); g = big(key, 400, 40 if key == "tor" else -40); g = g.crop(g.getbbox()); g.thumbnail((122, 122), Image.LANCZOS); im.alpha_composite(g, (72 - g.width // 2, 72 - g.height // 2))
+        else: im.paste(Image.open(C + icon).convert("RGB").resize((132, 132), Image.LANCZOS), (6, 6))
+        d.rounded_rectangle((3, 3, 141, 141), 8, outline=Q[q], width=4)
     x0 = iw + 10; d.rounded_rectangle((x0, 3, x0 + w, h), 12, fill=(7, 11, 33, 238), outline=(170, 170, 185), width=3); y = 22
     for s, c, f, i in rows:
         a = 255 if not hi or i in hi or i == 0 else 85
@@ -116,17 +127,25 @@ def P(s, sub=None):
 def TP(k, hi=(), upto=99, title=None):
     im = ov()
     if k == "wisp":
-        d = ImageDraw.Draw(im); d.rounded_rectangle((480, 300, 1440, 640), 30, fill=(7, 11, 33, 215), outline=(150, 220, 255), width=4); d.text((960, 430), "셴도레이 위습", font=serif("Black", 120), fill=(190, 240, 255), anchor="mm"); d.text((960, 560), "전투 애완동물 · 함께 받는 보상", font=font("Bold", 46), fill=GOLD, anchor="mm"); return im
+        d = ImageDraw.Draw(im); cent(im, big("wisp", 700), 960, 330); d.text((960, 660), "셴도레이 위습", font=serif("Black", 110), fill=(200, 243, 255), anchor="mm", stroke_width=4, stroke_fill=(0, 20, 40)); d.text((960, 775), "전투 애완동물 · 함께 받는 보상", font=font("Bold", 44), fill=GOLD, anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0)); return im
     t = tooltip(k, hi, upto); m = min(1, 760 / t.height); t = t.resize((int(t.width * m), int(t.height * m)), Image.LANCZOS)
-    y = int((850 - t.height) / 2) + (50 if title else 20); im.alpha_composite(t, (int((W - t.width) / 2) - 60, max(y, 40)))
+    y = int((850 - t.height) / 2) + (50 if title else 20)
+    if k in ("tor", "ana"):
+        im.alpha_composite(t, (W - t.width - 90, max(y, 40))); cent(im, big(k, 800, 24 if k == "tor" else -24, (120, 50, 210) if k == "tor" else (20, 120, 50)), 470, 440); return im
+    im.alpha_composite(t, (int((W - t.width) / 2) - 60, max(y, 40)))
     return im
 def side(k, s=None, sub=None):
     im = ov(); t = tooltip(k, fs=30, w=600); im.alpha_composite(t, (W - t.width - 60, 150));
     if s: pill(im, s, sub)
     return im
 def nm(k):
-    n, q, i, _ = TIPS[k]; im = ov(); d = ImageDraw.Draw(im); im.paste(Image.open(C + i).convert("RGB").resize((230, 230), Image.LANCZOS), (845, 230)); d.rectangle((842, 227, 1078, 463), outline=Q[q], width=6)
+    n, q, i, _ = TIPS[k]; im = ov(); d = ImageDraw.Draw(im); cent(im, big("tor", 1180, 0, (130, 60, 225)), 960, 300)
     d.text((960, 590), n, font=serif("Black", 170), fill=(200, 120, 255), anchor="mm", stroke_width=5, stroke_fill=(20, 0, 40)); d.text((960, 730), "여명을 깨우는 자", font=serif("Bold", 62), fill=(255, 225, 150), anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0)); return im
+def fin(sw):
+    im = ov()
+    if sw: cent(im, big("tor", 1100, 0, (120, 50, 210)), 960, 600); cent(im, big("wisp", 480), 960, 270)
+    else: cent(im, big("wisp", 760), 960, 430)
+    return im
 A5 = [(48.9, 72.7, "48.9, 72.7"), (47.6, 71.9, ""), (50.4, 44.3, "50.4, 44.3"), (66.3, 43.2, "66.3, 43.2"), (59.9, 82.2, "59.9, 82.2")]
 MAT = [(ic("inv_misc_book_07"), "결속의 성서", "1개"), (ic("inv_misc_gem_02"), "온전한 검은 다이아몬드", "1개"), (ic("inv_enchant_shardbrilliantlarge"), "눈부신 큰 결정", "2개"), (ic("inv_misc_gem_topaz_01"), "신비한 수정", "1개")]
 L = {
@@ -166,11 +185,11 @@ L = {
  42: [B("KL", 1412, lambda: grid([(ic("trade_archaeology_engravedscimitarpommel"), "결속된 칼자루", "바닥에 놓기"), (ic("inv_sword_1h_skybornec60_b_01"), "엘루비아나", "한 사람"), (ic("inv_sword_01"), "쿠엘세라", "다른 한 사람")], "필요한 건 세 가지"))],
  43: [B("KL", 1376, lambda: diagram(0))], 44: [V("KL", 1464, 1, lambda: P("냉기 숨결은 딱 한 번"))], 45: [B("KL", 1478, lambda: diagram(1))],
  46: [B("KL", 1488, lambda: TP("tor"))], 47: [B("KL", 1197.5, lambda: TP("wisp"))], 48: [B("KL", 1502, lambda: TP("tor", (10,)))],
- 49: [M(331, [(12.4, 31.8, "조람 해안")], 30, 38, 1.4, 1, lambda: P("위습이 빛나는 곳", "잿빛 골짜기")), M(618, [(53.6, 43.2, "켈테릴 호수")], 52, 45, 1.4, 1, lambda: P("위습이 빛나는 곳", "여명의 설원"))],
- 50: [V("KF", 1510)],
+ 49: [B("KL", 1200, lambda: TP("wisp"), .8), M(331, [(12.4, 31.8, "조람 해안")], 30, 38, 1.4, 1, lambda: P("위습이 빛나는 곳", "잿빛 골짜기")), M(618, [(53.6, 43.2, "켈테릴 호수")], 52, 45, 1.4, 1, lambda: P("위습이 빛나는 곳", "여명의 설원"))],
+ 50: [B("HS", 199, lambda: fin(1))], 51: [B("HS", 204, lambda: fin(0))],
 }
 CH = {7: "미리 준비할 것", 13: "1단계 · 제프라스 섬", 20: "2단계 · 물구슬과 고서", 27: "3단계 · 정화 재료", 33: "4단계 · 혈투의 전장", 38: "쿠엘세라 구하는 법", 41: "마지막 · 용의 숨결", 48: "마무리"}
-LEAD = {1: .8, 7: .5, 13: .5, 20: .5, 27: .5, 33: .5, 38: .5, 41: .5, 48: .5}; PAD = {1: .9, 6: .6, 19: .6, 45: .5, 46: .8, 50: 2.6}
+LEAD = {1: .8, 7: .5, 13: .5, 20: .5, 27: .5, 33: .5, 38: .5, 41: .5, 48: .5}; PAD = {1: .9, 6: .6, 19: .6, 45: .5, 46: .8, 49: .7, 50: .9, 51: 3.2}
 def sh(a): r = subprocess.run(a, capture_output=True, text=True); assert r.returncode == 0, r.stderr[-900:]
 ENC = ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "15", "-pix_fmt", "yuv420p", "-r", str(FPS)]
 def still(img, d, out, z=.05, o=None):
@@ -187,7 +206,7 @@ def size(f):
 def piece(sc, n, d, out):
     chap = [v for k, v in CH.items() if k <= n]; o = None; kind = sc[0]
     fn = sc[7] if kind == "M" else sc[4]; o = fn() if fn else ov()
-    if chap and kind != "X": chapter(o, chap[-1])
+    if chap and n < 50 and n not in (19, 46, 48): chapter(o, chap[-1])
     if kind == "M":
         still(mapimg(sc[1], *sc[3:7]), d, out, .035, o); return
     png = out[:-4] + ".png"; o.save(png); f, x, y, w = SRC[sc[1]]; iw, ih = size(C + f); cw = int(iw * w) // 2 * 2; ch = int(cw * 9 / 16) // 2 * 2; br = sc[5]
