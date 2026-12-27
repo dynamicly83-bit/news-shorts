@@ -71,7 +71,7 @@ for p in range(1, 41):
                     if key in low and isinstance(pc, (int, float)) and LO <= pc <= HI and ch["name"] not in seen:
                         seen.add(ch["name"]); low[key].append({"name": ch["name"], "code": rp["code"], "fight": f["fightID"], "dps": ch["amount"], "ilvl": ch.get("bracketData") or 0, "dur": f.get("duration") or 0, "pct": pc})
     if p % 3 == 1: print("공대", nrep, {k[1]: len(v) for k, v in low.items()}, flush=True)
-    if all(len(v) >= WANT for v in low.values()) or nrep >= 130 or time.time() - T0 > 170 * 60: break
+    if all(len(v) >= WANT for v in low.values()) or nrep >= 70: break
 print("공대", nrep, {k[1]: len(v) for k, v in low.items()}, flush=True); res["reports"] = nrep
 st8 = {sp: {"A": [], "B": [], "used": set(), "top": iter(tops[sp])} for sp in SPECS}
 def one(sp):

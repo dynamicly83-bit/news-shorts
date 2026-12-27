@@ -1,3 +1,0 @@
-공대 10 {'Fury': 7, 'Retribution': 2, 'Marksmanship': 2, 'Subtlety': 1, 'Shadow': 2, 'Enhancement': 2, 'Arcane': 3, 'Affliction': 4, 'Feral': 1}
-공대 40 {'Fury': 8, 'Retribution': 5, 'Marksmanship': 4, 'Subtlety': 4, 'Shadow': 3, 'Enhancement': 2, 'Arcane': 11, 'Affliction': 8, 'Feral': 3}
-리셋까지 대기 10:42 {'limitPerHour': 1000, 'pointsSpentThisHour': 957.09, 'pointsResetIn': 3580} {'순위': 1.0, '공대': 135.4}
