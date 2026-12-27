@@ -7,7 +7,7 @@ J = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, J + "/../game
 from render import font, serif, sh, dur, C, GOLD, WHT, ENC, W, H, FPS
 T = "/tmp/dw/seg"; os.makedirs(T, exist_ok=True); RED = (255, 80, 70); PINK = (255, 140, 205)
 SRC = {"D": ("dm_march.mp4", 0, 0, 1), "D1": ("dm_march.mp4", .28, .12, .55), "D2": ("dm_march.mp4", .2, .25, .62), "D3": ("dm_march.mp4", .1, .1, .8), "DL": ("dm_march.mp4", 0, .2, .62),
- "G": ("G_jxPxyLiO4.mp4", .2, .07, .64), "P": ("p6Qe7zlQPgc.mp4", .1, .0, .74), "PZ": ("p6Qe7zlQPgc.mp4", .22, .08, .56), "E": ("ReoSdugH82I.mp4", .0, .0, .76), "ER": ("ReoSdugH82I.mp4", .24, .0, .76),
+ "G": ("G_jxPxyLiO4.mp4", .2, .07, .64), "P": ("p6Qe7zlQPgc.mp4", .1, .0, .74), "PZ": ("p6Qe7zlQPgc.mp4", .22, .08, .56), "E": ("ReoSdugH82I.mp4", .0, .0, .76), "ER": ("ReoSdugH82I.mp4", .24, .0, .68), "ON": ("OqyNpTiYqSw.mp4", .33, .06, .48), "EC": ("ReoSdugH82I.mp4", .17, .12, .55),
  "N": ("B1CIafZpmNM.mp4", .14, .08, .72), "NZ": ("B1CIafZpmNM.mp4", .27, .28, .46), "A": ("AMXWSM_CKyY.f298.mp4", .25, .04, .62), "AC": ("AMXWSM_CKyY.f298.mp4", .25, .1, .56), "W": ("w28SuGXt6aU.mp4", .27, .1, .62), "K": ("3-rCfi11jIM.mp4", .16, .1, .6)}
 def ov(): return Image.new("RGBA", (W, H), (0, 0, 0, 0))
 def tx(d, x, y, s, f, c=WHT, sw=4, a="mm"): d.text((x, y), s, font=f, fill=c, anchor=a, stroke_width=sw, stroke_fill=(0, 0, 0))
@@ -36,7 +36,7 @@ JOB = [("내 캐릭터", (199, 156, 110)), ("도적", (255, 245, 105)), ("마법
 def meter(mode):
     st = {}
     def f(k, i):
-        if not st: st["b"] = bgframe("G", 65, .4, 14 if mode != "old" else 26)
+        if not st: st["b"] = bgframe("EC", 660, .6, 14 if mode != "old" else 26)
         im = st["b"].copy(); d = ImageDraw.Draw(im); e = 1 - (1 - k) ** 2
         if mode == "time":
             a = int(1100 - 780 * e); tx(d, 960, 300, "던전 기록", serif("Black", 90), GOLD); tx(d, 960, 500, f"{a // 60:02d}:{a % 60:02d}", font("Black", 280), WHT, 8); return np.array(im)
@@ -49,7 +49,7 @@ def meter(mode):
             if fade > .03: tx(d, x0 + 26, y + 46, f"{j + 1}. {nm}", font("Black", 48), g, 3, "lm"); tx(d, x0 + 1140, y + 46, f"{int(1500 * v):,}", font("Black", 48), g, 3, "rm")
         if mode == "off": return (np.array(im) * max(0, 1 - k * 1.8)).astype(np.uint8)
         return np.array(im)
-    f.key = ("meter3", mode); return f
+    f.key = ("meter4", mode); return f
 def route(mp, pts, a, b, cx, cy, zm, col=(255, 70, 50), curve=0.0, more=()):
     """실제 게임 지도 위로 이동선이 그어진다"""
     st = {}
@@ -62,13 +62,14 @@ def route(mp, pts, a, b, cx, cy, zm, col=(255, 70, 50), curve=0.0, more=()):
         im = st["im"].copy(); d = ImageDraw.Draw(im); L = st["L"]; e = min(1, max(0, (k - .08) / .7)); n = max(2, int(len(L) * e))
         if len(pts) > 1: d.line(L[:n], fill=(30, 10, 5), width=20, joint="curve"); d.line(L[:n], fill=col, width=11, joint="curve")
         def pin(p, s, c=(255, 226, 120)):
+            if not s: return
             d.ellipse((p[0] - 17, p[1] - 17, p[0] + 17, p[1] + 17), fill=col, outline=WHT, width=5); g = font("Black", 50); w = d.textlength(s, font=g); bx = min(max(p[0] - w / 2 - 20, 20), W - w - 60); by = p[1] - 100 if p[1] > 130 else p[1] + 34; d.rounded_rectangle((bx, by, bx + w + 40, by + 70), 14, fill=(12, 10, 8)); d.text((bx + 20, by + 2), s, font=g, fill=c)
         if len(pts) > 1:
             pin(L[0], a); x, y = L[n - 1]; d.ellipse((x - 20, y - 20, x + 20, y + 20), fill=WHT, outline=col, width=6)
             if e > .9: pin(L[-1], b)
         for p, s, c in st["more"]: pin(p, s, c)
         return np.array(im)
-    f.key = ("route4", mp, pts, a, b, cx, cy, zm, col, curve, more); return f
+    f.key = ("route5", mp, pts, a, b, cx, cy, zm, col, curve, more); return f
 G0 = np.zeros((121, 121), np.float32); yy, xx = np.mgrid[-60:61, -60:61]; G0 = np.exp(-(xx ** 2 + yy ** 2) / 330.) + .9 * np.exp(-(xx ** 2 + yy ** 2) / 22.)
 def torches(a, b, hold=0.0):
     """횃불 a개 → b개. 앞줄 다섯 명 뒤로 줄이 길어진다"""
@@ -94,9 +95,9 @@ def versus():
     st = {}
     def f(k, i):
         if not st:
-            a = np.array(bgframe("D", 12, 1.15, 0)); b = np.array(bgframe("K", 238, 1.1, 0)); t = np.array([.62, .8, 1.35], np.float32), np.array([1.4, .62, .55], np.float32); o = np.clip(a * t[0], 0, 255); o[:, 960:] = np.clip(b[:, 480:1440] * t[1], 0, 255); st["b"] = Image.fromarray((o * .72).astype(np.uint8))
+            a = np.array(bgframe("D", 12, 1.15, 0)); b = np.array(bgframe("E", 90, .9, 0)); t = np.array([.62, .8, 1.35], np.float32), np.array([1.4, .62, .55], np.float32); o = np.clip(a * t[0], 0, 255); o[:, 960:] = np.clip(b[:, 480:1440] * t[1], 0, 255); st["b"] = Image.fromarray((o * .72).astype(np.uint8))
         im = st["b"].copy(); d = ImageDraw.Draw(im); e = 1 - (1 - min(1, k / .3)) ** 3; d.polygon([(945, 0), (985, 0), (975, H), (935, H)], fill=(235, 205, 120)); tx(d, 480 - 500 * (1 - e), 400, "250", font("Black", 300), WHT, 8); tx(d, 1440 + 500 * (1 - e), 400, "250", font("Black", 300), WHT, 8); tx(d, 480 - 500 * (1 - e), 620, "드워프", serif("Black", 100), (170, 205, 255), 5); tx(d, 1440 + 500 * (1 - e), 620, "호드", serif("Black", 100), (255, 165, 150), 5); return np.array(im)
-    f.key = ("vs2",); return f
+    f.key = ("vs3",); return f
 def clock():
     st = {}
     def f(k, i):
@@ -145,8 +146,8 @@ def fadeNames():
 V = lambda s, ss, w=1, o=None, br=1.0, sp=1.0: ("V", s, ss, w, o, br, sp); B = lambda s, ss, o, w=1: ("B", s, ss, w, o, 1.0, 1.0)
 F = lambda fn, w=1: ("F", fn, 0, w, None); I = lambda n, cx, cy, zm, w=1, o=None, dz=.06: ("I", n, 0, w, o, cx, cy, zm, dz)
 IF, SW, BL, BB, UC = (478, 372), (430, 500), (575, 545), (450, 622), (455, 170); wT, wO, wU, wI = (205, 358), (311, 290), (747, 200), (762, 345)
-L = {1: [F(meter("time"))], 2: [F(meter("dps"))], 3: [F(meter("dps2"))], 4: [V("G", 61, 1, None, 1.0), V("G", 66, 1)], 5: [F(meter("off"), .9), V("D2", 4, 1, None, 1.35)], 6: [V("D", 5.5, 1, None, 1.4)], 7: [I("dm_tb_dist", .5, .42, 1.12)],
- 8: [V("D3", 9, 1, None, 1.4)], 9: [V("D1", 12, 1, tag("레벨 10도 이 줄에 있습니다"), 1.45)], 10: [B("D", 15, big("41", "드워프들의 평균 레벨"))], 11: [B("K", 235, big("60", "기다리는 호드", RED))], 12: [V("D2", 18, 1, None, 1.4)], 13: [V("D3", 21, 1, None, 1.35)],
+L = {1: [F(meter("time"))], 2: [F(meter("dps"))], 3: [F(meter("dps2"))], 4: [V("ON", 452, 1, None, 1.2), V("ON", 360, 1, None, 1.2)], 5: [F(meter("off"), .9), V("D2", 4, 1, None, 1.35)], 6: [V("D", 5.5, 1, None, 1.4)], 7: [I("dm_tb_dist", .5, .42, 1.12)],
+ 8: [V("D3", 9, 1, None, 1.4)], 9: [V("D1", 12, 1, tag("레벨 10도 이 줄에 있습니다"), 1.45)], 10: [B("D", 15, big("41", "드워프들의 평균 레벨"))], 11: [B("E", 90, big("60", "기다리는 호드", RED))], 12: [V("D2", 18, 1, None, 1.4)], 13: [V("D3", 21, 1, None, 1.35)],
  14: [B("N", 30, big("2005년", "작은 노움들의 항의"))], 15: [B("N", 100, big("전사", "직업이 약해졌다", (199, 156, 110)))], 16: [V("NZ", 18, 1, tag("레벨 1 노움"), 1.05)], 17: [F(route("dm_map_1_jpg", ((250, 480), (330, 440), (430, 350), (530, 235)), "출발", "아이언포지", 400, 340, 1.5))],
  18: [F(lagf("N", 60))], 19: [F(stamp("계정 정지", "N", 72))], 20: [V("N", 50, 1), I("dm_if_cine", .4, .45, 1.15)],
  21: [I("dm_kazzak_old", .5, .5, 1.05)], 22: [I("dm_kazzak_hs", .5, .3, 1.0, 1, tag("군주 카자크", RED), .1)], 23: [F(route("dm_map_ek", (BL, (515, 548), SW), "저주받은 땅", "스톰윈드", 500, 520, 2.6))], 24: [V("N", 178, 1), I("dm_kazzak_hs", .5, .27, 1.35, .9)], 25: [I("dm_kazzak_old", .5, .45, 1.3)],
@@ -154,9 +155,9 @@ L = {1: [F(meter("time"))], 2: [F(meter("dps"))], 3: [F(meter("dps2"))], 4: [V("
  32: [I("dm_if_gate", .45, .5, 1.05)], 33: [F(fadeNames())], 34: [I("dm_if_tcg", .6, .62, 1.0)], 35: [V("A", 1405, 1, None, 1.1)], 36: [B("AC", 146, big("브루노르 왕", "2009년, 클랜을 세운 사람", GOLD, 400, 180))], 37: [V("AC", 146, 1, tag("가입 조건 · 드워프만"))], 38: [V("G", 1, 1, tag("배틀해머 클랜"), 1.15)],
  39: [I("dm_if_kit", .28, .5, 1.0)], 40: [V("G", 5, 1, tag("실제 집결 장면 · 아이언포지"), 1.15)], 41: [F(route("dm_map_w1", (wI, wO), "아이언포지", "오그리마", 520, 330, 1.35, curve=-.16))], 42: [V("D", 23, 1, tag("2026년 12월"), 1.4)], 43: [I("dm_tb_tcg", .5, .42, 1.05), V("W", 86, 1, None, 1.45)], 44: [F(route("dm_map_215_jpg", ((700, 418), (505, 400), (430, 330), (405, 225)), "드워프", "썬더 블러프", 470, 320, 1.5))], 45: [F(versus())],
  46: [B("D", 30, big("접속 끊김", "전투 도중, 드워프의 왕", RED, 400, 190))], 47: [V("D2", 27, 1, None, 1.45)], 48: [V("D3", 33, 1, None, 1.4)], 49: [V("D1", 38, 1, None, 1.2)], 50: [F(lambda k, i: TITLE(k, "영광스러운 죽음"))],
- 51: [V("P", 216, 1, None, 1.25)], 52: [V("P", 330, 1, None, 1.25)], 53: [B("P", 430, tip)], 54: [V("P", 560, 1, None, 1.25)], 55: [V("G", 14, 1, None, 1.15)], 56: [F(rumor())], 57: [F(route("dm_map_w1", (wU,), "", "", 640, 270, 1.6, more=((wU, "언더시티", (255, 130, 120)),)))], 58: [F(route("dm_map_w1", (wI, wT), "", "드워프", 500, 310, 1.35, (90, 160, 255), -.14, ((wU, "호드", (255, 130, 120)),)))],
- 59: [V("W", 92, .9, None, 1.5), F(clock())], 60: [B("K", 240, big("60레벨 지원군", "20분 뒤", RED, 400, 170))], 61: [V("E", 88, 1, None, .95)], 62: [V("D3", 40, 1, None, 1.35)],
- 63: [F(count(0, 0, "", WHT, "", None))], 64: [F(count(0, 967, "2026년 12월, 배틀해머 클랜", GOLD, "명", "G", 8))], 65: [F(count(967, 5, "", WHT, "", None, pw=1.3))], 66: [F(count(5, 5, "", (255, 170, 80), "", None, fs=420))], 67: [F(torches(5, 5))], 68: [I("dm_if_hs", .5, .45, 1.1)], 69: [F(torches(5, 5))], 70: [V("A", 1415, 1, tag("일흔을 넘긴 길드원"), 1.1)], 71: [V("A", 1450, 1, None, 1.1)],
+ 51: [V("P", 216, 1, None, 1.25)], 52: [V("P", 330, 1, None, 1.25)], 53: [B("P", 430, tip)], 54: [V("P", 772, 1, None, 1.25)], 55: [V("G", 14, 1, None, 1.15)], 56: [F(rumor())], 57: [F(route("dm_map_w1", (wU,), "", "", 720, 250, 1.9, more=((wU, "언더시티", (255, 130, 120)),)))], 58: [F(route("dm_map_w1", (wI, wT), "", "드워프", 500, 310, 1.35, (90, 160, 255), -.14, ((wU, "호드", (255, 130, 120)),)))],
+ 59: [V("W", 92, .9, None, 1.5), F(clock())], 60: [B("E", 84, big("60레벨 지원군", "20분 뒤", RED, 400, 170))], 61: [V("E", 88, 1, None, .95)], 62: [V("D3", 40, 1, None, 1.35)],
+ 63: [F(lambda k, i: TITLE(k, "길드원  ?"))], 64: [F(count(0, 967, "2026년 12월, 배틀해머 클랜", GOLD, "명", "G", 8))], 65: [F(count(967, 14, "", WHT, "", None, pw=1.15))], 66: [F(count(5, 5, "", (255, 170, 80), "", None, fs=420))], 67: [F(torches(5, 5))], 68: [I("dm_if_hs", .5, .45, 1.1)], 69: [F(torches(5, 5))], 70: [V("A", 1415, 1, None, 1.1)], 71: [V("A", 1450, 1, None, 1.1)],
  72: [F(torches(5, 60, .1))], 73: [F(torches(60, 250), .8), V("D", 5, 1, None, 1.4)], 74: [V("D3", 6, 1, None, 1.4)], 75: [V("D2", 36, 1, None, 1.4)], 76: [V("P", 250, 1, None, 1.25)], 77: [V("ER", 98, 1)], 78: [F(meter("dps3"))], 79: [F(meter("old"))], 80: [V("P", 800, 1, None, 1.25)],
  81: [V("ER", 6, 1)], 82: [V("E", 57, 1)], 83: [V("D", 9, 1, None, 1.35)]}
 def TITLE(k, s):
@@ -198,5 +199,5 @@ def main(out):
     for v, s in au: a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", v, "-f", "f32le", "-ac", "1", "-ar", "48000", "-"], capture_output=True).stdout, np.float32); i = int(s * 48000); mix[i:i + len(a)] += a
     mix.tofile("/tmp/dw/v.f32"); g = "1"
     for a, b in DIP: x, y = tl[a][0], sum(tl[b]); g += f"-0.45*clip((t-{x:.2f})/1.5,0,1)*clip(({y + 1.5:.2f}-t)/1.5,0,1)"
-    sh(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "/tmp/dw/l.txt", "-f", "f32le", "-ar", "48000", "-ac", "1", "-i", "/tmp/dw/v.f32", "-i", r.MUS, "-filter_complex", f"[0:v]ass=/tmp/dw/s.ass,fade=t=in:d=0.6,fade=t=out:st={t - 1.8:.2f}:d=1.8[v];[1:a]loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000[a];[2:a]loudnorm=I=-28:TP=-6:LRA=7,aresample=48000,volume='{g}':eval=frame,afade=t=in:d=1.5,afade=t=out:st={t - 3.2:.2f}:d=3.2[m];[a][m]amix=inputs=2:duration=first:normalize=0[x]", "-map", "[v]", "-map", "[x]", "-t", f"{t:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out]); print("\n완성", round(t / 60, 2), "분")
+    sh(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "/tmp/dw/l.txt", "-f", "f32le", "-ar", "48000", "-ac", "1", "-i", "/tmp/dw/v.f32", "-i", r.MUS, "-filter_complex", f"[0:v]ass=/tmp/dw/s.ass,fade=t=in:d=0.6,fade=t=out:st={t - 1.8:.2f}:d=1.8[v];[1:a]loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000[a];[2:a]loudnorm=I=-28:TP=-6:LRA=7,aresample=48000,volume='{g}':eval=frame,afade=t=in:d=1.5,afade=t=out:st={t - 3.2:.2f}:d=3.2[m];[a][m]amix=inputs=2:duration=first:normalize=0[x]", "-map", "[v]", "-map", "[x]", "-t", f"{t:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out]); print("\n완성", round(t / 60, 2), "분")
 if __name__ == "__main__": main(sys.argv[1])
