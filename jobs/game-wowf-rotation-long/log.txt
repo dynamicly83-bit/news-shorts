@@ -1,0 +1,28 @@
+요청 한도, 10분 대기 10:55
+요청 한도, 10분 대기 11:05
+요청 한도, 10분 대기 11:15
+요청 한도, 10분 대기 11:25
+요청 한도, 10분 대기 11:35
+Fury KR 684
+Retribution KR 772
+Marksmanship KR 969
+Subtlety KR 968
+Shadow KR 476
+Enhancement KR 906
+Arcane KR 1046
+Affliction KR 1312
+Feral KR 413
+구조 {'id': 25, 'guid': 2223454, 'type': 'Warrior', 'icon': 'Warrior-Fury', 'itemLevel': 61, 'total': 97391, 'activeTime': 131453, 'activeTimeReduced': 131453, 'blocked': 3, 'abilities': "[{'guid': 1, 'name': 'Melee', 'total': 23369, 'type': 1, 'icon': 'inv_axe_02.jpg'}, {'guid': 1680, 'name': 'Whirlwind', 'total': 14604, 'type': 1, 'icon': 'ability_whirlwind.jpg'}, {'guid': 23894, 'name': 'Bloodthirst (Rank 4)', 'total': 14303, 'type': 1, 'icon': 'spell_nature_bloodlust.jpg'}, {'gui", 'damageAbilities': '[]', 'targets': "[{'name': 'Bandalar, Summit Guardian', 'total': 70595, 'type': 'Boss'}, {'name': 'Treant', 'total': 26796, 'type': 'NPC'}]", 'talents': '[]', 'gear': "[{'id': 22411, 'slot': 0, 'quality': 3, 'icon': 'inv_helmet_01.jpg', 'name': 'Helm of the Executioner', 'itemLevel': 63}, {'id': 15411, 'slot': 1, 'quality': 3, 'icon': 'inv_jewelry_talisman_07.jpg', 'name': 'Mark of Fordring', 'itemLevel': 63, 'permanentEnchant': 856, 'permanentEnchantName': 'Stren"} 
+시전 [{'name': 'Execute (Rank 5)', 'guid': 20662, 'actor': 25, 'type': 1, 'actorName': '그소문아세요 연개소문', 'actorIcon': 'Warrior', 'actorType': 'Warrior', 'total': 4, 'abilityIcon': 'inv_sword_48.jpg', 'hitCount': 4, 'tickCount': 0, 'tickMissCount': 0, 'missCount': 0, 'multistrikeHitCount': 0, 'multistrikeTickCount': 0, 'multistrikeMissCount': 0, 'multistrikeTickMissCount': 0, 'critHitCount': 0, 'critTickCount': 0, 'sources': [{'name': '그소문아세요 연개소문', 'total': 4, 'type': 'Warrior', 'icon': 'Warrior-Fury'}] 
+디버프 {'auras': [], 'totalTime': 132974, 'useTargets': True, 'startTime': 0, 'endTime': 8374031, 'logVersion': 17, 'gameVersion': 7}
+바퀴 1 {'Fury': 1, 'Retribution': 1, 'Marksmanship': 1, 'Subtlety': 1, 'Shadow': 1, 'Enhancement': 1, 'Arcane': 1, 'Affliction': 1, 'Feral': 1} 11:46
+바퀴 2 {'Fury': 2, 'Retribution': 2, 'Marksmanship': 2, 'Subtlety': 2, 'Shadow': 2, 'Enhancement': 2, 'Arcane': 2, 'Affliction': 2, 'Feral': 2} 11:47
+바퀴 3 {'Fury': 3, 'Retribution': 3, 'Marksmanship': 3, 'Subtlety': 3, 'Shadow': 3, 'Enhancement': 3, 'Arcane': 3, 'Affliction': 3, 'Feral': 3} 11:47
+바퀴 4 {'Fury': 4, 'Retribution': 4, 'Marksmanship': 4, 'Subtlety': 4, 'Shadow': 4, 'Enhancement': 4, 'Arcane': 4, 'Affliction': 4, 'Feral': 4} 11:47
+바퀴 5 {'Fury': 5, 'Retribution': 5, 'Marksmanship': 5, 'Subtlety': 5, 'Shadow': 5, 'Enhancement': 5, 'Arcane': 5, 'Affliction': 5, 'Feral': 5} 11:48
+바퀴 6 {'Fury': 6, 'Retribution': 6, 'Marksmanship': 6, 'Subtlety': 6, 'Shadow': 6, 'Enhancement': 6, 'Arcane': 6, 'Affliction': 6, 'Feral': 6} 11:48
+리셋까지 대기 11:48 {'limitPerHour': 1000, 'pointsSpentThisHour': 880.89, 'pointsResetIn': 3394} {'순위': 1.0, '지역': 1.5, '피해': 4.0, '상세': 2.0}
+바퀴 7 {'Fury': 7, 'Retribution': 7, 'Marksmanship': 7, 'Subtlety': 7, 'Shadow': 7, 'Enhancement': 7, 'Arcane': 7, 'Affliction': 7, 'Feral': 7} 12:45
+바퀴 8 {'Fury': 8, 'Retribution': 8, 'Marksmanship': 8, 'Subtlety': 8, 'Shadow': 8, 'Enhancement': 8, 'Arcane': 8, 'Affliction': 8, 'Feral': 8} 12:46
+바퀴 9 {'Fury': 9, 'Retribution': 9, 'Marksmanship': 9, 'Subtlety': 9, 'Shadow': 9, 'Enhancement': 9, 'Arcane': 9, 'Affliction': 9, 'Feral': 9} 12:46
+바퀴 10 {'Fury': 10, 'Retribution': 10, 'Marksmanship': 10, 'Subtlety': 10, 'Shadow': 10, 'Enhancement': 10, 'Arcane': 10, 'Affliction': 10, 'Feral': 10} 12:46
