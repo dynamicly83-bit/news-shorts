@@ -22,7 +22,7 @@ TT = {"ragep": ["사용 효과: 20초 동안 분노가 45~75만큼,", "힘이 60
  "wrack": ["집중 (6초) · 마나 200", "정신을 집중하는 동안 자신의 생명력 착취,", "부패, 고통의 파멸이 피해를 입히는 속도가", "100%만큼 증가합니다."], "shred": ["기력 60 · 표범 변신 필요", "대상을 갈가리 찢어 피해를 입힙니다.", "적의 배후에서 공격해야 합니다."], "shift": ["8초 재사용 대기시간 · 표범 변신 필요", "마나를 40의 기력으로", "즉시 전환합니다."]}
 CL = [("분노 전사", "warrior", (199, 156, 110), "태세 전환"), ("징벌 성기사", "paladin", (245, 140, 186), "쿨마다 신성화"), ("사격 사냥꾼", "hunter", (171, 212, 115), "번갈아 쏘기"), ("잠행 도적", "rogue", (255, 245, 105), "징표에 몰아넣기"), ("암흑 사제", "priest", (235, 235, 245), "정신 분열과 죽음"), ("고양 주술사", "shaman", (70, 140, 245), "뜨면 바로 번개"), ("비전 마법사", "mage", (105, 204, 240), "마나 채우기"), ("고통 흑마법사", "warlock", (160, 140, 215), "도트 셋, 그다음 괴멸"), ("야성 드루이드", "druid", (255, 140, 40), "등 뒤에서 기력 비우기")]
 # 배경 영상: (파일, 자르기 x, y, 너비, 시작초 목록)
-BG = {"warrior": ("PgEMvsMALhQ_00546_00848.mp4", .3, .1, .4, [107, 25, 28, 97, 110, 115, 156, 168, 174]), "paladin": ("fJfvHMGBJCk.mp4", .37, .04, .5, [108, 452, 90, 330, 113, 348, 390, 450, 570]), "hunter": ("PUEee3ZdRTg.mp4", .2, .1, .6, [106, 92, 421, 206, 163, 247, 291, 391, 408]), "rogue": ("XOYsCgfII24.mp4", .25, .02, .58, [92, 100, 112, 172, 178, 226, 236, 256, 354]), "priest": ("eBxsm8YHbeU_03000_03800.mp4", .22, .04, .55, [84, 92, 12, 28, 250, 272, 292, 100, 132]), "shaman": ("SvKYRHoXqYo.mp4", .22, .05, .58, [355, 362, 420, 684, 692, 814, 945, 1140, 1535]), "mage": ("23DdPYi_Ydk.mp4", .14, .04, .62, [1, 4, 7, 10, 13, 16, 20, 25, 30]), "warlock": ("bbR_pWQLxXI.mp4", .22, .05, .6, [40, 56, 96, 104, 132, 256, 276, 383, 420]), "druid": ("_d7s_71t1_4.mp4", .22, .16, .58, [40, 690, 770, 925, 296, 733, 773, 336, 694]), "raid": ("OqyNpTiYqSw.mp4", .33, .06, .48, [452, 360, 456, 364, 500, 548, 458, 368, 502, 550])}
+BG = {"warrior": ("PgEMvsMALhQ_00546_00848.mp4", .3, .1, .4, [107, 25, 28, 97, 110, 115, 156, 168, 174]), "paladin": ("fJfvHMGBJCk.mp4", .37, .04, .5, [108, 452, 90, 330, 113, 348, 390, 450, 570]), "hunter": ("PUEee3ZdRTg.mp4", .2, .1, .6, [106, 92, 421, 206, 249, 247, 291, 391, 408]), "rogue": ("XOYsCgfII24.mp4", .25, .02, .58, [92, 100, 112, 172, 178, 226, 236, 256, 354]), "priest": ("eBxsm8YHbeU_03000_03800.mp4", .22, .04, .55, [84, 92, 12, 28, 250, 272, 292, 100, 132]), "shaman": ("SvKYRHoXqYo.mp4", .22, .05, .58, [355, 362, 420, 684, 692, 814, 945, 1140, 1535]), "mage": ("23DdPYi_Ydk.mp4", .14, .04, .62, [1, 4, 7, 10, 13, 16, 20, 25, 30]), "warlock": ("bbR_pWQLxXI.mp4", .22, .05, .6, [40, 56, 96, 104, 132, 256, 276, 383, 420]), "druid": ("_d7s_71t1_4.mp4", .22, .16, .58, [40, 690, 770, 925, 296, 733, 773, 336, 694]), "raid": ("OqyNpTiYqSw.mp4", .33, .06, .48, [455, 360, 420, 364, 496, 375, 458, 368, 502, 440])}
 V = {"warrior": [("C",), ("S", ["sunder", "ww", "bt"]), ("S", ["ww", "bt", "+", "hs"], "쿨마다", "쿨마다", "남는 분노"), ("K", "태세 전환"), ("S", ["ber", "bat", "op", "ber"]), ("R", "op", (9, 10), (2, 10)), ("X", ("S", ["brage", "ragep"]), ("T", "ragep")), ("G", ["hs", "cleave"]), ("E", "분노는 비우고", "태세는 바꾸고")],
  "paladin": [("C", "judge"), ("O", ["judge", "holy", "cons"]), ("M", "적의 생명력이 낮아지면", "how"), ("K", "신성화"), ("T", "cons"), ("N", "cons", "6.4", "3.0"), ("X", ("S", ["manap", "rune"]), ("T", "manap")), ("G", ["cons"]), ("E", "발밑의 신성화를", "비우지 말 것")],
  "hunter": [("C", "snipe"), ("S", ["snipe", "serp", "rapid"]), ("A", ["aim", "arc"]), ("S", ["snipe", "serp"], "돌아오면 먼저", "꺼지기 전에"), ("K", "조준 사격"), ("M", "자리부터 미리 잡기", "aim"), ("R", "frenzy", (8, 10), (1, 10)), ("G", ["trap", "multi", "volley"]), ("E", "조준, 신비한 사격", "번갈아 쏠 것")],
@@ -150,7 +150,7 @@ def piece(L, bg, ss, sts, ch, n, out, pre=0):
     f, x, y, w = BG[bg][:4]; iw, ih = r.size(C + f); fd = dur(C + f); ss = min(ss, fd - n / 30 - 1)
     if L.v: chh = int(ih * w * 16 / 9 * 9 / 16) // 2 * 2; chh = min(int(iw * w * 9 / 16), ih) // 2 * 2; cw = int(chh * 9 / 16) // 2 * 2; cx = int(iw * (x + w / 2) - cw / 2)
     else: cw = int(iw * w) // 2 * 2; chh = int(cw * 9 / 16) // 2 * 2; cx = int(iw * x)
-    ins = ["-ss", f"{max(0, ss):.2f}", "-t", f"{n / 30 + .3:.3f}", "-i", C + f]; ims = [ch] + [i for _, i in sts]; d = n / 30; fc = f"[0:v]crop={cw}:{chh}:{cx}:{min(int(ih * y), ih - chh)},scale={L.w}:{L.h}:flags=bicubic,fps=30,gblur=sigma=2.2,eq=brightness=-0.10:saturation=1.12,setsar=1,tpad=stop_mode=clone:stop_duration=3[v0];"
+    ins = ["-ss", f"{max(0, ss):.2f}", "-t", f"{n / 30 + .3:.3f}", "-i", C + f]; ims = [ch] + [i for _, i in sts]; d = n / 30; fc = f"[0:v]crop={cw}:{chh}:{cx}:{min(int(ih * y), ih - chh)},fps=30,tpad=stop_mode=clone:stop_duration=3,scale={L.w // 2}:{L.h // 2}:flags=bicubic,gblur=sigma=1.1,eq=brightness=-0.10:saturation=1.12,scale={int(L.w * 1.08) // 2 * 2}:{int(L.h * 1.08) // 2 * 2}:flags=bilinear,crop={L.w}:{L.h}:'{L.w * .08:.0f}*min(t/7,1)':'{L.h * .04:.0f}',setsar=1[v0];"
     for i, im in enumerate(ims):
         p = f"{out[:-4]}_{i}.png"; im.save(p, compress_level=1); a = 0 if i == 0 else pre + sts[i - 1][0] * (d - pre); b = d + 1 if i in (0, len(ims) - 1) else pre + sts[i][0] * (d - pre) + .22; ins += ["-loop", "1", "-framerate", "30", "-t", f"{d + .3:.3f}", "-i", p]
         fc += f"[{i + 1}:v]format=rgba" + (f",fade=t=in:st={a:.2f}:d=0.2:alpha=1" if i > 0 and a > .01 else "") + f"[o{i}];[v{i}][o{i}]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[v{i + 1}];"
@@ -160,12 +160,17 @@ NUM = [("구십 명 중 예순아홉 명", "90명 중 69명"), ("여든여덟 �
 def cap(s):
     for a, b in NUM: s = s.replace(a, b)
     return s
-SRCS = sorted(os.listdir(J)) and None
+def trim(f):
+    os.makedirs("/tmp/rt/v", exist_ok=True); o = "/tmp/rt/v/" + ("s_" if "rotation-shorts" in f else "l_") + os.path.basename(f)
+    if not os.path.exists(o) or os.path.getmtime(o) < os.path.getmtime(f):
+        a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-f", "f32le", "-ac", "1", "-ar", "48000", "-"], capture_output=True).stdout, np.float32); h = 480; e = np.array([np.sqrt((a[i:i + h] ** 2).mean()) for i in range(0, len(a) - h, h)]); k = np.where(e > 10 ** (-46 / 20))[0]; i0 = max(0, (k[0] - 7) * h); i1 = min(len(a), (k[-1] + 16) * h); b = a[i0:i1].copy(); b[:240] *= np.linspace(0, 1, 240); b[-1440:] *= np.linspace(1, 0, 1440)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", "48000", "-ac", "1", "-i", "-", o], input=b.tobytes(), check=True)
+    return o
 def cached(L, bg, ss, v, cl, ch, n, name, pre=0):
     p = f"{T}/{name}.mp4"; h = hashlib.md5(repr((L.w, BG[bg][:4], ss, v, cl, n, pre, open(__file__).read().split("NUM = [")[0][2000:] if os.environ.get("STRICT") else VER)).encode()).hexdigest()
     if not (os.path.exists(p) and os.path.exists(p + ".k") and open(p + ".k").read() == h): piece(L, bg, ss, states(L, v, cl), ch, n, p, pre); open(p + ".k", "w").write(h); print(name, end=" ", flush=True)
     return p
-VER = 1
+VER = 2
 def finish(L, segs, au, ev, t, out, style, mus_ss):
     ass = f"[Script Info]\nScriptType: v4.00+\nPlayResX: {L.w}\nPlayResY: {L.h}\nWrapStyle: 2\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\nStyle: D,Noto Sans CJK KR Black,{style},1\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n" + "".join(f"Dialogue: 0,{r.tc(a)},{r.tc(b)},D,,0,0,0,,{cap(c)}\n" for a, b, c in ev)
     q = out[:-4]; open(q + ".ass", "w").write(ass); open(q + ".txt", "w").write("".join(f"file '{p}'\n" for p in segs)); mix = np.zeros(int((t + .1) * 48000), np.float32)
@@ -193,20 +198,20 @@ def longform(out):
     L = Lay(1920, 1080); lines = json.load(open(J + "/lines.json")); t = 0; segs, au, ev, tl = [], [], [], {}; secs = ["intro"] + ["전사", "성기사", "사냥꾼", "도적", "사제", "주술사", "마법사", "흑마법사", "드루이드"] + ["outro"]; cnt = {}
     for n, l in enumerate(lines, 1):
         s = secs.index(l["sec"]); i = cnt.get(s, 0); cnt[s] = i + 1; cl = CL[s - 1] if 0 < s < 10 else None; v = IN[i] if s == 0 else OUT[i] if s == 10 else V[cl[1]][i]; bg = cl[1] if cl else "raid"; ts = BG[bg][4]; ss = ts[(i + (5 if s == 10 else 0)) % len(ts)]
-        vf = f"{J}/voice/voice_{n:02d}.wav"; vd = dur(vf); le = .45 if i == 0 and n > 1 else .12; pad = 2.6 if n == len(lines) else .55 if cl and i == 8 else .3; k = round((le + vd + pad) * 30); segs.append(cached(L, bg, ss, v, cl, chrome(L, cl, 0), k, f"L{n:02d}")); au.append((vf, t + le)); subs(ev, l["text"], t + le, vd, False)
+        vf = trim(f"{J}/voice/voice_{n:02d}.wav"); vd = dur(vf); le = .45 if i == 0 and n > 1 else .12; pad = 2.6 if n == len(lines) else .55 if cl and i == 8 else .3; k = round((le + vd + pad) * 30); segs.append(cached(L, bg, ss, v, cl, chrome(L, cl, 0), k, f"L{n:02d}")); au.append((vf, t + le)); subs(ev, l["text"], t + le, vd, False)
         if i == 0: tl[l["sec"]] = t
         t += k / 30
     json.dump(tl, open(J + "/timeline.json", "w"), ensure_ascii=False); finish(L, segs, au, ev, t, out, "62,&HFFFFFF,&HFFFFFF,&H000000,&H80000000,0,0,0,0,100,100,0,0,1,5,2,2,60,60,52", 0); print("\n완성", round(t / 60, 2), "분")
 def short(c, out):
     L = Lay(1080, 1920); cl = CL[c - 1]; lines = json.load(open(J + "/lines.json")); secs = ["전사", "성기사", "사냥꾼", "도적", "사제", "주술사", "마법사", "흑마법사", "드루이드"]; S = [(n, l) for n, l in enumerate(lines, 1) if l["sec"] == secs[c - 1]]; t = 0; segs, au, ev = [], [], []; ts = BG[cl[1]][4]
-    th = f"{T}/th{c}.png"; thumb_s(c).save(th); p0 = f"{T}/S{c}_t.mp4"; sh(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", "30", "-i", th, "-vf", "setsar=1", "-frames:v", "30", *ENC, p0]); segs.append(p0)
     items = [(f"{J}/voice/voice_{n:02d}.wav", l["text"], V[cl[1]][i]) for i, (n, l) in enumerate(S)] + [(J + "/../game-wowf-rotation-shorts/voice/voice_01.wav", "다른 직업 딜사이클은 본편에 모두 모아 두었습니다. 팔로우하고, 내 직업도 확인해 보세요.", ("W",))]
     for i, (vf, tx_, v) in enumerate(items):
-        vd = dur(vf); le = .12; pad = 1.0 if i == len(items) - 1 else .2; k = round((le + vd + pad) * 30); kk = k - (30 if i == 0 else 0); ch = chrome(L, cl, 0)
-        if v[0] == "W": p = f"{T}/S{c}_w.mp4"; piece(L, cl[1], ts[8 if c == 2 else 2], [(0, wall(L))], ch, kk, p)
+        vf = trim(vf); vd = dur(vf); le = .12; pad = 1.0 if i == len(items) - 1 else .2; k = round((le + vd + pad) * 30); kk = k; ch = chrome(L, cl, 0)
+        if i == 0:
+            q = states(L, v, cl); full = lambda im: Image.alpha_composite(ch.convert("RGBA"), im.convert("RGBA")); sts = [(0, thumb_text(cv(L), cl, False))] + ([(a, full(im)) for a, im in q[1:]] if v[0] == "C" else [(.42 + .58 * a, full(im)) for a, im in q]); p = f"{T}/S{c}_0.mp4"; piece(L, cl[1], TS[c - 1], sts, cv(L), kk, p)
+        elif v[0] == "W": p = f"{T}/S{c}_w.mp4"; piece(L, cl[1], ts[8 if c == 2 else 2], [(0, wall(L))], ch, kk, p)
         else: p = cached(L, cl[1], ts[i % len(ts)], v, cl, ch, kk, f"S{c}_{i}")
         segs.append(p); au.append((vf, t + le)); subs(ev, tx_, t + le, vd, True); t += k / 30
-    ev = [(max(a, 1.0), b, x) for a, b, x in ev if b > 1.25]  # 첫 1초는 썸네일이라 자막을 겹치지 않는다
     finish(L, segs, au, ev, t, out, "70,&HFFFFFF,&HFFFFFF,&H000000,&H80000000,0,0,0,0,100,100,0,0,1,6,2,8,40,100,1290", 40 + c * 7); print(cl[0], round(t, 1), "초")
 def wall(L):
     im = cv(L); panel(im, 80, 480, 940, 1160, 215); d = ImageDraw.Draw(im); tx(d, 510, 560, "9개 직업 전부", font("Black", 78), GOLD, 6)
@@ -214,10 +219,14 @@ def wall(L):
     return im
 def frame(bg, ss, w, h, br=.8):
     f, x, y, ww = BG[bg][:4]; p = "/tmp/rt/f.png"; sh(["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-i", C + f, "-frames:v", "1", p]); i = Image.open(p).convert("RGB"); i = i.crop((int(i.width * x), int(i.height * y), int(i.width * (x + ww)), min(i.height, int(i.height * y + i.width * ww * 9 / 16)))); s = max(w / i.width, h / i.height); i = i.resize((int(i.width * s) + 1, int(i.height * s) + 1), Image.LANCZOS); a = (i.width - w) // 2; b = (i.height - h) // 2; i = i.crop((a, b, a + w, b + h)); g = np.clip((np.array(i) / 255.) ** .8 * 255 * br, 0, 255).astype(np.uint8); return Image.fromarray(g).convert("RGBA")
-TS = [156, 10, 163, 112, 88, 362, 16, 383, 770]
+TS = [156, 571, 206, 112, 88, 362, 16, 383, 770]
 def pill(d, x, y, s, f, fill, c=WHT, px=44): w = d.textlength(s, font=f); h = f.size * .8; d.rounded_rectangle((x - w / 2 - px, y - h, x + w / 2 + px, y + h), int(h), fill=fill); d.text((x, y), s, font=f, fill=c, anchor="mm")
 def thumb_s(c):
-    cl = CL[c - 1]; im = frame(cl[1], TS[c - 1], 1080, 1920, .72); d = ImageDraw.Draw(im); icon(im, "classicon_" + cl[1], 540, 470, 230, True, cl[2]); d = ImageDraw.Draw(im); a, b = cl[0].split(); tx(d, 540, 710, cl[0], fit(d, cl[0], font, 168, 960), WHT, 14); tx(d, 540, 910, "딜 안 나와요?", fit(d, "딜 안 나와요?", font, 160, 960), GOLD, 14); pill(d, 540, 1100, "이대로만 누르세요", font("Black", 84), GOLD, (20, 15, 5)); tx(d, 540, 1270, "상위 유저 실제 순서", font("Black", 76), RED, 9); return im.convert("RGB")
+    cl = CL[c - 1]; return thumb_text(frame(cl[1], TS[c - 1], 1080, 1920, .72), cl).convert("RGB")
+def thumb_text(im, cl, sub=True):
+    d = ImageDraw.Draw(im); icon(im, "classicon_" + cl[1], 540, 470, 230, True, cl[2]); d = ImageDraw.Draw(im); a, b = cl[0].split(); tx(d, 540, 710, cl[0], fit(d, cl[0], font, 168, 960), WHT, 14); tx(d, 540, 910, "딜 안 나와요?", fit(d, "딜 안 나와요?", font, 160, 960), GOLD, 14); pill(d, 540, 1100, "이대로만 누르세요", font("Black", 84), GOLD, (20, 15, 5)); 
+    if sub: tx(d, 540, 1270, "상위 유저 실제 순서", font("Black", 76), RED, 9)
+    return im
 def thumbs():
     im = frame("raid", 452, 1280, 720, .62); d = ImageDraw.Draw(im); pill(d, 640, 72, "와우 포에버 9개 직업", font("Black", 50), (25, 110, 215)); tx(d, 640, 228, "딜 안 나오면", font("Black", 142), WHT, 13); tx(d, 640, 396, "이대로만 누르세요", font("Black", 140), GOLD, 13)
     for i, q in enumerate(CL): icon(im, "classicon_" + q[1], 104 + i * 134, 566, 104, True, q[2])
