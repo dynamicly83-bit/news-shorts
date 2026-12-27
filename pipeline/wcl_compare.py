@@ -9,13 +9,13 @@ SPECS = [("Warrior", "Fury"), ("Paladin", "Retribution"), ("Hunter", "Marksmansh
 def post(url, data, head):
     for k in range(4):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, data=data, headers={"User-Agent": "news-shorts-analysis", **head}), timeout=60) as r: return json.loads(r.read())
+            with urllib.request.urlopen(urllib.request.Request(url, data=data, headers={"User-Agent": "news-shorts-analysis", "Accept": "application/json", **head}), timeout=60) as r: return json.loads(r.read())
         except urllib.error.HTTPError as e:
             if e.code == 429: print("요청 한도, 10분 대기", flush=True); time.sleep(600); continue
             if e.code >= 500: time.sleep(5 * (k + 1)); continue
             raise SystemExit(f"API 오류 {e.code}: {e.read()[:200]!r}")
     raise SystemExit("API 응답 없음")
-cid, sec = os.environ["WCL_CLIENT_ID"], os.environ["WCL_CLIENT_SECRET"]
+cid, sec = os.environ["WCL_CLIENT_ID"].strip(), os.environ["WCL_CLIENT_SECRET"].strip()
 tok = post(AUTH, urllib.parse.urlencode({"grant_type": "client_credentials"}).encode(), {"Authorization": "Basic " + base64.b64encode(f"{cid}:{sec}".encode()).decode()})["access_token"]
 def gql(q, **v):
     r = post(API, json.dumps({"query": q, "variables": v}).encode(), {"Authorization": "Bearer " + tok, "Content-Type": "application/json"})
@@ -54,6 +54,7 @@ for c, s in SPECS:
     for p in range(max(2, round(last * .75)), last + 1):          # 하위 25% 구간
         low += page(e, c, s, p)
         if len(low) >= 300: break
+    if c == "Warrior": print("표본", {k: v for k, v in (top[0] if top else {}).items() if k not in ("name", "guild", "server")}, "\n하위 수", len(low), flush=True)
     pairs, used = [], set()
     for a in top:                                                   # 같은 아이템 레벨, 비슷한 전투 시간끼리 짝짓기
         for k, b in enumerate(low):
