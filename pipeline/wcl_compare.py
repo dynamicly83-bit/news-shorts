@@ -7,28 +7,31 @@ API = "https://forever.warcraftlogs.com/api/v2/client"; AUTH = "https://www.warc
 ZONE = int(os.environ.get("WCL_ZONE", "3002")); N = int(os.environ.get("WCL_N", "10"))
 SPECS = [("Warrior", "Fury"), ("Paladin", "Retribution"), ("Hunter", "Marksmanship"), ("Rogue", "Subtlety"), ("Priest", "Shadow"), ("Shaman", "Enhancement"), ("Mage", "Arcane"), ("Warlock", "Affliction"), ("Druid", "Feral")]
 def post(url, data, head):
-    for k in range(4):
+    for k in range(12):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, data=data, headers={"User-Agent": "news-shorts-analysis", "Accept": "application/json", **head}), timeout=60) as r: return json.loads(r.read())
         except urllib.error.HTTPError as e:
-            if e.code == 429: print("요청 한도, 10분 대기", flush=True); time.sleep(600); continue
+            if e.code == 429: print("요청 한도, 10분 대기", time.strftime("%H:%M"), flush=True); time.sleep(600); continue
             if e.code >= 500: time.sleep(5 * (k + 1)); continue
             raise SystemExit(f"API 오류 {e.code}: {e.read()[:200]!r}")
     raise SystemExit("API 응답 없음")
 cid, sec = os.environ["WCL_CLIENT_ID"].strip(), os.environ["WCL_CLIENT_SECRET"].strip()
 tok = post(AUTH, urllib.parse.urlencode({"grant_type": "client_credentials"}).encode(), {"Authorization": "Basic " + base64.b64encode(f"{cid}:{sec}".encode()).decode()})["access_token"]
-def gql(q, **v):
-    for k in range(5):
+T0 = time.time(); LIMIT = 315 * 60; cost = {}; last = [0.0]
+def late(): return time.time() - T0 > LIMIT
+def gql(q, tag="", **v):
+    q = q.rstrip()[:-1] + " rateLimitData{limitPerHour pointsSpentThisHour pointsResetIn}}"      # 매번 남은 조회량을 같이 받는다
+    for k in range(8):
         r = post(API, json.dumps({"query": q, "variables": v}).encode(), {"Authorization": "Bearer " + tok, "Content-Type": "application/json"}); e = str(r.get("errors") or "")
-        if "points remaining" in e:
-            print("한도 소진, 15분 대기", time.strftime("%H:%M"), flush=True); time.sleep(900); continue
+        if "points remaining" in e: print("한도 소진, 10분 대기", time.strftime("%H:%M"), flush=True); time.sleep(600); continue
         if e: print("경고", e[:250], flush=True)
-        time.sleep(.3); return r.get("data") or {}
+        d = r.get("data") or {}; x = d.get("rateLimitData")
+        if x:
+            u = x["pointsSpentThisHour"]; cost.setdefault(tag, []).append(max(0, u - last[0])); last[0] = u
+            if u > x["limitPerHour"] * .88: print("리셋까지 대기", time.strftime("%H:%M"), x, {a: round(sum(b) / len(b), 1) for a, b in cost.items()}, flush=True); time.sleep(x["pointsResetIn"] + 20); last[0] = 0
+        time.sleep(.3); return d
     return {}
-def left():
-    x = gql("{rateLimitData{limitPerHour pointsSpentThisHour pointsResetIn}}").get("rateLimitData") or {}; print("조회량", x, flush=True)
-    if x and x["limitPerHour"] - x["pointsSpentThisHour"] < x["limitPerHour"] * .08: print("리셋까지 대기", x["pointsResetIn"], flush=True); time.sleep(x["pointsResetIn"] + 5)
-ENC = int(os.environ.get("WCL_BOSS") or 3337); LO, HI = 5, 35     # 하위: 전체 백분위 5~35
+ENC = int(os.environ.get("WCL_BOSS") or 3337); LO, HI = 5, 40     # 하위: 전체 백분위 5~40
 RANK = "query($e:Int!,$c:String,$s:String){worldData{encounter(id:$e){name characterRankings(className:$c,specName:$s,metric:dps,page:1)}}}"
 LIST = "query($z:Int!,$p:Int,$e:Int!){reportData{reports(zoneID:$z,page:$p,limit:10){data{code rankings(encounterID:$e,playerMetric:dps)}}}}"
 ALL = """query($r:String!,$f:[Int]!){reportData{report(code:$r){fights(fightIDs:$f){startTime endTime} all:table(dataType:DamageDone,fightIDs:$f)}}}"""
@@ -36,11 +39,11 @@ TAB = """query($r:String!,$f:[Int]!,$i:Int!){reportData{report(code:$r){casts:ta
 seen = set(); shown = [0]
 def rep(d): return ((d.get("reportData") or {}).get("report")) or {}
 def detail(x):
-    a = rep(gql(ALL, r=x["code"], f=[x["fight"]])); es = ((a.get("all") or {}).get("data") or {}).get("entries", [])
+    a = rep(gql(ALL, '피해', r=x["code"], f=[x["fight"]])); es = ((a.get("all") or {}).get("data") or {}).get("entries", [])
     me = [z for z in es if z.get("name") == x["name"]]
     if not me or not a.get("fights"): return None
     me = me[0]; ms = a["fights"][0]["endTime"] - a["fights"][0]["startTime"]; mins = ms / 60000
-    t = rep(gql(TAB, r=x["code"], f=[x["fight"]], i=me["id"])); g = lambda k: ((t.get(k) or {}).get("data") or {})
+    t = rep(gql(TAB, '상세', r=x["code"], f=[x["fight"]], i=me["id"])); g = lambda k: ((t.get(k) or {}).get("data") or {})
     if not shown[0]:
         shown[0] = 1; print("구조", {k: (v if not isinstance(v, (list, dict)) else str(v)[:300]) for k, v in me.items() if k != "name"}, "\n시전", str(g("casts").get("entries", [])[:1])[:500], "\n디버프", str(g("deb"))[:500], flush=True)
     def cnt(k, f): 
@@ -51,13 +54,13 @@ def detail(x):
     tot = sum(z.get("total", 0) for z in g("dmg").get("entries", [])) or 1
     return {"dps": x["dps"], "ilvl": x["ilvl"], "pct": x.get("pct"), "min": mins, "active": me.get("activeTime", 0) / ms, "cpm": cnt("casts", lambda z: z.get("total", 0) / mins), "share": cnt("dmg", lambda z: z.get("total", 0) / tot), "buffs": aura("buffs"), "debuffs": aura("deb"),
             "talents": x.get("talents") or me.get("talents"), "points": x.get("points"), "gear": [z.get("name") for z in (me.get("gear") or [])]}
-left(); res = {"encounter": ENC, "date": time.strftime("%Y-%m-%d"), "low_pct": [LO, HI], "specs": {}}; low = {sp: [] for sp in SPECS}; tops = {}
+res = {"encounter": ENC, "date": time.strftime("%Y-%m-%d"), "low_pct": [LO, HI], "specs": {}}; low = {sp: [] for sp in SPECS}; tops = {}
 for c, s in SPECS:
-    r = ((gql(RANK, e=ENC, c=c, s=s).get("worldData") or {}).get("encounter") or {}).get("characterRankings") or {}
+    r = ((gql(RANK, '순위', e=ENC, c=c, s=s).get("worldData") or {}).get("encounter") or {}).get("characterRankings") or {}
     tops[c, s] = [{"name": x["name"], "code": x["report"]["code"], "fight": x["report"]["fightID"], "dps": x["amount"], "ilvl": x.get("bracketData") or 0, "dur": x["duration"], "talents": x.get("talents"), "points": x.get("talent_points"), "pct": 99} for x in r.get("rankings", []) if not x.get("hidden")]
-nrep = 0; WANT = 5 * N
+nrep = 0; WANT = 4 * N
 for p in range(1, 41):
-    data = ((gql(LIST, z=ZONE, p=p, e=ENC).get("reportData") or {}).get("reports") or {}).get("data") or []
+    data = ((gql(LIST, '공대', z=ZONE, p=p, e=ENC).get("reportData") or {}).get("reports") or {}).get("data") or []
     if not data: break
     for rp in data:
         nrep += 1
@@ -67,16 +70,22 @@ for p in range(1, 41):
                     key = (ch.get("class"), ch.get("spec")); pc = ch.get("rankPercent")
                     if key in low and isinstance(pc, (int, float)) and LO <= pc <= HI and ch["name"] not in seen:
                         seen.add(ch["name"]); low[key].append({"name": ch["name"], "code": rp["code"], "fight": f["fightID"], "dps": ch["amount"], "ilvl": ch.get("bracketData") or 0, "dur": f.get("duration") or 0, "pct": pc})
-    if p in (1, 5, 15, 30): left(); print("공대", nrep, {k[1]: len(v) for k, v in low.items()}, flush=True)
-    if all(len(v) >= WANT for v in low.values()): break
+    if p % 3 == 1: print("공대", nrep, {k[1]: len(v) for k, v in low.items()}, flush=True)
+    if all(len(v) >= WANT for v in low.values()) or nrep >= 130 or time.time() - T0 > 170 * 60: break
 print("공대", nrep, {k[1]: len(v) for k, v in low.items()}, flush=True); res["reports"] = nrep
-for sp in SPECS:
-    A, B, used = [], [], set(); left()
-    for a in tops[sp]:
-        if len(A) >= N: break
-        k = next((k for k, b in enumerate(low[sp]) if k not in used and abs(a["ilvl"] - b["ilvl"]) <= 1 and abs(a["dur"] - b["dur"]) <= .35 * a["dur"]), None)
+st8 = {sp: {"A": [], "B": [], "used": set(), "top": iter(tops[sp])} for sp in SPECS}
+def one(sp):
+    q = st8[sp]
+    for a in q["top"]:
+        k = next((k for k, b in enumerate(low[sp]) if k not in q["used"] and abs(a["ilvl"] - b["ilvl"]) <= 1 and abs(a["dur"] - b["dur"]) <= .5 * a["dur"]), None)
         if k is None: continue
-        used.add(k); y = detail(low[sp][k]); x = detail(a) if y else None
-        if x and y: A.append(x); B.append(y)
-    res["specs"][f"{sp[1]} {sp[0]}"] = {"top": A, "low": B, "low_pool": len(low[sp])}; print(sp, "짝", len(A), flush=True)
-    json.dump(res, open(OUT + "/compare.json", "w"), ensure_ascii=False)
+        q["used"].add(k); y = detail(low[sp][k]); x = detail(a) if y else None
+        if x and y: q["A"].append(x); q["B"].append(y); return True
+    return False
+for n in range(N):                    # 전문화를 돌아가며 한 쌍씩: 중간에 멈춰도 고르게 남는다
+    for sp in SPECS:
+        if late(): break
+        one(sp)
+    for sp in SPECS: res["specs"][f"{sp[1]} {sp[0]}"] = {"top": st8[sp]["A"], "low": st8[sp]["B"], "low_pool": len(low[sp])}
+    json.dump(res, open(OUT + "/compare.json", "w"), ensure_ascii=False); print("바퀴", n + 1, {sp[1]: len(st8[sp]["A"]) for sp in SPECS}, time.strftime("%H:%M"), flush=True)
+    if late(): print("시간 제한으로 마감"); break
