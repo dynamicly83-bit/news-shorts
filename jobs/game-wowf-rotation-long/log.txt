@@ -1,0 +1,4 @@
+[{'id': 16, 'compactName': 'US'}, {'id': 17, 'compactName': 'EU'}, {'id': 18, 'compactName': 'KR'}, {'id': 19, 'compactName': 'TW'}, {'id': 20, 'compactName': 'CN'}]
+[('PvP', 'pvp', 'PvP'), ('Normal', 'normal', 'Normal'), ('Roleplay', 'roleplay', 'Roleplay'), ('Roleplay PvP', 'roleplay-pvp', 'RoleplayPvP')]
+찾은 서버 []
+서버 없음
