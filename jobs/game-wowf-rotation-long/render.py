@@ -47,7 +47,7 @@ def icon(im, k, x, y, s, on=True, c=GOLD):
     i = Image.open(IC + (K[k][1] if k in K else k) + ".jpg").convert("RGB").crop((3, 3, 53, 53)).resize((s, s), Image.LANCZOS).filter(ImageFilter.UnsharpMask(4, 90)); d = ImageDraw.Draw(im); b = 7
     if not on: i = Image.fromarray((np.array(i) * .38).astype(np.uint8))
     d.rounded_rectangle((x - s // 2 - b, y - s // 2 - b, x + s // 2 + b, y + s // 2 + b), 14, fill=(c if on else (90, 90, 95)) + (255,)); im.paste(i, (x - s // 2, y - s // 2))
-def panel(im, x0, y0, x1, y1, a=196, o=None): t = cv_like(im); ImageDraw.Draw(t).rounded_rectangle((x0, y0, x1, y1), 26, fill=(8, 10, 20, a), outline=(o + (255,)) if o else None, width=5); im.alpha_composite(t)
+def panel(im, x0, y0, x1, y1, a=196, o=None): a = int(a * .74); t = cv_like(im); ImageDraw.Draw(t).rounded_rectangle((x0, y0, x1, y1), 26, fill=(8, 10, 20, a), outline=(o + (255,)) if o else None, width=5); im.alpha_composite(t)
 def cv_like(im): return Image.new("RGBA", im.size, (0, 0, 0, 0))
 def seq(L, ks, subs, hi=None, upto=99):
     im = cv(L); d = ImageDraw.Draw(im); real = [k for k in ks if k != "+"]; n = len(real)
@@ -141,16 +141,21 @@ def states(L, v, cl):
 def chrome(L, cl, stage):
     im = cv(L); d = ImageDraw.Draw(im)
     if L.v:
-        a = Image.new("L", (1, L.h), 0); [a.putpixel((0, y), int(max(0, 235 - y * .42) if y < 560 else max(0, (y - 1150) * .33))) for y in range(L.h)]; im.paste((5, 6, 14, 255), (0, 0), a.resize((L.w, L.h))); d = ImageDraw.Draw(im); icon(im, "classicon_" + cl[1], 540, 236, 118, True, cl[2]); d = ImageDraw.Draw(im); tx(d, 540, 366, cl[0] + " 딜사이클", fit(d, cl[0] + " 딜사이클", font, 92, 900), cl[2], 8); return im
-    a = Image.new("L", (1, L.h), 0); [a.putpixel((0, y), int(max(0, (y - 760) * .62))) for y in range(L.h)]; im.paste((5, 6, 14, 255), (0, 0), a.resize((L.w, L.h)))
+        a = Image.new("L", (1, L.h), 0); [a.putpixel((0, y), int(max(0, 90 - y * .18))) for y in range(L.h)]; im.paste((5, 6, 14, 255), (0, 0), a.resize((L.w, L.h))); d = ImageDraw.Draw(im); icon(im, "classicon_" + cl[1], 540, 236, 118, True, cl[2]); d = ImageDraw.Draw(im); hf = fit(d, cl[0] + " 딜사이클", font, 84, 780); hw = d.textlength(cl[0] + " 딜사이클", font=hf) / 2 + 40; d.rounded_rectangle((540 - hw, 306, 540 + hw, 426), 30, fill=(8, 10, 20, 205), outline=cl[2] + (255,), width=5); tx(d, 540, 366, cl[0] + " 딜사이클", hf, WHT, 5); return im
+    a = Image.new("L", (1, L.h), 0); [a.putpixel((0, y), int(max(0, (y - 860) * .4))) for y in range(L.h)]; im.paste((5, 6, 14, 255), (0, 0), a.resize((L.w, L.h)))
     if cl:
         d = ImageDraw.Draw(im); g = font("Black", 46); s = cl[0]; w = d.textlength(s, font=g); d.rounded_rectangle((40, 36, 150 + w, 128), 20, fill=(8, 10, 20, 220), outline=cl[2], width=4); icon(im, "classicon_" + cl[1], 90, 82, 60, True, cl[2]); ImageDraw.Draw(im).text((134, 82), s, font=g, fill=WHT, anchor="lm")
     return im
+def lift(f, ss, n, crop):   # 장면마다 평균 밝기를 재서 화면이 답답하지 않게 끌어올린다
+    b = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(0, ss):.2f}", "-t", f"{max(1, n / 30):.2f}", "-i", f, "-vf", f"fps=1,crop={crop},scale=48:48,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+    m = np.frombuffer(b, np.uint8) / 255.; g = 1.0
+    while g < 2.5 and (m ** (1 / g)).mean() < .43: g += .05
+    return g
 def piece(L, bg, ss, sts, ch, n, out, pre=0):
     f, x, y, w = BG[bg][:4]; iw, ih = r.size(C + f); fd = dur(C + f); ss = min(ss, fd - n / 30 - 1)
     if L.v: chh = int(ih * w * 16 / 9 * 9 / 16) // 2 * 2; chh = min(int(iw * w * 9 / 16), ih) // 2 * 2; cw = int(chh * 9 / 16) // 2 * 2; cx = int(iw * (x + w / 2) - cw / 2)
     else: cw = int(iw * w) // 2 * 2; chh = int(cw * 9 / 16) // 2 * 2; cx = int(iw * x)
-    ins = ["-ss", f"{max(0, ss):.2f}", "-t", f"{n / 30 + .3:.3f}", "-i", C + f]; ims = [ch] + [i for _, i in sts]; d = n / 30; fc = f"[0:v]crop={cw}:{chh}:{cx}:{min(int(ih * y), ih - chh)},fps=30,tpad=stop_mode=clone:stop_duration=3,scale={L.w // 2}:{L.h // 2}:flags=bicubic,gblur=sigma=1.1,eq=brightness=-0.10:saturation=1.12,scale={int(L.w * 1.08) // 2 * 2}:{int(L.h * 1.08) // 2 * 2}:flags=bilinear,crop={L.w}:{L.h}:'{L.w * .08:.0f}*min(t/7,1)':'{L.h * .04:.0f}',setsar=1[v0];"
+    gm = lift(C + f, ss, n, f"{cw}:{chh}:{cx}:{min(int(ih * y), ih - chh)}"); ins = ["-ss", f"{max(0, ss):.2f}", "-t", f"{n / 30 + .3:.3f}", "-i", C + f]; ims = [ch] + [i for _, i in sts]; d = n / 30; fc = f"[0:v]crop={cw}:{chh}:{cx}:{min(int(ih * y), ih - chh)},fps=30,tpad=stop_mode=clone:stop_duration=3,scale={L.w // 2}:{L.h // 2}:flags=bicubic,gblur=sigma=0.8,eq=gamma={gm:.2f}:saturation={1.15 + (gm - 1) * .35:.2f},eq=contrast={1.05 + (gm - 1) * .22:.2f}:brightness={(gm - 1) * .025:.3f},scale={int(L.w * 1.08) // 2 * 2}:{int(L.h * 1.08) // 2 * 2}:flags=bilinear,crop={L.w}:{L.h}:'{L.w * .08:.0f}*min(t/7,1)':'{L.h * .04:.0f}',setsar=1[v0];"
     for i, im in enumerate(ims):
         p = f"{out[:-4]}_{i}.png"; im.save(p, compress_level=1); a = 0 if i == 0 else pre + sts[i - 1][0] * (d - pre); b = d + 1 if i in (0, len(ims) - 1) else pre + sts[i][0] * (d - pre) + .22; ins += ["-loop", "1", "-framerate", "30", "-t", f"{d + .3:.3f}", "-i", p]
         fc += f"[{i + 1}:v]format=rgba" + (f",fade=t=in:st={a:.2f}:d=0.2:alpha=1" if i > 0 and a > .01 else "") + f"[o{i}];[v{i}][o{i}]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[v{i + 1}];"
@@ -170,7 +175,7 @@ def cached(L, bg, ss, v, cl, ch, n, name, pre=0):
     p = f"{T}/{name}.mp4"; h = hashlib.md5(repr((L.w, BG[bg][:4], ss, v, cl, n, pre, open(__file__).read().split("NUM = [")[0][2000:] if os.environ.get("STRICT") else VER)).encode()).hexdigest()
     if not (os.path.exists(p) and os.path.exists(p + ".k") and open(p + ".k").read() == h): piece(L, bg, ss, states(L, v, cl), ch, n, p, pre); open(p + ".k", "w").write(h); print(name, end=" ", flush=True)
     return p
-VER = 2
+VER = 4
 def finish(L, segs, au, ev, t, out, style, mus_ss):
     ass = f"[Script Info]\nScriptType: v4.00+\nPlayResX: {L.w}\nPlayResY: {L.h}\nWrapStyle: 2\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\nStyle: D,Noto Sans CJK KR Black,{style},1\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n" + "".join(f"Dialogue: 0,{r.tc(a)},{r.tc(b)},D,,0,0,0,,{cap(c)}\n" for a, b, c in ev)
     q = out[:-4]; open(q + ".ass", "w").write(ass); open(q + ".txt", "w").write("".join(f"file '{p}'\n" for p in segs)); mix = np.zeros(int((t + .1) * 48000), np.float32)
@@ -226,14 +231,16 @@ def wall(L):
     for i, q in enumerate(CL): icon(im, "classicon_" + q[1], 250 + (i % 3) * 260, 700 + (i // 3) * 165, 126, True, q[2])
     return im
 def frame(bg, ss, w, h, br=.8):
-    f, x, y, ww = BG[bg][:4]; p = "/tmp/rt/f.png"; sh(["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-i", C + f, "-frames:v", "1", p]); i = Image.open(p).convert("RGB"); i = i.crop((int(i.width * x), int(i.height * y), int(i.width * (x + ww)), min(i.height, int(i.height * y + i.width * ww * 9 / 16)))); s = max(w / i.width, h / i.height); i = i.resize((int(i.width * s) + 1, int(i.height * s) + 1), Image.LANCZOS); a = (i.width - w) // 2; b = (i.height - h) // 2; i = i.crop((a, b, a + w, b + h)); g = np.clip((np.array(i) / 255.) ** .8 * 255 * br, 0, 255).astype(np.uint8); return Image.fromarray(g).convert("RGBA")
+    f, x, y, ww = BG[bg][:4]; p = "/tmp/rt/f.png"; sh(["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-i", C + f, "-frames:v", "1", p]); i = Image.open(p).convert("RGB"); i = i.crop((int(i.width * x), int(i.height * y), int(i.width * (x + ww)), min(i.height, int(i.height * y + i.width * ww * 9 / 16)))); s = max(w / i.width, h / i.height); i = i.resize((int(i.width * s) + 1, int(i.height * s) + 1), Image.LANCZOS); a = (i.width - w) // 2; b = (i.height - h) // 2; i = i.crop((a, b, a + w, b + h)); q = np.array(i) / 255.; gm = 1.0
+    while gm < 2.5 and (q ** (1 / gm)).mean() < .43: gm += .05
+    q = q ** (1 / gm); l = q.mean(axis=2, keepdims=True); q = l + (q - l) * (1.15 + (gm - 1) * .35); q = (q - .5) * (1.05 + (gm - 1) * .22) + .5 + (gm - 1) * .025; g = np.clip(q * 255, 0, 255).astype(np.uint8); return Image.fromarray(g).convert("RGBA")
 TS = [156, 571, 206, 112, 88, 362, 16, 383, 770]
 def pill(d, x, y, s, f, fill, c=WHT, px=44): w = d.textlength(s, font=f); h = f.size * .8; d.rounded_rectangle((x - w / 2 - px, y - h, x + w / 2 + px, y + h), int(h), fill=fill); d.text((x, y), s, font=f, fill=c, anchor="mm")
 def thumb_s(c):
     cl = CL[c - 1]; return thumb_text(frame(cl[1], TS[c - 1], 1080, 1920, .72), cl).convert("RGB")
 def thumb_text(im, cl, sub=True):
     d = ImageDraw.Draw(im); icon(im, "classicon_" + cl[1], 540, 470, 230, True, cl[2]); d = ImageDraw.Draw(im); a, b = cl[0].split(); tx(d, 540, 710, cl[0], fit(d, cl[0], font, 168, 960), WHT, 14); tx(d, 540, 910, "딜 안 나와요?", fit(d, "딜 안 나와요?", font, 160, 960), GOLD, 14); pill(d, 540, 1100, "이대로만 누르세요", font("Black", 84), GOLD, (20, 15, 5)); 
-    if sub: tx(d, 540, 1270, "상위 유저 실제 순서", font("Black", 76), RED, 9)
+    if sub: pill(d, 540, 1272, "하이잘 상위 딜러 분석", font("Black", 72), (205, 35, 35))
     return im
 def thumbs():
     im = frame("raid", 452, 1280, 720, .62); d = ImageDraw.Draw(im); pill(d, 640, 72, "와우 포에버 9개 직업", font("Black", 50), (25, 110, 215)); tx(d, 640, 228, "딜 안 나오면", font("Black", 142), WHT, 13); tx(d, 640, 396, "이대로만 누르세요", font("Black", 140), GOLD, 13)
