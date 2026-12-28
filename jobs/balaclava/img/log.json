@@ -1,0 +1,18 @@
+{
+ "shots": {
+  "thumb_m": "gpt-image-2",
+  "prod": "gpt-image-2",
+  "hero": "gpt-image-2",
+  "cold": "gpt-image-2",
+  "up": "gpt-image-2",
+  "down": "gpt-image-2",
+  "cord": "gpt-image-2",
+  "fabric": "gpt-image-2",
+  "ride": "gpt-image-2",
+  "hike": "gpt-image-2",
+  "walk": "gpt-image-2",
+  "fish": "gpt-image-2",
+  "couple": "gpt-image-2",
+  "side": "gpt-image-2"
+ }
+}
