@@ -1,0 +1,17 @@
+{
+ "shots": {
+  "thumb_cup": "gpt-image-2",
+  "thumb_two": "gpt-image-2",
+  "hero": "gpt-image-2",
+  "full": "gpt-image-2",
+  "clip": "gpt-image-2",
+  "closed": "gpt-image-2",
+  "three": "gpt-image-2",
+  "umbrella": "gpt-image-2",
+  "phone": "gpt-image-2",
+  "brown": "gpt-image-2",
+  "black": "gpt-image-2",
+  "faces": "gpt-image-2",
+  "back": "gpt-image-2"
+ }
+}
