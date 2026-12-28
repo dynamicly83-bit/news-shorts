@@ -1,0 +1,105 @@
+{
+ "style": "",
+ "size": "portrait",
+ "quality": "high",
+ "chars": {},
+ "shots": [
+  {
+   "id": "thumb_m",
+   "size": "square",
+   "quality": "high",
+   "prompt": "The attached sheet is ONLY a product reference showing one item: a black fleece balaclava hood. Make a brand-new photograph with the exact same product construction: soft matte black fleece, deep rounded hood with a raglan seam running over the side of the head, a separate front face panel that can be pulled up over the nose or folded down under the chin, a second fleece layer edge under it, one thin black elastic cord with a black barrel cord-lock at each side near the jaw, long neck part covering the whole neck. No logos, no text, no zippers, no patches. Do NOT copy the people, faces, poses or framing in the sheet. A Korean man in his early 30s, natural handsome everyday face, three-quarter view turned slightly to the right, wearing the balaclava with the face panel up over the nose, only friendly eyes visible, plain charcoal padded jacket. Pure white #FFFFFF seamless background, bright even light. Head and shoulders fill 85 percent of the frame height, centered. Photorealistic commercial winter-apparel photography, natural skin texture, real fleece fibre detail visible (black must stay lifted, not crushed), correct human anatomy, whole head and hood inside the frame with generous space above it, no cropping of the head. No text.",
+   "edit": "orig/ref.png"
+  },
+  {
+   "id": "prod",
+   "size": "square",
+   "quality": "high",
+   "prompt": "The attached sheet is ONLY a product reference showing one item: a black fleece balaclava hood. Make a brand-new photograph with the exact same product construction: soft matte black fleece, deep rounded hood with a raglan seam running over the side of the head, a separate front face panel that can be pulled up over the nose or folded down under the chin, a second fleece layer edge under it, one thin black elastic cord with a black barrel cord-lock at each side near the jaw, long neck part covering the whole neck. No logos, no text, no zippers, no patches. Do NOT copy the people, faces, poses or framing in the sheet. Product only, invisible-mannequin shot, no person and no mannequin visible, three-quarter view from the front left, face opening hollow and softly shaded, face panel slightly lowered. Pure white #FFFFFF seamless background, soft contact shadow, bright light showing fleece texture. Product fills 85 percent of the frame, centered. Photorealistic commercial winter-apparel photography, natural skin texture, real fleece fibre detail visible (black must stay lifted, not crushed), correct human anatomy, whole head and hood inside the frame with generous space above it, no cropping of the head. No text.",
+   "edit": "orig/ref.png"
+  },
+  {
+   "id": "hero",
+   "size": "portrait",
+   "quality": "high",
+   "prompt": "The attached sheet is ONLY a product reference showing one item: a black fleece balaclava hood. Make a brand-new photograph with the exact same product construction: soft matte black fleece, deep rounded hood with a raglan seam running over the side of the head, a separate front face panel that can be pulled up over the nose or folded down under the chin, a second fleece layer edge under it, one thin black elastic cord with a black barrel cord-lock at each side near the jaw, long neck part covering the whole neck. No logos, no text, no zippers, no patches. Do NOT copy the people, faces, poses or framing in the sheet. A Korean woman in her late 20s, natural pretty everyday face standing on a snowy Seoul residential street early in the morning, light snow falling, wearing the balaclava with the panel up over the nose, warm smiling eyes looking at camera, cream long padded coat. Subject from the waist up, in the lower 65 percent; the top 35 percent is clean pale blurred winter sky for headline text. Bright cool palette with soft golden sunlight. Photorealistic commercial winter-apparel photography, natural skin texture, real fleece fibre detail visible (black must stay lifted, not crushed), correct human anatomy, whole head and hood inside the frame with generous space above it, no cropping of the head. No text.",
+   "edit": "orig/ref.png"
+  },
+  {
+   "id": "cold",
+   "size": "landscape",
+   "quality": "high",
+   "prompt": "A Korean man in his early 30s, natural handsome everyday face without the balaclava, waiting at a bus stop on a freezing windy winter morning in Seoul, shoulders hunched, red ears and cheeks, visible breath, ordinary navy padded jacket and no hat. Pale cold blue tones, empty space on the left third. Photorealistic commercial winter-apparel photography, natural skin texture, real fleece fibre detail visible (black must stay lifted, not crushed), correct human anatomy, whole head and hood inside the frame with generous space above it, no cropping of the head. No text."
+  },
+  {
+   "id": "up",
+   "size": "portrait",
+   "quality": "high",
+   "prompt": "The attached sheet is ONLY a product reference showing one item: a black fleece balaclava hood. Make a brand-new photograph with the exact same product construction: soft matte black fleece, deep rounded hood with a raglan seam running over the side of the head, a separate front face panel that can be pulled up over the nose or folded down under the chin, a second fleece layer edge under it, one thin black elastic cord with a black barrel cord-lock at each side near the jaw, long neck part covering the whole neck. No logos, no text, no zippers, no patches. Do NOT copy the people, faces, poses or framing in the sheet. A Korean man in his early 30s, natural handsome everyday face, straight front view, wearing the balaclava with the face panel up covering nose and mouth, only the eyes visible. Same light-grey plain studio background, beige jacket, chest-up, centered, bright soft light. Photorealistic commercial winter-apparel photography, natural skin texture, real fleece fibre detail visible (black must stay lifted, not crushed), correct human anatomy, whole head and hood inside the frame with generous space above it, no cropping of the head. No text.",
+   "edit": "orig/ref.png"
+  },
+  {
+   "id": "down",
+   "size": "portrait",
+   "quality": "high",
+   "prompt": "The attached sheet is ONLY a product reference showing one item: a black fleece balaclava hood. Make a brand-new photograph with the exact same product construction: soft matte black fleece, deep rounded hood with a raglan seam running over the side of the head, a separate front face panel that can be pulled up over the nose or folded down under the chin, a second fleece layer edge under it, one thin black elastic cord with a black barrel cord-lock at each side near the jaw, long neck part covering the whole neck. No logos, no text, no zippers, no patches. Do NOT copy the people, faces, poses or framing in the sheet. A Korean man in his early 30s, natural handsome everyday face, straight front view, wearing the same balaclava with the face panel folded down below the chin so the whole face with a relaxed smile is visible while hood covers head, ears and neck. Light-grey plain studio background, beige jacket, chest-up, centered, bright soft light. Photorealistic commercial winter-apparel photography, natural skin texture, real fleece fibre detail visible (black must stay lifted, not crushed), correct human anatomy, whole head and hood inside the frame with generous space above it, no cropping of the head. No text.",
+   "edit": "orig/ref.png"
+  },
+  {
+   "id": "cord",
+   "size": "square",
+   "quality": "high",
+   "prompt": "The attached sheet is ONLY a product reference showing one item: a black fleece balaclava hood. Make a brand-new photograph with the exact same product construction: soft matte black fleece, deep rounded hood with a raglan seam running over the side of the head, a separate front face panel that can be pulled up over the nose or folded down under the chin, a second fleece layer edge under it, one thin black elastic cord with a black barrel cord-lock at each side near the jaw, long neck part covering the whole neck. No logos, no text, no zippers, no patches. Do NOT copy the people, faces, poses or framing in the sheet. Close-up side view at jaw level: a hand with natural nails squeezes the black barrel cord-lock and pulls the thin elastic cord on the side of the black fleece balaclava worn by a korean woman in her late 20s, natural pretty everyday face (partial cheek visible), snug fit around the face. Light neutral background, sharp macro detail on cord-lock and fleece. Photorealistic commercial winter-apparel photography, natural skin texture, real fleece fibre detail visible (black must stay lifted, not crushed), correct human anatomy, whole head and hood inside the frame with generous space above it, no cropping of the head. No text.",
+   "edit": "orig/ref.png"
+  },
+  {
+   "id": "fabric",
+   "size": "landscape",
+   "quality": "high",
+   "prompt": "The attached sheet is ONLY a product reference showing one item: a black fleece balaclava hood. Make a brand-new photograph with the exact same product construction: soft matte black fleece, deep rounded hood with a raglan seam running over the side of the head, a separate front face panel that can be pulled up over the nose or folded down under the chin, a second fleece layer edge under it, one thin black elastic cord with a black barrel cord-lock at each side near the jaw, long neck part covering the whole neck. No logos, no text, no zippers, no patches. Do NOT copy the people, faces, poses or framing in the sheet. Macro close-up of the black fleece fabric of the balaclava, softly folded, fingers gently pressing into the plush pile, side light revealing every fibre, light warm-grey background, shallow depth of field. Photorealistic commercial winter-apparel photography, natural skin texture, real fleece fibre detail visible (black must stay lifted, not crushed), correct human anatomy, whole head and hood inside the frame with generous space above it, no cropping of the head. No text.",
+   "edit": "orig/ref.png"
+  },
+  {
+   "id": "ride",
+   "size": "landscape",
+   "quality": "high",
+   "prompt": "The attached sheet is ONLY a product reference showing one item: a black fleece balaclava hood. Make a brand-new photograph with the exact same product construction: soft matte black fleece, deep rounded hood with a raglan seam running over the side of the head, a separate front face panel that can be pulled up over the nose or folded down under the chin, a second fleece layer edge under it, one thin black elastic cord with a black barrel cord-lock at each side near the jaw, long neck part covering the whole neck. No logos, no text, no zippers, no patches. Do NOT copy the people, faces, poses or framing in the sheet. A Korean man in his early 30s, natural handsome everyday face riding an ordinary bicycle to work on a riverside bike path on a frosty bright winter morning, wearing the balaclava with panel up under a proper white bicycle helmet, padded jacket and gloves, waist-up three-quarter view, breath-cold atmosphere, bright sky. Photorealistic commercial winter-apparel photography, natural skin texture, real fleece fibre detail visible (black must stay lifted, not crushed), correct human anatomy, whole head and hood inside the frame with generous space above it, no cropping of the head. No text.",
+   "edit": "orig/ref.png"
+  },
+  {
+   "id": "hike",
+   "size": "landscape",
+   "quality": "high",
+   "prompt": "The attached sheet is ONLY a product reference showing one item: a black fleece balaclava hood. Make a brand-new photograph with the exact same product construction: soft matte black fleece, deep rounded hood with a raglan seam running over the side of the head, a separate front face panel that can be pulled up over the nose or folded down under the chin, a second fleece layer edge under it, one thin black elastic cord with a black barrel cord-lock at each side near the jaw, long neck part covering the whole neck. No logos, no text, no zippers, no patches. Do NOT copy the people, faces, poses or framing in the sheet. A Korean woman in her late 20s, natural pretty everyday face on a snowy Korean mountain ridge trail with backpack and trekking pole, wearing the balaclava with the panel folded down under the chin, happy smile, blue sky and snowy ridges behind, waist-up. Photorealistic commercial winter-apparel photography, natural skin texture, real fleece fibre detail visible (black must stay lifted, not crushed), correct human anatomy, whole head and hood inside the frame with generous space above it, no cropping of the head. No text.",
+   "edit": "orig/ref.png"
+  },
+  {
+   "id": "walk",
+   "size": "landscape",
+   "quality": "high",
+   "prompt": "The attached sheet is ONLY a product reference showing one item: a black fleece balaclava hood. Make a brand-new photograph with the exact same product construction: soft matte black fleece, deep rounded hood with a raglan seam running over the side of the head, a separate front face panel that can be pulled up over the nose or folded down under the chin, a second fleece layer edge under it, one thin black elastic cord with a black barrel cord-lock at each side near the jaw, long neck part covering the whole neck. No logos, no text, no zippers, no patches. Do NOT copy the people, faces, poses or framing in the sheet. A Korean woman in her late 20s, natural pretty everyday face walking a fluffy white dog in a snowy apartment park, wearing the balaclava panel up, beige long padded coat, three-quarter body, soft morning sun. Photorealistic commercial winter-apparel photography, natural skin texture, real fleece fibre detail visible (black must stay lifted, not crushed), correct human anatomy, whole head and hood inside the frame with generous space above it, no cropping of the head. No text.",
+   "edit": "orig/ref.png"
+  },
+  {
+   "id": "fish",
+   "size": "landscape",
+   "quality": "high",
+   "prompt": "The attached sheet is ONLY a product reference showing one item: a black fleece balaclava hood. Make a brand-new photograph with the exact same product construction: soft matte black fleece, deep rounded hood with a raglan seam running over the side of the head, a separate front face panel that can be pulled up over the nose or folded down under the chin, a second fleece layer edge under it, one thin black elastic cord with a black barrel cord-lock at each side near the jaw, long neck part covering the whole neck. No logos, no text, no zippers, no patches. Do NOT copy the people, faces, poses or framing in the sheet. A Korean man in his 50s sitting on a folding chair outdoors at a frozen lake at sunrise beside a small camping table with a thermos, wearing the balaclava with the panel folded down, content smile, thick padded jacket, waist-up, bright golden light. Photorealistic commercial winter-apparel photography, natural skin texture, real fleece fibre detail visible (black must stay lifted, not crushed), correct human anatomy, whole head and hood inside the frame with generous space above it, no cropping of the head. No text.",
+   "edit": "orig/ref.png"
+  },
+  {
+   "id": "couple",
+   "size": "landscape",
+   "quality": "high",
+   "prompt": "The attached sheet is ONLY a product reference showing one item: a black fleece balaclava hood. Make a brand-new photograph with the exact same product construction: soft matte black fleece, deep rounded hood with a raglan seam running over the side of the head, a separate front face panel that can be pulled up over the nose or folded down under the chin, a second fleece layer edge under it, one thin black elastic cord with a black barrel cord-lock at each side near the jaw, long neck part covering the whole neck. No logos, no text, no zippers, no patches. Do NOT copy the people, faces, poses or framing in the sheet. A Korean man in his early 30s, natural handsome everyday face and a korean woman in her late 20s, natural pretty everyday face, a cheerful couple side by side outdoors in light snowfall, both wearing the same black balaclava, he with panel up, she with panel folded down laughing, light-coloured padded coats, chest-up, pale snowy blurred park background. Photorealistic commercial winter-apparel photography, natural skin texture, real fleece fibre detail visible (black must stay lifted, not crushed), correct human anatomy, whole head and hood inside the frame with generous space above it, no cropping of the head. No text.",
+   "edit": "orig/ref.png"
+  },
+  {
+   "id": "side",
+   "size": "square",
+   "quality": "high",
+   "prompt": "The attached sheet is ONLY a product reference showing one item: a black fleece balaclava hood. Make a brand-new photograph with the exact same product construction: soft matte black fleece, deep rounded hood with a raglan seam running over the side of the head, a separate front face panel that can be pulled up over the nose or folded down under the chin, a second fleece layer edge under it, one thin black elastic cord with a black barrel cord-lock at each side near the jaw, long neck part covering the whole neck. No logos, no text, no zippers, no patches. Do NOT copy the people, faces, poses or framing in the sheet. A Korean woman in her late 20s, natural pretty everyday face, pure side profile facing left, wearing the balaclava panel up, showing how the hood covers the head, ear and the entire neck down into the collar, white knit sweater, plain pale-blue studio background, chest-up. Photorealistic commercial winter-apparel photography, natural skin texture, real fleece fibre detail visible (black must stay lifted, not crushed), correct human anatomy, whole head and hood inside the frame with generous space above it, no cropping of the head. No text.",
+   "edit": "orig/ref.png"
+  }
+ ]
+}
