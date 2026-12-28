@@ -1,0 +1,21 @@
+{
+ "voice_id": "ZjAPD4f11zlnEnZpKDgo",
+ "voice_name": "영숙(64)",
+ "model": "eleven_v4",
+ "stability": 0.4,
+ "style": 0.55,
+ "speed": 1.05,
+ "lines": [
+  "우리 엄마가, 부를까 봐.",
+  {
+   "text": "서비스 시간 남았는데!",
+   "stability": 0.3,
+   "style": 0.75
+  },
+  {
+   "text": "아, 그만 좀 불러!",
+   "stability": 0.3,
+   "style": 0.75
+  }
+ ]
+}
