@@ -204,15 +204,23 @@ def longform(out):
     json.dump(tl, open(J + "/timeline.json", "w"), ensure_ascii=False); finish(L, segs, au, ev, t, out, "62,&HFFFFFF,&HFFFFFF,&H000000,&H80000000,0,0,0,0,100,100,0,0,1,5,2,2,60,60,52", 0); print("\n완성", round(t / 60, 2), "분")
 def short(c, out):
     L = Lay(1080, 1920); cl = CL[c - 1]; lines = json.load(open(J + "/lines.json")); secs = ["전사", "성기사", "사냥꾼", "도적", "사제", "주술사", "마법사", "흑마법사", "드루이드"]; S = [(n, l) for n, l in enumerate(lines, 1) if l["sec"] == secs[c - 1]]; t = 0; segs, au, ev = [], [], []; ts = BG[cl[1]][4]
-    items = [(f"{J}/voice/voice_{n:02d}.wav", l["text"], V[cl[1]][i]) for i, (n, l) in enumerate(S)] + [(J + "/../game-wowf-rotation-shorts/voice/voice_01.wav", "다른 직업 딜사이클은 본편에 모두 모아 두었습니다. 팔로우하고, 내 직업도 확인해 보세요.", ("W",))]
+    items = [(J + "/../game-wowf-rotation-shorts/voice/voice_02.wav", "하이잘 상위 딜러들의 딜사이클을, 모두 분석했습니다.", ("P",))] + [(f"{J}/voice/voice_{n:02d}.wav", l["text"], V[cl[1]][i]) for i, (n, l) in enumerate(S)] + [(J + "/../game-wowf-rotation-shorts/voice/voice_01.wav", "다른 직업 딜사이클은 본편에 모두 모아 두었습니다. 팔로우하고, 내 직업도 확인해 보세요.", ("W",))]
     for i, (vf, tx_, v) in enumerate(items):
-        vf = trim(vf); vd = dur(vf); le = .12; pad = 1.0 if i == len(items) - 1 else .2; k = round((le + vd + pad) * 30); kk = k; ch = chrome(L, cl, 0)
-        if i == 0:
-            q = states(L, v, cl); full = lambda im: Image.alpha_composite(ch.convert("RGBA"), im.convert("RGBA")); sts = [(0, thumb_text(cv(L), cl, False))] + ([(a, full(im)) for a, im in q[1:]] if v[0] == "C" else [(.42 + .58 * a, full(im)) for a, im in q]); p = f"{T}/S{c}_0.mp4"; piece(L, cl[1], TS[c - 1], sts, cv(L), kk, p)
+        vf = trim(vf); vd = dur(vf); le = .12; pad = 1.0 if v[0] == "W" else .2; k = round((le + vd + pad) * 30); kk = k; ch = chrome(L, cl, 0)
+        i -= 1
+        if i < 0:   # 9편 공통 첫 문장: 제목 → 하이잘 상위 딜러 분석 카드
+            p = f"{T}/S{c}_open.mp4"; piece(L, cl[1], TS[c - 1], [(0, thumb_text(cv(L), cl, False)), (.5, Image.alpha_composite(ch.convert("RGBA"), opencard(L, cl)))], cv(L), kk, p)
+        elif i == 0:
+            q = states(L, v, cl); q = q if v[0] != "C" else [(0, q[1][1])] if len(q) > 1 else [(0, head(L, cl[0] + "는" if cl[0][-1] in "사제드" else cl[0] + "은", "이렇게 시작"))]
+            p = f"{T}/S{c}_0.mp4"; piece(L, cl[1], ts[0], q, ch, kk, p)
         elif v[0] == "W": p = f"{T}/S{c}_w.mp4"; piece(L, cl[1], ts[8 if c == 2 else 2], [(0, wall(L))], ch, kk, p)
         else: p = cached(L, cl[1], ts[i % len(ts)], v, cl, ch, kk, f"S{c}_{i}")
         segs.append(p); au.append((vf, t + le)); subs(ev, tx_, t + le, vd, True); t += k / 30
     finish(L, segs, au, ev, t, out, "70,&HFFFFFF,&HFFFFFF,&H000000,&H80000000,0,0,0,0,100,100,0,0,1,6,2,8,40,100,1290", 40 + c * 7); print(cl[0], round(t, 1), "초")
+def opencard(L, cl):
+    im = cv(L); panel(im, 70, 560, 950, 1130, 225, cl[2]); d = ImageDraw.Draw(im)
+    for a, y, c in (("하이잘 상위 딜러", 690, WHT), ("딜사이클", 850, GOLD), ("전부 분석", 1010, GOLD)): tx(d, 510, y, a, fit(d, a, font, 128, 820), c, 10)
+    return im
 def wall(L):
     im = cv(L); panel(im, 80, 480, 940, 1160, 215); d = ImageDraw.Draw(im); tx(d, 510, 560, "9개 직업 전부", font("Black", 78), GOLD, 6)
     for i, q in enumerate(CL): icon(im, "classicon_" + q[1], 250 + (i % 3) * 260, 700 + (i // 3) * 165, 126, True, q[2])

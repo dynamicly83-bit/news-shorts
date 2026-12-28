@@ -120,4 +120,4 @@ if __name__=="__main__":
     json.dump({"voice_env":"NEWS_VOICE_ID","lines":A},open(J+"/voice.json","w"),ensure_ascii=False,indent=1)
     json.dump([{"sec":k,"text":a,"scene":b} for k,x in [("intro",I)]+[(c[0],c[3]) for c in C]+[("outro",O)] for a,b in x],open(J+"/lines.json","w"),ensure_ascii=False,indent=1)
     S=J+"/../game-wowf-rotation-shorts"; os.makedirs(S,exist_ok=True)
-    json.dump({"voice_env":"NEWS_VOICE_ID","lines":["다른 직업 딜사이클은 본편에 모두 모아 두었습니다. 팔로우하고, 내 직업도 확인해 보세요."]},open(S+"/voice.json","w"),ensure_ascii=False,indent=1)
+    json.dump({"voice_env":"NEWS_VOICE_ID","lines":["다른 직업 딜사이클은 본편에 모두 모아 두었습니다. 팔로우하고, 내 직업도 확인해 보세요.","하이잘 상위 딜러들의 딜사이클을, 모두 분석했습니다."]},open(S+"/voice.json","w"),ensure_ascii=False,indent=1)
