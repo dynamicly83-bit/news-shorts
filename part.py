@@ -7,7 +7,7 @@ for f,x in zip(F,w):
     a+=x
 os.makedirs('seg',exist_ok=True);o=f'seg/{K:03d}.mp4';t0=time.time()
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=b.new_page();pg.on('pageerror',lambda e:print('E',e));pg.goto('http://127.0.0.1:8123/n.html');pg.wait_for_function('window.ready',timeout=180000)
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=b.new_page();pg.on('pageerror',lambda e:print('E',e));pg.goto('http://127.0.0.1:8123/n.html');pg.wait_for_function('window.ready',timeout=60000)
     f=subprocess.Popen(['ffmpeg','-y','-v','error','-f','image2pipe','-c:v','mjpeg','-framerate','30','-i','-','-vf','scale=out_range=tv,format=yuv420p','-c:v','libx264','-crf','17','-preset','veryfast','-threads','2','-r','30',o],stdin=subprocess.PIPE)
     for c,i in M:
         t=i/30;cp=next((x for x in c['caps'] if x[0]<=t<x[1]),None)

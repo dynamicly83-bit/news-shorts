@@ -19,7 +19,8 @@ jobs:
           fc-list | grep -qi "NotoSansCJK" || (sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk > /dev/null)
           which ffmpeg > /dev/null || (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null)
           sed -i "s#/home/claude/town#$PWD#" srv.py; python3 srv.py & sleep 1
-          python3 part.py $(( ${{ matrix.k }} * 2 )) 32 & A=$!; python3 part.py $(( ${{ matrix.k }} * 2 + 1 )) 32 & B=$!; wait $A && wait $B
+          go() { for i in 1 2 3; do timeout -k 5 $((150 + i * 60)) python3 part.py $1 32 && return 0; echo "다시 $1"; done; return 1; }
+          go $(( ${{ matrix.k }} * 2 )) & A=$!; go $(( ${{ matrix.k }} * 2 + 1 )) & B=$!; wait $A && wait $B
       - uses: actions/upload-artifact@v4
         with: { name: "seg-${{ matrix.k }}", path: seg }
   join:
