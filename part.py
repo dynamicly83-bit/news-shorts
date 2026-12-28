@@ -1,7 +1,7 @@
 import base64,json,subprocess,sys,os,time
 from playwright.sync_api import sync_playwright
 K,N=int(sys.argv[1]),int(sys.argv[2]);P=json.load(open('plan_n.json'));F=[(c,i) for c in P for i in range(round(c['dur']*30))]
-BIG={501,502,505,508,519,521,522,523,517,510};w=[2.2 if c['id'] in BIG else 1 for c,i in F];T=sum(w);a=0;M=[]
+BIG={501,502,505,508,519,521,522,523,517,510};w=json.load(open('w.json'));assert len(w)==len(F);T=sum(w);a=0;M=[]
 for f,x in zip(F,w):
     if int(a/T*N+1e-9)==K: M.append(f)
     a+=x
