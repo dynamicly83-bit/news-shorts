@@ -2,6 +2,7 @@
 -- /연극          초록 배경으로 연기 (녹화용)
 -- /연극 게임     지금 보는 게임 화면 위에서 연기
 -- /연극 점검     배우 세 명을 세워 놓고 확인
+-- /연극 새해     새해 인사 본편 (약 70초)
 -- /연극 단체     새해 인사 출연진 25명 단체사진 (자홍 배경)
 -- /연극 정지     멈춤 (ESC 도 됨)
 -- /연극 전사 내캐릭 | 경비병
@@ -12,6 +13,7 @@ local FOV = math.rad(33)
 local DB
 local root, scene, bg, note, playing, clock, qi, prepared, mode
 local actor = {}
+local NY_UPDATE
 
 local function say(m) print("|cffffd100[상황극]|r " .. m) end
 
@@ -116,6 +118,7 @@ local function build()
       return
     end
     if playing == "check" or playing == "group" then return end
+    if playing == "nywait" or playing == "nycount" or playing == "ny" then NY_UPDATE(); return end
     lookAt(lerpKeys(CAM, clock, 7))
     for k, a in pairs(actor) do put(a, lerpKeys(MOVE[k], clock, 4)) end
     while CUE[qi] and CUE[qi][1] <= clock do local c = CUE[qi]; act(actor[c[2]], c[3], c[4]); qi = qi + 1 end
@@ -126,7 +129,7 @@ end
 local function start(m)
   if InCombatLockdown() then say("전투가 끝난 뒤에 해 주세요."); return end
   if not root then build() end
-  mode = m; bg:SetShown(m ~= "world"); UIParent:SetAlpha(0); root:Show(); loadModels()
+  scene:SetCameraFieldOfView(FOV); mode = m; bg:SetShown(m ~= "world"); UIParent:SetAlpha(0); root:Show(); loadModels()
   clock = 0; qi = 1; playing = "wait"; note:SetText("배우 준비 중…")
 end
 
@@ -176,10 +179,125 @@ local function groupPhoto()
 end
 local function hideGroup() if group then for _, a in ipairs(group) do a.obj:Hide() end end; if bg then bg:SetColorTexture(0, 1, 0, 1) end end
 
+-------------------------------------------------------------------------------
+-- 새해 인사 본편: /연극 새해   (장면별로 배우만 자홍 배경에 찍는다. 화면은 세로 영상용으로 눕혀서 나온다)
+-------------------------------------------------------------------------------
+local NYA = { -- 이름 = {모델 번호, 크기}
+  m1 = {441,1}, m2 = {983,1}, m3 = {617,1}, m4 = {486,1}, kob = {373,1}, chk = {304,1}, rab = {328,1}, cow = {1060,1}, shp = {856,1},
+  rag = {11121,.5},
+  thr = {4527,1}, bol = {5566,1}, syl = {11657,1}, tyr = {7274,1}, mag = {3597,1}, mek = {7006,1}, cai = {4307,.9},
+  hog = {384,1.2}, van = {2029,1}, aru = {2353,1}, riv = {10729,.9}, sti = {1693,1}, pat = {16174,1}, mos = {5305,.6}, ony = {8570,.45}, nef = {11380,.45},
+}
+-- 단체사진 자리 {이름, x, d, 높이, 양일 때 크기}
+local SPOT = {
+  {"m1",-3.7,-6,0,1},{"m2",-1.9,-6.4,0,1},{"kob",0,-6.6,0,1},{"m3",1.9,-6.4,0,1},{"m4",3.7,-6,0,1},
+  {"thr",-4.1,-1.5,.9,1.4},{"mag",-2.6,-2,.9,1.2},{"bol",-1.3,-1.5,.9,1.3},{"syl",0,-2,.9,1.3},{"tyr",1.3,-1.5,.9,1.3},{"mek",2.5,-2.2,.9,1},{"cai",4.1,-1.5,.9,1.7},
+  {"hog",-4.6,3,2.7,1.7},{"van",-2.2,3,2.7,1.3},{"aru",0,3,2.9,1.3},{"riv",2.2,3,2.7,1.6},
+  {"sti",-2.7,7,4.6,2.4},{"pat",2.7,7,4.6,2.4},{"mos",0,12,6.6,3},{"ony",-4.8,18,8,3.6},{"nef",4.8,18,8,3.6},
+}
+for i, p in ipairs(SPOT) do NYA["s" .. i] = { 856, p[5] } end
+local function hopF(h, sp, ph) return function(t) return math.abs(math.sin((t + ph) * sp)) * h end end
+local function bow(t, a, b, sign) if t < a or t > b then return 0 end local k = math.min(1, (t - a) / .5, (b - t) / .5); return sign * k * math.rad(38) end
+-- 장면: len 길이, cam {x,d,z, tx,td,tz, 세로화각}, who = { {이름, 함수(t) -> x,d,방향,높이,숙임}, {초,동작}... }
+local function still(x, d, deg, z, ph, h) return function(t) return x, d, deg + math.sin((t + ph) * 2) * 6, (z or 0) + (h and hopF(h, 7, ph)(t) or 0), 0 end end
+local function buildLayers()
+  local L = {}
+  -- 1. 멀록 한 마리가 고개를 내민다
+  L[1] = { len = 6, cam = { 0,-5.2,1.1, 0,0,.95, 34 }, who = { { "m1", function(t)
+    local z = t < 1 and -2.2 or t < 1.5 and -2.2 + 1.3 * (t - 1) / .5 or t < 2.6 and -.9 or t < 2.9 and -.9 + .9 * (t - 2.6) / .3 or 0
+    local deg = (t > 1.5 and t < 2.6) and math.sin((t - 1.5) * 5.7) * 45 or 0
+    if t > 3.2 then z = hopF(.35, 9, 0)(t) end
+    return 0, 0, deg, z, 0 end, { 0, 0 }, { 3.2, 16 }, { 4.2, 16 }, { 5.1, 16 } } } }
+  -- 2. 우르르 몰려온다
+  local C = { {"m1",-1.3,-1.6},{"m2",1.2,-1.4},{"m3",-.1,-.4},{"m4",2,.5},{"kob",-2,.6},{"chk",.2,-2.6},{"rab",-1,-3},{"cow",.9,1.9},{"shp",-1,2.2} }
+  L[2] = { len = 7, cam = { 0,-12,2.2, 0,0,1.4, 36 }, who = {} }
+  for i, c in ipairs(C) do local side = i % 2 == 0 and 1 or -1; local t0 = .3 + i * .22
+    L[2].who[i] = { c[1], function(t)
+      local k = math.min(1, math.max(0, (t - t0) / 1.6)); local x = side * 9 + (c[2] - side * 9) * k
+      if k < 1 then return x, c[3], -side * 90, 0, 0 end
+      return x, c[3], math.sin(t * 2 + i) * 8, hopF(.4, 8, i)(t), 0 end, { 0, 5 }, { t0 + 1.6, 0 }, { 4.2, 16 }, { 5.4, 16 } } end
+  -- 3. 뒤돌아 해를 보며 환호하다가, 놀라서 도망
+  L[3] = { len = 9, cam = { 0,-12,2.2, 0,0,1.8, 36 }, who = {} }
+  for i, c in ipairs(C) do local side = i % 2 == 0 and 1 or -1
+    L[3].who[i] = { c[1], function(t)
+      if t < 4 then return c[2], c[3], 180 + math.sin(t * 2 + i) * 6, hopF(.45, 8, i)(t), 0 end
+      if t < 5.4 then return c[2] + math.sin(t * 60) * .03, c[3], 180, 0, 0 end
+      return c[2] + side * (t - 5.4) * 5, c[3] - (t - 5.4) * 1.2, side * 70, hopF(.2, 14, i)(t), 0 end, { 0, 0 }, { 5.4, 5 } } end
+  -- 4. 라그나로스 혼자
+  L[4] = { len = 10, cam = { 0,-60,8, 0,0,8, 38 }, who = { { "rag", function(t) return 0, 0, 0, 0, 0 end, { 0, 0 }, { 2, 16 }, { 4.2, 17 }, { 6.4, 53 }, { 8.4, 74 } } } }
+  -- 5. 영웅들 인사 (고개 숙임을 앞뒤 두 방향으로 한 번씩)
+  local H = { {"thr",-2.1,1.4,.7},{"tyr",-.75,1.6,.7},{"bol",.75,1.6,.7},{"cai",2.2,1.6,.7},{"mag",-1.45,-1,0},{"syl",0,-.8,0},{"mek",1.4,-1.2,0} }
+  L[5] = { len = 11, cam = { 0,-14,2.4, 0,0,1.9, 38 }, who = {} }
+  for i, h in ipairs(H) do L[5].who[i] = { h[1], function(t)
+      return h[2], h[3], 0, h[4], bow(t, 4.2, 6.4, 1) + bow(t, 7, 9.2, -1) end, { 0, 0 }, { .3 + i * .25, 67 }, { 4, 0 }, { 9.3, 68 } } end
+  -- 6. 단체사진
+  L[6] = { len = 13, cam = { 0,-30,6.2, 0,0,5.6, 37 }, who = {} }
+  for i, p in ipairs(SPOT) do L[6].who[i] = { p[1], function(t)
+      local hop = (t < 4 or t > 9.4) and hopF(.45, 7, i * .37)(t) or 0
+      return p[2], p[3], 0, p[4] + hop, bow(t, 4.2, 6.4, 1) + bow(t, 7, 9.2, -1) end, { 0, 0 }, { .4 + (i % 5) * .2, i > 5 and i <= 12 and 68 or 16 }, { 2.4, i > 12 and 74 or 16 }, { 4, 0 }, { 9.5, i > 5 and i <= 12 and 68 or 16 } } end
+  -- 7. 전부 양
+  L[7] = { len = 6, cam = L[6].cam, who = {} }
+  for i, p in ipairs(SPOT) do L[7].who[i] = { "s" .. i, still(p[2], p[3], 0, p[4], i, .12), { 0, 0 } } end
+  return L
+end
+local ny, layers, li
+local function nyCam(c)
+  local w, h = root:GetSize(); local tv = math.tan(math.rad(c[7]) / 2)
+  lookAt(c[1], c[2], c[3], c[4], c[5], c[6], 2 * math.atan(tv * math.sqrt(w * w + h * h) / w))
+  local fx, fy, fz = c[5] - c[2], -(c[4] - c[1]), c[6] - c[3]
+  scene:SetCameraOrientationByYawPitchRoll(math.atan2(fy, fx), math.asin(-fz / math.sqrt(fx * fx + fy * fy + fz * fz)), math.pi / 2)
+end
+local function nyShow(i)
+  li = i; clock = -.7; bg:SetColorTexture(0, 0, 0, 1)
+  for _, a in pairs(ny) do a.obj:SetAlpha(0) end
+  if layers[i] then nyCam(layers[i].cam) end
+end
+local function nyTick()
+  local L = layers[li]
+  if not L then stop(); say("새해 인사 촬영 끝! 녹화를 멈추고 파일을 보내 주세요."); return end
+  if clock >= 0 and not L.on then
+    L.on = true; bg:SetColorTexture(1, 0, 1, 1)
+    for _, w in ipairs(L.who) do ny[w[1]].obj:SetAlpha(1); w.q = 3 end
+  end
+  local t = math.max(0, clock)
+  for _, w in ipairs(L.who) do
+    local a = ny[w[1]]; local x, d, deg, z, p = w[2](t); put(a, x, d, deg, z); a.obj:SetPitch(p or 0)
+    w.q = w.q or 3
+    while w[w.q] and w[w.q][1] <= clock do if a.obj:IsLoaded() then a.obj:SetAnimation(w[w.q][2], nil, 1, 0) end w.q = w.q + 1 end
+  end
+  if clock > L.len then nyShow(li + 1) end
+end
+local function newYear()
+  start("green"); playing = "nywait"; bg:SetColorTexture(1, 0, 1, 1); note:SetText("출연진 부르는 중… (최대 20초)")
+  for _, a in pairs(actor) do a.obj:Hide() end
+  layers = buildLayers()
+  if not ny then
+    ny = {}
+    for k, v in pairs(NYA) do
+      local o = scene:CreateActor(nil, "ModelSceneActorTemplate"); o:SetUseCenterForOrigin(false, false, false); ny[k] = { obj = o, scale = v[2] }
+    end
+  end
+  for k, a in pairs(ny) do
+    a.obj:SetModelByCreatureDisplayID(NYA[k][1]); if a.obj.SetRequestedScale then a.obj:SetRequestedScale(a.scale) end
+    a.obj:SetScale(a.scale); a.obj:Show(); a.obj:SetAlpha(0)
+  end
+end
+local function nyWait()
+  local n, all = 0, 0
+  for _, a in pairs(ny) do all = all + 1; if a.obj:IsLoaded() then n = n + 1 end end
+  if (n == all and clock > 2) or clock > 20 then playing = "nycount"; clock = 0; if n < all then say((all - n) .. "명을 못 불렀습니다.") end end
+end
+NY_UPDATE = function()
+  if playing == "nywait" then nyWait()
+  elseif playing == "nycount" then note:SetText(clock < 3 and tostring(3 - math.floor(clock)) or ""); if clock > 3.3 then playing = "ny"; nyShow(1) end
+  elseif playing == "ny" then nyTick() end
+end
+local function hideNY() if ny then for _, a in pairs(ny) do a.obj:Hide() end end end
+
 local function cmd(m)
   m = strtrim(m or "")
-  hideGroup()
-  if m == "정지" then stop() elseif m == "단체" then groupPhoto() elseif m == "점검" then check() elseif m == "게임" then start("world")
+  hideGroup(); hideNY()
+  if m == "정지" then stop() elseif m == "단체" then groupPhoto() elseif m == "새해" then newYear() elseif m == "점검" then check() elseif m == "게임" then start("world")
   elseif m == "전사 경비병" then DB.warrior = "guard"; say("전사 역: 스톰윈드 경비병") elseif m == "전사 내캐릭" then DB.warrior = "me"; say("전사 역: 내 캐릭터")
   else start("green") end
 end
