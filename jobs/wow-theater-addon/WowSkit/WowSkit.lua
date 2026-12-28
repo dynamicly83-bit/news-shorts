@@ -2,6 +2,7 @@
 -- /연극          초록 배경으로 연기 (녹화용)
 -- /연극 게임     지금 보는 게임 화면 위에서 연기
 -- /연극 점검     배우 세 명을 세워 놓고 확인
+-- /연극 단체     새해 인사 출연진 25명 단체사진 (자홍 배경)
 -- /연극 정지     멈춤 (ESC 도 됨)
 -- /연극 전사 내캐릭 | 경비병
 local ANIM = { stand = 0, death = 1, walk = 4, dead = 6, rise = 7, wound = 8, crit = 10, punch = 16, atk1 = 17, atk2 = 18, ready1 = 26, readyU = 25,
@@ -114,7 +115,7 @@ local function build()
       if clock > 3.6 then playing = "run"; clock = 0; qi = 1 end
       return
     end
-    if playing == "check" then return end
+    if playing == "check" or playing == "group" then return end
     lookAt(lerpKeys(CAM, clock, 7))
     for k, a in pairs(actor) do put(a, lerpKeys(MOVE[k], clock, 4)) end
     while CUE[qi] and CUE[qi][1] <= clock do local c = CUE[qi]; act(actor[c[2]], c[3], c[4]); qi = qi + 1 end
@@ -142,9 +143,43 @@ local function check()
   end)
 end
 
+-- 새해 인사 출연진: 이름, 모델 번호, 가로 위치, 깊이, 크기, 동작
+local CAST = {
+  {"멀록1",441,-1.5,-4.5,1,"wave"},{"멀록2",983,-.5,-5,1,"cheer"},{"멀록3",617,.5,-4.6,1,"wave"},{"푸른멀록",486,1.5,-5,1,"cheer"},
+  {"코볼트",373,-2.6,-3.6,1,"wave"},{"양",856,2.6,-3.8,1,"stand"},{"닭",304,2.1,-5.2,1,"stand"},
+  {"스랄",4527,-3,0,1,"wave"},{"볼바르",5566,-1.8,0,1,"bow"},{"실바나스",11657,-.6,0,1,"bow"},{"티란데",7274,.6,0,1,"wave"},{"마그니",3597,1.8,0,1,"cheer"},{"멕카토크",7006,2.8,-1,1,"cheer"},{"케른",4307,3.6,.6,1,"wave"},
+  {"들창코",384,-4.6,3,1.3,"roar"},{"밴클리프",2029,-3,3,1,"wave"},{"누더기",1693,-1.2,4,1.2,"roar"},{"아루갈",2353,.8,3.2,1,"wave"},{"남작 리븐데어",10729,2.6,3.2,1,"bow"},{"패치워크",16174,4.6,4.5,1.2,"roar"},
+  {"킹 모쉬",5305,-7,10,1,"roar"},{"오닉시아",8570,-3,20,.6,"roar"},{"네파리안",11380,8,20,.6,"roar"},{"라그나로스",11121,2.5,14,.7,"roar"},{"하카르",15295,7,10,.7,"roar"},
+}
+local group
+local function groupPhoto()
+  start("green"); playing = "group"; note:SetText(""); bg:SetColorTexture(1, 0, 1, 1)
+  for _, a in pairs(actor) do a.obj:Hide() end
+  if not group then
+    group = {}
+    for i, c in ipairs(CAST) do
+      local o = scene:CreateActor(nil, "ModelSceneActorTemplate"); o:SetUseCenterForOrigin(false, false, false)
+      group[i] = { obj = o, scale = c[5], name = c[1], anim = c[6], x = c[3], d = c[4] }
+    end
+  end
+  for i, a in ipairs(group) do
+    a.obj:SetModelByCreatureDisplayID(CAST[i][2]); if a.obj.SetRequestedScale then a.obj:SetRequestedScale(a.scale) end
+    a.obj:SetScale(a.scale); a.obj:Show(); put(a, a.x, a.d, 0)
+  end
+  lookAt(0, -17, 3.2, 0, 0, 2.6, math.rad(40))
+  C_Timer.After(5, function()
+    if playing ~= "group" then return end
+    local bad = {}
+    for _, a in ipairs(group) do if a.obj:IsLoaded() then act(a, a.anim) else bad[#bad + 1] = a.name end end
+    say(#bad == 0 and "출연진 25명 모두 준비됨" or ("못 나온 배우: " .. table.concat(bad, ", ")))
+  end)
+end
+local function hideGroup() if group then for _, a in ipairs(group) do a.obj:Hide() end end; if bg then bg:SetColorTexture(0, 1, 0, 1) end end
+
 local function cmd(m)
   m = strtrim(m or "")
-  if m == "정지" then stop() elseif m == "점검" then check() elseif m == "게임" then start("world")
+  hideGroup()
+  if m == "정지" then stop() elseif m == "단체" then groupPhoto() elseif m == "점검" then check() elseif m == "게임" then start("world")
   elseif m == "전사 경비병" then DB.warrior = "guard"; say("전사 역: 스톰윈드 경비병") elseif m == "전사 내캐릭" then DB.warrior = "me"; say("전사 역: 내 캐릭터")
   else start("green") end
 end
