@@ -1,0 +1,17 @@
+{
+ "model": "eleven_v4",
+ "stability": 0.3,
+ "style": 0.7,
+ "speed": 1.0,
+ "lines": [
+  "나, 또 졌어.",
+  {
+   "text": "나, 또 졌어.",
+   "stability": 0.5,
+   "style": 0.4
+  },
+  "이겼다!"
+ ],
+ "voice_id": "IAETYMYM3nJvjnlkVTKI",
+ "voice_name": "Deoksu - Joyful, Clear and Rich"
+}

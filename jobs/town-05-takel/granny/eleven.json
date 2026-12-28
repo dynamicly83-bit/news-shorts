@@ -1,0 +1,28 @@
+{
+ "pick": {
+  "gender": "female",
+  "age": "old",
+  "name": "Sense",
+  "words": [
+   "korean"
+  ]
+ },
+ "model": "eleven_v4",
+ "stability": 0.45,
+ "style": 0.4,
+ "speed": 0.95,
+ "lines": [
+  {
+   "text": "에고! 에고고!",
+   "stability": 0.25,
+   "style": 0.85
+  },
+  {
+   "text": "에고오!",
+   "stability": 0.25,
+   "style": 0.85
+  }
+ ],
+ "voice_id": "4ZyQg1IsuTfM0CGpUQN0",
+ "voice_name": "Sense - Warm, Mature Korean Storyteller"
+}
