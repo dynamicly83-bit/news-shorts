@@ -1,0 +1,37 @@
+{
+ "pick": {
+  "gender": "female",
+  "age": "old",
+  "name": "Sense",
+  "words": [
+   "korean"
+  ]
+ },
+ "model": "eleven_v4",
+ "stability": 0.45,
+ "style": 0.4,
+ "speed": 0.95,
+ "lines": [
+  "우리 엄마가, 부를까 봐.",
+  "서비스 시간 남았는데!",
+  "아, 그만 좀 불러!",
+  {
+   "text": "우리 엄마가, 부를까 봐.",
+   "stability": 0.25,
+   "style": 0.8,
+   "speed": 0.9
+  },
+  {
+   "text": "서비스 시간 남았는데!",
+   "stability": 0.25,
+   "style": 0.8,
+   "speed": 0.9
+  },
+  {
+   "text": "아, 그만 좀 불러!",
+   "stability": 0.25,
+   "style": 0.8,
+   "speed": 0.9
+  }
+ ]
+}
