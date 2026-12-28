@@ -1,0 +1,23 @@
+{
+ "pick": {
+  "gender": "female",
+  "age": "middle_aged",
+  "words": [
+   "korean",
+   "mother",
+   "mom",
+   "strong",
+   "energetic",
+   "엄마",
+   "characters_animation"
+  ]
+ },
+ "model": "eleven_v4",
+ "stability": 0.3,
+ "style": 0.75,
+ "speed": 1.05,
+ "lines": [
+  "김! 하! 루!",
+  "너, 그거 뭐야?"
+ ]
+}

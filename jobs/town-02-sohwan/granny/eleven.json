@@ -1,0 +1,24 @@
+{
+ "pick": {
+  "gender": "female",
+  "age": "old",
+  "words": [
+   "korean",
+   "grandmother",
+   "granny",
+   "elderly",
+   "할머니",
+   "wise",
+   "characters_animation"
+  ]
+ },
+ "model": "eleven_v4",
+ "stability": 0.35,
+ "style": 0.6,
+ "speed": 1.05,
+ "lines": [
+  "우리 엄마가, 부를까 봐.",
+  "서비스 시간 남았는데!",
+  "아, 그만 좀 불러!"
+ ]
+}
