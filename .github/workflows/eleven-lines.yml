@@ -9,14 +9,19 @@ jobs:
   voice:
     runs-on: ubuntu-latest
     steps:
+      # 저장소 전체가 아니라 이번에 바뀐 작업 폴더만 받는다 (전체를 받으면 7분 넘게 걸림)
       - uses: actions/checkout@v4
-        with: { fetch-depth: 2, sparse-checkout: "pipeline\njobs", sparse-checkout-cone-mode: true }
-      - run: sudo apt-get install -y -qq ffmpeg >/dev/null
+        with: { fetch-depth: 2, filter: "blob:none", sparse-checkout: "pipeline", sparse-checkout-cone-mode: true }
+      - run: |
+          git diff --no-renames --diff-filter=d --name-only HEAD~1 HEAD -- 'jobs/**/eleven.json' | while read -r f; do dirname "$f"; done | sort -u > /tmp/dirs
+          cat /tmp/dirs; [ -s /tmp/dirs ] && xargs -a /tmp/dirs -d '\n' git sparse-checkout add || true
+      - run: which ffmpeg > /dev/null || (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null)
       - env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY || secrets.ELEVENLABS }}
         run: |
-          for f in $(git diff --name-only HEAD~1 HEAD -- 'jobs/**/eleven.json'); do python3 pipeline/eleven_lines.py "$(dirname "$f")"; done
+          while read -r d; do python3 pipeline/eleven_lines.py "$d"; done < /tmp/dirs
       - run: |
+          [ -s /tmp/dirs ] || exit 0
           git config user.name "news-shorts-bot"; git config user.email "actions@users.noreply.github.com"
-          git add jobs; git diff --cached --quiet && exit 0
+          xargs -a /tmp/dirs -d '\n' git add; git diff --cached --quiet && exit 0
           git commit -m "일레븐랩스 목소리"; for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

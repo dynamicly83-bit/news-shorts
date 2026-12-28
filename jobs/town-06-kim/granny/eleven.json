@@ -1,0 +1,20 @@
+{
+ "model": "eleven_v4",
+ "stability": 0.45,
+ "style": 0.4,
+ "speed": 0.95,
+ "lines": [
+  {
+   "text": "밥은, 먹고 가.",
+   "stability": 0.45,
+   "style": 0.5
+  },
+  {
+   "text": "네!",
+   "stability": 0.3,
+   "style": 0.7
+  }
+ ],
+ "voice_id": "4ZyQg1IsuTfM0CGpUQN0",
+ "voice_name": "Sense - Warm, Mature Korean Storyteller"
+}
