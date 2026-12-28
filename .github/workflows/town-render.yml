@@ -19,12 +19,13 @@ jobs:
           fc-list | grep -qi "NotoSansCJK" || (sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk > /dev/null)
           which ffmpeg > /dev/null || (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null)
           sed -i "s#/home/claude/town#$PWD#" srv.py; python3 srv.py & sleep 1
-          go() { for i in 1 2 3; do timeout -k 5 $((150 + i * 60)) python3 part.py $1 32 && return 0; echo "다시 $1"; done; return 1; }
-          go $(( ${{ matrix.k }} * 2 )) & A=$!; go $(( ${{ matrix.k }} * 2 + 1 )) & B=$!; wait $A && wait $B
+          go() { for i in 1 2 3; do timeout -k 3 $((110 + i * 50)) setsid python3 part.py $1 32 & P=$!; wait $P && return 0; pkill -9 -f "udd$1x" || true; echo "다시 $1"; done; return 0; }
+          go $(( ${{ matrix.k }} * 2 )) & A=$!; go $(( ${{ matrix.k }} * 2 + 1 )) & B=$!; wait $A; wait $B; ls -la seg
       - uses: actions/upload-artifact@v4
-        with: { name: "seg-${{ matrix.k }}", path: seg }
+        with: { name: "seg-${{ matrix.k }}", path: "seg/???.mp4" }
   join:
     needs: part
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,5 +34,5 @@ jobs:
         with: { path: s, merge-multiple: true }
       - run: |
           which ffmpeg > /dev/null || (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null)
-          ls s | sort | sed "s#.*#file 's/&'#" > l.txt; mkdir -p out; ffmpeg -v error -y -f concat -safe 0 -i l.txt -c copy out/video.mp4
+          rm -rf out; mkdir -p out; cp s/*.mp4 out/; ls out | wc -l
           git config user.name bot; git config user.email bot@users.noreply.github.com; git add out && git commit -qm "렌더 결과" && git push -q
