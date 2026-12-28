@@ -1,0 +1,7 @@
+## Interface: 16001
+## Title: 상황극 촬영기
+## Notes: 대본대로 캐릭터가 연기합니다. 채팅창에 /연극
+## Author: MJ
+## Version: 0.1
+
+WowSkit.lua
