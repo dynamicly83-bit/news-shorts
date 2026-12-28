@@ -174,7 +174,7 @@ def main(o):
     import wave
     def wr(p,a): w=wave.open(p,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(48000); w.writeframes((np.clip(a,-1,1)*32767).astype('<i2').tobytes()); w.close()
     wr('/tmp/ub/vo.wav',vo); wr('/tmp/ub/fx.wav',sfx())
-    p=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','pipe:0','-i','/tmp/ub/vo.wav','-i','/tmp/ub/fx.wav','-ss','8','-i',J+'/../../music/'+MUS,'-filter_complex',f"[1]loudnorm=I=-15:TP=-1.5,aresample=48000[v];[2]volume=.8[f];[3]loudnorm=I=-29:TP=-6,aresample=48000,afade=t=in:d=.4,afade=t=out:st={END-1.4}:d=1.4[m];[v][f][m]amix=inputs=3:normalize=0,alimiter=limit=.93[a]",'-map','0:v','-map','[a]','-t',f'{n/F:.3f}','-c:v','libx264','-crf','18','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',o],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','pipe:0','-i','/tmp/ub/vo.wav','-i','/tmp/ub/fx.wav','-ss','8','-i',J+'/../../music/'+MUS,'-filter_complex',f"[1]loudnorm=I=-15:TP=-1.5,aresample=48000[v];[2]volume=0.8[f];[3]loudnorm=I=-29:TP=-6,aresample=48000,afade=t=in:d=0.4,afade=t=out:st={END-1.4}:d=1.4[m];[v][f][m]amix=inputs=3:normalize=0,alimiter=limit=0.93[a]",'-map','0:v','-map','[a]','-t',f'{n/F:.3f}','-c:v','libx264','-crf','18','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',o],stdin=subprocess.PIPE)
     for k in range(n): p.stdin.write(frame(k/F).tobytes())
     p.stdin.close(); p.wait()
 MUS='crossing_the_chasm.mp3'
