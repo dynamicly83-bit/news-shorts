@@ -1,0 +1,25 @@
+{
+ "pick": {
+  "gender": "female",
+  "age": "old",
+  "name": "Sense",
+  "words": [
+   "korean"
+  ]
+ },
+ "model": "eleven_v4",
+ "stability": 0.45,
+ "style": 0.4,
+ "speed": 0.95,
+ "lines": [
+  "근데 말이야, 올라오는 길에, 눈이 하나도 없더라.",
+  {
+   "text": "근데 말이야, 올라오는 길에, 눈이 하나도 없더라.",
+   "stability": 0.3,
+   "style": 0.7,
+   "speed": 0.92
+  }
+ ],
+ "voice_id": "4ZyQg1IsuTfM0CGpUQN0",
+ "voice_name": "Sense - Warm, Mature Korean Storyteller"
+}
