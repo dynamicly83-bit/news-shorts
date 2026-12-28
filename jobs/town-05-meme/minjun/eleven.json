@@ -1,0 +1,30 @@
+{
+ "model": "eleven_v4",
+ "stability": 0.3,
+ "style": 0.7,
+ "speed": 1.0,
+ "lines": [
+  {
+   "text": "엘을 가져가아!",
+   "stability": 0.25,
+   "style": 0.85
+  },
+  {
+   "text": "엘을! 가져가~!",
+   "stability": 0.25,
+   "style": 0.85
+  },
+  {
+   "text": "엘을 가져가!",
+   "stability": 0.45,
+   "style": 0.5
+  },
+  {
+   "text": "에엘을, 가져가아아!",
+   "stability": 0.25,
+   "style": 0.85
+  }
+ ],
+ "voice_id": "IAETYMYM3nJvjnlkVTKI",
+ "voice_name": "Deoksu - Joyful, Clear and Rich"
+}

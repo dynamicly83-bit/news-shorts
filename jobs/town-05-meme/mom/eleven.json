@@ -1,0 +1,15 @@
+{
+ "model": "eleven_v4",
+ "stability": 0.3,
+ "style": 0.75,
+ "speed": 1.05,
+ "lines": [
+  {
+   "text": "엘을 가져가!",
+   "stability": 0.25,
+   "style": 0.85
+  }
+ ],
+ "voice_id": "xyE2KXhy5mfTGV7xRXpD",
+ "voice_name": "Sara Kim - Warm Korean Narrator"
+}
