@@ -318,6 +318,7 @@ do
     saved = {}; zoom = GetCameraZoom and GetCameraZoom()
     for _, n in ipairs(NAMES) do local ok, v = pcall(get, n); if ok and v then saved[n] = v; pcall(set, n, "0") end end
     local ok, v = pcall(get, "cameraDistanceMaxZoomFactor"); if ok and v then saved.cameraDistanceMaxZoomFactor = v; pcall(set, "cameraDistanceMaxZoomFactor", "2.6") end
+    for n, v in pairs({ camerafov = "90", chatBubbles = "0", chatBubblesParty = "0" }) do local ok2, o = pcall(get, n); if ok2 and o then saved[n] = o; pcall(set, n, v) end end
     UIParent:SetAlpha(0)
   end
   local function restore()
