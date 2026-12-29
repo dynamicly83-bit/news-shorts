@@ -1,0 +1,11 @@
+{
+ "voice_id": "IAETYMYM3nJvjnlkVTKI",
+ "voice_name": "Deoksu",
+ "model": "eleven_v4",
+ "stability": 0.4,
+ "style": 0.6,
+ "speed": 0.95,
+ "lines": [
+  "나… 사실, 이씨야."
+ ]
+}

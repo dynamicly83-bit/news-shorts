@@ -1,0 +1,17 @@
+{
+ "pick": {
+  "gender": "male",
+  "age": "old",
+  "words": [
+   "korean"
+  ]
+ },
+ "model": "eleven_v4",
+ "stability": 0.4,
+ "style": 0.6,
+ "speed": 0.95,
+ "lines": [
+  "이에… 김 꼈다.",
+  "이에, 김, 꼈다."
+ ]
+}

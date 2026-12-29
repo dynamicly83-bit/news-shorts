@@ -1,0 +1,11 @@
+{
+ "voice_id": "IAETYMYM3nJvjnlkVTKI",
+ "voice_name": "Deoksu",
+ "model": "eleven_v4",
+ "stability": 0.4,
+ "style": 0.5,
+ "speed": 1.05,
+ "lines": [
+  "이모, 김밥 하나요. 근데, 밥은 빼 주세요."
+ ]
+}

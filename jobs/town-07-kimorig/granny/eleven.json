@@ -1,0 +1,11 @@
+{
+ "voice_id": "4ZyQg1IsuTfM0CGpUQN0",
+ "voice_name": "Sense",
+ "model": "eleven_v4",
+ "stability": 0.42,
+ "style": 0.5,
+ "speed": 1.0,
+ "lines": [
+  "그건 그냥 김이야. 천 원 더 내."
+ ]
+}
