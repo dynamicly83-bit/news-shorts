@@ -24,7 +24,7 @@ CL = [("분노 전사", "warrior", (199, 156, 110), "태세 전환"), ("징벌 �
 # 배경 영상: (파일, 자르기 x, y, 너비, 시작초 목록)
 BG = {"warrior": ("PgEMvsMALhQ_00546_00848.mp4", .3, .1, .4, [107, 25, 28, 97, 110, 115, 156, 168, 174]), "paladin": ("fJfvHMGBJCk.mp4", .37, .04, .5, [108, 452, 90, 565, 113, 348, 390, 450, 570]), "hunter": ("PUEee3ZdRTg.mp4", .2, .1, .6, [106, 92, 421, 206, 249, 247, 291, 391, 408]), "rogue": ("XOYsCgfII24.mp4", .25, .02, .58, [92, 100, 112, 172, 178, 226, 236, 256, 354]), "priest": ("eBxsm8YHbeU_03000_03800.mp4", .22, .04, .55, [84, 92, 12, 28, 250, 272, 292, 100, 132]), "shaman": ("SvKYRHoXqYo.mp4", .22, .05, .58, [355, 362, 420, 684, 692, 814, 945, 1140, 1535]), "mage": ("23DdPYi_Ydk.mp4", .14, .04, .62, [1, 4, 7, 10, 13, 16, 20, 25, 30]), "warlock": ("bbR_pWQLxXI.mp4", .22, .05, .6, [40, 56, 96, 104, 132, 256, 276, 383, 420]), "druid": ("_d7s_71t1_4.mp4", .22, .16, .58, [40, 690, 770, 925, 296, 733, 773, 336, 694]), "raid": ("OqyNpTiYqSw.mp4", .33, .06, .48, [455, 360, 420, 364, 496, 375, 458, 368, 502, 440])}
 V = {"warrior": [("C",), ("S", ["sunder", "ww", "bt"]), ("S", ["ww", "bt", "+", "hs"], "쿨마다", "쿨마다", "남는 분노"), ("K", "태세 전환"), ("S", ["ber", "bat", "op", "ber"]), ("R", "op", (9, 10), (2, 10)), ("X", ("S", ["brage", "ragep"]), ("T", "ragep")), ("G", ["hs", "cleave"]), ("E", "분노는 비우고", "태세는 바꾸고")],
- "paladin": [("X", ("C",), ("S", ["judge", "soc"], "먼저 넣고", "바로 켜기")), ("O", ["judge", "holy", "cons"]), ("K", "문장 교체"), ("T", "uw"), ("U",), ("X", ("S", ["sor", "soc"], "1번만 때리고", "바로 복귀"), ("B",), .47), ("X", ("T", "cons"), ("J",), .37), ("X", ("M", "상위 20명 중 15명", "spellp"), ("X", ("M", "적의 생명력이 낮아지면", "how"), ("G", ["cons"]), .55), .5), ("E", "문장을 바꿔야", "딜이 터진다")],
+ "paladin": [("X", ("C",), ("S", ["judge", "soc"], "먼저 넣고", "바로 켜기")), ("O", ["judge", "holy", "cons"]), ("K", "문장 교체"), ("T", "uw"), ("U",), ("X", ("S", ["sor", "soc"], "1번만 때리고", "바로 복귀"), ("B",), .47), ("X", ("T", "cons"), ("J",), .33), ("X", ("M", "상위 20명 중 15명", "spellp"), ("X", ("M", "적의 생명력이 낮아지면", "how"), ("G", ["cons"]), .55), .54), ("E", "문장을 바꿔야", "딜이 터진다")],
  "hunter": [("C", "snipe"), ("S", ["snipe", "serp", "rapid"]), ("A", ["aim", "arc"]), ("S", ["snipe", "serp"], "돌아오면 먼저", "꺼지기 전에"), ("K", "조준 사격"), ("M", "자리부터 미리 잡기", "aim"), ("R", "frenzy", (8, 10), (1, 10)), ("G", ["trap", "multi", "volley"]), ("E", "조준, 신비한 사격", "번갈아 쏠 것")],
  "rogue": [("C", "garr"), ("S", ["hemo", "mark", "shank"]), ("T", "mark"), ("S", ["garr", "rupt", "mark"], "두 배 저장", "두 배 저장", "그다음"), ("K", "기력"), ("M", "기력이 없으면 저장할 피해도 없다", "mark"), ("X", ("T", "tea"), ("R", "tea", (10, 10), (3, 10))), ("G", ["sapper"]), ("E", "징표에", "전부 쏟아부을 것")],
  "priest": [("C", "mb"), ("S", ["swp", "dp", "swd"]), ("M", "나머지 시간은", "mf"), ("S", ["mb", "mf"], "항상 먼저", "그다음"), ("K", "어둠의 권능: 죽음"), ("N", "swd", "3.2", "0.5"), ("S", ["spellp", "ifocus"], "초반에 한 번", "마나 절약"), ("G", ["swp"]), ("E", "정신 분열과 죽음을", "놀리지 말 것")],
@@ -127,19 +127,19 @@ def seal(L, u):   # 지휘의 문장 3중첩 → 정의의 문장 교체 → 한
     return im
 def pops(L):   # 실제 기록에서 가장 크게 터진 순간
     im = cv(L); w = 900 if L.v else 1300; x0 = L.cx - w // 2; y0, y1 = L.cy - 325, L.cy + 330; panel(im, x0, y0, x0 + w, y1); d = ImageDraw.Draw(im); tx(d, L.cx, y0 + 70, "실제 기록, 한 번에 터진 순간", fit(d, "실제 기록, 한 번에 터진 순간", font, 62, w - 80), WHT, 5)
-    for i, q in enumerate(("1,980", "1,981", "2,010")): tx(d, L.cx + (i - 1) * (w // 3 - 10), y0 + 235 + (0 if i != 1 else -22), q, font("Black", 122 if not L.v else 104), (255, 232, 60), 10)
+    for i, q in enumerate(("1,980", "1,981", "2,010")): tx(d, L.cx + (i - 1) * (w // 3 - 10), y0 + 235 + (0 if i != 1 else -22), q, font("Black", 122 if not L.v else 84), (255, 232, 60), 10)
     tx(d, L.cx, y0 + 370, "지휘의 문장 3번", font("Black", 50), GOLD, 5); s = "평타까지 7,330!"; f = fit(d, s, font, 118, w - 110); q = d.textlength(s, font=f); d.rounded_rectangle((L.cx - q / 2 - 44, y1 - 210, L.cx + q / 2 + 44, y1 - 40), 32, fill=RED, outline=GOLD, width=6); d.text((L.cx, y1 - 125), s, font=f, fill=WHT, anchor="mm"); return im
 def bars(L, n=99):
-    im = cv(L); w = 940 if L.v else 1300; x0 = L.cx - w // 2; y0 = L.cy - 290; panel(im, x0, y0, x0 + w, y0 + 580); d = ImageDraw.Draw(im); tx(d, L.cx, y0 + 75, "한 방 피해, 상위 20명 평균", fit(d, "한 방 피해, 상위 20명 평균", font, 62, w - 80), GOLD, 5)
+    im = cv(L); w = 940 if L.v else 1300; x0 = L.cx - w // 2; y0 = L.cy - 290; panel(im, x0, y0, x0 + w, y0 + 610); d = ImageDraw.Draw(im); tx(d, L.cx, y0 + 75, "한 방 피해, 상위 20명 평균", fit(d, "한 방 피해, 상위 20명 평균", font, 62, w - 80), GOLD, 5)
     for j, (nm, q, c) in enumerate((("평소", 1242, (150, 160, 180)), ("문장 교체", 3157, GRN))):
         y = y0 + 175 + j * 200
         if j > n: continue
         tx(d, x0 + 40, y, nm, font("Black", 54), c, 5, "lm"); d.rounded_rectangle((x0 + 40, y + 42, x0 + 40 + (w - 320) * q / 3157, y + 116), 14, fill=c); tx(d, x0 + w - 36, y + 78, f"{q:,}", font("Black", 78), WHT, 6, "rm")
-    if n > 1: tx(d, L.cx, y0 + 535, "약 2.5배", font("Black", 66), GOLD, 6)
+    if n > 1: tx(d, L.cx, y0 + 548, "약 2.5배", font("Black", 66), GOLD, 6)
     return im
 def manab(L, f):   # 지혜의 심판 + 남은 마나 막대
     im = cv(L); w = 940 if L.v else 1300; x0 = L.cx - w // 2; y0 = L.cy - 270; panel(im, x0, y0, x0 + w, y0 + 560); d = ImageDraw.Draw(im); icon(im, "jow", x0 + 110, y0 + 110, 130); d = ImageDraw.Draw(im); tx(d, x0 + 205, y0 + 82, "지혜의 심판", font("Black", 66), WHT, 5, "lm"); s = "이 적을 공격하면 일정 확률로 마나 59 회복"; tx(d, x0 + 207, y0 + 152, s, fit(d, s, font, 42, w - 250), GOLD, 4, "lm")
-    tx(d, x0 + 40, y0 + 270, "상위 20명, 전투가 끝났을 때", fit(d, "상위 20명, 전투가 끝났을 때", font, 54, w - 80), WHT, 5, "lm"); a, b, y = x0 + 40, x0 + w - 40, y0 + 330; d.rounded_rectangle((a, y, b, y + 110), 20, fill=(30, 36, 60), outline=(0, 0, 0), width=5); d.rounded_rectangle((a + 6, y + 6, a + 6 + (b - a - 12) * f, y + 104), 16, fill=(50, 120, 255)); tx(d, (a + b) // 2, y + 55, f"마나 {round(f * 100)}%", font("Black", 72), WHT, 6)
+    q = "상위 20명 평균, 전투 " + ("시작" if f == 1 else "끝" if f < .7 else "중"); tx(d, x0 + 40, y0 + 270, q, fit(d, q, font, 54, w - 80), WHT, 5, "lm"); a, b, y = x0 + 40, x0 + w - 40, y0 + 330; d.rounded_rectangle((a, y, b, y + 110), 20, fill=(30, 36, 60), outline=(0, 0, 0), width=5); d.rounded_rectangle((a + 6, y + 6, a + 6 + (b - a - 12) * f, y + 104), 16, fill=(50, 120, 255)); tx(d, (a + b) // 2, y + 55, f"마나 {round(f * 100)}%", font("Black", 72), WHT, 6)
     if f < .7: tx(d, L.cx, y0 + 505, "평균 68%가 남았다", font("Black", 58), GOLD, 5)
     return im
 def states(L, v, cl):
@@ -241,8 +241,10 @@ def longform(out):
 def short(c, out):
     L = Lay(1080, 1920); cl = CL[c - 1]; lines = json.load(open(J + "/lines.json")); secs = ["전사", "성기사", "사냥꾼", "도적", "사제", "주술사", "마법사", "흑마법사", "드루이드"]; S = [(n, l) for n, l in enumerate(lines, 1) if l["sec"] == secs[c - 1]]; t = 0; segs, au, ev = [], [], []; ts = BG[cl[1]][4]
     items = [(J + "/../game-wowf-rotation-shorts/voice/voice_02.wav", "하이잘 상위 딜러들의 딜사이클을, 모두 분석했습니다.", ("P",))] + [(f"{J}/voice/voice_{n:02d}.wav", l["text"], V[cl[1]][i]) for i, (n, l) in enumerate(S)] + [(J + "/../game-wowf-rotation-shorts/voice/voice_01.wav", "다른 직업 딜사이클은 본편에 모두 모아 두었습니다. 팔로우하고, 내 직업도 확인해 보세요.", ("W",))]
+    if c == 2:   # 성기사 쇼츠는 1분 안에 들도록 '적이 여럿' 문장을 뺀다 (롱폼에는 있음)
+        q = "/tmp/rt/v/cut23.wav"; sh(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", items[8][0], "-af", "atrim=0:8.0,afade=t=out:st=7.94:d=0.06", q]); items[8] = (q, items[8][1].split(" 적이 여럿")[0], ("X", ("M", "상위 20명 중 15명", "spellp"), ("M", "적의 생명력이 낮아지면", "how"), .68))
     for i, (vf, tx_, v) in enumerate(items):
-        vf = trim(vf); vd = dur(vf); le = .12; pad = 1.0 if v[0] == "W" else .2; k = round((le + vd + pad) * 30); kk = k; ch = chrome(L, cl, 0)
+        vf = trim(vf); vd = dur(vf); le = .12; pad = (.6 if c == 2 else 1.0) if v[0] == "W" else .2; k = round((le + vd + pad) * 30); kk = k; ch = chrome(L, cl, 0)
         i -= 1; v = v[2] if v[0] == "X" and v[1][0] == "C" else v
         if i < 0:   # 9편 공통 첫 문장: 제목 → 하이잘 상위 딜러 분석 카드
             p = f"{T}/S{c}_open.mp4"; piece(L, cl[1], TS[c - 1], [(0, thumb_text(cv(L), cl, False)), (.5, Image.alpha_composite(ch.convert("RGBA"), opencard(L, cl)))], cv(L), kk, p)
