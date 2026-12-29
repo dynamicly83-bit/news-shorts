@@ -1,26 +1,5 @@
-== Priest Holy 순위 인원 100
-전투 104 초 / 시전 86 / 마나값 있는 시전 61
- 곡선 [(2, '97%'), (12, '92%'), (19, '83%'), (25, '75%'), (36, '67%'), (40, '75%'), (47, '65%'), (53, '56%'), (61, '47%'), (66, '37%'), (74, '29%'), (77, '24%'), (84, '12%'), (90, '15%'), (97, '23%'), (103, '46%')] [(2, 9023, 9220, 0)]
- 회복 111 [(17531, [1, 1526]), (1317007, [36, 1351]), (25894, [20, 720]), (10494, [52, 653]), (450554, [2, 400])] 예 [{'timestamp': 4380364, 'type': 'resourcechange', 'sourceID': 34, 'targetID': 12, 'abilityGameID': 10494, 'fight': 25, 'resourceChange': 13, 'resourceChangeType': 0, 'otherResourceChange': 0, 'maxResourceAmount': 9220, 'waste': 0, 'resourceActor': 2, 'classResources': [{'amount': 8956, 'max': 9220, 
- 표 {'data': {'resources': [{'name': 'Restore Mana', 'guid': 17531, 'type': 1, 'abilityIcon': 'temp.jpg', 'gains': 1526, 'wasted': 0}, {'name': 'Mana Spring', 'guid': 10494, 'type': 8, 'abilityIcon': 'spell_nature_manaregentotem.jpg', 'gains': 653, 'wasted': 0}, {'name': 'Greater Blessing of Wisdom', 'guid': 25894, 'type': 2, 'abilityIcon': 'spell_holy
-== Druid Restoration 순위 인원 100
-전투 66 초 / 시전 55 / 마나값 있는 시전 36
- 곡선 [(2, '95%'), (9, '92%'), (11, '89%'), (16, '86%'), (20, '81%'), (25, '77%'), (27, '70%'), (30, '68%'), (35, '63%'), (36, '56%'), (38, '45%'), (43, '41%'), (48, '36%'), (49, '45%'), (51, '43%'), (56, '49%'), (60, '65%'), (63, '85%')] [(2, 8305, 8694, 0)]
- 회복 47 [(17531, [1, 2223]), (25894, [13, 468]), (10494, [32, 320]), (20353, [1, 59])] 예 [{'timestamp': 3185519, 'type': 'resourcechange', 'sourceID': 37, 'targetID': 16, 'abilityGameID': 10494, 'fight': 18, 'resourceChange': 10, 'resourceChangeType': 0, 'otherResourceChange': 0, 'maxResourceAmount': 8694, 'waste': 0, 'resourceActor': 2, 'classResources': [{'amount': 8193, 'max': 8694, 
- 표 {'data': {'resources': [{'name': 'Mana Spring', 'guid': 10494, 'type': 8, 'abilityIcon': 'spell_nature_manaregentotem.jpg', 'gains': 320, 'wasted': 0}, {'name': 'Judgement of Wisdom', 'guid': 20353, 'type': 2, 'abilityIcon': 'spell_holy_righteousnessaura.jpg', 'gains': 59, 'wasted': 0}, {'name': 'Restore Mana', 'guid': 17531, 'type': 1, 'abilityIco
-== Mage Arcane 순위 인원 100
-전투 60 초 / 시전 82 / 마나값 있는 시전 62
- 곡선 [(1, '100%'), (5, '94%'), (5, '90%'), (7, '92%'), (11, '91%'), (13, '83%'), (15, '84%'), (22, '72%'), (28, '67%'), (33, '77%'), (40, '77%'), (42, '79%'), (45, '77%'), (50, '86%'), (53, '79%'), (58, '76%')] [(1, 9296, 9296, 0)]
- 회복 39 [(20353, [25, 1475]), (10058, [1, 1092]), (25894, [12, 432]), (450554, [1, 200])] 예 [{'timestamp': 2136624, 'type': 'resourcechange', 'sourceID': 31, 'targetID': 24, 'abilityGameID': 25894, 'fight': 9, 'resourceChange': 36, 'resourceChangeType': 0, 'otherResourceChange': 0, 'maxResourceAmount': 9296, 'waste': 0, 'resourceActor': 2, 'classResources': [{'amount': 8598, 'max': 9296, '
- 표 {'data': {'resources': [{'name': 'Sudden Insight', 'guid': 450554, 'type': 64, 'abilityIcon': 'inv_jewelry_talisman_06.jpg', 'gains': 200, 'wasted': 0}, {'name': 'Judgement of Wisdom', 'guid': 20353, 'type': 2, 'abilityIcon': 'spell_holy_righteousnessaura.jpg', 'gains': 1475, 'wasted': 0}, {'name': 'Greater Blessing of Wisdom', 'guid': 25894, 'type
-== Shaman Restoration 순위 인원 100
-전투 112 초 / 시전 102 / 마나값 있는 시전 54
- 곡선 [(2, '100%'), (13, '95%'), (20, '89%'), (27, '80%'), (33, '75%'), (36, '68%'), (43, '62%'), (46, '61%'), (54, '61%'), (60, '47%'), (63, '36%'), (71, '40%'), (78, '31%'), (83, '34%'), (89, '41%'), (95, '45%'), (102, '51%'), (108, '37%')] [(2, 8610, 8610, 0)]
- 회복 54 [(1325257, [8, 2904]), (25894, [22, 775]), (408511, [3, 516]), (10494, [21, 242])] 예 [{'timestamp': 6965405, 'type': 'resourcechange', 'sourceID': 33, 'targetID': 6, 'abilityGameID': 10494, 'fight': 31, 'resourceChange': 10, 'resourceChangeType': 0, 'otherResourceChange': 0, 'maxResourceAmount': 8610, 'waste': 0, 'resourceActor': 2, 'classResources': [{'amount': 8421, 'max': 8610, '
- 표 {'data': {'resources': [{'name': 'Mana Tide', 'guid': 1325257, 'type': 8, 'abilityIcon': 'spell_frost_summonwaterelemental.jpg', 'gains': 2904, 'wasted': 0}, {'name': 'Greater Blessing of Wisdom', 'guid': 25894, 'type': 2, 'abilityIcon': 'spell_holy_greaterblessingofwisdom.jpg', 'gains': 775, 'wasted': 0}, {'name': 'Water Shield', 'guid': 408511, '
-== Paladin Holy 순위 인원 100
-전투 74 초 / 시전 89 / 마나값 있는 시전 47
- 곡선 [(2, '95%'), (9, '93%'), (15, '100%'), (19, '85%'), (24, '82%'), (29, '68%'), (34, '64%'), (36, '57%'), (42, '68%'), (46, '49%'), (51, '29%'), (54, '15%'), (58, '19%'), (63, '22%'), (67, '24%'), (72, '16%')] [(2, 7588, 7957, 0)]
- 회복 42 [(1310908, [15, 5884]), (15604, [10, 1260]), (25894, [15, 540]), (20353, [2, 118])] 예 [{'timestamp': 764884, 'type': 'resourcechange', 'sourceID': 5, 'targetID': 30, 'abilityGameID': 25894, 'fight': 5, 'resourceChange': 36, 'resourceChangeType': 0, 'otherResourceChange': 0, 'maxResourceAmount': 7957, 'waste': 0, 'resourceActor': 2, 'classResources': [{'amount': 7571, 'max': 7957, 'ty
- 표 {'data': {'resources': [{'name': 'Second Wind', 'guid': 15604, 'type': 64, 'abilityIcon': 'inv_jewelry_talisman_06.jpg', 'gains': 1260, 'wasted': 0}, {'name': 'Illumination', 'guid': 1310908, 'type': 1, 'abilityIcon': 'spell_holy_greaterheal.jpg', 'gains': 5884, 'wasted': 0}, {'name': 'Greater Blessing of Wisdom', 'guid': 25894, 'type': 2, 'ability
-{'순위': 126.4, '정보': 1.0, '마나': 2.0}
+Traceback (most recent call last):
+  File "/home/runner/work/news-shorts/news-shorts/pipeline/wcl_palseal.py", line 3, in <module>
+    s = open("pipeline/wcl_compare.py").read(); exec(s[:s.index("if AUTO:                #")])
+                                                        ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
