@@ -5,7 +5,7 @@ J=os.path.dirname(os.path.abspath(__file__)); D='/mnt/user-data/uploads/와우�
 FN=lambda s,b='Black':ImageFont.truetype(f'/usr/share/fonts/opentype/noto/NotoSansCJK-{b}.ttc',s,index=1)
 SF=lambda s:ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc',s,index=1)
 WHT,GOLD=(255,255,255),(255,216,90)
-CAP=["아제로스에서 풍경이|가장 좋은 곳, 어디일까요?","저는 여기입니다.|그런데, 지도에는 없습니다.","모단 호수에서|저습지로 가는 길.|두 번째 터널을 나오세요.","왼쪽, 오크들이 지키는|언덕을 타고 올라갑니다.","능선을 따라 쭉 가면,|절벽 끝에 불빛이 보입니다.","이름은, 술 취한 드워프.|버려진 전망대를 고쳐 만든|술집입니다.","메뉴판을 보면,|신선로에 배추김치까지 있습니다.","여관이라, 귀환 장소로도|정할 수 있죠.","진짜는 나무 위입니다.|사다리를 오르면,|해먹이 하나 걸려 있습니다.","낮에는 브런치,|밤에는 야경.|아무것도 안 하고,|그냥 누워 있고 싶은 곳.","여러분의 최애 풍경은|어디인가요?|댓글로 남겨 주세요."]
+CAP=["아제로스에서 풍경이|가장 좋은 곳, 어디일까요?","저는 여기입니다.|그런데, 지도에는 없습니다.","모단 호수에서|저습지로 가는 길.|두 번째 터널을 나오세요.","왼쪽, 오크들이 지키는|언덕을 타고 올라갑니다.","능선을 따라 쭉 가면,|절벽 끝에 불빛이 보입니다.","이름은, 술 취한 드워프.|버려진 전망대를 고쳐 만든|술집입니다.","메뉴판을 보면,|신선로에 배추김치까지 있습니다.","여관이라, 귀환 장소로도|정할 수 있죠.","진짜는 나무 위입니다.|사다리를 오르면,|해먹이 하나 걸려 있습니다.","낮에는 브런치,|해 질 녘에는 노을.|아무것도 안 하고,|그냥 머물고 싶은 곳.","여러분의 최애 풍경은|어디인가요?|댓글로 남겨 주세요."]
 AT=[.5,3.95,7.0,10.75,13.7,20.5,25.05,28.45,31.25,36.4,43.3]
 def pcm(f,ss=0): return np.frombuffer(subprocess.run(['ffmpeg','-nostdin','-v','error','-ss',str(ss),'-i',f,'-f','f32le','-ac','1','-ar','48000','-'],capture_output=True).stdout,np.float32)
 def trim(a):
@@ -27,22 +27,60 @@ def parts(i):
 P=[parts(i) for i in range(11)]
 OFF=dict(a=0,b=16,c=64,d=118,e=130,f=174)
 # (시작, 끝, 원본 시작, 원본 끝, 속도 곡선, [(u, 중심x, 중심y, 배율, 기울기)], 이름 지우기, 밝기 목표)
-SH=[(0,3.75,157.0,163.0,1,[(0,1130,330,2.1,5),(1,640,520,1.02,0)],1,.46),
- (3.75,6.85,210.0,213.2,1,[(0,860,520,1.04,-3),(1,980,520,1.75,3)],1,.40),
+SH=[(0,3.75,('N',133.4),(140.35,147.3),1,[(0,1530,900,1.0,0),(1,1450,900,1.05,0)],1,.42),
+ (3.75,6.85,('N',192.4),(192.75,196.9),1,[(0,1330,900,1.06,0),(1,1600,900,1.0,0)],1,.40),
  (6.85,10.6,6.2,10.6,1.5,[(0,960,560,1.45,0),(.7,960,520,1.1,0),(1,960,540,1.06,-2)],1,.42),
- (10.6,13.55,19.0,29.0,1,[(0,900,520,1.12,-4),(.5,960,520,1.2,3),(1,1010,520,1.3,-1)],1,.46),
- (13.55,16.9,52.0,60.3,1,[(0,620,520,1.08,4),(1,960,480,1.22,-2)],1,.48),
- (16.9,20.0,60.6,65.9,1.6,[(0,900,520,1.08,-2),(1,830,470,1.6,0)],1,.46),
- (20.0,22.7,66.3,69.6,.7,[(0,560,560,1.55,-5),(1,1010,520,1.06,0)],1,.5),
- (22.7,24.95,70.2,73.6,1,[(0,1480,420,1.35,3),(1,960,470,1.75,-1)],1,.5),
- (24.95,28.3,69.6,72.6,1,[(0,900,520,1.3,0),(1,980,470,1.6,0)],1,.4),
- (28.3,31.1,140.2,142.8,1,[(0,560,480,1.3,0),(1,760,480,1.12,0)],1,.42),
- (31.1,33.4,179.6,184.4,1,[(0,960,820,1.5,-3),(1,960,430,1.3,2)],1,.48),
- (33.4,36.3,184.6,187.9,1.2,[(0,960,620,1.3,2),(1,1010,520,1.62,-2)],1,.46),
- (36.3,37.55,120.9,124.4,1,[(0,420,560,1.2,-3),(1,1480,560,1.12,3)],1,.52),
- (37.55,39.75,200.4,204.4,1,[(0,1420,680,1.5,4),(1,1080,560,1.12,0)],1,.4),
- (39.75,43.1,192.6,195.4,.9,[(0,1000,540,2.05,-5),(1,1100,560,1.08,2)],1,.46),
- (43.1,51.1,153.6,162.9,.75,[(0,560,330,2.1,-3),(.49,640,470,1.35,0),(.55,700,520,1.1,0),(1,1050,540,1.0,0)],1,.5)]
+ (10.6,13.55,('N',53.5),(55.9,62.4),1,[(0,1480,690,1.304,0),(1,1480,690,1.304,0)],1,.42),
+ (13.55,16.9,('N',53.5),(63.2,70.0),1,[(0,1480,690,1.304,0),(1,1480,690,1.304,0)],1,.42),
+ (16.9,20.0,('N',53.5),(70.0,76.2),1,[(0,1480,690,1.304,0),(1,1480,690,1.304,0)],1,.42),
+ (20.0,24.95,('N',133.4),(134.0,140.3),1,[(0,1440,900,1.06,0),(1,1500,900,1.0,0)],1,.42),
+ (24.95,28.3,('N',129.5),(129.8,132.2),1,[(0,1440,900,1.2,0),(1,1500,900,1.3,0)],1,.38),
+ (28.3,31.1,('N',163),(163.2,165.2),1,[(0,900,900,1.2,0),(1,1000,900,1.1,0)],1,.38),
+ (31.1,33.3,('N',157.8),(158.3,160.2),1,[(0,1950,900,1.0,0),(1,1950,900,1.0,0)],1,.42),
+ (33.3,36.3,184.6,187.9,1.2,[(0,960,620,1.3,2),(1,1010,520,1.5,-2)],1,.44),
+ (36.3,37.55,120.9,124.4,1,[(0,420,560,1.2,-3),(1,1480,560,1.12,3)],1,.48),
+ (37.55,39.9,('N',114.8),(115.4,120.6),1,[(0,1500,900,1.0,0),(1,1750,900,1.0,0)],1,.44),
+ (39.9,43.1,('N',174.4),(185.7,188.4),1,[(0,1500,900,1.0,0),(1,1500,900,1.05,0)],1,.42),
+ (43.1,51.1,('N',174.4),(178.6,185.2),1,[(0,1900,900,1.04,0),(1,1980,900,1.0,0)],1,.42)]
+D2='/mnt/user-data/uploads/와우풍경/작업2/'
+class New:   # 2880x1800, 프레임 간격이 들쭉날쭉한 새 녹화. 실제 시각을 읽어 사이 화면을 만들어 낸다
+    def __init__(s,k): s.k=k; s.open()
+    def open(s): s.c=cv2.VideoCapture(D2+f'm_{s.k}.mp4'); s.a=s.b=None; s.flow=None; s.rd(); s.rd()
+    def rd(s):
+        ok,f=s.c.read()
+        if not ok: return False
+        t=s.c.get(cv2.CAP_PROP_POS_MSEC)/1000; s.a=s.b; s.b=(t,clean2(f,s.k!=53.5)); s.flow=None; return True
+    def get(s,t,rect):
+        t-=s.k
+        if s.a and t<s.a[0]-.2: s.open()
+        while s.b[0]<t and s.rd(): pass
+        x0,y0,x1,y1=rect; A=s.a[1][y0:y1,x0:x1]; B=s.b[1][y0:y1,x0:x1]; u=min(1,max(0,(t-s.a[0])/max(1e-3,s.b[0]-s.a[0])))
+        if u<.04: return A
+        if u>.96: return B
+        q=4; g=[cv2.cvtColor(cv2.resize(z,None,fx=1/q,fy=1/q,interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2GRAY) for z in (A,B)]; g=[cv2.convertScaleAbs(z,alpha=2.2) for z in g]
+        d=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); fw=d.calc(g[0],g[1],None); bw=d.calc(g[1],g[0],None); h,w=A.shape[:2]; X,Y=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32)); fw=cv2.resize(cv2.GaussianBlur(fw,(0,0),2),(w,h))*q; bw=cv2.resize(cv2.GaussianBlur(bw,(0,0),2),(w,h))*q
+        P=cv2.remap(A,X-fw[...,0]*u,Y-fw[...,1]*u,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); Q=cv2.remap(B,X-bw[...,0]*(1-u),Y-bw[...,1]*(1-u),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); return cv2.addWeighted(P,1-u,Q,u,0)
+HAND=None
+def clean2(f,fix=True):
+    global HAND
+    if HAND is None: q=cv2.VideoCapture(D2+'m_174.4.mp4'); q.set(cv2.CAP_PROP_POS_MSEC,10000); HAND=cv2.cvtColor(q.read()[1],cv2.COLOR_BGR2GRAY)[1000:1064,1240:1300]
+    f=f.copy(); g=cv2.cvtColor(f[300:1400,1000:2000],cv2.COLOR_BGR2GRAY); g2=cv2.resize(g,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA); h2=cv2.resize(HAND,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA); _,v,_,(x,y)=cv2.minMaxLoc(cv2.matchTemplate(g2,h2,cv2.TM_CCOEFF_NORMED)); bx=None
+    if v>.7: bx=(1000+2*x-28,300+2*y-28)
+    if fix: bx=(1210,970)   # 자동 촬영 동안 커서는 늘 같은 자리
+    if bx:
+        x,y=bx; p=40; r=cv2.resize(f[y-p:y+110+p,x-p:x+110+p],None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA); m=np.zeros(r.shape[:2],np.uint8); m[p//2:p//2+54,p//2:p//2+54]=1; o=cv2.inpaint(r,m,5,cv2.INPAINT_TELEA); o=cv2.resize(o,(110+2*p,110+2*p),interpolation=cv2.INTER_CUBIC); M=np.zeros((110+2*p,110+2*p),np.float32); M[p-4:p+112,p-4:p+112]=1; M=cv2.GaussianBlur(M,(0,0),4)[...,None]; n=np.random.default_rng(3).normal(0,3.2,o.shape[:2])[...,None]; f[y-p:y+110+p,x-p:x+110+p]=np.clip(f[y-p:y+110+p,x-p:x+110+p]*(1-M)+(o+n)*M,0,255).astype(np.uint8)
+    y0,y1,x0,x1=560,1000,1080,1880; r=f[y0:y1,x0:x1].astype(np.int16); m=((r[...,1]>105)&(r[...,1]-r[...,0]>55)&(r[...,1]-r[...,2]>62)).astype(np.uint8)
+    if m.sum()>60:
+        n,l,st,_=cv2.connectedComponentsWithStats(cv2.dilate(m,np.ones((9,25),np.uint8))); k=np.zeros_like(m)
+        for i in range(1,n):
+            if st[i][3]<90 and st[i][2]>40: k[l==i]=1
+        if k.any(): k=cv2.dilate(k,np.ones((9,13),np.uint8)); f[y0:y1,x0:x1]=cv2.inpaint(f[y0:y1,x0:x1],k,5,cv2.INPAINT_TELEA)
+    return f
+NS={}
+def newview(k,t,c):
+    cx,cy,z,_=c; h=1800/z; w=h*9/16; x=min(2880-w,max(0,cx-w/2)); y=min(1800-h,max(0,cy-h/2)); m=30; r=(max(0,int(x)-m),max(0,int(y)-m),min(2880,int(x+w)+m),min(1800,int(y+h)+m))
+    if k not in NS: NS[k]=New(k)
+    f=NS[k].get(t,r); s_=W/w; M=np.float32([[s_,0,-(x-r[0])*s_],[0,s_,-(y-r[1])*s_]]); return cv2.warpAffine(f,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
 def es(x): x=min(1,max(0,x)); return x*x*(3-2*x)
 class Src:
     c={}; pos={}; last={}
@@ -90,23 +128,32 @@ def view(f,c,flat=False):
     if hh>540: s*=hh/540; hw*=540/hh; hh=540
     cx=min(1920-hw,max(hw,cx)); cy=min(1080-hh,max(hh,cy)); M=cv2.getRotationMatrix2D((cx,cy),r,s); M[0,2]+=W/2-cx; M[1,2]+=H/2-cy
     return cv2.warpAffine(f,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT),M
-RNG=np.random.default_rng(5); DU_=[(RNG.uniform(0,W),RNG.uniform(0,H),RNG.uniform(8,34),RNG.uniform(1.5,4.5),RNG.uniform(0,6.28)) for _ in range(46)]
+RNG=np.random.default_rng(5); DU_=[(RNG.uniform(0,W),RNG.uniform(0,H),RNG.uniform(8,34),RNG.uniform(1.2,3.2),RNG.uniform(0,6.28)) for _ in range(26)]
 def dust(o,g):
     l=np.zeros((H//2,W//2),np.uint8)
     for x,y,v,r,p in DU_: cv2.circle(l,(int((x+40*math.sin(g*.5+p))%W/2),int((y-v*g*1.6)%H/2)),max(1,int(r/2)),int(150+100*math.sin(g*1.7+p)),-1)
     l=cv2.GaussianBlur(l,(0,0),1.6); l=cv2.resize(l,(W,H)).astype(np.float32)[...,None]/255*.75; return np.clip(o+l*np.array([120,205,255],np.float32),0,255).astype(np.uint8)
+def finish(o,i,tar):
+    if i in(7,8): o=cv2.GaussianBlur(o,(0,0),11)
+    elif isinstance(SH[i][2],tuple): o=cv2.addWeighted(o,1.3,cv2.GaussianBlur(o,(0,0),1.8),-.3,0)
+    else: o=cv2.addWeighted(o,1.45,cv2.GaussianBlur(o,(0,0),2.6),-.45,0)
+    o=grade(o,i,tar)
+    if i==10:   # 낮에 찍은 해먹 장면을 노을빛에 맞춘다
+        y=np.linspace(1,0,H,dtype=np.float32)[:,None,None]; l=(o.mean(axis=2,keepdims=True)/255)**1.2; o=np.clip(o*np.array([.76,.82,1.06],np.float32)+l*y*np.array([6,24,62],np.float32),0,255).astype(np.uint8)
+    return o
 def shot(i,g):
-    a,b,s0,s1,p,ks,cl,tar=SH[i]; u=min(1,max(0,(g-a)/(b-a))); q=u if i not in(2,5) else u**p*.6+u*.4
-    st=s0+(s1-s0)*(q if p>=1 else u); f=frame_src(st)
+    a,b,s0,s1,p,ks,cl,tar=SH[i]; u=min(1,max(0,(g-a)/(b-a))); c=cam(ks,u)
+    if isinstance(s0,tuple): return finish(newview(s0[1],s1[0]+(s1[1]-s1[0])*u,c),i,tar),None
+    q=u if i!=2 else u**p*.6+u*.4; st=s0+(s1-s0)*(q if p>=1 else u); f=frame_src(st)
     if (s1-s0)/(b-a)>2.2: f=cv2.addWeighted(f,.6,frame_src(min(s1,st+.045)),.4,0)
     if cl: f=clean(f)
-    o,M=view(f,cam(ks,u)); 
-    if i>7 and i<10: o=cv2.GaussianBlur(o,(0,0),9)
-    else: o=cv2.addWeighted(o,1.45,cv2.GaussianBlur(o,(0,0),2.6),-.45,0)
-    grade.full=f if i not in LG else None
-    return grade(o,i,tar),M
+    o,M=view(f,c); return finish(o,i,tar),M
 def prep():   # 구간을 나눠 렌더해도 색이 같도록 장면마다 가운데 화면으로 색을 정해 둔다
     for i,x in enumerate(SH):
+        if isinstance(x[2],tuple):
+            k=x[2][1]; q=cv2.VideoCapture(D2+f'm_{k}.mp4'); fs=[]
+            for w in (.2,.5,.8): q.set(cv2.CAP_PROP_POS_MSEC,(x[3][0]+(x[3][1]-x[3][0])*w-k)*1000); f=q.read()[1]; c=cam(x[5],w); h=1800/c[2]; v=h*9/16; X=int(min(2880-v,max(0,c[0]-v/2))); Y=int(min(1800-h,max(0,c[1]-h/2))); fs.append(cv2.resize(f[Y:Y+int(h),X:X+int(v)],(540,960)))
+            grade.full=np.hstack(fs); grade(cv2.resize(fs[1],(W,H)),i,x[7]); continue
         t=(x[2]+x[3])/2; k=[k for k in OFF if OFF[k]<=t][-1]; q=cv2.VideoCapture(D+f'c_{k}.mp4'); q.set(cv2.CAP_PROP_POS_MSEC,(t-OFF[k])*1000); f=q.read()[1]; grade.full=f; grade(view(f,cam(x[5],.5))[0],i,x[7])
 def zblur(o,k):   # 장면이 바뀔 때 밀려드는 잔상
     acc=np.zeros((H//2,W//2,3),np.float32); s=cv2.resize(o,(W//2,H//2)); n=7
@@ -134,39 +181,35 @@ def over(im,g,M):
     def ttl(a,b,x1,x2,y=350):
         al=fade(a,b)
         if al>0: k=1-ease((g-a)/.5); txt(d,540,y+40*k,x1,fitf(x1,84,940,SF),WHT,9,al); txt(d,540,y+140+60*k,x2,fitf(x2,136,980,SF),GOLD,12,al)
-    ttl(-.4,3.7,'와우포에버','최고의 풍경은?'); ttl(3.95,6.8,'그런데','지도에 없습니다')
-    for n,(a,b,s) in enumerate(((7.0,10.5,'두 번째 터널을 나와서'),(10.8,13.5,'왼쪽 언덕으로'),(13.7,17.6,'능선을 따라 끝까지'))):
-        al=fade(a,b)
-        if al>0:
-            f=fitf(s,72,700); w=f.getlength(s)+150; x=540-w/2-60*(1-ease((g-a)/.4)); d.rounded_rectangle((x,320,x+w,440),58,fill=(14,16,30,int(al*.82)),outline=GOLD+(al,),width=5); d.ellipse((x+14,334,x+106,426),fill=GOLD+(al,)); d.text((x+60,379),str(n+1),font=FN(66),fill=(30,20,5,al),anchor='mm'); d.text((x+126,379),s,font=f,fill=WHT+(al,),anchor='lm')
+    def small(a,b,x,f,c=WHT,y=360):
+        al=fade(a,b,.4,.4)
+        if al>0: txt(d,540,y,x,f,c,8,al)
+    small(-.5,3.6,'최고의 풍경은?',SF(108),GOLD); small(4.1,6.7,'지도에 없는 곳',SF(96),WHT)
+    small(7.1,10.4,'두 번째 터널',SF(76)); small(10.8,13.4,'왼쪽 언덕',SF(76)); small(13.8,17.0,'능선 끝까지',SF(76))
     a,b=20.15,24.9; al=fade(a,b,.5)
     if al>0:
-        k=ease((g-a)/.8); d.line((540-330*k,300,540+330*k,300),fill=GOLD+(al,),width=5); txt(d,540,400,'술 취한 드워프',fitf('술 취한 드워프',150,960,SF),GOLD,12,al); txt(d,540,530,'저습지 53, 79',FN(64),WHT,8,al); d.line((540-330*k,605,540+330*k,605),fill=GOLD+(al,),width=5)
+        k=ease((g-a)/.8); d.line((540-240*k,318,540+240*k,318),fill=GOLD+(al,),width=5); txt(d,540,400,'술 취한 드워프',fitf('술 취한 드워프',112,960,SF),GOLD,12,al); txt(d,540,500,'저습지 53, 79',FN(50),WHT,7,al); d.line((540-240*k,556,540+240*k,556),fill=GOLD+(al,),width=5)
     if 24.95<=g<28.3:
         q=P[6][1][0]
         if g>q+.75: k=ease((g-q-.75)/.25); txt(d,540,370,'배추김치가 왜',FN(int(80+50*k)),GOLD,14); txt(d,540,500,'여기서 나와?',FN(int(70+40*k)),WHT,11)
         else: txt(d,540,370,'메뉴판에…',FN(120),WHT,12)
     if 28.3<=g<31.1: txt(d,540,380,'진짜 여관입니다',fitf('진짜 여관입니다',120,960),GOLD,12)
-    ttl(31.3,34.3,'진짜는','나무 위'); 
-    al=fade(36.4,37.5,.2,.12); 
-    if al>0: txt(d,540,420,'낮엔 브런치',SF(140),WHT,12,al)
-    al=fade(37.6,39.7,.2,.15)
-    if al>0: txt(d,540,420,'밤엔 야경',SF(150),GOLD,12,al)
+    small(31.4,35.9,'진짜는 나무 위',SF(92),GOLD)
     al=fade(43.4,60,.4)
-    if al>0: k=1-ease((g-43.4)/.6); txt(d,540,380+40*k,'여러분의',SF(110),WHT,10,al); txt(d,540,550+60*k,'최애 풍경은?',fitf('최애 풍경은?',170,980,SF),GOLD,14,al)
+    if al>0: k=1-ease((g-43.4)/.6); txt(d,540,360+30*k,'여러분의',SF(76),WHT,8,al); txt(d,540,480+40*k,'최애 풍경은?',SF(116),GOLD,10,al)
     if g>46.9: k=ease((g-46.9)/.4); al=int(255*k); d.rounded_rectangle((540-330*k,1330,540+330*k,1450),60,fill=(215,40,45,al)); d.text((540,1388),'댓글로 알려 주세요',font=FN(64),fill=WHT+(al,),anchor='mm')
     for i in range(11):
         for a,b,s in P[i]:
-            if a<=g<b and not(i==10 and g>46.8): txt(d,520,1390,s,fitf(s,66,840),WHT,9)
+            if a<=g<b and not(i==10 and g>46.8): txt(d,520,1390,s,fitf(s,60,840),WHT,8)
     im.paste(l,(0,0),l); return im
-CUTS=[s[0] for s in SH[1:]]; SOFT=(3.75,16.9,33.4,39.75,43.1)
+CUTS=[s[0] for s in SH[1:]]; SOFT=(3.75,16.9,33.3,37.55,39.9,43.1)
 def frame(g):
     i=max(k for k in range(len(SH)) if SH[k][0]<=g+1e-6); o,M=shot(i,g); c=min(CUTS,key=lambda c:abs(c-g)); x=g-c
     if c in SOFT:
         if 0<=x<.34 and i>0: 
             e,_=shot(i-1,c-.02) if frame.k!=i else (frame.e,0); frame.k=i; frame.e=e; o=cv2.addWeighted(o,x/.34,zblur(e,.12*x/.34),1-x/.34,0)
     elif abs(x)<.14: o=zblur(o,.34*(1-abs(x)/.14))
-    if SH[i][0] in(0,3.75,20.0,22.7,39.75,43.1): o=dust(o,g)
+    if SH[i][0] in(20.0,33.3): o=dust(o,g)
     for t,w in ((20.0,.75),(47.0,.45)):
         if 0<=g-t<.5: k=w*(1-(g-t)/.5)**2; o=cv2.addWeighted(o,1-k,np.full_like(o,(215,240,255)),k,0)
     return over(Image.fromarray(cv2.cvtColor(o,cv2.COLOR_BGR2RGB)),g,M)
@@ -174,7 +217,7 @@ frame.k=-1
 def fx():
     n=int(END*48000); x=np.zeros(n); r=np.random.default_rng(2)
     def nz(m,k): z=np.convolve(r.normal(size=m),np.ones(k)/k,'same'); return z/abs(z).max()
-    t=np.arange(n)/48000; x+=nz(n,70)*.05*(.6+.4*np.sin(t*.9))*np.interp(t,[0,6.5,7.5,10,11,19.9,20.4,31,31.6,51],[1,1,.2,.2,1,1,.15,.15,1,1])
+    t=np.arange(n)/48000; x+=nz(n,70)*.05*(.6+.4*np.sin(t*.9))*np.interp(t,[0,6.5,7.5,10,11,19.9,20.4,31,31.6,51],[1,1,.2,.2,1,1,.5,.5,1,1])
     for _ in range(170):
         s=r.uniform(20.2,31) if r.random()<.75 else r.uniform(36.3,39.7); i=int(s*48000); m=int(r.uniform(.002,.009)*48000); x[i:i+m]+=r.normal(size=m)*np.linspace(1,0,m)*r.uniform(.02,.07)
     def wh(c,g,d=.5):
@@ -186,7 +229,7 @@ def fx():
     return x
 def wr(p,a,c=1): w=wave.open(p,'wb'); w.setnchannels(c); w.setsampwidth(2); w.setframerate(48000); w.writeframes((np.clip(a,-1,1)*32767).astype('<i2').tobytes()); w.close()
 def thumb():
-    f=clean(frame_src(212.0)); o,_=view(f,(880,540,1.0,0)); grade.full=f; im=Image.fromarray(cv2.cvtColor(grade(o,99,.42),cv2.COLOR_BGR2RGB)).convert('RGB'); d=ImageDraw.Draw(im,'RGBA'); txt(d,540,330,'지도에 없는',fitf('지도에 없는',170,960,SF),WHT,16); txt(d,540,540,'최고의 풍경',fitf('최고의 풍경',200,1000,SF),GOLD,18); im.save(J+'/thumb.jpg',quality=93)
+    q=cv2.VideoCapture(D2+'m_133.4.mp4'); q.set(cv2.CAP_PROP_POS_MSEC,9900); f=clean2(q.read()[1]); o=f[0:1800,1130:2142]; o=cv2.resize(o,(W,H),interpolation=cv2.INTER_CUBIC); grade.full=o; LG.pop(99,None); im=Image.fromarray(cv2.cvtColor(grade(o,99,.44),cv2.COLOR_BGR2RGB)); d=ImageDraw.Draw(im,'RGBA'); txt(d,540,330,'지도에 없는',fitf('지도에 없는',150,960,SF),WHT,15); txt(d,540,530,'최고의 풍경',fitf('최고의 풍경',190,1000,SF),GOLD,17); im.save(J+'/thumb.jpg',quality=93)
 def main(o):
     n=int(END*48000); vo=np.zeros(n)
     for a,v in zip(AT,V): k=int(a*48000); vo[k:k+len(v)]+=v[:n-k]
@@ -206,8 +249,8 @@ if __name__=='__main__':
     prep()
     print([(round(a,2),round(a+d,2)) for a,d in zip(AT,DU)])
     if sys.argv[1]=='pv':
-        q=[.3,1.9,3.5,4.6,6.5,7.6,10.2,11.2,12.8,14.3,16.4,17.8,19.7,20.4,22.3,23.3,24.7,25.6,26.9,28.1,29.5,31.6,33.1,34.2,36.0,36.8,37.8,38.6,39.5,40.4,42.8,44,46,47.6,50.5]; im=Image.new('RGB',(9*200,4*356))
-        for k,g in enumerate(q): im.paste(frame(g).resize((200,355)),(k%9*200,k//9*356))
-        thumb(); im.paste(Image.open(J+'/thumb.jpg').resize((200,355)),(8*200,3*356)); im.save('/tmp/tv/pv.jpg',quality=88)
+        q=[1.2,3.5,10.9,19.7,20.4,22.4,34.2,35.6,44,50.6]; im=Image.new('RGB',(10*200,4*356))
+        for k,g in enumerate(q): im.paste(frame(g).resize((200,355)),(k%10*200,k//10*356))
+        thumb(); im.paste(Image.open(J+'/thumb.jpg').resize((200,355)),(9*200,3*356)); im.save('/tmp/tv/pv.jpg',quality=88)
     elif sys.argv[1]=='seg': seg(int(sys.argv[2]),int(sys.argv[3]),sys.argv[4])
     else: thumb(); main(sys.argv[2])
