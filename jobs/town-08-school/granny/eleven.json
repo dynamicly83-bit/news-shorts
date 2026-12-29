@@ -1,0 +1,16 @@
+{
+ "voice_id": "4ZyQg1IsuTfM0CGpUQN0",
+ "voice_name": "Sense",
+ "model": "eleven_v4",
+ "stability": 0.38,
+ "style": 0.6,
+ "speed": 1.0,
+ "lines": [
+  {
+   "text": "내가, 너 때문에 못 살아!",
+   "stability": 0.28,
+   "style": 0.8
+  },
+  "난 방학이야. 삼십 년째."
+ ]
+}

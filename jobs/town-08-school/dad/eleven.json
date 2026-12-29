@@ -1,0 +1,19 @@
+{
+ "pick": {
+  "gender": "male",
+  "age": "middle_aged",
+  "words": [
+   "korean"
+  ]
+ },
+ "model": "eleven_v4",
+ "stability": 0.32,
+ "style": 0.7,
+ "speed": 1.05,
+ "lines": [
+  "학교 가기 싫어!",
+  "계산기, 써도 돼요?",
+  "강아지가 먹었어요.",
+  "학교, 힘들어."
+ ]
+}

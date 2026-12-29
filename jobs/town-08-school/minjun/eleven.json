@@ -1,0 +1,11 @@
+{
+ "voice_id": "IAETYMYM3nJvjnlkVTKI",
+ "voice_name": "Deoksu",
+ "model": "eleven_v4",
+ "stability": 0.4,
+ "style": 0.5,
+ "speed": 1.05,
+ "lines": [
+  "오늘 회의는, 탕수육, 부먹이냐, 찍먹이냐."
+ ]
+}
