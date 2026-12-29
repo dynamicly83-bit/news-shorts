@@ -1,0 +1,16 @@
+{
+ "model": "eleven_v4",
+ "stability": 0.3,
+ "style": 0.75,
+ "speed": 1.05,
+ "lines": [
+  {
+   "text": "아들! 밥 먹어!",
+   "stability": 0.32,
+   "style": 0.75,
+   "speed": 1.0
+  }
+ ],
+ "voice_id": "xyE2KXhy5mfTGV7xRXpD",
+ "voice_name": "Sara Kim - Warm Korean Narrator"
+}

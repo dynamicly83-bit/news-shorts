@@ -1,0 +1,35 @@
+{
+ "pick": {
+  "gender": "male",
+  "age": "middle_aged",
+  "words": [
+   "korean"
+  ]
+ },
+ "model": "eleven_v4",
+ "stability": 0.32,
+ "style": 0.7,
+ "speed": 1.05,
+ "lines": [
+  {
+   "text": "이 마을은, 이제 내 거다!",
+   "stability": 0.3,
+   "style": 0.85,
+   "speed": 0.95
+  },
+  {
+   "text": "하하하하! 이제 끝이다!",
+   "stability": 0.28,
+   "style": 0.9,
+   "speed": 0.95
+  },
+  {
+   "text": "…네.",
+   "stability": 0.5,
+   "style": 0.4,
+   "speed": 0.9
+  }
+ ],
+ "voice_id": "ZJCNdZEjYwkOElxugmW2",
+ "voice_name": "Hyuk - Cold and Clear"
+}
