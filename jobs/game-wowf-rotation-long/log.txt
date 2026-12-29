@@ -1,10 +1,60 @@
-3344 Ancient of Decay 100 특성 있음 100 [{'talentID': 130025, 'points': 1}, {'talentID': 130026, 'points': 5}, {'talentID': 130028, 'points': 5}, {'talentID': 130362, 'points': 3}, {'talentID': 130421, 'points': 1}, {'talentID': 130422, 'points': 3}, {'talentID': 130423, 'points': 1}, {'talentID': 130425, 'points': 1}, {'talentID': 130426, 'points': 3}, {'talentID': 130428, 'points': 2}, {'talentID': 130429, 'points': 1}, {'talentID': 1
-3343 Tracker Stillwind 100 특성 있음 100 [{'talentID': 130025, 'points': 1}, {'talentID': 130026, 'points': 5}, {'talentID': 130028, 'points': 5}, {'talentID': 130362, 'points': 3}, {'talentID': 130421, 'points': 1}, {'talentID': 130422, 'points': 3}, {'talentID': 130423, 'points': 1}, {'talentID': 130425, 'points': 1}, {'talentID': 130426, 'points': 3}, {'talentID': 130428, 'points': 2}, {'talentID': 130429, 'points': 1}, {'talentID': 1
-3337 Bandalar, Summit Guardian 100 특성 있음 99 [{'talentID': 130026, 'points': 5}, {'talentID': 130028, 'points': 5}, {'talentID': 130362, 'points': 1}, {'talentID': 130421, 'points': 1}, {'talentID': 130422, 'points': 3}, {'talentID': 130423, 'points': 1}, {'talentID': 130425, 'points': 1}, {'talentID': 130426, 'points': 3}, {'talentID': 130428, 'points': 2}, {'talentID': 130429, 'points': 1}, {'talentID': 130430, 'points': 3}, {'talentID': 1
-3338 Old Gloomlurker 100 특성 있음 100 [{'talentID': 130025, 'points': 1}, {'talentID': 130026, 'points': 5}, {'talentID': 130028, 'points': 5}, {'talentID': 130362, 'points': 3}, {'talentID': 130421, 'points': 1}, {'talentID': 130422, 'points': 3}, {'talentID': 130423, 'points': 1}, {'talentID': 130425, 'points': 1}, {'talentID': 130426, 'points': 3}, {'talentID': 130428, 'points': 2}, {'talentID': 130429, 'points': 1}, {'talentID': 1
-3339 Time-Lost Battalion 100 특성 있음 100 [{'talentID': 130025, 'points': 1}, {'talentID': 130026, 'points': 5}, {'talentID': 130028, 'points': 5}, {'talentID': 130362, 'points': 3}, {'talentID': 130421, 'points': 1}, {'talentID': 130422, 'points': 3}, {'talentID': 130423, 'points': 1}, {'talentID': 130425, 'points': 1}, {'talentID': 130426, 'points': 3}, {'talentID': 130428, 'points': 2}, {'talentID': 130429, 'points': 1}, {'talentID': 1
-3340 Sylvestris Dusksong 100 특성 있음 99 [{'talentID': 130026, 'points': 5}, {'talentID': 130028, 'points': 5}, {'talentID': 130362, 'points': 3}, {'talentID': 130421, 'points': 1}, {'talentID': 130422, 'points': 3}, {'talentID': 130423, 'points': 1}, {'talentID': 130425, 'points': 1}, {'talentID': 130426, 'points': 3}, {'talentID': 130428, 'points': 2}, {'talentID': 130429, 'points': 1}, {'talentID': 130430, 'points': 3}, {'talentID': 1
-3341 Anara Chillwind 100 특성 있음 100 [{'talentID': 130025, 'points': 1}, {'talentID': 130026, 'points': 5}, {'talentID': 130028, 'points': 5}, {'talentID': 130362, 'points': 3}, {'talentID': 130421, 'points': 1}, {'talentID': 130422, 'points': 3}, {'talentID': 130423, 'points': 1}, {'talentID': 130425, 'points': 1}, {'talentID': 130426, 'points': 3}, {'talentID': 130428, 'points': 2}, {'talentID': 130429, 'points': 1}, {'talentID': 1
-3342 Elder Minderel 100 특성 있음 99 [{'talentID': 130026, 'points': 5}, {'talentID': 130028, 'points': 5}, {'talentID': 130362, 'points': 3}, {'talentID': 130421, 'points': 1}, {'talentID': 130422, 'points': 3}, {'talentID': 130423, 'points': 1}, {'talentID': 130425, 'points': 1}, {'talentID': 130426, 'points': 3}, {'talentID': 130428, 'points': 2}, {'talentID': 130429, 'points': 1}, {'talentID': 130430, 'points': 3}, {'talentID': 1
-3345 Gharalis the Abyssal 100 특성 있음 99 [{'talentID': 130025, 'points': 1}, {'talentID': 130026, 'points': 5}, {'talentID': 130028, 'points': 5}, {'talentID': 130362, 'points': 3}, {'talentID': 130421, 'points': 1}, {'talentID': 130422, 'points': 3}, {'talentID': 130423, 'points': 1}, {'talentID': 130425, 'points': 1}, {'talentID': 130426, 'points': 3}, {'talentID': 130428, 'points': 2}, {'talentID': 130429, 'points': 1}, {'talentID': 1
-3346 Kathris the Haunted 100 특성 있음 99 [{'talentID': 130025, 'points': 1}, {'talentID': 130026, 'points': 5}, {'talentID': 130028, 'points': 5}, {'talentID': 130362, 'points': 3}, {'talentID': 130421, 'points': 1}, {'talentID': 130422, 'points': 3}, {'talentID': 130423, 'points': 1}, {'talentID': 130425, 'points': 1}, {'talentID': 130426, 'points': 3}, {'talentID': 130428, 'points': 2}, {'talentID': 130429, 'points': 1}, {'talentID': 1
+부패의 고대정령 Druid Balance 명 100 1위 1168 상위10 1083 상위100 980 한국 423
+부패의 고대정령 Druid Feral 명 100 1위 1212 상위10 1151 상위100 1067 한국 508
+부패의 고대정령 Warrior Arms 명 100 1위 1220 상위10 1159 상위100 1024 한국 222
+부패의 고대정령 Warrior Fury 명 100 1위 1304 상위10 1253 상위100 1148 한국 739
+부패의 고대정령 Paladin Retribution 명 100 1위 1145 상위10 1088 상위100 997 한국 832
+부패의 고대정령 Hunter BeastMastery 명 100 1위 1164 상위10 1070 상위100 978 한국 338
+부패의 고대정령 Hunter Marksmanship 명 100 1위 1200 상위10 1125 상위100 1031 한국 1048
+부패의 고대정령 Hunter Survival 명 100 1위 1182 상위10 1091 상위100 988 한국 66
+부패의 고대정령 Rogue Assassination 명 100 1위 1280 상위10 1202 상위100 1096 한국 184
+부패의 고대정령 Rogue Combat 명 100 1위 1164 상위10 1120 상위100 1021 한국 380
+부패의 고대정령 Rogue Subtlety 명 100 1위 1388 상위10 1328 상위100 1250 한국 1019
+부패의 고대정령 Priest Shadow 명 100 1위 1046 상위10 995 상위100 935 한국 507
+부패의 고대정령 Shaman Elemental 명 100 1위 1083 상위10 1020 상위100 931 한국 249
+부패의 고대정령 Shaman Enhancement 명 100 1위 1302 상위10 1208 상위100 1113 한국 971
+부패의 고대정령 Mage Arcane 명 100 1위 1291 상위10 1231 상위100 1116 한국 1126
+부패의 고대정령 Mage Fire 명 100 1위 1215 상위10 1142 상위100 1024 한국 334
+부패의 고대정령 Mage Frost 명 100 1위 1130 상위10 892 상위100 737 한국 194
+부패의 고대정령 Warlock Affliction 명 100 1위 1340 상위10 1243 상위100 1131 한국 1401
+부패의 고대정령 Warlock Demonology 명 100 1위 1113 상위10 1051 상위100 944 한국 68
+부패의 고대정령 Warlock Destruction 명 100 1위 1079 상위10 997 상위100 833 한국 33
+Tracker Druid Balance 명 100 1위 943 상위10 880 상위100 819 한국 0
+Tracker Druid Feral 명 100 1위 1062 상위10 1038 상위100 979 한국 0
+Tracker Warrior Arms 명 100 1위 1261 상위10 1111 상위100 975 한국 0
+Tracker Warrior Fury 명 100 1위 1137 상위10 1100 상위100 1029 한국 0
+Tracker Paladin Retribution 명 100 1위 1077 상위10 1013 상위100 946 한국 0
+Tracker Hunter BeastMastery 명 100 1위 1027 상위10 955 상위100 882 한국 0
+Tracker Hunter Marksmanship 명 100 1위 1039 상위10 993 상위100 924 한국 0
+Tracker Hunter Survival 명 100 1위 1057 상위10 986 상위100 904 한국 0
+Tracker Rogue Assassination 명 100 1위 1123 상위10 1104 상위100 1036 한국 0
+Tracker Rogue Combat 명 100 1위 1038 상위10 1029 상위100 963 한국 0
+Tracker Rogue Subtlety 명 100 1위 1274 상위10 1239 상위100 1181 한국 0
+Tracker Priest Shadow 명 100 1위 931 상위10 891 상위100 842 한국 0
+Tracker Shaman Elemental 명 100 1위 943 상위10 873 상위100 806 한국 0
+Tracker Shaman Enhancement 명 100 1위 1096 상위10 1066 상위100 992 한국 0
+Tracker Mage Arcane 명 100 1위 1090 상위10 998 상위100 931 한국 0
+Tracker Mage Fire 명 100 1위 1011 상위10 956 상위100 884 한국 0
+Tracker Mage Frost 명 100 1위 823 상위10 747 상위100 662 한국 0
+Tracker Warlock Affliction 명 100 1위 1126 상위10 1056 상위100 990 한국 0
+Tracker Warlock Demonology 명 100 1위 953 상위10 892 상위100 806 한국 0
+Tracker Warlock Destruction 명 100 1위 901 상위10 837 상위100 739 한국 0
+반달라르 Druid Balance 명 100 1위 1461 상위10 1273 상위100 1177 한국 0
+반달라르 Druid Feral 명 100 1위 1234 상위10 1187 상위100 1093 한국 0
+반달라르 Warrior Arms 명 100 1위 1542 상위10 1398 상위100 1244 한국 0
+반달라르 Warrior Fury 명 100 1위 1539 상위10 1507 상위100 1386 한국 0
+반달라르 Paladin Retribution 명 100 1위 1462 상위10 1314 상위100 1209 한국 0
+반달라르 Hunter BeastMastery 명 100 1위 1354 상위10 1240 상위100 1129 한국 0
+반달라르 Hunter Marksmanship 명 100 1위 1426 상위10 1291 상위100 1214 한국 0
+반달라르 Hunter Survival 명 100 1위 1414 상위10 1297 상위100 1188 한국 0
+반달라르 Rogue Assassination 명 100 1위 1296 상위10 1210 상위100 1123 한국 0
+반달라르 Rogue Combat 명 100 1위 1310 상위10 1198 상위100 1102 한국 0
+반달라르 Rogue Subtlety 명 100 1위 1397 상위10 1363 상위100 1292 한국 0
+반달라르 Priest Shadow 명 100 1위 1139 상위10 1124 상위100 1066 한국 0
+반달라르 Shaman Elemental 명 100 1위 1517 상위10 1415 상위100 1311 한국 0
+반달라르 Shaman Enhancement 명 100 1위 1600 상위10 1533 상위100 1420 한국 0
+반달라르 Mage Arcane 명 100 1위 1822 상위10 1620 상위100 1438 한국 0
+반달라르 Mage Fire 명 100 1위 1363 상위10 1313 상위100 1215 한국 0
+반달라르 Mage Frost 명 100 1위 1212 상위10 1173 상위100 1071 한국 0
+반달라르 Warlock Affliction 명 100 1위 1472 상위10 1374 상위100 1277 한국 0
+반달라르 Warlock Demonology 명 100 1위 1427 상위10 1332 상위100 1219 한국 0
+반달라르 Warlock Destruction 명 100 1위 1417 상위10 1346 상위100 1171 한국 0
