@@ -1,6 +1,6 @@
 """징벌 성기사 마나와 문장 교체: 상위 10명과 한국 하위 10명의 시전·피해·중첩·마나 사건을 초 단위로 받는다. 이름은 저장하지 않는다."""
 import statistics as S
-s = open("pipeline/wcl_compare.py").read(); exec(s[:s.index("if AUTO:                #")])
+s = open("pipeline/wcl_compare.py").read(); exec(s[:s.index("if AUTO:  ")])
 O = OUT + "/palseal.json"; C, SP = "Paladin", "Retribution"
 REG = "query($e:Int!,$c:String,$s:String,$g:String,$p:Int){worldData{encounter(id:$e){name characterRankings(className:$c,specName:$s,metric:dps,serverRegion:$g,page:$p)}}}"
 Q = """query($r:String!,$f:[Int]!){reportData{report(code:$r){fights(fightIDs:$f){startTime endTime} masterData{actors(type:"Player"){id name} abilities{gameID name}} t:table(dataType:DamageDone,fightIDs:$f)}}}"""
