@@ -1,3 +1,44 @@
-{'id': 3003, 'name': 'Barrow Deeps', 'encounters': [{'id': 3491, 'name': 'Chillhowl'}, {'id': 3486, 'name': 'Elder Tangleclaw'}, {'id': 3489, 'name': 'Khalith the Dreadspinner'}, {'id': 3483, 'name': 'Well of Sorrow'}, {'id': 3484, 'name': 'Amethrax'}, {'id': 3487, 'name': "Del'lynar Songwood"}, {'id': 3485, 'name': 'Ravus and Darlissa'}, {'id': 3490, 'name': 'Sonya Darkhallow'}, {'id': 3488, 'name': 'Umbrinoth'}]}
-{'id': 3002, 'name': 'Hyjal Summit', 'encounters': [{'id': 3337, 'name': 'Bandalar, Summit Guardian'}, {'id': 3338, 'name': 'Old Gloomlurker'}, {'id': 3345, 'name': 'Gharalis the Abyssal'}, {'id': 3346, 'name': 'Kathris the Haunted'}, {'id': 3344, 'name': 'Ancient of Decay'}, {'id': 3339, 'name': 'Time-Lost Battalion'}, {'id': 3340, 'name': 'Sylvestris Dusksong'}, {'id': 3341, 'name': 'Anara Chillwind'}, {'id': 3342, 'name': 'Elder Minderel'}, {'id': 3343, 'name': 'Tracker Stillwind'}, {'id': 3347, 'name': 'Council of Thorns'}, {'id': 3348, 'name': 'Nythus the Dreambound'}, {'id': 3349, 'name': 'The Wild King'}]}
-{'id': 3001, 'name': 'Onyxia', 'encounters': [{'id': 251084, 'name': 'Onyxia'}]}
+[(3003, 'Barrow Deeps'), (3002, 'Hyjal Summit'), (3001, 'Onyxia')]
+6 기록 100
+14 기록 200
+24 기록 300
+40 기록 400
+60 기록 500
+90 기록 600
+The Barrow Deeps | 기록 235 | 전투 12676 | 예 (10, 62.70000076293945) | 보스 [(('Sonya Darkhallow', 3490), 904), (("Del'lynar Songwood", 3487), 282), (('Ravus and Darlissa', 3485), 246), (('Khalith the Dreadspinner', 3489), 245), (('Umbrinoth', 3488), 245), (('Amethrax', 3484), 237)]
+Hyjal Summit | 기록 216 | 전투 10977 | 예 (20, 61.45000076293945) | 보스 [(('Council of Thorns', 3347), 636), (('The Wild King', 3349), 372), (('Anara Chillwind', 3341), 300), (('Elder Minderel', 3342), 299), (('Kathris the Haunted', 3346), 239), (('Old Gloomlurker', 3338), 224)]
+Stratholme | 기록 150 | 전투 2300 | 예 (5, 47.603424072265625) | 보스 [(('Stratholme', 10329), 346), (('Stratholme', 60329), 1)]
+Ahn'Qiraj: The Fallen Kingdom | 기록 129 | 전투 4271 | 예 (5, 51.5) | 보스 [(('Sonya Darkhallow', 3490), 113), (("Del'lynar Songwood", 3487), 20), (('Khalith the Dreadspinner', 3489), 20), (('Ravus and Darlissa', 3485), 17), (('Umbrinoth', 3488), 16), (('Chillhowl', 3491), 14)]
+Blackrock Spire | 기록 124 | 전투 1322 | 예 (5, 61.099998474121094) | 보스 [(('Lower Blackrock Spire', 10250), 177), (('Upper Blackrock Spire', 10255), 140)]
+Zul'Farrak | 기록 112 | 전투 6401 | 예 (5, 63) | 보스 [(("Zul'Farrak", 10209), 1362)]
+Scholomance | 기록 109 | 전투 495 | 예 (5, 60.400001525878906) | 보스 [(('Scholomance', 10289), 184), (('Scholomance', 60289), 1)]
+? | 기록 107 | 전투 1996 | 예 (5, 63.400001525878906) | 보스 [(('Stratholme', 10329), 6), (('Onyxia', 251084), 4), (('Excavation Site: Wetlands', 12998), 4), (('Rattlegore', 2811), 3), (('Ras Frostwhisperer', 2810), 3), (('Lady Illucia Barov', 2806), 3)]
+Onyxia's Lair | 기록 98 | 전투 479 | 예 (40, 61.18421173095703) | 보스 [(('Onyxia', 251084), 151), (('Onyxia', 301084), 3)]
+Dire Maul | 기록 84 | 전투 454 | 예 (5, 57) | 보스 [(('Dire Maul - North', 10235), 162), (('Dire Maul - East', 10239), 76), (('Dire Maul - West', 10236), 64)]
+Blackrock Depths | 기록 59 | 전투 233 | 예 (5, 34.230770111083984) | 보스 [(('Blackrock Depths', 10230), 169)]
+Blackmaw Hold | 기록 20 | 전투 134 | 예 (5, 54.70000076293945) | 보스 [(('Blackmaw Hold', 12974), 25)]
+Sunken Temple | 기록 16 | 전투 327 | 예 (5, 50.400001525878906) | 보스 [(('Sunken Temple', 10109), 26)]
+The Shaper's Terrace | 기록 16 | 전투 51 | 예 (5, 62) | 보스 [(("The Shaper's Terrace", 13001), 28)]
+Blackfathom Deeps | 기록 13 | 전투 111 | 예 (5, 34.33333206176758) | 보스 [(('Blackfathom Deeps', 10048), 48)]
+Scarlet Monastery | 기록 11 | 전투 180 | 예 (5, 26.399999618530273) | 보스 [(('Armory', 10304), 52), (('Cathedral', 10305), 24), (('Graveyard', 10302), 10), (('Library', 10303), 9)]
+Razorfen Kraul | 기록 10 | 전투 53 | 예 (5, 25.200000762939453) | 보스 [(('Razorfen Kraul', 10047), 11)]
+Shadowfang Keep | 기록 10 | 전투 20 | 예 (5, 18) | 보스 [(('Shadowfang Keep', 10033), 12)]
+The Stockade | 기록 9 | 전투 210 | 예 (5, 62) | 보스 [(('Stockades', 10034), 102), (('Bandalar, Summit Guardian', 3337), 3), (('Stockades', 60034), 2)]
+Wailing Caverns | 기록 8 | 전투 51 | 예 (5, 47.5) | 보스 [(('Wailing Caverns', 10043), 40)]
+City of Dalaran | 기록 8 | 전투 149 | 예 (5, 26.799999237060547) | 보스 [(('City of Dalaran', 12959), 90)]
+Razorfen Downs | 기록 7 | 전투 58 | 예 (5, 63) | 보스 [(('Razorfen Downs', 10129), 9)]
+Excavation Site: Wetlands | 기록 7 | 전투 259 | 예 (5, 23.200000762939453) | 보스 [(('Excavation Site: Wetlands', 12998), 95)]
+Alcaz Prison | 기록 6 | 전투 18 | 예 (5, 51.400001525878906) | 보스 [(('Alcaz Prison', 12994), 7)]
+Krol'dok Stronghold | 기록 6 | 전투 42 | 예 (5, 53.33333206176758) | 보스 [(("Krol'dok Stronghold", 13039), 24)]
+Ruins of Lordaeron | 기록 6 | 전투 30 | 예 (5, 10) | 보스 [(('Ruins of Lordaeron', 12999), 6)]
+The Deadmines | 기록 6 | 전투 44 | 예 (5, 11.800000190734863) | 보스 [(('Deadmines', 10036), 23)]
+Maraudon | 기록 5 | 전투 66 | 예 (5, 43.599998474121094) | 보스 [(('Maraudon', 10349), 21)]
+The Hall of Thanes | 기록 5 | 전투 22 | 예 (5, 9.199999809265137) | 보스 [(('Hall of Thanes', 13065), 7)]
+Uldaman | 기록 5 | 전투 11 | 예 (5, 25.88888931274414) | 보스 [(('Uldaman', 10070), 6)]
+The Drowned City | 기록 5 | 전투 21 | 예 (5, 38.599998474121094) | 보스 [(('The Drowned City', 12970), 5)]
+Ragefire Chasm | 기록 4 | 전투 9 | 예 (5, 7) | 보스 [(('Ragefire Chasm', 10389), 4)]
+Zephras Isle | 기록 2 | 전투 2 | 예 None | 보스 []
+Gnomeregan | 기록 2 | 전투 2 | 예 (5, 26.33333396911621) | 보스 [(('Gnomeregan', 10090), 2)]
+Warsong Gulch | 기록 1 | 전투 12 | 예 None | 보스 []
+Alterac Valley | 기록 1 | 전투 26 | 예 None | 보스 []
+{'z': 1.0, '기록': 47.3}
