@@ -304,3 +304,63 @@ end
 DB = { warrior = "me" }
 SLASH_WOWSKIT1 = "/연극"; SLASH_WOWSKIT2 = "/skit"
 SlashCmdList.WOWSKIT = cmd
+
+-- ===== 자동 카메라 촬영: /촬영 =====
+do
+  local NAMES = { "UnitNameOwn", "UnitNameNPC", "UnitNameFriendlySpecialNPCName", "UnitNameHostleNPC", "UnitNameInteractiveNPC", "UnitNameFriendlyPlayerName", "UnitNameEnemyPlayerName", "UnitNameFriendlyPetName", "UnitNameFriendlyMinionName", "UnitNamePlayerGuild", "UnitNamePlayerPVPTitle", "UnitNameNonCombatCreatureName" }
+  local get, set = (C_CVar and C_CVar.GetCVar) or GetCVar, (C_CVar and C_CVar.SetCVar) or SetCVar
+  local saved, zoom, token, seqOn = nil, nil, 0, false
+  local STOPS = { "MoveViewLeftStop", "MoveViewRightStop", "MoveViewUpStop", "MoveViewDownStop", "MoveViewInStop", "MoveViewOutStop" }
+  local function mv(fn, v) local f = _G[fn]; if f then pcall(f, v) end end
+  local function halt() for _, s in ipairs(STOPS) do mv(s) end end
+  local function hideAll()
+    if saved then return end
+    saved = {}; zoom = GetCameraZoom and GetCameraZoom()
+    for _, n in ipairs(NAMES) do local ok, v = pcall(get, n); if ok and v then saved[n] = v; pcall(set, n, "0") end end
+    local ok, v = pcall(get, "cameraDistanceMaxZoomFactor"); if ok and v then saved.cameraDistanceMaxZoomFactor = v; pcall(set, "cameraDistanceMaxZoomFactor", "2.6") end
+    UIParent:SetAlpha(0)
+  end
+  local function restore()
+    token = token + 1; seqOn = false; halt()
+    if not saved then return end
+    for n, v in pairs(saved) do pcall(set, n, v) end
+    saved = nil; UIParent:SetAlpha(1)
+    if zoom and GetCameraZoom then local d = zoom - GetCameraZoom(); if d > 0 then CameraZoomOut(d) elseif d < 0 then CameraZoomIn(-d) end end
+  end
+  local function zoomTo(z) local d = z - GetCameraZoom(); if d > 0 then CameraZoomOut(d) elseif d < 0 then CameraZoomIn(-d) end end
+  -- 이름, 시작 거리(m), 길이(초), 움직임 { 함수, 속도 }
+  local SHOTS = {
+    { "풍경 훑기 (캐릭터 없이)", 0, 14, { "MoveViewRightStart", .055 } },
+    { "천천히 한 바퀴", 9, 16, { "MoveViewRightStart", .1 } },
+    { "솟아오르며 멀어지기", 2.5, 11, { "MoveViewOutStart", .11 }, { "MoveViewRightStart", .035 } },
+    { "멀리서 다가가기", 28, 11, { "MoveViewInStart", .1 }, { "MoveViewLeftStart", .035 } },
+    { "휘감아 돌며 빠지기", 3, 9, { "MoveViewOutStart", .14 }, { "MoveViewRightStart", .24 } },
+  }
+  local function run(i, after)
+    local s = SHOTS[i]; token = token + 1; local me = token
+    hideAll(); halt(); zoomTo(s[2])
+    C_Timer.After(3, function()
+      if me ~= token then return end
+      for k = 4, #s do mv(s[k][1], s[k][2]) end
+      C_Timer.After(s[3], function()
+        if me ~= token then return end
+        halt()
+        C_Timer.After(1.5, function() if me ~= token then return end; if after then after() else restore(); say("촬영 끝: " .. s[1]) end end)
+      end)
+    end)
+  end
+  local function all(i) if i > #SHOTS then restore(); say("다섯 가지 촬영을 모두 마쳤습니다.") else run(i, function() all(i + 1) end) end end
+  local ev = CreateFrame("Frame"); ev:RegisterEvent("PLAYER_REGEN_DISABLED"); ev:RegisterEvent("PLAYER_LOGOUT"); ev:SetScript("OnEvent", restore)
+  SLASH_WOWSKITCAM1 = "/촬영"; SLASH_WOWSKITCAM2 = "/cam"
+  SlashCmdList.WOWSKITCAM = function(m)
+    m = strtrim(m or "")
+    if m == "정지" then restore(); say("촬영을 멈췄습니다."); return end
+    if InCombatLockdown() then say("전투가 끝난 뒤에 해 주세요."); return end
+    if m == "전부" then all(1); return end
+    local n = tonumber(m)
+    if n and SHOTS[n] then run(n) else
+      say("/촬영 전부 : 다섯 가지를 이어서 찍습니다. /촬영 정지 : 멈춤")
+      for k, s in ipairs(SHOTS) do say("/촬영 " .. k .. " : " .. s[1] .. " (" .. s[3] .. "초)") end
+    end
+  end
+end
