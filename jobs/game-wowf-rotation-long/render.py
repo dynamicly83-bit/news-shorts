@@ -9,7 +9,7 @@ from render import font, serif, sh, dur
 C = r.C; IC = "/tmp/rt/ic/ri_"; T = "/tmp/rt/seg"; os.makedirs(T, exist_ok=True); FPS = 30
 GOLD, WHT, RED, GRN, BLU = (255, 214, 70), (255, 255, 255), (255, 92, 80), (120, 230, 120), (110, 190, 255); ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", "30"]
 K = {"sunder": ("방어구 가르기", "ability_warrior_sunder"), "ww": ("소용돌이", "ability_whirlwind"), "bt": ("피의 갈증", "spell_nature_bloodlust"), "hs": ("영웅의 일격", "ability_rogue_ambush"), "op": ("제압", "ability_meleedamage"), "spear": ("찌르기 일격", "inv_spear_01"), "bat": ("전투 태세", "ability_warrior_offensivestance"), "ber": ("광폭 태세", "ability_racial_avatar"), "brage": ("피의 분노", "ability_racial_bloodrage"), "cleave": ("회전베기", "ability_warrior_cleave"), "ragep": ("강력한 분노의 물약", "inv_potion_41"),
- "judge": ("심판", "spell_holy_righteousfury"), "holy": ("신성한 일격", "classicon_paladin"), "cons": ("신성화", "spell_holy_innerfire"), "how": ("천벌의 망치", "ability_thunderclap"), "manap": ("일급 마나 물약", "inv_potion_76"), "rune": ("암흑의 룬", "spell_shadow_sealofkings"),
+ "judge": ("심판", "spell_holy_righteousfury"), "holy": ("신성한 일격", "classicon_paladin"), "cons": ("신성화", "spell_holy_innerfire"), "how": ("천벌의 망치", "ability_thunderclap"), "manap": ("일급 마나 물약", "inv_potion_76"), "soc": ("지휘의 문장", "ability_warrior_innerrage"), "sor": ("정의의 문장", "ability_thunderbolt"), "uw": ("분노 봉인 해제", "spell_holy_blessedresillience"), "rune": ("암흑의 룬", "spell_shadow_sealofkings"),
  "snipe": ("저격", "hunter_pvp_snipershot"), "serp": ("독사 쐐기", "ability_hunter_quickshot"), "rapid": ("속사", "ability_hunter_runningshot"), "aim": ("조준 사격", "inv_spear_07"), "arc": ("신비한 사격", "ability_impalingbolt"), "frenzy": ("일급 광기의 물약", "inv_potione_6"), "multi": ("일제 사격", "ability_upgrademoonglaive"), "trap": ("폭발의 덫", "spell_fire_selfdestruct"), "volley": ("연발 사격", "ability_marksmanship"),
  "garr": ("목조르기", "ability_rogue_garrote"), "hemo": ("과다출혈", "spell_shadow_lifedrain"), "mark": ("죽음의 징표", "ability_creature_cursed_02"), "shank": ("찌르기", "ability_theblackarrow"), "rupt": ("파열", "ability_rogue_rupture"), "tea": ("엉겅퀴 차", "inv_drink_milk_05"), "sapper": ("고블린 공병 폭탄", "spell_fire_selfdestruct"),
  "mb": ("정신 분열", "spell_shadow_unholyfrenzy"), "swp": ("어둠의 권능: 고통", "spell_shadow_shadowwordpain"), "dp": ("파멸의 역병", "spell_shadow_devouringplague"), "swd": ("어둠의 권능: 죽음", "spell_shadow_demonicfortitude"), "mf": ("정신의 채찍", "spell_shadow_siphonmana"), "ifocus": ("내면의 집중력", "spell_frost_windwalkon"), "spellp": ("일급 주문 작렬 물약", "inv_potione_4"),
@@ -17,14 +17,14 @@ K = {"sunder": ("방어구 가르기", "ability_warrior_sunder"), "ww": ("소용
  "wrath": ("비전 격노", "ability_mage_netherwindpresence"), "ab": ("비전 작렬", "spell_arcane_blast"), "barr": ("화살 탄막", "ability_mage_missilebarrage"), "am": ("신비한 화살", "spell_nature_starfall"), "fb": ("화염 작렬", "spell_fire_fireball"), "pyro": ("불덩이 작렬", "spell_fire_fireball02"), "ap": ("신비의 마법 강화", "spell_nature_lightning"), "ruby": ("마나 루비", "inv_misc_gem_ruby_01"), "ae": ("신비한 폭발", "spell_nature_wispsplode"),
  "amp": ("저주 증폭", "spell_shadow_contagion"), "boa": ("고통의 파멸", "spell_shadow_curseofsargeras"), "corr": ("부패", "spell_shadow_abominationexplosion"), "sl": ("생명력 착취", "spell_shadow_requiem"), "wrack": ("괴멸", "ability_deathknight_hemorrhagicfever"), "sb": ("어둠의 화살", "spell_shadow_shadowbolt"), "tap": ("생명력 전환", "spell_shadow_burningspirit"), "hell": ("지옥의 불길", "spell_fire_incinerate"),
  "rake": ("갈퀴 발톱", "ability_druid_disembowel"), "shred": ("칼날 발톱", "spell_shadow_vampiricaura"), "rip": ("도려내기", "ability_ghoulfrenzy"), "bite": ("흉포한 이빨", "ability_druid_ferociousbite"), "shift": ("힘의 전환", "spell_druid_displacement"), "cleanse": ("정화", "spell_holy_renew"), "decurse": ("하급 저주 해제", "spell_nature_removecurse")}
-TT = {"ragep": ["사용 효과: 20초 동안 분노가 45~75만큼,", "힘이 60만큼 증가합니다.", "(2분 재사용 대기시간)"], "cons": ["마나 565 · 즉시", "8초 재사용 대기시간", "서 있는 땅을 신성화하여 들어서는 적에게", "8초에 걸쳐 신성 피해를 입힙니다."], "manap": ["사용 효과: 1350~2250의 마나가", "회복됩니다. (2분 재사용 대기시간)"], "rune": ["사용 효과: 생명력 600~1000을 소모하여", "900~1500의 마나를 회복합니다.", "(2분 재사용 대기시간)"],
+TT = {"uw": ["징벌 특성 · 40레벨부터", "근접 공격이 활성화된 문장을", "15초 동안 최대 3중첩 저장합니다.", "다른 문장으로 공격하면 모두 소모되고,", "중첩마다 한 번씩 발동할 기회를 얻습니다."], "ragep": ["사용 효과: 20초 동안 분노가 45~75만큼,", "힘이 60만큼 증가합니다.", "(2분 재사용 대기시간)"], "cons": ["마나 565 · 즉시", "8초 재사용 대기시간", "서 있는 땅을 신성화하여 들어서는 적에게", "8초에 걸쳐 신성 피해를 입힙니다."], "manap": ["사용 효과: 1350~2250의 마나가", "회복됩니다. (2분 재사용 대기시간)"], "rune": ["사용 효과: 생명력 600~1000을 소모하여", "900~1500의 마나를 회복합니다.", "(2분 재사용 대기시간)"],
  "mark": ["마무리 일격 · 10초 재사용 대기시간", "공격으로 입히는 피해의 일부를 저장합니다.", "목조르기와 파열은 2배만큼 저장됩니다.", "6초 후 저장된 피해를 입힙니다."], "tea": ["직업: 도적, 드루이드", "사용 효과: 즉시 100의 기력을 회복합니다.", "(5분 재사용 대기시간)"], "ruby": ["창조 아이템", "사용 효과: 마나가 1000~1200만큼", "회복됩니다. (2분 재사용 대기시간)"],
  "wrack": ["집중 (6초) · 마나 200", "정신을 집중하는 동안 자신의 생명력 착취,", "부패, 고통의 파멸이 피해를 입히는 속도가", "100%만큼 증가합니다."], "shred": ["기력 60 · 표범 변신 필요", "대상을 갈가리 찢어 피해를 입힙니다.", "적의 배후에서 공격해야 합니다."], "shift": ["8초 재사용 대기시간 · 표범 변신 필요", "마나를 40의 기력으로", "즉시 전환합니다."]}
-CL = [("분노 전사", "warrior", (199, 156, 110), "태세 전환"), ("징벌 성기사", "paladin", (245, 140, 186), "쿨마다 신성화"), ("사격 사냥꾼", "hunter", (171, 212, 115), "번갈아 쏘기"), ("잠행 도적", "rogue", (255, 245, 105), "징표에 몰아넣기"), ("암흑 사제", "priest", (235, 235, 245), "정신 분열과 죽음"), ("고양 주술사", "shaman", (70, 140, 245), "뜨면 바로 번개"), ("비전 마법사", "mage", (105, 204, 240), "마나 채우기"), ("고통 흑마법사", "warlock", (160, 140, 215), "도트 셋, 그다음 괴멸"), ("야성 드루이드", "druid", (255, 140, 40), "등 뒤에서 기력 비우기")]
+CL = [("분노 전사", "warrior", (199, 156, 110), "태세 전환"), ("징벌 성기사", "paladin", (245, 140, 186), "문장 교체"), ("사격 사냥꾼", "hunter", (171, 212, 115), "번갈아 쏘기"), ("잠행 도적", "rogue", (255, 245, 105), "징표에 몰아넣기"), ("암흑 사제", "priest", (235, 235, 245), "정신 분열과 죽음"), ("고양 주술사", "shaman", (70, 140, 245), "뜨면 바로 번개"), ("비전 마법사", "mage", (105, 204, 240), "마나 채우기"), ("고통 흑마법사", "warlock", (160, 140, 215), "도트 셋, 그다음 괴멸"), ("야성 드루이드", "druid", (255, 140, 40), "등 뒤에서 기력 비우기")]
 # 배경 영상: (파일, 자르기 x, y, 너비, 시작초 목록)
-BG = {"warrior": ("PgEMvsMALhQ_00546_00848.mp4", .3, .1, .4, [107, 25, 28, 97, 110, 115, 156, 168, 174]), "paladin": ("fJfvHMGBJCk.mp4", .37, .04, .5, [108, 452, 90, 330, 113, 348, 390, 450, 570]), "hunter": ("PUEee3ZdRTg.mp4", .2, .1, .6, [106, 92, 421, 206, 249, 247, 291, 391, 408]), "rogue": ("XOYsCgfII24.mp4", .25, .02, .58, [92, 100, 112, 172, 178, 226, 236, 256, 354]), "priest": ("eBxsm8YHbeU_03000_03800.mp4", .22, .04, .55, [84, 92, 12, 28, 250, 272, 292, 100, 132]), "shaman": ("SvKYRHoXqYo.mp4", .22, .05, .58, [355, 362, 420, 684, 692, 814, 945, 1140, 1535]), "mage": ("23DdPYi_Ydk.mp4", .14, .04, .62, [1, 4, 7, 10, 13, 16, 20, 25, 30]), "warlock": ("bbR_pWQLxXI.mp4", .22, .05, .6, [40, 56, 96, 104, 132, 256, 276, 383, 420]), "druid": ("_d7s_71t1_4.mp4", .22, .16, .58, [40, 690, 770, 925, 296, 733, 773, 336, 694]), "raid": ("OqyNpTiYqSw.mp4", .33, .06, .48, [455, 360, 420, 364, 496, 375, 458, 368, 502, 440])}
+BG = {"warrior": ("PgEMvsMALhQ_00546_00848.mp4", .3, .1, .4, [107, 25, 28, 97, 110, 115, 156, 168, 174]), "paladin": ("fJfvHMGBJCk.mp4", .37, .04, .5, [108, 452, 90, 565, 113, 348, 390, 450, 570]), "hunter": ("PUEee3ZdRTg.mp4", .2, .1, .6, [106, 92, 421, 206, 249, 247, 291, 391, 408]), "rogue": ("XOYsCgfII24.mp4", .25, .02, .58, [92, 100, 112, 172, 178, 226, 236, 256, 354]), "priest": ("eBxsm8YHbeU_03000_03800.mp4", .22, .04, .55, [84, 92, 12, 28, 250, 272, 292, 100, 132]), "shaman": ("SvKYRHoXqYo.mp4", .22, .05, .58, [355, 362, 420, 684, 692, 814, 945, 1140, 1535]), "mage": ("23DdPYi_Ydk.mp4", .14, .04, .62, [1, 4, 7, 10, 13, 16, 20, 25, 30]), "warlock": ("bbR_pWQLxXI.mp4", .22, .05, .6, [40, 56, 96, 104, 132, 256, 276, 383, 420]), "druid": ("_d7s_71t1_4.mp4", .22, .16, .58, [40, 690, 770, 925, 296, 733, 773, 336, 694]), "raid": ("OqyNpTiYqSw.mp4", .33, .06, .48, [455, 360, 420, 364, 496, 375, 458, 368, 502, 440])}
 V = {"warrior": [("C",), ("S", ["sunder", "ww", "bt"]), ("S", ["ww", "bt", "+", "hs"], "쿨마다", "쿨마다", "남는 분노"), ("K", "태세 전환"), ("S", ["ber", "bat", "op", "ber"]), ("R", "op", (9, 10), (2, 10)), ("X", ("S", ["brage", "ragep"]), ("T", "ragep")), ("G", ["hs", "cleave"]), ("E", "분노는 비우고", "태세는 바꾸고")],
- "paladin": [("C", "judge"), ("O", ["judge", "holy", "cons"]), ("M", "적의 생명력이 낮아지면", "how"), ("K", "신성화"), ("T", "cons"), ("N", "cons", "6.4", "3.0"), ("X", ("S", ["manap", "rune"]), ("T", "manap")), ("G", ["cons"]), ("E", "발밑의 신성화를", "비우지 말 것")],
+ "paladin": [("X", ("C",), ("S", ["judge", "soc"], "먼저 넣고", "바로 켜기")), ("O", ["judge", "holy", "cons"]), ("K", "문장 교체"), ("T", "uw"), ("U",), ("X", ("S", ["sor", "soc"], "1번 때리고", "바로 복귀"), ("N", "sor", "4.1", "1.9"), .49), ("X", ("T", "cons"), ("S", ["manap", "rune"], "쿨마다", "쿨마다"), .49), ("X", ("M", "적의 생명력이 낮아지면", "how"), ("G", ["cons"]), .56), ("E", "문장을 바꿔야", "딜이 터진다")],
  "hunter": [("C", "snipe"), ("S", ["snipe", "serp", "rapid"]), ("A", ["aim", "arc"]), ("S", ["snipe", "serp"], "돌아오면 먼저", "꺼지기 전에"), ("K", "조준 사격"), ("M", "자리부터 미리 잡기", "aim"), ("R", "frenzy", (8, 10), (1, 10)), ("G", ["trap", "multi", "volley"]), ("E", "조준, 신비한 사격", "번갈아 쏠 것")],
  "rogue": [("C", "garr"), ("S", ["hemo", "mark", "shank"]), ("T", "mark"), ("S", ["garr", "rupt", "mark"], "두 배 저장", "두 배 저장", "그다음"), ("K", "기력"), ("M", "기력이 없으면 저장할 피해도 없다", "mark"), ("X", ("T", "tea"), ("R", "tea", (10, 10), (3, 10))), ("G", ["sapper"]), ("E", "징표에", "전부 쏟아부을 것")],
  "priest": [("C", "mb"), ("S", ["swp", "dp", "swd"]), ("M", "나머지 시간은", "mf"), ("S", ["mb", "mf"], "항상 먼저", "그다음"), ("K", "어둠의 권능: 죽음"), ("N", "swd", "3.2", "0.5"), ("S", ["spellp", "ifocus"], "초반에 한 번", "마나 절약"), ("G", ["swp"]), ("E", "정신 분열과 죽음을", "놀리지 말 것")],
@@ -68,7 +68,7 @@ def seq(L, ks, subs, hi=None, upto=99):
 def tip(L, k):
     im = cv(L); w = 940 if L.v else 1240; x0 = L.cx - w // 2; ls = TT[k]; lh = 64; h = 170 + lh * len(ls) + 40; y0 = L.cy - h // 2; panel(im, x0, y0, x0 + w, y0 + h, 238, (120, 130, 165)); d = ImageDraw.Draw(im); icon(im, k, x0 + 100, y0 + 92, 116); d = ImageDraw.Draw(im); tx(d, x0 + 190, y0 + 92, K[k][0], fit(d, K[k][0], font, 66, w - 240), WHT, 4, "lm")
     for i, l in enumerate(ls):
-        c = GOLD if re.search("재사용|2배|100%|배후|40의|즉시 100|1000~|1350|900~|60만큼", l) else (225, 228, 235); tx(d, x0 + 44, y0 + 200 + i * lh, l, fit(d, l, font, 46, w - 80), c, 3, "lm")
+        c = GOLD if re.search("3중첩|한 번씩|재사용|2배|100%|배후|40의|즉시 100|1000~|1350|900~|60만큼", l) else (225, 228, 235); tx(d, x0 + 44, y0 + 200 + i * lh, l, fit(d, l, font, 46, w - 80), c, 3, "lm")
     return im
 def ratio(L, k, a, b, n=99):
     im = cv(L); w = 940 if L.v else 1300; x0 = L.cx - w // 2; y0 = L.cy - 260; panel(im, x0, y0, x0 + w, y0 + 540); d = ImageDraw.Draw(im); icon(im, k, x0 + 100, y0 + 90, 110); d = ImageDraw.Draw(im); tx(d, x0 + 180, y0 + 90, K[k][0] + " 쓴 사람", fit(d, K[k][0] + " 쓴 사람", font, 60, w - 220), GOLD, 5, "lm")
@@ -115,9 +115,20 @@ def bigq(L, a, b, s, n):
     im = cv(L); d = ImageDraw.Draw(im); c = GRN if a > 20 else RED; tx(d, L.cx, L.cy - 250, s, font("Black", 90), c, 7)
     if n > 0: tx(d, L.cx, L.cy - 20, f"{b}명 중 {a}명", font("Black", 230), WHT, 10); tx(d, L.cx, L.cy + 190, "전투 중 폭딜 물약을 마신 사람", font("Black", 66), GOLD, 6)
     return im
+def seal(L, u):   # 지휘의 문장 3중첩 → 정의의 문장 교체 → 한꺼번에 발동. u = 0~2 중첩, 3 교체, 4 발동
+    im = cv(L); v = L.v; x0, x1 = (70, L.w - 130) if v else (L.cx - 760, L.cx + 760); y0, y1 = (L.cy - 325, L.cy + 380) if v else (L.cy - 330, L.cy + 290); panel(im, x0, y0, x1, y1); cx = (x0 + x1) // 2; d = ImageDraw.Draw(im); g = font("Black", 44); s = "느린 양손 무기 기준"; w = d.textlength(s, font=g); d.rounded_rectangle((cx - w / 2 - 36, y0 - 40, cx + w / 2 + 36, y0 + 40), 38, fill=BLU); d.text((cx, y0), s, font=g, fill=(8, 14, 30), anchor="mm"); q = 230 if v else 380; yi = y0 + (185 if v else 180); sz = 190 if v else 210
+    for i, (k, on, nm) in enumerate((("soc", u < 3, "3번 때리기"), ("sor", u > 2, "바꿔서 1번"))):
+        x = cx + (2 * i - 1) * q; icon(im, k, x, yi, sz, on); d = ImageDraw.Draw(im); tx(d, x, yi + sz // 2 + 55, K[k][0], font("Black", 58), WHT if on else (150, 150, 155), 5); tx(d, x, yi + sz // 2 + 118, nm, font("Black", 46), GOLD if on else (130, 125, 100), 4)
+    tx(d, cx, yi, "▶", font("Black", 74), GOLD if u > 2 else (110, 110, 115), 4); yb = y1 - (130 if v else 95)
+    if u < 4:
+        for i in range(3):
+            x = cx + (i - 1) * 190; on = i <= u; d.rounded_rectangle((x - 78, yb - 52, x + 78, yb + 52), 22, fill=GOLD if on else (62, 64, 74), outline=(0, 0, 0), width=5); d.text((x, yb), str(i + 1), font=font("Black", 72), fill=(30, 20, 5) if on else (120, 122, 130), anchor="mm")
+    else: s = "3번 한꺼번에 터질 기회!"; f = fit(d, s, font, 84, x1 - x0 - 110); w = d.textlength(s, font=f); d.rounded_rectangle((cx - w / 2 - 40, yb - 68, cx + w / 2 + 40, yb + 68), 30, fill=RED, outline=GOLD, width=6); d.text((cx, yb), s, font=f, fill=WHT, anchor="mm")
+    return im
 def states(L, v, cl):
     t = v[0]
-    if t == "X": a, b = states(L, v[1], cl), states(L, v[2], cl); return [(p * .42, i) for p, i in a] + [(.42 + p * .58, i) for p, i in b]
+    if t == "U": return [(p, seal(L, i)) for i, p in enumerate((0, .11, .21, .34, .64))]
+    if t == "X": a, b = states(L, v[1], cl), states(L, v[2], cl); m = v[3] if len(v) > 3 else .42; return [(p * m, i) for p, i in a] + [(m + p * (1 - m), i) for p, i in b]
     if t == "S": n = len([k for k in v[1] if k != "+"]); return [(i * .72 / n, seq(L, v[1], v[2:], None, i)) for i in range(n)]
     if t == "O": return [(i / 7, seq(L, v[1], v[2:], i % 3 if i < 6 else None)) for i in range(7)]
     if t == "A": return [(i / 6, seq(L, v[1], v[2:], i % 2)) for i in range(6)]
@@ -161,7 +172,7 @@ def piece(L, bg, ss, sts, ch, n, out, pre=0):
         fc += f"[{i + 1}:v]format=rgba" + (f",fade=t=in:st={a:.2f}:d=0.2:alpha=1" if i > 0 and a > .01 else "") + f"[o{i}];[v{i}][o{i}]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[v{i + 1}];"
     sh(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", fc[:-1], "-map", f"[v{len(ims)}]", "-an", "-frames:v", str(n), *ENC, out])
     for i in range(len(ims)): os.remove(f"{out[:-4]}_{i}.png")
-NUM = [("구십 명 중 예순아홉 명", "90명 중 69명"), ("여든여덟 명 중 다섯 명", "88명 중 5명"), ("상위 열 명 중 아홉 명", "상위 10명 중 9명"), ("하위는 두 명", "하위는 2명"), ("팔 초", "8초"), ("여덟 명", "8명"), ("하위는 한 명", "하위는 1명"), ("육 초", "6초"), ("기력 백을", "기력 100을"), ("열 명 전원", "10명 전원"), ("하위는 세 명", "하위는 3명"), ("분당 세 번", "분당 3번"), ("이 분 뒤", "2분 뒤"), ("일곱 명", "7명"), ("기력 사십", "기력 40"), ("이 세 개를", "이 3개를"), ("도트 세 개", "도트 3개")]
+NUM = [("일 분에 네 번", "1분에 4번"), ("하위는 두 번", "하위는 2번"), ("세 번 때리고", "3번 때리고"), ("바꿔서 한 번", "바꿔서 1번"), ("최대 세 번까지", "최대 3번까지"), ("구십 명 중 예순아홉 명", "90명 중 69명"), ("여든여덟 명 중 다섯 명", "88명 중 5명"), ("상위 열 명 중 아홉 명", "상위 10명 중 9명"), ("하위는 두 명", "하위는 2명"), ("팔 초", "8초"), ("여덟 명", "8명"), ("하위는 한 명", "하위는 1명"), ("육 초", "6초"), ("기력 백을", "기력 100을"), ("열 명 전원", "10명 전원"), ("하위는 세 명", "하위는 3명"), ("분당 세 번", "분당 3번"), ("이 분 뒤", "2분 뒤"), ("일곱 명", "7명"), ("기력 사십", "기력 40"), ("이 세 개를", "이 3개를"), ("도트 세 개", "도트 3개")]
 def cap(s):
     for a, b in NUM: s = s.replace(a, b)
     return s
@@ -193,6 +204,7 @@ def vchunks(s, m=13):
         for x in w: 
             if len(ls[-1] + x) > m and ls[-1]: ls.append("")
             ls[-1] = (ls[-1] + " " + x).strip()
+        if len(ls) > 1 and len(ls[-1]) < 4 and " " in ls[-2]: a, b = ls[-2].rsplit(" ", 1); ls[-2:] = [a, b + " " + ls[-1]]
         for i in range(0, len(ls), 2): out.append("\\N".join(ls[i:i + 2]))
     m2 = []
     for c in out:
@@ -212,7 +224,7 @@ def short(c, out):
     items = [(J + "/../game-wowf-rotation-shorts/voice/voice_02.wav", "하이잘 상위 딜러들의 딜사이클을, 모두 분석했습니다.", ("P",))] + [(f"{J}/voice/voice_{n:02d}.wav", l["text"], V[cl[1]][i]) for i, (n, l) in enumerate(S)] + [(J + "/../game-wowf-rotation-shorts/voice/voice_01.wav", "다른 직업 딜사이클은 본편에 모두 모아 두었습니다. 팔로우하고, 내 직업도 확인해 보세요.", ("W",))]
     for i, (vf, tx_, v) in enumerate(items):
         vf = trim(vf); vd = dur(vf); le = .12; pad = 1.0 if v[0] == "W" else .2; k = round((le + vd + pad) * 30); kk = k; ch = chrome(L, cl, 0)
-        i -= 1
+        i -= 1; v = v[2] if v[0] == "X" and v[1][0] == "C" else v
         if i < 0:   # 9편 공통 첫 문장: 제목 → 하이잘 상위 딜러 분석 카드
             p = f"{T}/S{c}_open.mp4"; piece(L, cl[1], TS[c - 1], [(0, thumb_text(cv(L), cl, False)), (.5, Image.alpha_composite(ch.convert("RGBA"), opencard(L, cl)))], cv(L), kk, p)
         elif i == 0:
