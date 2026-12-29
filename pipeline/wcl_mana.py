@@ -14,5 +14,5 @@ for c, sp, m in (("Priest", "Holy", "hps"), ("Druid", "Restoration", "hps"), ("M
         print("전투", round((f["endTime"] - f["startTime"]) / 1000), "초 / 시전", len(ev), "/ 마나값 있는 시전", len(cv)); st_ = max(1, len(cv) // 14); print(" 곡선", [(a, f"{b * 100 // max(1, m_)}%") for a, b, m_, _ in cv[::st_]], cv[:1])
         rs = (d.get("res") or {}).get("data") or []; g = {}
         for z in rs: g.setdefault(z.get("abilityGameID"), [0, 0]); g[z.get("abilityGameID")][0] += 1; g[z.get("abilityGameID")][1] += z.get("resourceChange") or 0
-        print(" 회복", len(rs), sorted(g.items(), key=lambda q: -q[1][1])[:8], "예", str(rs[:1])[:300]); print(" 표", str(d.get("tab"))[:350]); print(" 그래프", str(d.get("gr"))[:350])
+        print(" 회복", len(rs), sorted(g.items(), key=lambda q: -q[1][1])[:8], "예", str(rs[:1])[:300]); print(" 표", str(d.get("tab"))[:350])
 print({a: round(sum(b) / len(b), 1) for a, b in cost.items()})
