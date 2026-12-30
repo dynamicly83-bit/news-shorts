@@ -37,7 +37,7 @@ while b - a > 1:
     m = (a + b) // 2
     if pg(m).get("rankings"): a = m
     else: b = m
-last = a; tot = (last - 1) * 100 + len(pg(last).get("rankings") or []); print("전 세계", last, "쪽", tot, "명", flush=True)
+lpg = a; tot = (lpg - 1) * 100 + len(pg(lpg).get("rankings") or []); print("전 세계", lpg, "쪽", tot, "명", flush=True)
 out = {"date": time.strftime("%Y-%m-%d"), "total": tot, "low": [], "mid": [], "skip": 0}; rnd = random.Random(5)
 for k, lo, hi in (("low", 10, 35), ("mid", 45, 65)):
     pages = sorted({max(1, int((1 - q / 100) * tot / 100) + 1) for q in [lo + (hi - lo) * (i + .5) / 6 for i in range(6)]}); 
