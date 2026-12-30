@@ -1,0 +1,6 @@
+{
+ "land": {
+  "video_model": "/kling-video/v4.0/image-to-video",
+  "video": true
+ }
+}
