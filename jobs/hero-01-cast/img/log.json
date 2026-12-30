@@ -1,0 +1,9 @@
+{
+ "errors": {
+  "CAND1": "GEMINI_API_KEY 없음",
+  "CAND2": "GEMINI_API_KEY 없음",
+  "CAND3": "GEMINI_API_KEY 없음",
+  "CAND4": "GEMINI_API_KEY 없음",
+  "CAND5": "GEMINI_API_KEY 없음"
+ }
+}
