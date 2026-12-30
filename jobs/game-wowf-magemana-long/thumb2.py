@@ -18,6 +18,7 @@ def B():   # 카드 + 막대 두 개
     t(80, 148, "마나 부족 없이", 116, NAVY); t(80, 290, "끝까지 딜!", 156, BLU)
     for y, n, p, c in ((430, "그냥 치면", .06, COR), (560, "이렇게 치면", .62, BLU)):
         t(80, y, n, 38, c, w="Bold"); bar(o, 80, y + 30, 660, 50, p, c, (226, 230, 240, 255))
+    ImageDraw.Draw(o).rounded_rectangle([v * Z for v in (850, 566, 1240, 680)], 28 * Z, fill=(20, 24, 44, 255)); ic = Image.open('/tmp/rt/ic/ri_classicon_mage.jpg').convert('RGB').resize((82 * Z, 82 * Z), Image.LANCZOS); mk = Image.new('L', ic.size, 0); ImageDraw.Draw(mk).rounded_rectangle((0, 0, ic.width, ic.height), 16 * Z, fill=255); o.paste(ic, (868 * Z, 582 * Z), mk); txt(o, 970, 622, '비전 법사', 62, (255, 255, 255), sh=False)
     return o
 NAVY = (20, 24, 44)
 if __name__ == "__main__": B().convert("RGB").resize((W, H), Image.LANCZOS).save(J + "/thumb.jpg", quality=95)
