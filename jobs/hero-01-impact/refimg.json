@@ -171,6 +171,21 @@
     "refs/VOID.png"
    ],
    "prompt": "Image 1 is the hero in his awakened golden form, image 2 is the villain. Create one single cinematic 16:9 film frame in the same blocky rendering style, each appears exactly once. Bright daytime, modern Korean seaside city plaza, blue sky. The golden hero in the foreground left, low heroic angle, crouched and about to launch, fierce determined face, his blazing bandaged right arm pulled back, huge rounded puffy cream-gold energy clouds popping behind him like popping corn, circular shockwave cracking the ground, flying concrete chips, orange sparks. In the distance on the right the black-coated villain stands inside a transparent violet dome, his smile gone. Vivid, bright, epic. "
+  },
+  {
+   "id": "RAY_sheet",
+   "raw": [
+    "refs/SECHAN.png"
+   ],
+   "prompt": "Image 1 is the approved character model sheet of the hero in his normal form. Create the matching model sheet of his awakened form: same layout, plain light gray background, three full-body views front, three-quarter, back, same proportions, same blocky rendering style with thin black outline, nothing cropped. AWAKENED FORM, premium and awe-inspiring: same hairstyle, face, bandage on the cheek and same outfit cut. Hair becomes radiant golden-yellow with white-hot tips, keeping its own shape, slightly wind-lifted; the whole jacket, trousers and boots become luminous deep golden yellow with crisp white panels and thin black seam lines for contrast; eyes glow amber; the bandages on HIS OWN RIGHT ARM (left side of the picture in a front view) are split by blazing white-gold cracks. Effect language: strong golden backlight and rim light, thin sharp shards of light and fine embers. Absolutely no popcorn, no puffy clouds, no flame aura, no lightning, no martial-arts uniform. Keep effects small so the costume is clearly readable. "
+  },
+  {
+   "id": "RAY_scene",
+   "raw": [
+    "refs/SECHAN.png",
+    "img/RAY_sheet.jpg"
+   ],
+   "prompt": "Image 1 is the hero's normal form, image 2 his awakened golden form. Create one single cinematic 16:9 key-art frame, he appears exactly once, in the same blocky rendering style. Low heroic angle, he stands on a cracked rooftop of a modern Korean seaside city in bright golden late-afternoon light with blue sky, a huge brilliant sun directly behind him. He is caught mid-transformation: the right half of the picture side of his body is still the dark normal form as a strong backlit silhouette with black hair and black-crimson jacket, and from his raised bandaged arm on the left side of the picture the blazing white-gold cracks spread and turn hair and clothes radiant gold. Long dramatic sun rays, sharp light shards, fine embers, jacket blown by wind, intense calm stare at the camera. No popcorn, no puffy clouds, no flame aura. Epic, stylish, bright. "
   }
  ]
 }
