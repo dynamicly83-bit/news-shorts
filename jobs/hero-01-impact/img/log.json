@@ -19,7 +19,10 @@
   "POPA": "gpt-image-2",
   "POPB": "gpt-image-2",
   "CLEAN5": "gpt-image-2",
-  "burst5": "gpt-image-2"
+  "burst5": "gpt-image-2",
+  "GOLD_sheet": "gpt-image-2",
+  "GOLD_steps": "gpt-image-2",
+  "GOLD_scene": "gpt-image-2"
  },
  "errors": {
   "SECHAN_RED": "GEMINI_API_KEY 없음",
