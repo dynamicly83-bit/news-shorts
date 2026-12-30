@@ -1,0 +1,15 @@
+{
+ "aspect_ratio": "16:9",
+ "items": [
+  {
+   "id": "land",
+   "prompt": "dragon",
+   "video": {
+    "model": "/kling-video/v4.0/image-to-video",
+    "duration": 5,
+    "resolution": "1080p",
+    "prompt": "Locked-off static camera, no zoom, no pan. Chroma key footage: the background stays a perfectly flat uniform pure blue screen for the whole clip, no ground, no smoke, no fire, no particles, no shadows. The colossal photorealistic dragon beats its huge wings down twice with heavy, realistic weight, wing membranes billowing and flexing, then drops and lands hard on all four legs with its body absorbing the impact, shoulders and neck muscles rippling. It plants its claws, holds its wings raised and spread wide, the golden glow between its chest scales surges brighter and travels up the throat, then it thrusts its head forward toward the camera and unleashes a tremendous roar with jaws wide open, head shaking with power. The whole dragon always stays fully inside the frame. Blockbuster film creature animation, natural anatomy, highly detailed scales."
+   }
+  }
+ ]
+}

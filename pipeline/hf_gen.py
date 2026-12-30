@@ -88,6 +88,9 @@ for it in cfg["items"]:
                 if "ltx" in m:
                     body = {"prompt": v["prompt"], "image_url": src, "duration": 6, "resolution": "720p",
                             "aspect_ratio": "16:9", "generate_audio": False, "camera_movement": v.get("camera", "dolly_in")}
+                elif "kling" in m:   # 클링: 정해진 칸만 받음
+                    body = {"prompt": v["prompt"][:2400], "image_url": src, "duration": v.get("duration", 5),
+                            "resolution": v.get("resolution", "1080p")}
                 else:
                     body = {"prompt": v["prompt"], "image_url": src, "duration": v.get("duration", 5),
                             "resolution": v.get("resolution", "720p"), "generate_audio": False}
