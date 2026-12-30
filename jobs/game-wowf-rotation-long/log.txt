@@ -1,7 +1,7 @@
 전 세계 20 쪽 2000 명
-시전 예 {"timestamp": 9163261, "type": "cast", "fight": 45, "resourceActor": 1, "classResources": [{"amount": 7563, "max": 7563, "type": 0, "cost": 440}], "hitPoints": 5345, "maxHitPoints": 5345, "attackPower": 523, "spellPower": 618, "armor": 1858, "absorb": 0, "x": -532178, "y": -557032, "facing": -310, "versatility": 0, "avoidance": 0, "itemLevel": 62}
-피해 예 {"timestamp": 9164329, "type": "damage", "fight": 45, "buffs": "17539.17628.22783.23028.25782.400624.1249520.", "hitType": 1, "amount": 1316, "unmitigatedAmount": 1195, "isAoE": false, "resourceActor": 2, "classResources": [{"amount": 0, "max": 0, "type": 1}], "hitPoints": 1590271, "maxHitPoints": 1613704, "attackPower": 337, "spellPower": 0, "armor": 1876, "absorb": 0, "x": -534553, "y": -555830, "facing": -780, "versatility": 0, "avoidance": 0, "itemLevel": 63}
-대상 [('Tracker Stillwind', 1613076)] 20
+시전 예 {"timestamp": 3700130, "type": "cast", "fight": 28, "resourceActor": 1, "classResources": [{"amount": 5580, "max": 5580, "type": 0, "cost": 365}], "hitPoints": 6857, "maxHitPoints": 6857, "attackPower": 2978, "spellPower": 0, "armor": 3886, "absorb": 0, "x": -532227, "y": -557201, "facing": -309, "versatility": 0, "avoidance": 0, "itemLevel": 65}
+피해 예 {"timestamp": 3700623, "type": "damage", "fight": 28, "buffs": "3045.10669.11405.17538.23028.415370.1223984.1248420.1251940.1293741.1310786.", "hitType": 2, "amount": 2025, "unmitigatedAmount": 1478, "isAoE": false, "resourceActor": 2, "classResources": [{"amount": 0, "max": 0, "type": 1}], "hitPoints": 1607136, "maxHitPoints": 1613704, "attackPower": 337, "spellPower": 0, "armor": 3281, "absorb": 0, "x": -534680, "y": -556571, "facing": -707, "versatility": 0, "avoidance": 0, "itemLevel": 63}
+대상 [('Tracker Stillwind', 1612722)] 20
+top 30
 low 30
-mid 24
-{'순위': 1.4, '정보': 1.7, '버프': 3.0, '사건': 1.0}
+{'순위': 1.4, '정보': 1.9, '버프': 5.0, '사건': 1.0}
