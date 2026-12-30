@@ -1,30 +1,6 @@
-Ancient of Decay Arcane 상위 30
-Ancient of Decay Arcane 한국 40
-Tracker Stillwind Arcane 상위 30
-Tracker Stillwind Arcane 한국 40
-Bandalar, Summit Guardian Arcane 상위 15
-Bandalar, Summit Guardian Arcane 한국 15
-Old Gloomlurker Arcane 상위 15
-Old Gloomlurker Arcane 한국 15
-Gharalis the Abyssal Arcane 상위 15
-Gharalis the Abyssal Arcane 한국 15
-Kathris the Haunted Arcane 상위 15
-리셋까지 대기 06:14 {'limitPerHour': 1000, 'pointsSpentThisHour': 881.77, 'pointsResetIn': 3230} {'순위': 1.6, '정보': 1.0, '마나': 2.0}
-Kathris the Haunted Arcane 한국 15
-Time-Lost Battalion Arcane 상위 15
-Time-Lost Battalion Arcane 한국 15
-Sylvestris Dusksong Arcane 상위 15
-Sylvestris Dusksong Arcane 한국 15
-Anara Chillwind Arcane 상위 15
-Anara Chillwind Arcane 한국 15
-Elder Minderel Arcane 상위 15
-Elder Minderel Arcane 한국 15
-Ancient of Decay Fire 상위 15
-Ancient of Decay Fire 한국 0
-Ancient of Decay Frost 상위 15
-Ancient of Decay Frost 한국 0
-Tracker Stillwind Fire 상위 15
-Tracker Stillwind Fire 한국 0
-Tracker Stillwind Frost 상위 15
-Tracker Stillwind Frost 한국 0
-{'순위': 1.5, '정보': 1.0, '마나': 2.0}
+리셋까지 대기 07:33 {'limitPerHour': 1000, 'pointsSpentThisHour': 882.66, 'pointsResetIn': 2152} {'순위': 54.9, '정보': 3.0, '사건': 3.0}
+상위 60 정신 자극 17
+한국 60 정신 자극 0
+상위 30 정신 자극 16
+한국 0 정신 자극 0
+{'순위': 50.9, '정보': 3.0, '사건': 3.0}
