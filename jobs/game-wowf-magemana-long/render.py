@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""비전 법사 롱폼(30문장)·쇼츠(9문장) — 깔끔한 분할 화면판.
-왼쪽(쇼츠는 위) = 원본 게임 화면, 오른쪽(쇼츠는 아래) = 밝은 바탕의 그래프와 자막. 외곽선·그림자 글씨를 쓰지 않는다.
+"""비전 법사 롱폼(30문장)·쇼츠(9문장) — 전체 화면판.
+게임 화면을 전체에 깔고(확대 최소) 그 위에 밝은 카드 하나와 자막만 얹는다. 외곽선·그림자 글씨를 쓰지 않는다.
 사용: render.py long|short out.mp4 · render.py pv long|short [번호...]"""
 import functools, json, os, re, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 J = os.path.dirname(os.path.abspath(__file__)); RT = J + "/../.."; C = "/mnt/user-data/uploads/뉴스쇼츠/클립/"; IC = "/tmp/rt/ic/ri_"; OUT = "/tmp/mg2"; os.makedirs(OUT, exist_ok=True); MUS = RT + "/music/strength_of_the_titans.mp3"
-SS = 2; BGC = (246, 247, 251); INK, SUB_, LINE, TRK = (22, 27, 46), (122, 131, 152), (222, 226, 236), (230, 233, 242); BLU, COR, GRN, PUR, ORG, YEL, SKY = (61, 99, 255), (255, 92, 92), (18, 178, 128), (128, 94, 250), (255, 145, 64), (245, 184, 40), (56, 170, 245)
+SS = 2; BGC = (250, 251, 254); INK, SUB_, LINE, TRK = (22, 27, 46), (122, 131, 152), (222, 226, 236), (230, 233, 242); BLU, COR, GRN, PUR, ORG, YEL, SKY = (61, 99, 255), (255, 92, 92), (18, 178, 128), (128, 94, 250), (255, 145, 64), (245, 184, 40), (56, 170, 245)
 ICN = dict(ab="spell_arcane_blast", fb="spell_fire_fireball", pyro="spell_fire_fireball02", wrath="ability_mage_netherwindpresence", am="spell_nature_starfall", jow="spell_holy_righteousnessaura", ruby="inv_misc_gem_ruby_01", blink="spell_arcane_blink", cc="spell_shadow_manaburn", evo="spell_nature_purge", manap="inv_potion_76")
 NM = dict(ab="비전 작렬", fb="화염 작렬", pyro="불덩이 작렬", wrath="비전 격노", am="신비한 화살", blink="점멸", ruby="마나 루비", manap="마나 물약")
 H1, H2, MG = "O5vzOHxUlOQ_00751_01828.mp4", "O5vzOHxUlOQ_00210_00755.mp4", "23DdPYi_Ydk.mp4"
@@ -172,8 +172,8 @@ def s28b(s, u): p = s.p(); p.t(0, p.H / 2 - 80, "딜사이클보다", 110, w="Ex
 LONG = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, steps, s25, s26, s27, s28, s29, s30]; SHORT = [q1, q2, s20, q4, steps, s25, q7, q8, s2]
 # ---------- 배치 ----------
 WH = lambda v: (1080, 1920) if v else (1920, 1080)
-VB = lambda v: (40, 40, 1000, 740) if v else (40, 40, 980, 1000)   # 게임 화면 자리 (x, y, w, h)
-PB = lambda v: (60, 850) if v else (1072, 150)
+CS = lambda v: .9 if v else .84   # 카드 안 그림 배율
+PAD = 40
 def capt(q):
     for a, b in SUBS: q = q.replace(a, b)
     return q
@@ -204,28 +204,34 @@ def plan(v):
     for i, n in enumerate(range(30, 39) if v else range(30)):
         q, vd = voice(n); le = .1 if v or i == 0 else .4 if i in (3, 9, 15, 18, 23, 27) else .14; pad = (1. if v else 2.4) if n in (29, 38) else .18 if v else .3; k = round((le + vd + pad) * 30); o.append(dict(i=i, n=n, vf=q, vd=vd, le=le, k=k, t=t)); t += k / 30
     return o, t
-def bgcmd(v, f, ss, n):   # 원본 화면을 잘라 그대로 키운다. 흐림 없음
-    x, y, w, h = VB(v); ih = 720; ch = 668 if not v else 646; cw = round(ch * w / h) // 2 * 2; cx = (1280 - cw) // 2 - (30 if f != MG else 0); cx = max(204, min(cx, 948 - cw)) if v is False else max(120, (1280 - cw) // 2 - 60)
-    if v: ch = 500; cw = round(ch * w / h) // 2 * 2; cx = 640 - cw // 2 - 30
-    return ["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{ss:.2f}", "-t", f"{n / 30 + 1:.3f}", "-i", C + f, "-vf", f"crop={cw}:{ch}:{cx}:{0 if not v else 24},fps=30,tpad=stop_mode=clone:stop_duration=30,scale={w}:{h}:flags=lanczos,unsharp=5:5:0.7:3:3:0.0,eq=gamma=1.28:contrast=1.06:saturation=1.08", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
-@functools.lru_cache(None)
-def mask(w, h, r=30): m = Image.new("L", (w * 2, h * 2), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w * 2 - 1, h * 2 - 1), r * 2, fill=255); return np.asarray(m.resize((w, h), Image.LANCZOS)).astype(np.uint16)[..., None]
-def base(v, name):
-    W, H = WH(v); p = P(W, H); x, y = PB(v)
-    if not v: p.t(x, 84, name, 32, BLU, w="Bold"); p.ln(838, x, W - 48)
-    else: p.ln(1418, 60, 920)
-    return p.im.resize((W, H), Image.LANCZOS)
-def paint(v, p, cs, cv_, u, fr):
-    s = S(p["n"], p["le"], p["vd"], v); q = (SHORT if v else LONG)[p["i"]](s, u); b = cv_.copy(); b.paste(q.im.resize((q.W, q.H), Image.LANCZOS), PB(v)); x = PB(v)[0]; z = 54 if v else 45
+def bgcmd(v, f, ss, n):   # 전체 화면. 방송인 얼굴(오른쪽 아래)과 채팅창(왼쪽 아래)만 벗어나는 최소한의 자르기
+    c = "404:718:%d:0" % (440 if f == MG else 400) if v else "954:536:%d:0" % (200 if f == MG else 0); W, H = WH(v)
+    return ["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{ss:.2f}", "-t", f"{n / 30 + 1:.3f}", "-i", C + f, "-vf", f"crop={c},fps=30,tpad=stop_mode=clone:stop_duration=30,scale={W}:{H}:flags=lanczos,unsharp=5:5:0.8:3:3:0.0,eq=gamma=1.25:contrast=1.06:saturation=1.1", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
+def rrect(w, h, r, a): m = Image.new("L", (w * 2, h * 2), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w * 2 - 1, h * 2 - 1), r * 2, fill=a); return m.resize((w, h), Image.LANCZOS)
+def cardh(fn, s):   # 내용이 끝나는 곳까지만 카드를 만든다
+    b = 0
+    for k in (.35, .55, .75, .9, 1.):
+        a = np.asarray(fn(s, s.le + s.vd * k).im.convert("RGB")).astype(int); y = np.where(np.abs(a - np.array(BGC)).sum(2).max(1) > 12)[0]; b = max(b, y.max() if len(y) else 0)
+    return int(b / SS) + 6
+@functools.lru_cache(8)
+def plate(w, h):
+    g = 60; q = Image.new("RGBA", (w + g * 2, h + g * 2), (14, 18, 40, 0)); sh = Image.new("L", q.size, 0); sh.paste(rrect(w, h, 32, 95), (g, g + 10)); q.putalpha(sh.filter(ImageFilter.GaussianBlur(22))); c = Image.new("RGBA", (w, h), BGC + (0,)); c.putalpha(rrect(w, h, 32, 255)); q.alpha_composite(c, (g, g)); return q
+@functools.lru_cache(4)
+def capim(ls, z):
+    f = F("Bold", z); d = ImageDraw.Draw(Image.new("L", (4, 4))); w = int(max(d.textlength(l, font=f) for l in ls) / SS) + 60; lh = int(z * 1.36); h = lh * len(ls) + 26; q = Image.new("RGBA", (w * SS, h * SS), (18, 22, 38, 0)); d = ImageDraw.Draw(q); d.rounded_rectangle((0, 0, w * SS - 1, h * SS - 1), 22 * SS, fill=(18, 22, 38, 178)); [d.text((w * SS / 2, (13 + lh * (i + .5)) * SS), l, font=f, fill=(255, 255, 255, 255), anchor="mm") for i, l in enumerate(ls)]; return q.resize((w, h), Image.LANCZOS)
+def paint(v, p, cs, ch, u, fr):
+    s = S(p["n"], p["le"], p["vd"], v); q = (SHORT if v else LONG)[p["i"]](s, u); k = CS(v); W, H = WH(v); w, h = int(q.W * k), int(ch * k); im = q.im.crop((0, 0, q.W * SS, ch * SS)).resize((w, h), Image.LANCZOS); o = Image.fromarray(fr).convert("RGBA"); cw, hh = w + PAD * 2, h + PAD * 2; x = 44 if v else 70; y = 1385 - hh if v else (900 - hh) // 2 + 20; pl = plate(cw, hh); f = ez((u + .02) / .3) if p["i"] else 1.
+    o.alpha_composite(pl, (x - 60 if x >= 60 else 0, y - 60), (0 if x >= 60 else 60 - x, 0)); m = Image.new("L", (w, h), int(255 * f)); o.paste(im, (x + PAD, y + PAD), m)
     for a, e, ls in cs:
-        if a <= u < e or (u < cs[0][0] and a == cs[0][0]): r = P(860 if v else 800, 150); [r.t(0, 34 + i * (z * 1.4), l, z, INK, w="SemiBold") for i, l in enumerate(ls)]; b.paste(r.im.resize((r.W, r.H), Image.LANCZOS), (x, 1432 if v else 872)); break
-    a = np.asarray(b).copy(); X, Y, w, h = VB(v); m = mask(w, h); a[Y:Y + h, X:X + w] = ((fr.astype(np.uint16) * m + np.array(BGC, np.uint16) * (255 - m)) // 255).astype(np.uint8); return a
+        if a <= u < e or (u < cs[0][0] and a == cs[0][0]): c = capim(tuple(ls), 54 if v else 50); o.alpha_composite(c, ((934 if v else W) // 2 - c.width // 2, 1412 if v else 1015 - c.height)); break
+    return np.asarray(o.convert("RGB"))
+MW = lambda v: 780 if v else 1300
 def section(a):
-    v, k, Ps, (_, name, f, ss), out = a; n = sum(p["k"] for p in Ps); W, H = WH(v); X, Y, w, h = VB(v); r = subprocess.Popen(bgcmd(v, f, ss, n), stdout=subprocess.PIPE, bufsize=1 << 24); e = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-vf", "scale=out_color_matrix=bt709", out], stdin=subprocess.PIPE); b = base(v, name); last = None
+    v, k, Ps, (_, name, f, ss), out = a; n = sum(p["k"] for p in Ps); W, H = WH(v); r = subprocess.Popen(bgcmd(v, f, ss, n), stdout=subprocess.PIPE, bufsize=1 << 24); e = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-vf", "scale=out_color_matrix=bt709", out], stdin=subprocess.PIPE); last = None
     for p in Ps:
-        cs = caps(LN[p["n"]], p["vd"], p["le"], 840 if v else 780, 54 if v else 45)
+        cs = caps(LN[p["n"]], p["vd"], p["le"], MW(v), 54 if v else 50); ch = cardh((SHORT if v else LONG)[p["i"]], S(p["n"], p["le"], p["vd"], v))
         for j in range(p["k"]):
-            q = r.stdout.read(w * h * 3); last = q if len(q) == w * h * 3 else last; e.stdin.write(paint(v, p, cs, b, j / 30, np.frombuffer(last, np.uint8).reshape(h, w, 3)).tobytes())
+            q = r.stdout.read(W * H * 3); last = q if len(q) == W * H * 3 else last; e.stdin.write(paint(v, p, cs, ch, j / 30, np.frombuffer(last, np.uint8).reshape(H, W, 3)).tobytes())
     e.stdin.close(); e.wait(); r.kill(); return out
 def groups(v, Ps):
     sc = SECS if v else SEC; o = []
@@ -240,7 +246,7 @@ def make(v, out):
     m.tofile(q + ".f32"); subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", q + ".txt", "-f", "f32le", "-ar", "48000", "-ac", "1", "-i", q + ".f32", "-ss", "12" if v else "0", "-i", MUS, "-filter_complex", f"[1:a]loudnorm=I=-15:TP=-1.5,aresample=48000[a];[2:a]loudnorm=I=-29:TP=-6,aresample=48000,afade=t=in:d=0.6,afade=t=out:st={t - 2:.2f}:d=2[m];[a][m]amix=inputs=2:duration=first:normalize=0[x]", "-map", "0:v", "-map", "[x]", "-t", f"{t:.3f}", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
     os.remove(q + ".f32"); os.remove(q + ".txt")
 def still(v, i, r):
-    Ps, t = plan(v); p = Ps[i]; g = [g for g in groups(v, Ps) if p in g[2]][0]; u = (p["le"] + p["vd"]) * r; _, name, f, ss = g[3]; X, Y, w, h = VB(v); raw = subprocess.run(bgcmd(v, f, ss + p["t"] - g[2][0]["t"] + u, 1), capture_output=True).stdout; return Image.fromarray(paint(v, p, caps(LN[p["n"]], p["vd"], p["le"], 840 if v else 780, 54 if v else 45), base(v, SECS[0][1] if v else name), u, np.frombuffer(raw, np.uint8).reshape(h, w, 3)))
+    Ps, t = plan(v); p = Ps[i]; g = [g for g in groups(v, Ps) if p in g[2]][0]; u = (p["le"] + p["vd"]) * r; _, name, f, ss = g[3]; W, H = WH(v); raw = subprocess.run(bgcmd(v, f, ss + p["t"] - g[2][0]["t"] + u, 1), capture_output=True).stdout; return Image.fromarray(paint(v, p, caps(LN[p["n"]], p["vd"], p["le"], MW(v), 54 if v else 50), cardh((SHORT if v else LONG)[i], S(p["n"], p["le"], p["vd"], v)), u, np.frombuffer(raw, np.uint8).reshape(H, W, 3)))
 def pv(v, sel):
     ims = [still(v, i, r).resize((270, 480) if v else (640, 360), Image.LANCZOS) for i in ([q - 1 for q in sel] or range(9 if v else 30)) for r in (.5, .98)]; c = 6 if v else 4; w, h = ims[0].size; o = Image.new("RGB", (w * c, h * -(-len(ims) // c)))
     for i, m in enumerate(ims): o.paste(m, (i % c * w, i // c * h))
