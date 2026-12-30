@@ -2,7 +2,14 @@
  "style": "Look: a screenshot-like 3D render of blocky avatar characters from a user-made online block game, animated-series edit. Body built from simple blocks: boxy torso, wide tapered wedge-shaped arms without fingers or elbows, straight block legs, smooth rounded-cylinder head with flat simple printed face (small minimal eyes, thin brows, tiny mouth). Chunky sculpted anime-style hair mesh as a separate accessory. Clothing is a flat texture painted on the blocks with a few 3D accessories. Bold clean black outline around the silhouette, soft real-time game lighting, matte plastic, crisp and bright. Cool, serious superhero tone, not cute, not chibi, not a glossy toy, not clay, no human skin or fingers. No text, no letters, no numbers, no logos, no watermark.",
  "size": "landscape",
  "quality": "high",
- "chars": {},
+ "chars": {
+  "SECHAN": "teenage boy hero, messy short black hair with a few crimson-red tips, warm skin tone, determined eyes, small bandage on one cheek; black and crimson zip-up combat jacket with high collar over dark school uniform trousers, his right arm wrapped in white bandages with glowing red-orange crack lines running through it, black boots with red soles",
+  "BAEKYA": "adult woman, rank one hero and calm leader, long straight silver-white hair tied in a high ponytail, cool gray eyes; white long military-style coat with gold trim and dark navy bodysuit, white boots, a slim glowing pale-gold light sword held at her side",
+  "SEORI": "young adult man, rank two ice hero, short neat ice-blue hair parted to one side, thin silver glasses, aloof expression; pale blue and deep navy long hooded jacket with frost pattern on the sleeves, dark trousers, ice crystals formed around one hand",
+  "GANGCHEOL": "adult man, rank three hero, noticeably larger and wider blocky build, shaved sides with short dark brown hair, thick beard, friendly tough face; gunmetal gray heavy plate armor on shoulders and forearms with burnt orange accents, black undersuit, huge steel gauntlets",
+  "JILPUNG": "young adult woman, rank four wind hero, short bouncy emerald-green bob hair, confident smirk; teal-green and black sleeveless racing-style suit, long light scarf flowing behind her, sturdy black boots, a slender black-and-green spear",
+  "VOID": "tall thin adult man, main villain, slicked-back long jet-black hair with one white streak, pale gray skin, narrow violet eyes, cold faint smile; long black high-collar coat with violet lining, dark gray suit, black gloves, a thin ring of dark violet distortion floating behind his back"
+ },
  "shots": [
   {
    "id": "SECHAN",
@@ -27,6 +34,45 @@
   {
    "id": "VOID",
    "prompt": "Character model sheet on a plain light gray background, the SAME single character shown three times full body side by side: front view, three-quarter view, back view, neutral standing pose, evenly spaced, nothing cropped. Character: tall thin adult man, main villain, slicked-back long jet-black hair with one white streak, pale gray skin, narrow violet eyes, cold faint smile; long black high-collar coat with violet lining, dark gray suit, black gloves, a thin ring of dark violet distortion floating behind his back"
+  },
+  {
+   "id": "scene1_team",
+   "chars": [
+    "SECHAN",
+    "BAEKYA",
+    "SEORI",
+    "GANGCHEOL",
+    "JILPUNG"
+   ],
+   "prompt": "Single cinematic 16:9 film frame, each character appears exactly once, keep the exact blocky avatar bodies, faces, hair and outfits of the reference sheets. Bright readable lighting, not dark. Bright late afternoon with golden sun and blue sky, wide modern Korean city street with block-style high-rise buildings. The five heroes stand side by side facing the camera, low angle, black haired boy with bandaged glowing right arm in the center, silver-haired woman and wind woman on his sides, ice man and large armored man at the ends. Wind moving coats and scarf"
+  },
+  {
+   "id": "scene2_null",
+   "chars": [
+    "VOID",
+    "BAEKYA",
+    "SEORI"
+   ],
+   "prompt": "Single cinematic 16:9 film frame, each character appears exactly once, keep the exact blocky avatar bodies, faces, hair and outfits of the reference sheets. Bright readable lighting, not dark. Bright daytime on a cracked city plaza. The black-coated villain stands calmly in the center with one hand in his pocket inside a transparent violet dome about three meters in radius. A golden light slash from the silver-haired woman on the left and a wave of giant ice spikes from the ice man on the right both dissolve into fine glittering dust exactly at the dome surface. Both heroes look shocked"
+  },
+  {
+   "id": "scene3_charge",
+   "chars": [
+    "SECHAN",
+    "BAEKYA",
+    "SEORI",
+    "GANGCHEOL",
+    "JILPUNG"
+   ],
+   "prompt": "Single cinematic 16:9 film frame, each character appears exactly once, keep the exact blocky avatar bodies, faces, hair and outfits of the reference sheets. Bright readable lighting, not dark. Bright daylight, broken city plaza. The black haired boy stands in the center bracing himself with teeth clenched and arms open, while his four allies strike him at the same moment from four sides, golden light slash, ice wave, steel gauntlet punch, green wind spear blast. All the energy streams swirl into his bandaged right arm, which blazes with intense red-orange cracks. Emotional, allies look pained and reluctant, circular shockwave of dust, high dynamic angle"
+  },
+  {
+   "id": "scene4_punch",
+   "chars": [
+    "SECHAN",
+    "VOID"
+   ],
+   "prompt": "Single cinematic 16:9 film frame, each character appears exactly once, keep the exact blocky avatar bodies, faces, hair and outfits of the reference sheets. Bright readable lighting, not dark. Bright daylight. The black haired boy flies like a cannonball at tremendous speed through a shattering violet dome, right fist forward, landing a punch toward the black-coated villain whose cold smile turns to shock for the first time. The glow of the boy's bandaged arm has gone out inside the dome, plain white bandages, only sheer speed: speed lines, white air shock cone, flying concrete debris, sunlight flare, extreme foreshortening"
   }
  ]
 }
