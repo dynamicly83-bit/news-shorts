@@ -289,7 +289,16 @@
    "size": "landscape",
    "quality": "high",
    "prompt": "Draw THREE separate blocky students standing side by side with clear wide gaps between them (not touching or overlapping), full body, three-quarter view facing right, arms hanging at their sides, slightly nervous. Left: the exact girl of image 1. Middle: the exact boy of image 2. Right: a NEW cheerful girl with short curly orange-brown hair and freckles in the same school uniform. All same height. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character."
+  },
+  {
+   "id": "view",
+   "raw": [
+    "img/bgSIDE.jpg"
+   ],
+   "stage": 5,
+   "size": "landscape",
+   "quality": "high",
+   "prompt": "Image 1 shows a room with a view of a seaside city. Draw ONLY the outdoor view itself as a full-frame 16:9 panorama, with no room, no window frames, no people: bright clear blue daytime sky with a few soft white cumulus clouds in the upper half, calm turquoise-blue sea with the horizon exactly at the vertical middle, a modern Korean harbour city of clean blocky buildings, low green hills and a small bridge along the lower half seen from a high floor. Sunny, cheerful, crisp, realistic 3D render look with natural soft light, no outlines."
   }
  ]
 }
-
