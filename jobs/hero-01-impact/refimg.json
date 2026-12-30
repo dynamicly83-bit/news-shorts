@@ -92,6 +92,13 @@
     "refs/JILPUNG.png"
    ],
    "prompt": "Images 1 to 5 are model sheets of five teammates. Create one single 16:9 frame where each of the five appears exactly once, standing side by side facing the camera, full body, all in the identical rendering style of the sheets, keeping every face, hair and outfit. The coral-pink haired boy of image 1 stands in the center slightly in front; ice man of image 3 far left, silver-haired woman of image 2 left, wind woman of image 5 right, large armored man of image 4 far right. HIS OWN RIGHT ARM (the arm on the LEFT side of the picture in a front view) is slightly larger, fully wrapped in white bandages, with EXACTLY THREE identical ring bands evenly spaced on the forearm, each glowing orange. His other arm is a normal yellow jacket sleeve with no bandage and no rings. Bright midday Korean seaside city plaza with white buildings, blue sky and sea. Bright, not dark. "
+  },
+  {
+   "id": "SECHAN5_final",
+   "raw": [
+    "img/SECHAN5.jpg"
+   ],
+   "prompt": "Image 1 is a finished character model sheet. Reproduce it identically, same layout, front and three-quarter views unchanged. Fix ONLY the back view on the right: his bandaged arm (on the right side of the picture in the back view) must match the front view: no yellow sleeve on it, white bandages all the way up to the shoulder, and exactly three evenly spaced ring bands glowing orange on the forearm, same as in the front view. "
   }
  ]
 }
