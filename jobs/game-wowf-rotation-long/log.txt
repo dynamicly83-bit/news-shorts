@@ -1,6 +1,5 @@
-리셋까지 대기 07:33 {'limitPerHour': 1000, 'pointsSpentThisHour': 882.66, 'pointsResetIn': 2152} {'순위': 54.9, '정보': 3.0, '사건': 3.0}
-상위 60 정신 자극 17
-한국 60 정신 자극 0
-상위 30 정신 자극 16
-한국 0 정신 자극 0
-{'순위': 50.9, '정보': 3.0, '사건': 3.0}
+시전 예 {"timestamp": 6605669, "type": "cast", "fight": 36, "resourceActor": 1, "classResources": [{"amount": 7847, "max": 7847, "type": 0, "cost": 395}], "hitPoints": 5465, "maxHitPoints": 5465, "attackPower": 476, "spellPower": 661, "armor": 1239, "absorb": 0, "x": -532386, "y": -556938, "facing": -324, "versatility": 0, "avoidance": 0, "itemLevel": 63}
+피해 예 {"timestamp": 6606539, "type": "damage", "fight": 36, "buffs": "7844.17538.17539.17628.18264.22783.23028.400624.1249520.", "hitType": 2, "amount": 3658, "unmitigatedAmount": 1662, "isAoE": false, "resourceActor": 2, "classResources": [{"amount": 0, "max": 0, "type": 1}], "hitPoints": 1603180, "maxHitPoints": 1613704, "attackPower": 337, "spellPower": 0, "armor": 2776, "absorb": 0, "x": -534536, "y": -557496, "facing": -422, "versatility": 0, "avoidance": 0, "itemLevel": 63}
+대상 [('Tracker Stillwind', 1612762)] 20
+top 1 자극 제외 3
+{'순위': 1.0, '정보': 1.0, '버프': 3.0, '사건': 1.0}
