@@ -15,7 +15,9 @@
   "SECHAN5_final": "gpt-image-2",
   "POP1": "gpt-image-2",
   "POP2": "gpt-image-2",
-  "POP3": "gpt-image-2"
+  "POP3": "gpt-image-2",
+  "POPA": "gpt-image-2",
+  "POPB": "gpt-image-2"
  },
  "errors": {
   "SECHAN_RED": "GEMINI_API_KEY 없음",
