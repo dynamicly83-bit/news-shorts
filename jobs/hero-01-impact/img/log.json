@@ -5,6 +5,10 @@
   "SEORI": "gpt-image-2",
   "GANGCHEOL": "gpt-image-2",
   "JILPUNG": "gpt-image-2",
-  "VOID": "gpt-image-2"
+  "VOID": "gpt-image-2",
+  "scene1_team": "gpt-image-2",
+  "scene2_null": "gpt-image-2",
+  "scene3_charge": "gpt-image-2",
+  "scene4_punch": "gpt-image-2"
  }
 }
