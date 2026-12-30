@@ -1,0 +1,24 @@
+{
+ "shots": {
+  "sINS": "gpt-image-2",
+  "bgWIDE": "gpt-image-2",
+  "bgSIDE": "gpt-image-2",
+  "sPOP": "gpt-image-2",
+  "sTAE": "gpt-image-2",
+  "pHOPE": "gpt-image-2",
+  "pJOY": "gpt-image-2",
+  "pBLANK": "gpt-image-2",
+  "pTOUCH": "gpt-image-2",
+  "pPOSE": "gpt-image-2",
+  "tSMUG": "gpt-image-2",
+  "pSLAP": "gpt-image-2",
+  "tTOUCH": "gpt-image-2",
+  "tSLAP": "gpt-image-2",
+  "tLAUGH": "gpt-image-2",
+  "iCALM": "gpt-image-2",
+  "iSHOCK": "gpt-image-2",
+  "cARM": "gpt-image-2",
+  "xGIRL": "gpt-image-2",
+  "xBOY": "gpt-image-2"
+ }
+}
