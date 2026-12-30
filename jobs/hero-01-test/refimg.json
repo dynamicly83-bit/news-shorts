@@ -1,0 +1,209 @@
+{
+ "style": "Look: a screenshot-like 3D render of blocky avatar characters from a user-made online block game, animated-series edit. Body built from simple blocks: boxy torso, wide tapered wedge-shaped arms without fingers or elbows, straight block legs, smooth rounded-cylinder head with flat simple printed face (small minimal eyes, thin brows, tiny mouth). Chunky sculpted anime-style hair mesh as a separate accessory. Clothing is a flat texture painted on the blocks with a few 3D accessories. Bold clean black outline around the silhouette, soft real-time game lighting, matte plastic, crisp and bright. Cool, serious superhero tone, not cute, not chibi, not a glossy toy, not clay, no human skin or fingers. No text, no letters, no numbers, no logos, no watermark.",
+ "size": "landscape",
+ "quality": "high",
+ "parallel": 5,
+ "shots": [
+  {
+   "id": "sPOP",
+   "raw": [
+    "refs/POPCORN.png"
+   ],
+   "prompt": "Image 1 is the hero. Draw the SAME boy (identical hairstyle with crimson tips, same face, eyes and cheek bandage, same body blocks) as an ordinary student BEFORE he became a hero, wearing a modern Korean high school uniform: navy blue blazer, white shirt, loosened crimson-red necktie, gray trousers, white sneakers. The sleeve on HIS OWN RIGHT ARM (left side in front view) is rolled up and that forearm is wrapped in plain clean white bandage with NO glow and NO cracks. Friendly, slightly nervous hopeful expression instead of angry. Character model sheet, plain light gray background, three full-body views in a row: front, three-quarter, back. Same blocky proportions, rendering style and thin black outline as image 1. Nothing cropped.",
+   "stage": 0,
+   "size": "landscape",
+   "quality": "high"
+  },
+  {
+   "id": "sTAE",
+   "raw": [
+    "refs/POPCORN.png"
+   ],
+   "prompt": "Image 1 shows only the art style and block body proportions. Draw a DIFFERENT character: Taeo, a popular confident Korean teenage boy, a little taller and wider, swept-back light caramel-brown hair with an undercut, sharp thick eyebrows, cocky smirk, modern Korean high school uniform: navy blue blazer, white shirt, loosened crimson-red necktie, gray trousers, white sneakers but blazer open, sleeves pushed up, tie missing, shirt collar open, electric-blue wristband. Character model sheet, plain light gray background, three full-body views in a row: front, three-quarter, back. Same blocky proportions, rendering style and thin black outline as image 1. Nothing cropped.",
+   "stage": 0,
+   "size": "landscape",
+   "quality": "high"
+  },
+  {
+   "id": "sINS",
+   "raw": [
+    "refs/POPCORN.png"
+   ],
+   "prompt": "Image 1 shows only the art style and block body proportions. Draw a DIFFERENT character: a young adult Korean woman examiner of a hero agency, neat chin-length dark brown bob hair, round thin glasses, tidy, professional kind face, long white lab coat over a light blue shirt and dark navy trousers, holding a slim dark tablet. Character model sheet, plain light gray background, three full-body views in a row: front, three-quarter, back. Same blocky proportions, rendering style and thin black outline as image 1. Nothing cropped.",
+   "stage": 0,
+   "size": "landscape",
+   "quality": "high"
+  },
+  {
+   "id": "bgWIDE",
+   "raw": [
+    "refs/POPCORN.png"
+   ],
+   "prompt": "Image 1 shows only the rendering style; do NOT draw any character. Empty environment background, wide 16:9: a bright clean ability-testing room of a modern hero agency, white and pale blue panels, warm daylight from tall windows on the left showing a sunny seaside city and blue sea. In the centre-right stands a waist-high white cylindrical testing pedestal with a round flat glowing cyan touch plate on top. High on the back wall in the centre a very large, completely blank dark-navy rectangular screen, facing the camera straight on, perfectly flat and level, empty. Floor clear, eye-level camera, plenty of empty floor for characters. No people.",
+   "stage": 0,
+   "size": "landscape",
+   "quality": "high"
+  },
+  {
+   "id": "bgSIDE",
+   "raw": [
+    "refs/POPCORN.png"
+   ],
+   "prompt": "Image 1 shows only the rendering style; do NOT draw any character. Empty environment background, 16:9, softly out of focus: inside a bright clean ability-testing room of a hero agency, white and pale-blue wall panels, tall windows with a sunny blue sea and city outside, warm daylight. Simple, no people, no screen, no pedestal.",
+   "stage": 0,
+   "size": "landscape",
+   "quality": "high"
+  },
+  {
+   "id": "pHOPE",
+   "raw": [
+    "img/sPOP.jpg"
+   ],
+   "prompt": "Image 1 is the model sheet. Draw this exact character ONCE, identical face, hair, outfit and blocky style. Full body, three-quarter view facing right, standing, both blocky fists held up at chest in nervous hope, eyebrows raised, eyes wide and sparkling, mouth closed. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character.",
+   "stage": 1,
+   "size": "portrait",
+   "quality": "high"
+  },
+  {
+   "id": "pTOUCH",
+   "raw": [
+    "img/sPOP.jpg"
+   ],
+   "prompt": "Image 1 is the model sheet. Draw this exact character ONCE, identical face, hair, outfit and blocky style. Full body, side three-quarter view facing right, leaning forward, his bandaged right arm stretched out horizontally to the right at waist height, palm down as if pressing a touch plate (do not draw the plate), eyes squeezed shut, teeth clenched, wishing hard. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character.",
+   "stage": 1,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "pJOY",
+   "raw": [
+    "img/sPOP.jpg"
+   ],
+   "prompt": "Image 1 is the model sheet. Draw this exact character ONCE, identical face, hair, outfit and blocky style. Full body, front view, jumping in the air with both blocky arms thrown straight up, huge happy open-mouth grin, eyes shining. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character.",
+   "stage": 1,
+   "size": "portrait",
+   "quality": "high"
+  },
+  {
+   "id": "pBLANK",
+   "raw": [
+    "img/sPOP.jpg"
+   ],
+   "prompt": "Image 1 is the model sheet. Draw this exact character ONCE, identical face, hair, outfit and blocky style. Waist-up close view, front, arms hanging, completely dumbfounded blank stare: small round pupils in wide white eyes, tiny flat closed mouth, one drop of sweat on the temple. Comic deadpan. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character.",
+   "stage": 1,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "pPOSE",
+   "raw": [
+    "img/sPOP.jpg"
+   ],
+   "prompt": "Image 1 is the model sheet. Draw this exact character ONCE, identical face, hair, outfit and blocky style. Full body, three-quarter view facing right, dramatic exaggerated superhero blast pose: legs wide apart, bandaged right arm thrust forward to the right with open flat palm, other arm pulled back, intense shouting face with open mouth. No energy, no effects at all. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character.",
+   "stage": 1,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "pSLAP",
+   "raw": [
+    "img/sPOP.jpg"
+   ],
+   "prompt": "Image 1 is the model sheet. Draw this exact character ONCE, identical face, hair, outfit and blocky style. Waist-up, three-quarter view facing right, lurching forward as if just slapped hard on the back, surprised wince, one eye shut, his bandaged right forearm swinging in front of him. No effects. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character.",
+   "stage": 1,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "tSMUG",
+   "raw": [
+    "img/sTAE.jpg"
+   ],
+   "prompt": "Image 1 is the model sheet. Draw this exact character ONCE, identical face, hair, outfit and blocky style. Full body, three-quarter view facing left, chin up, arms crossed, cocky smirk, mouth closed. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character.",
+   "stage": 1,
+   "size": "portrait",
+   "quality": "high"
+  },
+  {
+   "id": "tTOUCH",
+   "raw": [
+    "img/sTAE.jpg"
+   ],
+   "prompt": "Image 1 is the model sheet. Draw this exact character ONCE, identical face, hair, outfit and blocky style. Full body, side three-quarter view facing right, confidently slamming his right arm out horizontally to the right at waist height, palm down as if pressing a touch plate (do not draw the plate), fierce grin, hair blown back. No effects. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character.",
+   "stage": 1,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "tLAUGH",
+   "raw": [
+    "img/sTAE.jpg"
+   ],
+   "prompt": "Image 1 is the model sheet. Draw this exact character ONCE, identical face, hair, outfit and blocky style. Waist-up, three-quarter view facing left, laughing loudly with a wide open mouth and eyes closed, one arm pointing to the left, other arm holding his belly. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character.",
+   "stage": 1,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "tSLAP",
+   "raw": [
+    "img/sTAE.jpg"
+   ],
+   "prompt": "Image 1 is the model sheet. Draw this exact character ONCE, identical face, hair, outfit and blocky style. Waist-up, three-quarter view facing right, grinning, one arm swung out straight to the right at shoulder height as if patting a friend's back hard. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character.",
+   "stage": 1,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "iCALM",
+   "raw": [
+    "img/sINS.jpg"
+   ],
+   "prompt": "Image 1 is the model sheet. Draw this exact character ONCE, identical face, hair, outfit and blocky style. Waist-up, three-quarter view facing left, looking at the camera side, holding the tablet at chest, calm professional expression, mouth closed. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character.",
+   "stage": 1,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "iSHOCK",
+   "raw": [
+    "img/sINS.jpg"
+   ],
+   "prompt": "Image 1 is the model sheet. Draw this exact character ONCE, identical face, hair, outfit and blocky style. Waist-up, three-quarter view facing left, shocked: glasses slipping, eyes very wide, mouth open, hugging the tablet. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character.",
+   "stage": 1,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "xGIRL",
+   "raw": [
+    "refs/POPCORN.png"
+   ],
+   "prompt": "Image 1 shows only the art style and block proportions. Draw a DIFFERENT character once: a Korean schoolgirl with a black ponytail, modern Korean high school uniform: navy blue blazer, white shirt, loosened crimson-red necktie, gray pleated skirt over dark leggings, white sneakers, full body, side three-quarter view facing right, her arm stretched out horizontally to the right at waist height, palm down as if pressing a touch plate (do not draw the plate), focused face. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character.",
+   "stage": 1,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "xBOY",
+   "raw": [
+    "refs/POPCORN.png"
+   ],
+   "prompt": "Image 1 shows only the art style and block proportions. Draw a DIFFERENT character once: a slim Korean schoolboy with a neat brown bowl cut and square black glasses, modern Korean high school uniform: navy blue blazer, white shirt, loosened crimson-red necktie, gray trousers, white sneakers, full body, side three-quarter view facing right, arm stretched out horizontally to the right at waist height, palm down as if pressing a touch plate (do not draw the plate), nervous face. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character.",
+   "stage": 1,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "cARM",
+   "raw": [
+    "img/sPOP.jpg",
+    "refs/POPCORN.png"
+   ],
+   "prompt": "Image 1 is the hero in school uniform, image 2 shows how the glowing cracks on his bandage look. Create a cinematic 16:9 extreme close-up of only his bandaged right forearm and block hand hanging at his side next to the gray trousers and navy blazer hem, bright daylight testing room softly blurred behind. Exactly ONE single thin crack line on the bandage near the wrist glows orange-red with a few tiny embers; the rest of the bandage is plain white. No face.",
+   "stage": 1,
+   "size": "landscape",
+   "quality": "high"
+  }
+ ]
+}

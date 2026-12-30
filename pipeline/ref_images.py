@@ -22,7 +22,12 @@ portrait = cfg.get("size", "portrait") == "portrait"
 MODELS = [os.environ.get("IMAGE_MODEL") or "gpt-image-2", "gpt-image-1.5", "gpt-image-1"]
 
 
-SHOT_SIZE = [None]   # 컷마다 "portrait" | "landscape" | "square" 로 바꿀 수 있음
+import threading
+class _Size(threading.local):   # 여러 컷을 동시에 그릴 때 컷마다 따로 기억
+    v = None
+    def __getitem__(self, i): return self.v
+    def __setitem__(self, i, x): self.v = x
+SHOT_SIZE = _Size()   # 컷마다 "portrait" | "landscape" | "square" 로 바꿀 수 있음
 
 
 def size_for(m):
@@ -112,10 +117,10 @@ for name, desc in chars.items():
         log.setdefault("errors", {})[name] = str(e)[:300]; print("기준 얼굴 실패", name, e, flush=True)
     json.dump(log, open(logp, "w"), ensure_ascii=False, indent=1)
 
-for s in cfg["shots"]:
+def draw(s):
     out = f"{job}/img/{s['id']}.jpg"
     if os.path.exists(out):
-        continue
+        return
     SHOT_SIZE[0] = s.get("size")
     refs = [f"{job}/refs/{c}.png" for c in s.get("chars", []) if os.path.exists(f"{job}/refs/{c}.png")]
     who = ""
@@ -137,3 +142,14 @@ for s in cfg["shots"]:
     except Exception as e:
         log.setdefault("errors", {})[s["id"]] = str(e)[:300]; print("컷 실패", s["id"], e, flush=True)
     json.dump(log, open(logp, "w"), ensure_ascii=False, indent=1)
+
+
+# "parallel": N 이면 같은 "stage" 끼리 N장씩 동시에 그린다 (없으면 예전처럼 한 장씩)
+from concurrent.futures import ThreadPoolExecutor
+if cfg.get("parallel"):
+    for st in sorted({s.get("stage", 0) for s in cfg["shots"]}):
+        with ThreadPoolExecutor(int(cfg["parallel"])) as ex:
+            list(ex.map(draw, [s for s in cfg["shots"] if s.get("stage", 0) == st]))
+else:
+    for s in cfg["shots"]:
+        draw(s)

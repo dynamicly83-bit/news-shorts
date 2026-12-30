@@ -1,0 +1,139 @@
+{
+ "voice_id": "IAETYMYM3nJvjnlkVTKI",
+ "model": "eleven_v4",
+ "lines": [
+  {
+   "text": "나, 초능력 생겼다!",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.35,
+   "style": 0.7,
+   "speed": 1.05
+  },
+  {
+   "text": "그것도, 우리 학교에서 딱 다섯 명만!",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.4,
+   "style": 0.6,
+   "speed": 1.12
+  },
+  {
+   "text": "삼백이십! 다음 학생.",
+   "voice_id": "xyE2KXhy5mfTGV7xRXpD",
+   "stability": 0.4,
+   "style": 0.5,
+   "speed": 1.1
+  },
+  {
+   "text": "오백십! 좋아요, 다음.",
+   "voice_id": "xyE2KXhy5mfTGV7xRXpD",
+   "stability": 0.4,
+   "style": 0.5,
+   "speed": 1.1
+  },
+  {
+   "text": "[confident] 비켜 봐. 이런 건, 내가 보여 줄게.",
+   "voice_id": "nrHAD53jYEGsNyVoQiv6",
+   "stability": 0.35,
+   "style": 0.7,
+   "speed": 1.08
+  },
+  {
+   "text": "[shocked] 이, 이천사백?! 현역 히어로급이에요!",
+   "voice_id": "xyE2KXhy5mfTGV7xRXpD",
+   "stability": 0.25,
+   "style": 0.85,
+   "speed": 1.12
+  },
+  {
+   "text": "[smug] 봤냐? 나 이제, 히어로야.",
+   "voice_id": "nrHAD53jYEGsNyVoQiv6",
+   "stability": 0.35,
+   "style": 0.7,
+   "speed": 1.05
+  },
+  {
+   "text": "드디어, 내 차례.",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.45,
+   "style": 0.5,
+   "speed": 1.0
+  },
+  {
+   "text": "[whispers] 제발, 제발, 제발!",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.3,
+   "style": 0.8,
+   "speed": 1.05
+  },
+  {
+   "text": "[excited] 능력 반응, 있습니다!",
+   "voice_id": "xyE2KXhy5mfTGV7xRXpD",
+   "stability": 0.3,
+   "style": 0.7,
+   "speed": 1.1
+  },
+  {
+   "text": "[shouting] 있대! 나, 능력 있대!",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.25,
+   "style": 0.9,
+   "speed": 1.08
+  },
+  {
+   "text": "출력은…",
+   "voice_id": "xyE2KXhy5mfTGV7xRXpD",
+   "stability": 0.45,
+   "style": 0.5,
+   "speed": 0.95
+  },
+  {
+   "text": "…영, 이네요.",
+   "voice_id": "xyE2KXhy5mfTGV7xRXpD",
+   "stability": 0.5,
+   "style": 0.4,
+   "speed": 0.95
+  },
+  {
+   "text": "…네?",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.45,
+   "style": 0.5,
+   "speed": 1.0
+  },
+  {
+   "text": "[laughs] 푸하하하! 영? 그럼 그냥, 없는 거잖아!",
+   "voice_id": "nrHAD53jYEGsNyVoQiv6",
+   "stability": 0.25,
+   "style": 0.9,
+   "speed": 1.08
+  },
+  {
+   "text": "[shouting] 잠깐만요! 하아압!",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.25,
+   "style": 0.9,
+   "speed": 1.0
+  },
+  {
+   "text": "[laughing] 힘내라, 영!",
+   "voice_id": "nrHAD53jYEGsNyVoQiv6",
+   "stability": 0.3,
+   "style": 0.8,
+   "speed": 1.05
+  },
+  {
+   "text": "그땐, 아무도 몰랐어. 기계가 고장 난 게 아니라,",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.5,
+   "style": 0.4,
+   "speed": 1.05
+  },
+  {
+   "text": "재는 방향이, 틀렸다는 걸.",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.5,
+   "style": 0.45,
+   "speed": 0.98
+  }
+ ]
+}
