@@ -1,0 +1,18 @@
+{
+ "model": "eleven_v4",
+ "stability": 0.42,
+ "style": 0.55,
+ "speed": 0.98,
+ "voice_id": "5ON5Fnz24cnOozEQfGAm",
+ "voice_name": "Namchun",
+ "lines": [
+  "허허, 오래 키워 봐야, 알지.",
+  "얘는, 오십 년 됐는데.",
+  {
+   "text": "앉아.",
+   "stability": 0.5,
+   "style": 0.4,
+   "speed": 0.95
+  }
+ ]
+}
