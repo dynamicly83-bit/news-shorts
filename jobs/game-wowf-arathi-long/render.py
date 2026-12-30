@@ -3,55 +3,88 @@
 import sys,os,math,random,subprocess,re,wave,io,contextlib,functools
 from math import dist
 from multiprocessing import Pool
-import numpy as np
+import numpy as np,cv2;cv2.setNumThreads(1)
 from PIL import Image,ImageDraw,ImageFont,ImageEnhance
 J=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[J,J+'/sim']
 with contextlib.redirect_stdout(io.StringIO()):
     from gy import GAB as G,AB,DI,sp
 from script import L as LL,S as SS
 CL='/mnt/user-data/uploads/뉴스쇼츠/클립/'
-FP='/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
 @functools.lru_cache(None)
-def F(s): return ImageFont.truetype(FP,int(s),index=1)
-B,H,BG,INK,SUB,GOLD=(36,110,240),(226,48,40),(247,243,232),(28,28,34),(107,101,87),(184,121,0)
+def F(s): return ImageFont.truetype(J+'/fonts/Pretendard-'+('ExtraBold' if s>=110 else 'Bold' if s>=46 else 'SemiBold')+'.otf',int(s))
+B,H,BG,INK,SUB,GOLD=(0,152,186),(238,66,102),(244,246,249),(20,26,40),(122,132,150),(86,84,214);MID=(164,176,196)
 FPS=30
 ease=lambda x:1-(1-min(1,max(0,x)))**3
-def tx(d,x,y,s,f,c=INK,a='mm',st=0,sc='white'): d.text((x,y),s,font=F(f),fill=c,anchor=a,stroke_width=st,stroke_fill=sc)
+@functools.lru_cache(256)
+def shadow(s,f):
+    b=F(f).getbbox(s,anchor='mm');p=40;w,h=int(b[2]-b[0]+2*p),int(b[3]-b[1]+2*p);m=Image.new('L',(w,h),0);ImageDraw.Draw(m).text((p-b[0],p-b[1]+4),s,font=F(f),fill=255,anchor='mm');a=np.asarray(m).astype(np.float32);a=np.maximum(cv2.GaussianBlur(a,(0,0),12)*.95,cv2.GaussianBlur(a,(0,0),3)*.55).clip(0,200);return Image.fromarray(a.astype(np.uint8)),int(b[0]-p),int(b[1]-p)
+def tx(d,x,y,s,f,c=INK,a='mm',st=0,sc='white'):
+    if sc=='shadow': m,dx,dy=shadow(s,int(f));d._image.paste((14,20,34),(int(x+dx),int(y+dy)),m);st=0
+    d.text((x,y),s,font=F(f),fill=c,anchor=a,stroke_width=st,stroke_fill=sc if sc!='shadow' else None)
 def fit(s,f,w):
     while F(f).getlength(s)>w: f-=2
     return f
-def pill(d,x,y,s,f,bg=INK,c='white',px=36,py=14):
-    w=F(f).getlength(s);h=f*1.2;d.rounded_rectangle((x-w/2-px,y-h/2-py,x+w/2+px,y+h/2+py),(h/2+py)*.55,fill=bg);tx(d,x,y,s,f,c)
-def cross(im,cx,cy,r,u):
-    if u<=0: return
-    d=ImageDraw.Draw(im);w=int(r*.17)
-    for k,(a,b) in enumerate((((-1,-1),(1,1)),((1,-1),(-1,1)))):
-        v=min(1,max(0,u*2-k))
-        if v>0: d.line((cx+a[0]*r,cy+a[1]*r,cx+(a[0]+(b[0]-a[0])*v)*r,cy+(a[1]+(b[1]-a[1])*v)*r),fill=H,width=w)
-# ---------- 지도와 점 ----------
+def pill(d,x,y,s,f,bg='white',c=INK,px=30,py=10):
+    f=int(f*.86);y==262 and d.rectangle((0,y-60,1080,y+50),fill=BG);w=F(f).getlength(s);h=f*1.2;d.rounded_rectangle((x-w/2-px,y-h/2-py,x+w/2+px,y+h/2+py),16,fill=bg);tx(d,x,y,s,f,c)
+# ---------- 지도와 점 (시뮬레이터) ----------
 S=['GA','GH','ST','BS','FA','LM','GM','gST','gBS','gFA','gLM','gGM','gA','gH'];N=['ST','BS','FA','LM','GM']
-BX=(205,190,865,850);K2=1080/660;T=lambda p:((p[0]-BX[0])*K2,(p[1]-BX[1])*K2)
-def bright(p,box):
-    m=Image.open(p).convert('RGB').crop(box).resize((1080,1080),Image.LANCZOS);m=ImageEnhance.Brightness(m).enhance(2.1);return Image.blend(m,Image.new('RGB',m.size,'white'),.18)
-NM={'ST':('마구간',-88,-4),'BS':('대장간',-112,0),'FA':('농장',0,60),'LM':('제재소',0,64),'GM':('금광',78,24)}
+NEU=(120,134,156);SH=4;Q=1<<SH
+VW=dict(full=(1.34,-148,152,1920,1080),side=(1.34,150,152,1920,1080),tall=(1.62,247,3,1080,1920))
+NM={'ST':('마구간',-1),'BS':('대장간',-1),'FA':('농장',1),'LM':('제재소',-1),'GM':('금광',1)}
+def terrain(src,mode,k,x0,y0,W,Hh,links=()):
+    g=cv2.imread(src,0).astype(np.float32);g=cv2.GaussianBlur(g,(0,0),2.0);a,b=np.percentile(g[g>8],(3,97));g=np.clip((g-a)/(b-a),0,1)**.8;h,w=g.shape
+    M=np.float32([[k,0,-x0*k],[0,k,-y0*k]]);G2=cv2.warpAffine(g,M,(W,Hh),flags=cv2.INTER_CUBIC,borderValue=1);m=np.ones((h,w),np.float32);f=150 if mode!='tall' else 40;ax=np.minimum(np.arange(w),w-1-np.arange(w))/f;ay=np.minimum(np.arange(h),h-1-np.arange(h))/30
+    m=np.clip(np.minimum(ax[None,:],ay[:,None]),0,1).astype(np.float32);m=m*m*(3-2*m);A=cv2.warpAffine(m,M,(W,Hh))[...,None]
+    lo,hi=np.float32((158,174,194)),np.float32((240,244,249));im=lo+(hi-lo)*G2[...,None].clip(0,1);im=np.float32(BG)*(1-A)+im*A;im=im*.86+np.float32(BG)*.14
+    st=48*k
+    o=im.copy()
+    for i in range(-20,60):
+        for v,ln in(((i*48-x0%48)*k,1),((i*48-y0%48)*k,0)):
+            v=int(v)
+            if ln and 0<=v<W: o[:,v]=(140,156,180)
+            if not ln and 0<=v<Hh: o[v,:]=(140,156,180)
+    im=im*.66+o*.34
+    im=np.ascontiguousarray(im.clip(0,255).astype(np.uint8));o=im.copy()
+    for a in links:
+        for b in links[a]: cv2.line(o,*[tuple(int((v-c)*k*Q) for v,c in zip(p,(x0,y0))) for p in(a,b)],(84,102,132),2,cv2.LINE_AA,SH)
+    return cv2.addWeighted(im,.6,o,.4,0)
 @functools.lru_cache(None)
-def base(names=99):
-    m=bright(J+'/sim/mm_ab.png',BX);d=ImageDraw.Draw(m)
-    for r in('gST','gFA','gBS','gLM','gGM'): x,y=T(AB[r]);d.ellipse((x-9,y-9,x+9,y+9),outline='white',width=3)
-    for k,n in(('GA','얼라 출발'),('GH','호드 출발')):
-        x,y=T(AB[k]);tx(d,x+(30 if k=='GA' else -30),y+(-34 if k=='GA' else 36),n,34,B if k=='GA' else H,'mm',6)
-    for i,k in enumerate(('ST','FA','BS','LM','GM')):
-        if i<names: n,dx,dy=NM[k];x,y=T(AB[k]);tx(d,x+dx,y+dy,n,42,INK,'mm',7)
-    return m
-def flag(d,x,y,c,r=20):
-    d.ellipse((x-r,y-r,x+r,y+r),fill=c,outline='white',width=4);w='#444' if c==(255,255,255) else 'white'
-    d.line((x-4,y-10,x-4,y+11),fill=w,width=3);d.polygon([(x-3,y-10),(x+10,y-5),(x-3,y)],fill=w)
-NEU=(150,140,120)
-def flags(d,own={}):
-    for k in N: flag(d,*T(AB[k]),own.get(k,NEU))
+def base(mode): return terrain(J+'/sim/mm_ab.png',mode,*VW[mode],links=G)
+@functools.lru_cache(None)
+def glow(r):
+    y,x=np.mgrid[-r:r+1,-r:r+1];return (np.clip(1-np.hypot(x,y)/r,0,1)**1.6).astype(np.float32)[...,None]
+class Mp:
+    def __init__(s,mode,img=None): s.mode=mode;s.k,s.x0,s.y0,s.W,s.H=VW[mode];s.im=(base(mode) if img is None else img).copy()
+    def P(s,p): return ((p[0]-s.x0)*s.k,(p[1]-s.y0)*s.k)
+    def circ(s,x,y,r,c,w=-1,a=1):
+        q=lambda im:cv2.circle(im,(int(x*Q),int(y*Q)),int(r*Q),c,w,cv2.LINE_AA,SH)
+        if a>=1: q(s.im);return
+        b=int(r+w+4);X,Y=int(x),int(y);x1,y1,x2,y2=max(0,X-b),max(0,Y-b),min(s.W,X+b),min(s.H,Y+b)
+        if x2<=x1 or y2<=y1: return
+        o=s.im[y1:y2,x1:x2].copy();q(s.im);s.im[y1:y2,x1:x2]=cv2.addWeighted(s.im[y1:y2,x1:x2],a,o,1-a,0)
+    def aura(s,x,y,r,c,a):
+        X,Y=int(x),int(y);x1,y1,x2,y2=max(0,X-r),max(0,Y-r),min(s.W,X+r+1),min(s.H,Y+r+1)
+        if x2<=x1 or y2<=y1: return
+        g=glow(r)[y1-Y+r:y2-Y+r,x1-X+r:x2-X+r]*a;z=s.im[y1:y2,x1:x2];z[:]=(z*(1-g)+np.float32(c)*g).astype(np.uint8)
+    def line(s,pts,c,w): cv2.polylines(s.im,[np.int32([(x*Q,y*Q) for x,y in pts])],False,c,w,cv2.LINE_AA,SH)
+    def node(s,k,own=None,cap=None,pr=0,xy=None):
+        x,y=xy or s.P(AB[k]);c=NEU if own is None else (B,H)[own]
+        if own is not None: s.aura(x,y,int(118*s.k/1.34),c,.34)
+        s.circ(x,y,17,(255,255,255),-1,.85);s.circ(x,y,17,c,3);s.circ(x,y,5,c)
+        if cap is not None: cv2.ellipse(s.im,(int(x*Q),int(y*Q)),(27*Q,27*Q),-90,0,360*pr,(B,H)[cap],4,cv2.LINE_AA,SH)
+    def dot(s,x,y,c,r=9): s.aura(x,y,26,c,.45);s.circ(x,y,r+2.5,(255,255,255));s.circ(x,y,r,c)
+    def pil(s,names=5,gates=True):
+        im=Image.fromarray(s.im)
+        if names is not None:
+            d=ImageDraw.Draw(im);f=26 if s.mode!='tall' else 32
+            for i,k in enumerate(('ST','FA','BS','LM','GM')):
+                if i<names: n,sd=NM[k];x,y=s.P(AB[k]);tx(d,x+sd*(34 if s.mode!='tall' else 40)+(sd*24 if k=='BS' else 0),y,n,f,INK,'rm' if sd<0 else 'lm',3)
+            if gates:
+                for k,n,c in(('GA','얼라이언스',B),('GH','호드',H)): x,y=s.P(AB[k]);x=max(x,70) if s.mode=='tall' else x;tx(d,x+(24 if k=='GA' else -24),y+(-30 if k=='GA' else 34),n,f,c,'mm',3)
+        return im
 @functools.lru_cache(None)
 def path(r,v):
-    q=[T(p) for p in sp(G,AB[r],AB[v])[1]];l=[0]
+    q=list(sp(G,AB[r],AB[v])[1]);l=[0]
     for a,b in zip(q,q[1:]):l.append(l[-1]+dist(a,b))
     return q,l
 def at(r,v,f):
@@ -59,84 +92,94 @@ def at(r,v,f):
     for i in range(1,len(q)):
         if e<=l[i] or i==len(q)-1:
             u=(e-l[i-1])/max(1e-6,l[i]-l[i-1]);a,b=q[i-1],q[i];n=max(1e-6,dist(a,b));return a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,-(b[1]-a[1])/n,(b[0]-a[0])/n
-def trail(d,r,v,f,c,w=11):
+def trail(m,r,v,f,c,w=5):
     q,l=path(r,v);e=f*l[-1];p=[q[0]]
     for i in range(1,len(q)):
         if l[i]<e:p.append(q[i])
         else:break
-    p.append(at(r,v,f)[:2])
-    if len(p)>1:d.line(p,fill='white',width=w+7,joint='curve');d.line(p,fill=c,width=w,joint='curve')
-    x,y=p[-1];d.ellipse((x-13,y-13,x+13,y+13),fill=c,outline='white',width=4)
+    p=[m.P(z) for z in p+[at(r,v,f)[:2]]];m.line(p,(255,255,255),w+5);m.line(p,c,w);m.dot(*p[-1],c,8)
 @functools.lru_cache(None)
 def trace(n):
     o=[]
     for l in open(f'{J}/sim/tr{n}.txt'):
         x=list(map(float,l.split()));o.append((x[0],x[1],x[2],[tuple(x[3+3*i:6+3*i]) for i in range(5)],[tuple(x[18+5*i:23+5*i]) for i in range(30)]))
     return o
-RND=random.Random(3);OFF=[(-1)**i*(4+8*(i%4)) for i in range(30)];ALO=[((i*7)%15-7)*7.5 for i in range(30)];pos={};lastdead={}
-def slot(s,j): r=32+23*(j//5);a=((-1.15 if s==0 else 1.15)+(-.95+.47*(j%5)));return r*math.cos(a)*1.2,r*math.sin(a)*1.1
-def simmap(n,tm,vt,ring=0):
-    tr=trace(n);t,sa,sh,nd,pl=tr[min(len(tr)-1,int(tm/.2+.5))];im=base().copy();d=ImageDraw.Draw(im)
-    if ring:
-        for k,c,s in(('gBS',H,'대장간 부활 지점'),('gST',B,'마구간 부활 지점')):
-            x,y=T(AB[k]);r=26+10*math.sin(vt*6);d.ellipse((x-r,y-r,x+r,y+r),outline=c,width=8);tx(d,x+(165 if k=='gBS' else 175),y-32,s,36,c,'mm',7)
-    for i,(o,cb,rm) in enumerate(nd):
-        c=B if o==0 else H if o==1 else NEU
-        if cb>=0: c=(255,255,255) if int(vt*5)%2 else (B if cb==0 else H)
-        flag(d,*T(AB[N[i]]),c)
-    cnt=[[0]*5,[0]*5];dead=[0,0]
-    for i,(st,row,v,f,hp) in enumerate(pl):
-        s=0 if i<15 else 1;st,v,row=int(st),int(v),int(row);c=B if s==0 else H
-        if st==2:
-            dead[s]+=1
-            if i not in lastdead and i in pos: lastdead[i]=(vt,)+pos[i]
-            if i in lastdead and vt-lastdead[i][0]<.7:
-                x,y=lastdead[i][1:];d.line((x-10,y-10,x+10,y+10),fill=c,width=6);d.line((x-10,y+10,x+10,y-10),fill=c,width=6)
+OFF=[(-1)**i*(3+6*(i%4)) for i in range(30)];ALO=[((i*7)%15-7)*5.2 for i in range(30)]
+def slot(s,j): r=21+16*(j//5);a=(math.pi if s==0 else 0)-math.pi/2*0+(-.95+.47*(j%5))+(.5 if s==0 else .5);return r*math.cos(a)*1.2,r*math.sin(a)*1.15
+class ST_: pass
+Z=ST_()
+def simreset(): Z.pos={};Z.tr=None;Z.rip=[];Z.st={};Z.vt=None
+simreset()
+def target(pl,i,cnt):
+    st,row,v,f,hp=pl[i];s=int(i>14);v,row=int(v),int(row)
+    if st==0: L_=path(S[row],N[v])[1][-1];x,y,nx,ny=at(S[row],N[v],min(1,max(0,f+ALO[i]/L_*min(1,f*8)*min(1,(1-f)*8))));e=.35+.65*min(1,f*10);return x+nx*OFF[i]*e,y+ny*OFF[i]*e
+    j=cnt[s][v];cnt[s][v]+=1;a,b=slot(s,j);x,y=AB[N[v]];return x+a,y+b
+def lattice(i,cx,cy,g=34):
+    s=int(i>14);j=i%15;return cx+(-1 if s==0 else 1)*(70+g*(j%3)),cy+(j//3-2)*g
+def simframe(mode,n,tm,vt,ring=False,win=False,lat=0,draw=True):
+    """지도와 점만 그린다. lat=1 이면 격자로 줄 선 상태, 0 이면 시뮬레이션 위치"""
+    tr=trace(n);q=min(len(tr)-1,max(0,tm)/.2);k=int(q);u=q-k;t,sa,sh,nd,pl=tr[k];pb=tr[min(k+1,len(tr)-1)][4];m=Mp(mode);cnt=[[0]*5,[0]*5];c2=[[0]*5,[0]*5];P=[None]*30
+    for i in range(30):
+        if pl[i][0]!=2: P[i]=target(pl,i,cnt)
+        if pb[i][0]!=2:
+            b=target(pb,i,c2)
+            if P[i] and pl[i][0]==pb[i][0]: P[i]=(P[i][0]+(b[0]-P[i][0])*u,P[i][1]+(b[1]-P[i][1])*u)
+    if Z.tr is None: Z.tr=np.zeros((2,m.H//2,m.W//2),np.uint8)
+    Z.tr=cv2.multiply(Z.tr,.945) if False else (Z.tr.astype(np.float32)*.945).astype(np.uint8)
+    e=ease(lat) if lat<1 else 1;cx,cy=568,497
+    for i in range(30):
+        s=int(i>14)
+        if P[i] is None:
+            if i in Z.pos: Z.rip.append((vt,)+Z.pos.pop(i)+(s,))
             continue
-        lastdead.pop(i,None)
-        if st==0: L_=path(S[row],N[v])[1][-1];x,y,nx,ny=at(S[row],N[v],min(1,max(0,f+ALO[i]/L_*min(1,f*8)*min(1,(1-f)*8))));x+=nx*OFF[i];y+=ny*OFF[i]
-        else:
-            j=cnt[s][v];cnt[s][v]+=1;a,b=slot(s,j);x,y=T(AB[N[v]]);x+=a;y+=b
-            if any(p[0]==1 and p[2]==v for p in (pl[15:] if s==0 else pl[:15])): x+=RND.uniform(-4,4)-(6 if s else -6);y+=RND.uniform(-4,4)
-        pos[i]=(x,y);r=12;d.ellipse((x-r,y-r,x+r,y+r),fill=c,outline='white',width=3)
-        if st==1 and hp<99: d.rectangle((x-10,y-18,x+10,y-14),fill='white');d.rectangle((x-10,y-18,x-10+20*hp/100,y-14),fill=(40,170,70))
-    return im,t,sa,sh,cnt,dead
-AL={8:(1,8,3,3),12:(1,12,1,1)}
-def boxes(d,X,y,al,w,c=None,h=120,f=30):
-    g=12;bw=(w-3*g)/4
-    for q,(n,a) in enumerate(zip(('첫 거점','대장간','제재소','금광'),al)):
-        x=X+q*(bw+g);d.rounded_rectangle((x,y,x+bw,y+h),16,fill='#FFE08A' if q==1 else 'white');tx(d,x+bw/2,y+h*.28,n,f);tx(d,x+bw/2,y+h*.68,f'{a}명',f*1.6,c or INK)
-def sim(L,n,tm,vt,spd,ring=0,win=0):
-    m,t,sa,sh,cnt,dead=simmap(n,tm,vt,ring);im=L.cv()
-    if win: d=ImageDraw.Draw(m);w=sh>sa;d.rounded_rectangle((140,430,940,650),34,fill=H if w else B);tx(d,540,540,'호드 승리' if w else '얼라이언스 승리',104,'white')
-    if L.v:
-        im.paste(m.resize((900,900)),(60,370));d=ImageDraw.Draw(im);tx(d,510,268,'똑같은 전사 15 대 15',62);tx(d,510,335,'대장간 '+('8명, 나머지는 나눠서' if n==8 else '12명, 몰려가기'),46,GOLD)
-        for x,nm,sc,c in((60,'얼라',sa,B),(520,'호드',sh,H)):
-            d.rounded_rectangle((x,1285,x+440,1375),18,fill='white');sc>80 and d.rounded_rectangle((x,1285,x+440*sc/2000,1375),18,fill=c);tx(d,x+24,1330,nm,44,'white' if sc>400 else c,'lm',3 if sc>400 else 0,c);tx(d,x+420,1330,f'{int(sc)}',50,INK,'rm',4)
-        if spd>=2: pill(d,840,425,f'{spd:.0f}배속' if spd<300 else '빨리 감기',42,GOLD,px=22,py=8)
-        return im
-    im.paste(m.resize((930,930)),(0,0));d=ImageDraw.Draw(im);X,W=985,890
-    tx(d,X,58,'똑같은 전사 15 대 15',62,INK,'lm');d.rounded_rectangle((X,112,X+W,212),20,fill='white');tx(d,X+30,162,f'{int(t)//60}:{int(t)%60:02d}',62,INK,'lm')
-    if spd>=2: tx(d,X+W-30,162,f'{spd:.0f}배속',54,GOLD,'rm')
-    for q,(nm,sc,c) in enumerate((('얼라이언스',sa,B),('호드',sh,H))):
-        y=262+q*125;tx(d,X,y,nm,42,c,'lm');tx(d,X+W,y,f'{int(sc)}',56,c,'rm');d.rounded_rectangle((X,y+34,X+W,y+68),14,fill='#E4DDCB')
-        if sc>40:d.rounded_rectangle((X,y+34,X+W*sc/2000,y+68),14,fill=c)
-    tx(d,X,532,'처음 배치 (양 팀 똑같음)',36,SUB,'lm');boxes(d,X,562,AL[n],W,None,134,34)
-    tx(d,X,745,'지금 대장간에 있는 인원',36,SUB,'lm')
-    for s,c in((0,B),(1,H)):
-        for j in range(cnt[s][1]): x=X+18+j*46;y=800+s*56;d.ellipse((x-16,y-16,x+16,y+16),fill=c)
-        tx(d,X+W,800+s*56,f'{cnt[s][1]}명',42,c,'rm')
-    tx(d,X,905,f'부활 대기  얼라 {dead[0]}명, 호드 {dead[1]}명',32,SUB,'lm')
-    return im
+        x,y=P[i]
+        if lat>0: a,b=lattice(i,cx,cy);x,y=x+(a-x)*e,y+(b-y)*e
+        elif pl[i][0]==1: x+=2.2*math.sin(vt*5+i*1.7);y+=2.2*math.cos(vt*4.3+i*2.3)
+        x,y=m.P((x,y))
+        if i in Z.pos and lat==0: a,b=Z.pos[i];x,y=a+(x-a)*.55,b+(y-b)*.55;cv2.line(Z.tr[s],(int(a*8),int(b*8)),(int(x*8),int(y*8)),255,2,cv2.LINE_AA,SH)
+        Z.pos[i]=(x,y)
+    if not draw: return None
+    if Z.tr.any():
+        for s,c in enumerate((B,H)):
+            a=cv2.resize(Z.tr[s],(m.W,m.H),interpolation=cv2.INTER_LINEAR);ys=np.where(a.any(1))[0]
+            if len(ys): y1,y2=ys[0],ys[-1]+1;a=a[y1:y2,:,None].astype(np.float32)*(.8/255);z=m.im[y1:y2];z[:]=(z*(1-a)+np.float32(c)*a).astype(np.uint8)
+    for i,(o,cb,rm) in enumerate(nd): m.node(N[i],None if o<0 or lat>0 else int(o),int(cb) if cb>=0 and lat==0 else None,1-rm)
+    if win:
+        w=int(sh>sa);x,y=m.P((568,497));r=120+win*900;m.circ(x,y,r,(B,H)[w],6,max(0,.8-win*.6));m.circ(x,y,r*.7,(B,H)[w],3,max(0,.6-win*.5))
+    if ring:
+        for g,b,s in(('gBS','BS',1),('gST','BS',0)):
+            q=[m.P(z) for z in path(g,b)[0]];o=m.im.copy();m.line(q,(B,H)[s],7);m.im=cv2.addWeighted(m.im,.5,o,.5,0);x,y=m.P(AB[g])
+            for w in(0,.5): z=(vt*.9+w)%1;m.circ(x,y,8+34*z,(B,H)[s],4,1-z)
+            m.circ(x,y,8,(B,H)[s])
+    Z.rip=[r for r in Z.rip if 0<=vt-r[0]<.8]
+    for r in Z.rip: z=(vt-r[0])/.8;m.circ(r[1],r[2],8+30*z,(B,H)[r[3]],3,(1-z)*.9)
+    for b in range(5):
+        A=[i for i in range(15) if pl[i][0]==1 and pl[i][2]==b and i in Z.pos];E=[i for i in range(15,30) if pl[i][0]==1 and pl[i][2]==b and i in Z.pos]
+        if A and E and lat==0:
+            o=m.im.copy()
+            for i in A: j=min(E,key=lambda j:dist(Z.pos[i],Z.pos[j])+17*((i*5+j)%4));m.line([Z.pos[i],Z.pos[j]],INK,1)
+            m.im=cv2.addWeighted(m.im,.55,o,.45,0)
+    if lat>0:
+        for i in range(15): o=m.im;m.line([Z.pos[i],Z.pos[i+15]],(150,164,186),1)
+    for i,(x,y) in Z.pos.items(): m.dot(x,y,(B,H)[int(i>14)],10 if mode!='tall' else 12)
+    return m.pil(5 if lat<=0 else None)
+def sim(L,n,tm,vt,ring=False,win=0,lat=0): return simframe('tall' if L.v else 'full',n,tm,vt,ring,win,lat)
 @functools.lru_cache(None)
 def res(n): return [l.split()[1]=='1.0' for l in open(f'{J}/sim/games{n}.txt')] if n else [False]*1000
-def tally(L,n,u,ttl='같은 조건으로 천 판'):
-    im=L.cv();d=ImageDraw.Draw(im);k=int(min(1,max(0,u))**1.6*1000);r=res(n);c=25 if L.v else 50;st=34 if L.v else 33;x0=510-12*st if L.v else 960-24.5*st;y0=390 if L.v else 150;R=13;a=sum(r[:k])
-    tx(d,L.cx,300 if L.v else 70,ttl,64)
-    if L.v: st2=21.5;R=9
-    for i in range(k):
-        x=x0+(i%c)*st;y=y0+(i//c)*(st2 if L.v else st);d.ellipse((x-R,y-R,x+R,y+R),fill=H if r[i] else B)
-    y=1310 if L.v else 865;o=230 if L.v else 400;f=70 if L.v else 84;tx(d,L.cx-o,y,f'얼라 {k-a}승',f,B);tx(d,L.cx+o,y,f'호드 {a}승',f,H);return im
+def tally(L,n,u,ttl=None):
+    im=np.full((L.H,L.W,3),BG,np.uint8);k=int(min(1,max(0,u))**1.6*1000);r=res(n);c,st,y0=(25,34,300) if L.v else (50,32,130);x0=L.cx-(c-1)/2*st;R=8.5;a=sum(r[:k])
+    for i in range(1000):
+        x,y=x0+(i%c)*st,y0+(i//c)*(st if not L.v else 23.5);q=(int(x*Q),int(y*Q))
+        if i<k: cv2.circle(im,q,int(R*Q),H if r[i] else B,-1,cv2.LINE_AA,SH)
+        else: cv2.circle(im,q,int(2.5*Q),(196,204,216),-1,cv2.LINE_AA,SH)
+    im=Image.fromarray(im);d=ImageDraw.Draw(im);tx(d,L.cx,245 if L.v else 66,'시뮬레이션 1,000회',40,SUB);y=1296 if L.v else 865;o=230 if L.v else 380
+    for q,s,v,c2 in((-1,'얼라이언스',k-a,B),(1,'호드',a,H)): tx(d,L.cx+q*o,y-52,s,32,SUB);tx(d,L.cx+q*o,y+18,str(v),88,c2)
+    return im
+AL={8:(1,8,3,3),12:(1,12,1,1)}
+def boxes(d,X,y,al,w,c,h,f):
+    bw=w/4
+    for q,(n,a) in enumerate(zip(('첫 거점','대장간','제재소','금광'),al)):
+        x=X+q*bw;tx(d,x+30,y+34,n,36,SUB,'lm');tx(d,x+28,y+112,str(a),104 if q==1 else 84,c if q==1 else INK,'lm');tx(d,x+40+F(104 if q==1 else 84).getlength(str(a)),y+126,'명',38,SUB,'lm');d.line((x+4,y+14,x+4,y+150),fill=c if q==1 else '#D3DAE5',width=5)
 # ---------- 그림판 ----------
 class Lay:
     def __init__(s,v): s.v=v;s.W,s.H=(1080,1920) if v else (1920,1080);s.cx=510 if v else 960;s.capy=1455 if v else 1003
@@ -145,21 +188,25 @@ def head(L,d,ttl,tag=None):
     y=270 if L.v else 72;tx(d,L.cx,y,ttl,fit(ttl,72,880 if L.v else 1700))
     if tag: tx(d,L.cx,y+(70 if L.v else 66),tag,fit(tag,36,900),SUB)
 def card(im,cx,cy,w,h,s,sub=None,c=INK,out=0,u=1):
-    d=ImageDraw.Draw(im);w2=w*max(.03,abs(math.cos((1-ease(u))*math.pi/2)));d.rounded_rectangle((cx-w2/2+8,cy-h/2+10,cx+w2/2+8,cy+h/2+10),28,fill='#D9D1BC');d.rounded_rectangle((cx-w2/2,cy-h/2,cx+w2/2,cy+h/2),28,fill='white',outline=c,width=7)
-    if u>.35: tx(d,cx,cy-(h*.12 if sub else 0),s,fit(s,int(h*.34),w-60),c);sub and tx(d,cx,cy+h*.24,sub,fit(sub,int(h*.13),w-60),SUB)
-    if out>0: cross(im,cx,cy,min(w,h)*.36,out)
+    e=ease(u);cy+=26*(1-e);k=1 if out<=0 else 1-.62*min(1,out);mix=lambda a,b,q:tuple(int(x+(y-x)*q) for x,y in zip(a,b));bx=[int(v) for v in(cx-w/2,cy-h/2,cx+w/2,cy+h/2)];p=50
+    q=shade(int(w),int(h));im.paste((40,54,84),(bx[0]-p,bx[1]-p+10),q.point(lambda v:int(v*e)));d=ImageDraw.Draw(im);d.rounded_rectangle(bx,26,fill='white');d.rounded_rectangle((cx-36,cy-h*.32,cx+36,cy-h*.32+6),3,fill=c if c!=INK else GOLD)
+    f=fit(s,int(h*.27),w-70);tx(d,cx,cy+(-h*.03 if sub else h*.03),s,f,mix((255,255,255),c,k*e));sub and tx(d,cx,cy+h*.24,sub,fit(sub,int(h*.11),w-60),SUB)
+    if out>0: l=F(f).getlength(s)/2+26;d.line((cx-l,cy+h*.035,cx-l+2*l*min(1,out),cy+h*.035),fill=H,width=7)
+@functools.lru_cache(None)
+def shade(w,h):
+    a=np.zeros((h+100,w+100),np.float32);a[50:50+h,50:50+w]=70;return Image.fromarray(cv2.GaussianBlur(a,(0,0),16).astype(np.uint8))
 def suspect(L,s,num,out=0,u=1,big=None):
     im=L.cv();d=ImageDraw.Draw(im);tx(d,L.cx,300 if L.v else 100,f'용의자 {num}',70,SUB);card(im,L.cx,800 if L.v else (430 if big else 480),760,430,s,None,INK,out,u)
     if big and u>=1: tx(ImageDraw.Draw(im),L.cx,770,big,fit(big,84,1700),GOLD)
     return im
 def bars(L,ttl,tag,items,us,mx=100,line=None,note=None):
     """items=[(이름,값,색,표시)] us=각 막대 0~1"""
-    im=L.cv();d=ImageDraw.Draw(im);head(L,d,ttl,tag);n=len(items);x0,x1=(90,930) if L.v else (260,1660);yb=1230 if L.v else 800;yt=470 if L.v else 230;st=(x1-x0)/n;bw=min(230,st*.62)
-    if line: y=yb-(yb-yt)*line/mx;d.line((x0-40,y,x1+40,y),fill='#A79F8B',width=4);tx(d,x1+52,y,str(line),40,SUB,'lm') if not L.v else None
-    d.line((x0-40,yb,x1+40,yb),fill=INK,width=5)
+    im=L.cv();d=ImageDraw.Draw(im);head(L,d,ttl,tag);n=len(items);x0,x1=(90,930) if L.v else (260,1660);yb=1230 if L.v else 800;yt=470 if L.v else 230;st=(x1-x0)/n;bw=min(150,st*.46)
+    if line: y=yb-(yb-yt)*line/mx;d.line((x0-40,y,x1+40,y),fill='#C3CBD8',width=2);tx(d,x1+52,y,str(line),40,SUB,'lm') if not L.v else None
+    d.line((x0-40,yb,x1+40,yb),fill='#C3CBD8',width=3)
     for i,(nm,q,c,lb) in enumerate(items):
         x=x0+st*(i+.5);u=ease(us[i]);h=(yb-yt)*q/mx*u
-        if u>0: d.rounded_rectangle((x-bw/2,yb-h,x+bw/2,yb),14,fill=c);d.rectangle((x-bw/2,yb-min(h,20),x+bw/2,yb),fill=c);tx(d,x,yb-h-52,lb if u>.98 else str(round(q*u)),84,c,'mm',10,BG)
+        if u>0: d.rounded_rectangle((x-bw/2,yb-h,x+bw/2,yb),10,fill=c);d.rectangle((x-bw/2,yb-min(h,14),x+bw/2,yb),fill=c);tx(d,x,yb-h-52,lb if u>.98 else str(round(q*u)),76,c if c!=MID else INK,'mm',10,BG)
         for j,p in enumerate(nm.split('|')): tx(d,x,yb+44+j*48,p,fit(p,42,st-10),INK)
     if note: tx(d,L.cx,yb+(150 if L.v else 105) if not any('|' in i[0] for i in items) else yb+(180 if L.v else 125),note,fit(note,54,880 if L.v else 1700),GOLD)
     return im
@@ -171,17 +218,17 @@ def classes(L,g,w,hi=False,dim=1):
     for i,c in enumerate(CN):
         u=ease(g*2.2-i*.13);a=ABA[i]+(WSA[i]-ABA[i])*e;h=ABH[i]+(WSH[i]-ABH[i])*e
         if L.v:
-            y=468+i*95;X=lambda v:300+(v-20)*10.4;tx(d,270,y,c,44,INK,'rm');d.line((X(20),y,X(80),y),fill='#DDD5C0',width=6);p=((X(20+(a-20)*u),y),(X(20+(h-20)*u),y));r=30;f=32
+            y=468+i*95;X=lambda v:300+(v-20)*10.4;tx(d,270,y,c,44,INK,'rm');d.line((X(20),y,X(80),y),fill='#DCE2EB',width=6);p=((X(20+(a-20)*u),y),(X(20+(h-20)*u),y));r=30;f=32
         else:
-            x=235+i*182;Y=lambda v:790-(v-20)*9.6;tx(d,x,845,c,44);d.line((x,Y(20),x,Y(80)),fill='#DDD5C0',width=6);p=((x,Y(20+(a-20)*u)),(x,Y(20+(h-20)*u)));r=40;f=42
+            x=235+i*182;Y=lambda v:790-(v-20)*9.6;tx(d,x,832,c,42);d.line((x,Y(20),x,Y(80)),fill='#DCE2EB',width=6);p=((x,Y(20+(a-20)*u)),(x,Y(20+(h-20)*u)));r=40;f=42
         if u<=0: continue
-        d.line(p,fill='#B9B09A',width=10)
+        d.line(p,fill='#B4BFD0',width=10)
         for (x,y),v,c2 in((p[0],a,B),(p[1],h,H)):
-            on=hi and((i==0 and c2==B)or(i==8 and c2==H));q=r+(14 if on else 0);d.ellipse((x-q,y-q,x+q,y+q),fill=c2,outline=GOLD if on else 'white',width=9 if on else 4);tx(d,x,y,f'{v:.0f}' if v!=69.5 else '70',f+(12 if on else 0),'white')
-    y=1345 if L.v else 895;o=170;tx(d,L.cx-o,y,'● 얼라이언스' if not L.v else '● 얼라',42,B);tx(d,L.cx+o,y,'● 호드',42,H);return im
+            on=hi and((i==0 and c2==B)or(i==8 and c2==H));q=r+(14 if on else 0);d.ellipse((x-q,y-q,x+q,y+q),fill=c2,outline=INK if on else 'white',width=5 if on else 3);tx(d,x,y,f'{v:.0f}' if v!=69.5 else '70',f+(12 if on else 0),'white')
+    y=1345 if L.v else 903;o=170;tx(d,L.cx-o,y,'● 얼라이언스' if not L.v else '● 얼라',42,B);tx(d,L.cx+o,y,'● 호드',42,H);return im
 RC=(('전사',34.0,37.1),('성기사',58.4,65.3),('도적',44.1,48.4),('사제',55.2,59.3),('마법사',29.4,32.6),('흑마법사',50.0,56.3))
 def races(L,us,note=None,sel=None):
-    im=L.cv();d=ImageDraw.Draw(im);head(L,d,'1대1 결투 승률','60레벨, 같은 직업끼리 비교, 10월 30일~12월 28일');R=[RC[i] for i in sel] if sel else RC;n=len(R);x0,x1=(60,960) if L.v else (190,1730);yb=1200 if L.v else 770;yt=460 if L.v else 210;st=(x1-x0)/n;bw=min(150,st*.36);d.line((x0-20,yb,x1+20,yb),fill=INK,width=5)
+    im=L.cv();d=ImageDraw.Draw(im);head(L,d,'1대1 결투 승률','60레벨, 같은 직업끼리 비교, 10월 30일~12월 28일');R=[RC[i] for i in sel] if sel else RC;n=len(R);x0,x1=(60,960) if L.v else (190,1730);yb=1200 if L.v else 770;yt=460 if L.v else 210;st=(x1-x0)/n;bw=min(104,st*.3);d.line((x0-20,yb,x1+20,yb),fill='#C3CBD8',width=3)
     for i,(c,a,h) in enumerate(R):
         x=x0+st*(i+.5);tx(d,x,yb+44,c,fit(c,46,st-8));u=ease(us*1.6-i*.12)
         for k,(v,c2) in enumerate(((a,B),(h,H))):
@@ -190,17 +237,16 @@ def races(L,us,note=None,sel=None):
     y=yb+(108 if L.v else 112);tx(d,L.cx-150,y,'● 인간',44,B);tx(d,L.cx+150,y,'● 언데드',44,H)
     if note: tx(d,x1 if not L.v else L.cx,y if not L.v else 380+20,note,60,GOLD,'rm' if not L.v else 'mm')
     return im
-def mapside(L,m,fn):
-    im=L.cv();im.paste(m.resize((930,930)),(0,0));fn(ImageDraw.Draw(im),985,890);return im
+def mapside(m,fn,names=5,gates=True):
+    im=m.pil(names,gates) if isinstance(m,Mp) else m;fn(ImageDraw.Draw(im),1210,620);return im
 def routes(L,k,u,big):
-    m=base().copy();d=ImageDraw.Draw(m);flags(d);a,h=big
-    trail(d,'GA',k,u,B);trail(d,'GH',k,u,H)
+    m=Mp('side');[m.node(q) for q in N];a,h=big;trail(m,'GA',k,u,B);trail(m,'GH',k,u,H)
     def f(d,X,W):
-        tx(d,X,110,'문에서 '+NM[k][0]+'까지',72,INK,'lm')
-        for y,n,v,c in((330,'얼라이언스',a,B),(560,'호드',h,H)):
-            w=v==min(a,h) and abs(a-h)>10 and u>=1;d.rounded_rectangle((X,y-95,X+W,y+95),26,fill='white',outline=c if w else None,width=9);tx(d,X+40,y,n,56,c,'lm');tx(d,X+W-40,y,f'{round(v*u)}야드',92,c,'rm')
-        if u>=1: g=a-h;s='거의 똑같다' if abs(g)<10 else ('호드' if g>0 else '얼라이언스')+f'가 {abs(g)}야드 가깝다';tx(d,X+W/2,780,s,fit(s,72,W),GOLD)
-    return mapside(L,m,f)
+        tx(d,X,170,'문에서',38,SUB,'lm');tx(d,X,240,NM[k][0]+'까지',76,INK,'lm')
+        for y,n,v,c in((430,'얼라이언스',a,B),(620,'호드',h,H)):
+            d.rounded_rectangle((X,y-62,X+8,y+62),4,fill=c);tx(d,X+36,y-38,n,36,SUB,'lm');tx(d,X+36,y+26,f'{round(v*u)}',92,INK,'lm');tx(d,X+50+F(92).getlength(str(round(v*u))),y+38,'야드',40,SUB,'lm')
+        if u>=1: g=a-h;s='거의 똑같다' if abs(g)<10 else ('호드' if g>0 else '얼라이언스')+f'가 {abs(g)}야드 가깝다';tx(d,X,790,s,fit(s,54,W),H if g>10 else B if g<-10 else INK,'lm')
+    return mapside(m,f)
 class Clip:
     def __init__(s,L,f,ss,crop,eq='brightness=0.05:gamma=1.25:saturation=1.1',dur=15):
         x,y,w,h=crop;s.L=L;s.n=L.W*L.H*3;vf=f'crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},scale={L.W}:{L.H}:force_original_aspect_ratio=increase:flags=lanczos,crop={L.W}:{L.H},eq={eq},fps=30';s.p=subprocess.Popen(['ffmpeg','-loglevel','error','-ss',str(ss),'-t',str(dur+1),'-i',CL+f,'-vf',vf,'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE);s.last=None
@@ -210,11 +256,11 @@ class Clip:
         return Image.frombytes('RGB',(s.L.W,s.L.H),s.last)
 WIDE=(.0,.13,1,.735);ZQ=(.2,.08,.54,.54);WG=(.25,.1,.58,.58);BFA,FOR,TRL,ZIQ,WSG='jSJr3dXZfcg_00000_00430.mp4','xXaXYxcbA6A_00001_00352.mp4','uQuKE0KDgiM_00001_00258.mp4','KRchNwY0PY0.mp4','kYbdyGwNhxY.mp4'
 CLIPS={'c1a':(BFA,41,WIDE),'c1b':(BFA,78,WIDE),'c1c':(BFA,229,WIDE),'r4':(WSG,36,WG,'brightness=0.1:gamma=1.6:saturation=1.15'),'b4':(ZIQ,416,ZQ),'z4':(ZIQ,30,ZQ),'e3':(ZIQ,300,ZQ),'e6':(FOR,86,WIDE),'p6':(FOR,86,WIDE)}
-STK=dict(st=9,sc=(20,20,28))
+STK=dict(sc='shadow')
 def big78(L,im,t):
     d=ImageDraw.Draw(im);u=ease(t/.5);y=760 if L.v else 440;f=int((210 if L.v else 300)*(.7+.3*u));o=210 if L.v else 370
-    for x,s,q,c in((L.cx-o,'호드',78,(255,84,70)),(L.cx+o,'얼라' if L.v else '얼라이언스',22,(110,170,255))): tx(d,x,y,str(q),f,c,'mm',14,'white');tx(d,x,y-(170 if L.v else 230),s,80,'white',**STK)
-    tx(d,L.cx,y,':',f,'white',**STK);pill(d,L.cx,y+(200 if L.v else 235),'한국 60레벨 아라시, 12월 30일',44,(255,255,255),INK)
+    for x,s,q,c in((L.cx-o,'호드',78,(255,255,255)),(L.cx+o,'얼라' if L.v else '얼라이언스',22,(255,255,255))): tx(d,x,y,str(q),f,c,**STK);tx(d,x,y-(150 if L.v else 205),s,60,'white',**STK);w2=70;yy=y+(115 if L.v else 160);d.rounded_rectangle((x-w2,yy,x+w2,yy+9),4,fill=H if s=='호드' else B)
+    tx(d,L.cx,y,':',f,'white',**STK);pill(d,L.cx,y+(200 if L.v else 235),'한국 60레벨 아라시, 12월 30일',42)
 def scene(L,k,t,D,w,vt,clip):
     """k 장면, t 장면 시간, D 길이, w(글자조각)=그 말이 나오는 시각"""
     g=lambda s,l=.5,b=0:min(1,max(0,(t-w(s)-b)/l))
@@ -226,9 +272,8 @@ def scene(L,k,t,D,w,vt,clip):
             u=g(q,.35)
             if u>0: card(im,x,690,430,330,s+'?',u=u)
         return im
-    if k=='c1d': return sim(L,12,max(0,t-3.2)*5.5,vt,5 if t>3.4 else 0)
-    if k=='c1e':
-        im=sim(L,12,max(0,w.pd-3.2)*5.5,vt,0);im=Image.blend(im,Image.new('RGB',im.size,'white'),.45);tx(ImageDraw.Draw(im),960,450,'결과는?',int(150+60*ease(t/.4)),H,'mm',16);return im
+    if k in('c1d','c1e'):
+        q=t if k=='c1d' else t+w.pd;return sim(L,12,max(0,q-4.2)*6,vt,lat=min(1,max(0,(4.2-q)/1.2)))
     if k=='s1': return suspect(L,'실력',1,0,t/.6,'캐릭터 3만 5천여 개의 전장 기록' if t>w('캐릭터') else None)
     if k=='s2':
         im=L.cv();d=ImageDraw.Draw(im);head(L,d,'전쟁노래 킬과 데스 성적','미국, 60레벨, 두 전장을 25판 이상씩 한 캐릭터');r=random.Random(5);u=g('상위',.8);yl=390
@@ -241,8 +286,8 @@ def scene(L,k,t,D,w,vt,clip):
         im=L.cv();card(im,510,800,700,460,'실력 탓?',None,INK,0,t/.4);return im
     if k in('s3','s4','k1'):
         al=k!='s4';I=[('전쟁노래',63,B,'63%'),('아라시',50,B,'50%')];J2=[('전쟁노래',56,H,'56%'),('아라시',65,H,'65%')];TG='미국, 60레벨, 12월 2~6일'
-        if k=='k1': im=bars(L,'실력 탓?',TG+', 얼라 상위권',I,[g('전쟁노래',.5,-.3),g('50',.5,-.3)]);g('50',.1,.4)>=1 and pill(ImageDraw.Draw(im),510,262,'개인 실력만으론 설명 안 됨',50,H);return im
-        q=I+J2;u=[g('얼라이언스',.8,.2),g('50')]+[0,0] if k=='s3' else [1,1,g('56',.4,-.3),g('65',.4,-.3)];im=bars(L,'같은 사람들의 승률',TG+', 성적 상위 3분의 1',q,u,85);d=ImageDraw.Draw(im);tx(d,610,890,'얼라이언스 상위권',46,B);k=='s4' and tx(d,1310,890,'호드 상위권',46,H);return im
+        if k=='k1': im=bars(L,'실력 탓?',TG+', 얼라 상위권',I,[g('전쟁노래',.5,-.3),g('50',.5,-.3)]);g('50',.1,.4)>=1 and pill(ImageDraw.Draw(im),510,262,'개인 실력만으론 설명 안 됨',50,H,'white');return im
+        q=I+J2;u=[g('얼라이언스',.8,.2),g('50')]+[0,0] if k=='s3' else [1,1,g('56',.4,-.3),g('65',.4,-.3)];im=bars(L,'같은 사람들의 승률',TG+', 성적 상위 3분의 1',q,u,85);d=ImageDraw.Draw(im);tx(d,610,900,'얼라이언스 상위권',46,B);k=='s4' and tx(d,1310,900,'호드 상위권',46,H);return im
     if k=='s5': return bars(L,'아라시 승률','미국, 60레벨, 12월 2~6일',[('얼라이언스|상위 3분의 1',50,B,'50%'),('호드|하위 3분의 1',57,H,'약 57%')],[g('얼라이언스 상위',.5),g('호드 하위',.5)],75)
     if k=='s6': return suspect(L,'실력',1,g('설명이',.5))
     if k=='j1': return suspect(L,'직업',2,0,t/.6,'60레벨 캐릭터 약 2만 9천 개' if t>w('60레벨') else None)
@@ -251,7 +296,7 @@ def scene(L,k,t,D,w,vt,clip):
     if k=='j4': return classes(L,1,g('아홉',1.1))
     if k=='j5': return suspect(L,'직업',2,g('어렵',.5,-.3))
     if k=='k2':
-        im=classes(L,min(1,t/1.2+.2),g('전쟁노래',.9));g('전부 얼라',.1)>=1 and pill(ImageDraw.Draw(im),510,262,'전쟁노래에선 전부 얼라 우세',56,B);return im
+        im=classes(L,min(1,t/1.2+.2),g('전쟁노래',.9));g('전부 얼라',.1)>=1 and pill(ImageDraw.Draw(im),510,262,'전쟁노래에선 전부 얼라 우세',56,B,'white');return im
     if k=='r1': return suspect(L,'종족',3,0,t/.6,'대신, 1대1 결투 약 13만 6천 판' if t>w('대신') else None)
     if k=='r2' and t<w('같은 도적'):
         im=L.cv();d=ImageDraw.Draw(im);tx(d,960,130,'진영마다 가장 많은 종족',84)
@@ -259,10 +304,10 @@ def scene(L,k,t,D,w,vt,clip):
         return im
     if k=='r2': return races(L,g('같은 도적',.8),None,(2,3))
     if k=='r3': return races(L,min(1,t/1),'차이 3~7점' if t>w('차이는') else None)
-    if k=='k3': im=races(L,min(1,t/1),None);t>w('조금') and pill(ImageDraw.Draw(im),510,262,'차이 3~7점, 이것만으론 부족',54,H);return im
+    if k=='k3': im=races(L,min(1,t/1),None);t>w('조금') and pill(ImageDraw.Draw(im),510,262,'차이 3~7점, 이것만으론 부족',54,H,'white');return im
     if k=='r4':
         im=clip.get();d=ImageDraw.Draw(im)
-        if t>w('전쟁노래'): pill(d,960,330,'전쟁노래 협곡',70,(255,255,255),INK);tx(d,960,520,'얼라이언스 승률 61%',130,(120,180,255),'mm',12,'white');pill(d,960,680,'미국·유럽, 60레벨, 12월 29일',42,(255,255,255),SUB)
+        if t>w('전쟁노래'): tx(d,960,350,'전쟁노래 협곡',64,'white',**STK);tx(d,960,500,'얼라이언스 승률 61%',128,'white',**STK);pill(d,960,650,'미국·유럽, 60레벨, 12월 29일',42)
         return im
     if k=='r5':
         im=L.cv();tx(ImageDraw.Draw(im),960,110,'셋 다 아니라면?',84)
@@ -272,52 +317,45 @@ def scene(L,k,t,D,w,vt,clip):
         im=L.cv();tx(ImageDraw.Draw(im),960,110,'남은 용의자',76,SUB);card(im,960,480,760,430,'전장',None,GOLD,0,t/.6);return im
     if k in('b1','b2','b3'):
         u=[0]*4 if k=='b1' else [g('전쟁노래'),g('알터랙'),0,0] if k=='b2' else [1,1,g('검은창'),g('아라시')]
-        return bars(L,'전장별 호드 승률','한국, 60레벨, 12월 30일',[('전쟁노래 협곡',45,(214,150,60),'45%'),('알터랙 계곡',52,(214,150,60),'52%'),('검은창 군도',75,H,'75%'),('아라시 분지',78,H,'78%')],u,95,50)
+        return bars(L,'전장별 호드 승률','한국, 60레벨, 12월 30일',[('전쟁노래 협곡',45,MID,'45%'),('알터랙 계곡',52,MID,'52%'),('검은창 군도',75,H,'75%'),('아라시 분지',78,H,'78%')],u,95,50)
     if k=='b4':
         im=clip.get();u=g('아라시',.4)
         if u>0: tx(ImageDraw.Draw(im),960,440,'아라시 분지',int(120+50*ease(u)),'white',**STK)
         return im
     if k=='m1':
-        n=(t>w('마구간'))+(t>w('농장'))+(t>w('대장간'))+(t>w('제재소'))+(t>w('금광'));m=base(n).copy();d=ImageDraw.Draw(m)
+        n=(t>w('마구간'))+(t>w('농장'))+(t>w('대장간'))+(t>w('제재소'))+(t>w('금광'));m=Mp('side')
         for i,q in enumerate(('ST','FA','BS','LM','GM')):
-            if i<n: flag(d,*T(AB[q]),NEU,26)
+            if i<n: m.node(q,(0,1,None,None,None)[i])
         def f(d,X,W):
-            tx(d,X,110,'거점 다섯 곳',80,INK,'lm')
+            tx(d,X,170,'거점 다섯 곳',76,INK,'lm')
             for i,(a,b,c) in enumerate((('마구간','얼라이언스 앞',B),('농장','호드 앞',H),('대장간','한가운데',INK),('제재소','왼쪽 아래',INK),('금광','오른쪽 위',INK))):
-                if i<n: y=250+i*135;d.rounded_rectangle((X,y-56,X+W,y+56),20,fill='white');tx(d,X+36,y,a,60,c,'lm');tx(d,X+W-36,y,b,48,SUB,'rm')
-        return mapside(L,m,f)
+                if i<n: y=310+i*112;tx(d,X,y,a,54,c,'lm');tx(d,X+W,y,b,40,SUB,'rm');d.line((X,y+54,X+W,y+54),fill='#D3DAE5',width=2)
+        return mapside(m,f,n)
     if k=='m2':
-        m=base().copy();d=ImageDraw.Draw(m);u=ease(t/max(1.5,D-.4))
-        for q in('BS','LM','GM'): trail(d,'GA',q,u,B,9);trail(d,'GH',q,u,H,9)
-        flags(d);return mapside(L,m,lambda d,X,W:(tx(d,X+W/2,330,'문에서 깃발까지',84),tx(d,X+W/2,480,'실제 지형 위에서 잰 거리',62,GOLD),tx(d,X+W/2,590,'오차 10~15야드(추정)',44,SUB)))
+        m=Mp('side');[m.node(q) for q in N];u=ease(t/max(1.5,D-.4))
+        for q in('BS','LM','GM'): trail(m,'GA',q,u,B);trail(m,'GH',q,u,H)
+        return mapside(m,lambda d,X,W:(tx(d,X,360,'문에서',76,INK,'lm'),tx(d,X,455,'깃발까지',76,INK,'lm'),tx(d,X,570,'실제 지형 위에서 측정',42,GOLD,'lm'),tx(d,X,630,'오차 10~15야드(추정)',36,SUB,'lm')))
     if k=='m3': return routes(L,'BS',ease(t/2.6),(503,467))
     if k=='m4': return routes(L,'LM',ease((t-1)/2.6),(486,522))
     if k=='m5': return routes(L,'GM',ease(t/1.6),(466,474))
     if k=='m6':
-        im=L.cv();d=ImageDraw.Draw(im);tx(d,960,110,'하나씩 나눠 가졌다',84);a=.22*math.sin(t*3)*math.exp(-t*1.1);x,y=960,330;c,s=math.cos(a)*460,math.sin(a)*460;d.polygon([(960,320),(900,820),(1020,820)],fill='#8C8370');d.line((x-c,y-s,x+c,y+s),fill=INK,width=20)
+        im=L.cv();d=ImageDraw.Draw(im);tx(d,960,110,'하나씩 나눠 가졌다',84);a=.22*math.sin(t*3)*math.exp(-t*1.1);x,y=960,330;c,s=math.cos(a)*460,math.sin(a)*460;d.polygon([(960,320),(900,820),(1020,820)],fill='#A9B4C6');d.line((x-c,y-s,x+c,y+s),fill=INK,width=20)
         for q,n,sub,cc in((-1,'제재소','얼라이언스가 가깝다',B),(1,'대장간','호드가 가깝다',H)): X,Y=x+q*c,y+q*s;d.line((X,Y,X,Y+130),fill=INK,width=6);d.rounded_rectangle((X-280,Y+130,X+280,Y+340),28,fill=cc);tx(d,X,Y+205,n,84,'white');tx(d,X,Y+290,sub,46,'white')
         return im
     if k=='m7':
-        tm=min(37.5,(t-.2)/max(1,D-1.4)*37.5);tm=max(0,tm);m=base().copy();d=ImageDraw.Draw(m);flags(d);ua,uh=min(1,tm*14/503.1),min(1,tm*14/467.3);trail(d,'GA','BS',ua,B);trail(d,'GH','BS',uh,H)
-        def f(d,X,W):
-            tx(d,X+W/2,130,'대장간 도착 시간 차이',70);q=max(0,min(2.6,tm-467.3/14));tx(d,X+W/2,430,f'{q:.1f}초',230,H if q>0 else SUB);tx(d,X+W/2,640,'빠른 탈것 기준 계산값',50,SUB)
-            if q>0: tx(d,X+W/2,770,'호드가 먼저 도착',72,H)
-        return mapside(L,m,f)
+        tm=min(37.5,(t-.2)/max(1,D-1.4)*37.5);tm=max(0,tm);m=Mp('side');[m.node(q) for q in N];ua,uh=min(1,tm*14/503.1),min(1,tm*14/467.3);trail(m,'GA','BS',ua,B);trail(m,'GH','BS',uh,H);q=max(0,min(2.6,tm-467.3/14))
+        return mapside(m,lambda d,X,W:(tx(d,X,240,'대장간 도착 시간 차이',46,SUB,'lm'),tx(d,X-8,430,f'{q:.1f}초',210,H if q>0 else MID,'lm'),tx(d,X,590,'빠른 탈것 기준 계산값',38,SUB,'lm'),q>0 and tx(d,X,700,'호드가 먼저 도착',58,INK,'lm')))
     SIM={'x1':(8,0,0),'x2':(8,0,45),'x3':(8,45,320),'y1':(12,0,33.5),'y2':(12,33.5,41),'y3':(12,41,82),'y4':(12,82,138),'y5':(12,138,450)}
-    if k=='x1':
-        im=sim(L,8,0,vt,0);d=ImageDraw.Draw(im)
-        for i,q in enumerate(('실력','직업','종족')):
-            if t>w(q): pill(d,465,310+i*150,q+' 똑같음',70,'white',INK)
-        return im
-    if k in SIM: n,a,b=SIM[k];return sim(L,n,a+(b-a)*t/D,vt,(b-a)/D,k=='y4' and t>w('대장간을'))
+    if k=='x1': return sim(L,8,0,vt,lat=min(1,max(.001,(D-.2-t)/1.3)))
+    if k in SIM: n,a,b=SIM[k];return sim(L,n,a+(b-a)*t/D,vt,k=='y4' and t>w('대장간을'))
     if k in('x4','y6'):
         n,a=(8,320) if k=='x4' else (12,450);E=trace(n)[-1][0];q=w.pre+(.1 if k=='x4' else 0)
-        if t<q: return sim(L,n,a+(E-a)*t/q,vt,(E-a)/q)
+        if t<q: return sim(L,n,a+(E-a)*t/q,vt)
         if k=='y6' and t>=w('천 판')-.1: return tally(L,12,(t-w('천 판')+.1)/2.6)
-        return sim(L,n,E,vt,0,0,1)
+        return sim(L,n,E,vt,win=max(.01,((t-q)*.75)%1))
     if k=='x5': return tally(L,8,(t-.2)/3.2)
-    if k=='y7': return bars(L,'대장간에 몰리면, 호드 승률','전사 15 대 15 가상 실험, 각 1,000판',[('나눠 가기|대장간 8명',40,(214,150,60),'40%'),('몰려가기|대장간 12명',83,H,'83%')],[g('실력',.6,.1),g('83',.5,-.6)],105,50)
-    if k=='z1': return bars(L,'호드 승률','실제 기록은 한국 60레벨, 12월 30일',[('실제 기록|한국 서버',78,H,'78'),('가상 실험|대장간 12명씩',83,(214,150,60),'83')],[g('실제',.5),g('83',.5,-.5)],105,50)
+    if k=='y7': return bars(L,'대장간에 몰리면, 호드 승률','전사 15 대 15 가상 실험, 각 1,000판',[('나눠 가기|대장간 8명',40,MID,'40%'),('몰려가기|대장간 12명',83,H,'83%')],[g('실력',.6,.1),g('83',.5,-.6)],105,50)
+    if k=='z1': return bars(L,'호드 승률','실제 기록은 한국 60레벨, 12월 30일',[('실제 기록|한국 서버',78,H,'78'),('가상 실험|대장간 12명씩',83,MID,'83')],[g('실제',.5),g('83',.5,-.5)],105,50)
     if k=='z2':
         im=L.cv();d=ImageDraw.Draw(im);tx(d,960,100,'아직 확인하지 못한 것',84)
         for i,(a,q,n,c) in enumerate((('실험에서 대장간에 간 인원','실제 경기',12,H),('공략 글이 권하는 인원','공략',9,GOLD))):
@@ -328,10 +366,10 @@ def scene(L,k,t,D,w,vt,clip):
         if t>w('팀 조직력'): y=700;d.rounded_rectangle((200,y-85,1720,y+85),26,fill='white');tx(d,250,y,'팀 조직력의 차이',50,INK,'lm');tx(d,1680,y,'따로 떼어 보지 못함',58,H,'rm')
         return im
     if k=='z3':
-        m=ds().copy();return mapside(L,m,lambda d,X,W:(tx(d,X,120,'검은창 군도',84,INK,'lm'),tx(d,X,290,'한가운데까지 거리',52,SUB,'lm'),tx(d,X,380,'얼라이언스 300야드',72,B,'lm'),tx(d,X,475,'호드 314야드',72,H,'lm'),t>w('호드가 75') and (tx(d,X,630,'그런데 호드 승률',52,SUB,'lm'),tx(d,X,770,'75%  ?',170,H,'lm'))))
+        return mapside(ds().copy(),lambda d,X,W:(tx(d,X,170,'검은창 군도',76,INK,'lm'),tx(d,X,310,'한가운데까지 거리',38,SUB,'lm'),tx(d,X,385,'얼라이언스 300야드',58,B,'lm'),tx(d,X,465,'호드 314야드',58,H,'lm'),t>w('호드가 75') and (tx(d,X,620,'그런데 호드 승률',38,SUB,'lm'),tx(d,X,740,'75%?',160,INK,'lm'))))
     if k=='z4':
         im=clip.get()
-        if t>w('대장간으로'): d=ImageDraw.Draw(im);tx(d,960,420,'대장간으로 몰릴수록',110,'white',**STK);t>w('얼라이언스') and tx(d,960,570,'얼라이언스가 불리',130,(255,226,90),**STK)
+        if t>w('대장간으로'): d=ImageDraw.Draw(im);tx(d,960,420,'대장간으로 몰릴수록',110,'white',**STK);t>w('얼라이언스') and tx(d,960,570,'얼라이언스가 불리',130,'white',**STK)
         return im
     if k=='e1':
         im=L.cv();d=ImageDraw.Draw(im);tx(d,960,90,'배치를 서로 다르게',84)
@@ -339,42 +377,40 @@ def scene(L,k,t,D,w,vt,clip):
             if t>w(q): tx(d,250,y-30,n,64,c,'lm');boxes(d,250,y+20,al,1420,c,180,46)
         return im
     if k=='e2':
-        if t<w('대장간을'): return tally(L,0,(t-.1)/2,'호드 12명 대장간 vs 얼라이언스 나눠 가기')
+        if t<w('대장간을'): return tally(L,0,(t-.1)/2)
         k='e4'
     if k=='e4':
-        m=base().copy();d=ImageDraw.Draw(m);own={'BS':H,'FA':H,'ST':B,'LM':B,'GM':B}
-        for q in('ST','LM','GM'): x,y=T(AB[q]);r=44+7*math.sin(vt*5);d.ellipse((x-r,y-r,x+r,y+r),outline=B,width=9)
-        flags(d,own);return mapside(L,m,lambda d,X,W:(tx(d,X+W/2,200,'얼라이언스가 지킬 곳',72),[(d.rounded_rectangle((X+80,310+i*170,X+W-80,450+i*170),28,fill=B),tx(d,X+W/2,380+i*170,s,86,'white')) for i,s in enumerate(('마구간','제재소','금광'))]))
+        m=Mp('side');[m.node(q,o) for q,o in(('BS',1),('FA',1),('ST',0),('LM',0),('GM',0))]
+        for q in('ST','LM','GM'): x,y=m.P(AB[q]);z=(vt*.8)%1;m.circ(x,y,20+40*z,B,4,1-z)
+        return mapside(m,lambda d,X,W:(tx(d,X,250,'얼라이언스가 지킬 곳',46,SUB,'lm'),[(d.rounded_rectangle((X,345+i*140,X+8,435+i*140),4,fill=B),tx(d,X+40,390+i*140,s,84,INK,'lm')) for i,s in enumerate(('마구간','제재소','금광'))]))
     if k in('e5','p5'):
-        m=base().copy();d=ImageDraw.Draw(m);flags(d);x,y=T(AB['BS']);n=int(min(1,max(0,(t-w('대장간에'))/2))*9)
-        for j in range(n): a,b=slot(0,j);d.ellipse((x+a-14,y+b-14,x+a+14,y+b+14),fill=B,outline='white',width=3)
-        r=150;d.ellipse((x-r,y-r,x+r,y+r),outline=(255,206,40),width=10)
+        m=Mp('tall' if L.v else 'side');[m.node(q) for q in N];n=int(min(1,max(0,(t-w('대장간에'))/2))*9);x,y=m.P(AB['BS']);z=(vt*.7)%1;m.circ(x,y,40+70*z,GOLD,4,1-z)
+        for j in range(n): a,b=slot(0,j);m.dot(*m.P((AB['BS'][0]+a,AB['BS'][1]+b)),B,9)
         if L.v:
-            im=L.cv();im.paste(m.resize((900,900)),(60,400));d=ImageDraw.Draw(im);tx(d,510,280,'오늘 대장간에',64);tx(d,510,355,f'{n}명?' if n else '몇 명?',74,H);return im
-        return mapside(L,m,lambda d,X,W:(tx(d,X+W/2,300,'우리 팀은 대장간에',80),tx(d,X+W/2,530,f'{n}명?' if n else '몇 명?',210,H)))
+            im=m.pil();d=ImageDraw.Draw(im);d.rounded_rectangle((180,250,840,430),30,fill='white');tx(d,510,300,'오늘 대장간에',40,SUB);tx(d,510,372,f'{n}명?' if n else '몇 명?',76,GOLD);return im
+        return mapside(m,lambda d,X,W:(tx(d,X,350,'우리 팀은 대장간에',46,SUB,'lm'),tx(d,X-6,500,f'{n}명?' if n else '몇 명?',180,GOLD,'lm')))
     if k in('e6','p6'):
         im=clip.get();d=ImageDraw.Draw(im);y=800 if L.v else 400;s='팔로우' if L.v else '구독'
         if L.v or t<w('구독'): 
             if not L.v: tx(d,960,y,'대장간에 몇 명 갔나요?',130,'white',**STK);return im
-        pill(d,L.cx,y,s,150,H,px=80,py=30);tx(d,L.cx,y+190,'더 다양한 소식 만나 보세요' if L.v else '더 다양한 게임 이야기',68,'white',**STK);return im
-    if k=='p1': return sim(L,8,0,vt,0)
+        pill(d,L.cx,y,s,120,H,'white',px=70,py=24);tx(d,L.cx,y+190,'더 다양한 소식 만나 보세요' if L.v else '더 다양한 게임 이야기',68,'white',**STK);return im
+    if k=='p1': return sim(L,8,0,vt,lat=min(1,max(.001,(D-.1-t)/1.1)))
     if k=='p2':
         q=w('천 판')-.1;E=trace(8)[-1][0]
-        if t<q: u=t/q;return sim(L,8,E*u**2.2,vt,E/q*2.2*u**1.2)
-        return tally(L,8,(t-q)/1.8,'나눠 가면')
-    if k=='p3': return sim(L,12,41*t/D,vt,41/D)
+        return sim(L,8,E*(t/q)**2.2,vt) if t<q else tally(L,8,(t-q)/1.8)
+    if k=='p3': return sim(L,12,41*t/D,vt)
     if k=='p4':
         q=w('호드, 830')-.1;E=trace(12)[-1][0]
-        if t<q: u=t/q;return sim(L,12,41+(E-41)*u**2.6,vt,(E-41)/q*2.6*u**1.6,u<.4)
-        return tally(L,12,(t-q)/1.3,'대장간에 몰리면')
+        return sim(L,12,41+(E-41)*(t/q)**2.6,vt,t/q<.4) if t<q else tally(L,12,(t-q)/1.3)
     raise KeyError(k)
 @functools.lru_cache(None)
 def ds():
-    P=[DI[q] for q in('CO','TO','CA','RU','FL','gCO','gTO','gCA','gRU','gA','gH')];x0,x1,y0,y1=min(p[0] for p in P),max(p[0] for p in P),min(p[1] for p in P),max(p[1] for p in P);h=max(x1-x0,y1-y0)/2+60;cx,cy=(x0+x1)/2,(y0+y1)/2
-    m=bright(J+'/sim/mm_ds.png',tuple(map(int,(cx-h,cy-h,cx+h,cy+h))));d=ImageDraw.Draw(m)
-    for q in('CO','TO','CA','RU','FL'): flag(d,*[(a-b)*540/h for a,b in zip(DI[q],(cx-h,cy-h))],NEU,24)
-    for q,c,s in(('gA',B,'얼라 출발'),('gH',H,'호드 출발')): x,y=[(a-b)*540/h for a,b in zip(DI[q],(cx-h,cy-h))];d.ellipse((x-14,y-14,x+14,y+14),fill=c,outline='white',width=4);tx(d,min(960,max(120,x)),y-44,s,38,c,'mm',6)
-    return m
+    P=[DI[q] for q in('CO','TO','CA','RU','FL','gA','gH')];x0,x1,y0,y1=min(p[0] for p in P),max(p[0] for p in P),min(p[1] for p in P),max(p[1] for p in P);k=780/(y1-y0);v=(k,(x0+x1)/2-560/k,y0-70/k,1920,1080)
+    m=Mp('side',terrain(J+'/sim/mm_ds.png','side',*v));m.k,m.x0,m.y0=v[:3];[m.node(None,xy=m.P(DI[q])) for q in('CO','TO','CA','RU','FL')]
+    for q,c in(('gA',B),('gH',H)): m.dot(*m.P(DI[q]),c,11)
+    im=m.pil(None);d=ImageDraw.Draw(im)
+    for q,c,n,dy in(('gA',B,'얼라이언스',34),('gH',H,'호드',-34)): x,y=m.P(DI[q]);tx(d,x,y+dy,n,28,c,'mm',3)
+    return im
 # ---------- 자막·시간 ----------
 def chunks(s,mx):
     o=[]
@@ -395,22 +431,28 @@ def voice(p):
     w=wave.open(p);a=np.frombuffer(w.readframes(w.getnframes()),np.int16).reshape(-1,w.getnchannels()).mean(1)/32768;sr=w.getframerate();on=np.where(np.abs(a)>.012)[0];a=a[max(0,on[0]-int(.04*sr)):on[-1]+int(.1*sr)]
     if sr!=48000: a=np.interp(np.arange(0,len(a),sr/48000),np.arange(len(a)),a)
     return a.astype(np.float32)
+@functools.lru_cache(None)
 def plan(mode):
     Q=LL if mode=='long' else SS;o=[];t=0;vd=J.replace('-long','-'+mode)+'/voice/';pd=0
     for i,x in enumerate(Q):
         a=voice(vd+f'voice_{i+1:02d}.wav');v=len(a)/48000;pre=PRE.get(x[0],.12);D=round((pre+v+.22+POST.get(x[0],.1))*FPS)/FPS;o.append(dict(k=x[0],text=x[1],a=a,v=v,pre=pre,D=D,t=t,pd=pd));t+=D;pd=D
     return o
+@functools.lru_cache(200)
 def capimg(L,s):
-    f=fit(s,58 if L.v else 60,860 if L.v else 1700);w=F(f).getlength(s);h=f*1.25+30;im=Image.new('RGBA',(int(w+72),int(h)),(0,0,0,0));d=ImageDraw.Draw(im);d.rounded_rectangle((0,0,im.width-1,im.height-1),24,fill=(24,30,52,232));d.text((im.width/2,im.height/2),s,font=F(f),fill='white',anchor='mm');return im
+    f=fit(s,52 if L.v else 48,860 if L.v else 1700);w=F(f).getlength(s);p=30;W,h=int(w+64),int(f*1.2+30);a=np.zeros((h+2*p,W+2*p),np.float32);a[p+5:p+5+h,p:p+W]=74;a=cv2.GaussianBlur(a,(0,0),9);im=Image.new('RGBA',(W+2*p,h+2*p),(30,42,70,0));im.putalpha(Image.fromarray(a.astype(np.uint8)))
+    t=Image.new('RGBA',im.size,(255,255,255,0));d=ImageDraw.Draw(t);d.rounded_rectangle((p,p,p+W-1,p+h-1),18,fill=(255,255,255,242));d.text((im.width/2,im.height/2),s,font=F(f),fill=INK+(255,),anchor='mm');return Image.alpha_composite(im,t)
 def frames(mode,e,only=None):
     L=Lay(mode=='short');w=When(e['text'],e['pre'],e['v'],e['pd']);cl=Clip(L,*(CLIPS[e['k']] if not(L.v and e['k']=='c1b') else (BFA,129,WIDE)),dur=e['D']) if e['k'] in CLIPS else None;cs=chunks(e['text'],19 if L.v else 30);n=sum(map(len,cs));b=[];q=0
     for c in cs: b.append((e['pre']+e['v']*q/n,capimg(L,c)));q+=len(c)
-    pos.clear();lastdead.clear();lk=lb=None
+    simreset();pv={'c1e':'c1d','x2':'x1','x3':'x2','x4':'x3','y2':'y1','y3':'y2','y4':'y3','y5':'y4','y6':'y5','p2':'p1','p4':'p3'}.get(e['k'])
+    if pv:   # 앞 장면의 끝 1초를 미리 돌려 점의 자취가 이어지게 한다
+        z=next(x for x in plan(mode) if x['k']==pv);w2=When(z['text'],z['pre'],z['v'],z['pd'])
+        for i in range(round(z['D']*FPS)-30,round(z['D']*FPS)): scene(L,pv,i/FPS,z['D'],w2,z['t']+i/FPS,None)
     for i in range(round(e['D']*FPS)):
         t=i/FPS
         if only is not None and i not in only:
             if cl:cl.get()
-            if e['k'][0] in'xyp' and i%6==0: scene(L,e['k'],t,e['D'],w,e['t']+t,cl)
+            if e['k'][0] in'xypc' and not cl and i>=min(only)-25 if only else False: scene(L,e['k'],t,e['D'],w,e['t']+t,cl)
             continue
         im=scene(L,e['k'],t,e['D'],w,e['t']+t,cl);c=[x for x in b if x[0]<=t+.05]
         if c: c=c[-1][1];im.paste(c,(int(L.cx-c.width/2),int(L.capy-c.height/2)),c)

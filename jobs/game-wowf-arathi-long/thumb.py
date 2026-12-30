@@ -15,13 +15,16 @@ a2=Image.new('RGB',(W,HH));q=cov('ally.png',1100,HH,.51);a2.paste(q,(0,0));h2=Im
 d=ImageDraw.Draw(im);pill(d,960,475,'WOW FOREVER · 아라시 분석',46,(24,30,52),px=40,py=14)
 out(im,960,640,'실력은 똑같은데?',215);ypill(im,960,835,N78,112);out(im,960,985,'왜 얼라만 질까',92,(255,70,55),'white',10)
 im.save('thumb.jpg',quality=93)
-m=base().copy();d=ImageDraw.Draw(m)
-r=random.Random(2)
-b=base(0).copy();k=1920/1080;im=b.resize((1920,1920),Image.LANCZOS).crop((430,0,1510,1920));d=ImageDraw.Draw(im)
-def dots(x,y,c,n,sx,sy):
-    for _ in range(n): a,bb=x+r.gauss(0,sx),y+r.gauss(0,sy);d.ellipse((a-34,bb-34,a+34,bb+34),fill=c,outline='white',width=8)
-dots(400,430,B,14,150,85);dots(560,1500,H,14,150,75)
-for y0,y1,c in((560,690,B),(1390,1260,H)):
-    s=1 if y1>y0 else -1;d.polygon([(470,y0),(550,y0),(550,y1),(600,y1),(510,y1+75*s),(420,y1),(470,y1)],fill=c,outline='white',width=8)
-pill(d,510,300,'WOW FOREVER · 아라시',48,(24,30,52));out(im,510,900,'2.6초 차이?',172);ypill(im,510,1070,[('78',(255,96,80)),(' : ','white'),('22',(120,180,255))],100)
-im.save('thumb_short.jpg',quality=93)
+import cv2
+m=Mp('tall');im=m.im
+r=random.Random(4)
+for q in N: m.node(q)
+x,y=m.P(AB['BS'])
+for s_,c,cy in((0,B,430),(1,H,1420)):
+    for i in range(15):
+        a,b=510+(i%5-2)*120+(60 if (i//5)%2 else 0)-30,cy+(i//5-1)*92;m.aura(a,b,70,c,.5);m.circ(a,b,31,(255,255,255));m.circ(a,b,25,c);m.im[:]=m.im
+        o=m.im.copy();m.line([(a,b),(510,900)],c,3);m.im[:]=cv2.addWeighted(m.im,.3,o,.7,0)
+im=m.pil(None);d=ImageDraw.Draw(im)
+d.rounded_rectangle((70,745,950,1085),44,fill='white');tx(d,510,795,'WOW FOREVER · 아라시',40,SUB);tx(d,510,895,'2.6초 차이?',150,INK)
+tx(d,510-75,1018,'78',84,H,'rm');tx(d,510,1012,':',70,SUB);tx(d,510+75,1018,'22',84,B,'lm')
+im.save('thumb_short.jpg',quality=94)
