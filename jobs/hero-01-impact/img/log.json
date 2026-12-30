@@ -10,5 +10,9 @@
   "scene2_null": "gpt-image-2",
   "scene3_charge": "gpt-image-2",
   "scene4_punch": "gpt-image-2"
+ },
+ "errors": {
+  "SECHAN2": "GEMINI_API_KEY 없음",
+  "thumbtest2": "GEMINI_API_KEY 없음"
  }
 }
