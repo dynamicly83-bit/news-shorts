@@ -1,0 +1,32 @@
+{
+ "style": "Look: a screenshot-like 3D render of blocky avatar characters from a user-made online block game, animated-series edit. Body built from simple blocks: boxy torso, wide tapered wedge-shaped arms without fingers or elbows, straight block legs, smooth rounded-cylinder head with flat simple printed face (small minimal eyes, thin brows, tiny mouth). Chunky sculpted anime-style hair mesh as a separate accessory. Clothing is a flat texture painted on the blocks with a few 3D accessories. Bold clean black outline around the silhouette, soft real-time game lighting, matte plastic, crisp and bright. Cool, serious superhero tone, not cute, not chibi, not a glossy toy, not clay, no human skin or fingers. No text, no letters, no numbers, no logos, no watermark.",
+ "size": "landscape",
+ "quality": "high",
+ "chars": {},
+ "shots": [
+  {
+   "id": "SECHAN",
+   "prompt": "Character model sheet on a plain light gray background, the SAME single character shown three times full body side by side: front view, three-quarter view, back view, neutral standing pose, evenly spaced, nothing cropped. Character: teenage boy hero, messy short black hair with a few crimson-red tips, warm skin tone, determined eyes, small bandage on one cheek; black and crimson zip-up combat jacket with high collar over dark school uniform trousers, his right arm wrapped in white bandages with glowing red-orange crack lines running through it, black boots with red soles"
+  },
+  {
+   "id": "BAEKYA",
+   "prompt": "Character model sheet on a plain light gray background, the SAME single character shown three times full body side by side: front view, three-quarter view, back view, neutral standing pose, evenly spaced, nothing cropped. Character: adult woman, rank one hero and calm leader, long straight silver-white hair tied in a high ponytail, cool gray eyes; white long military-style coat with gold trim and dark navy bodysuit, white boots, a slim glowing pale-gold light sword held at her side"
+  },
+  {
+   "id": "SEORI",
+   "prompt": "Character model sheet on a plain light gray background, the SAME single character shown three times full body side by side: front view, three-quarter view, back view, neutral standing pose, evenly spaced, nothing cropped. Character: young adult man, rank two ice hero, short neat ice-blue hair parted to one side, thin silver glasses, aloof expression; pale blue and deep navy long hooded jacket with frost pattern on the sleeves, dark trousers, ice crystals formed around one hand"
+  },
+  {
+   "id": "GANGCHEOL",
+   "prompt": "Character model sheet on a plain light gray background, the SAME single character shown three times full body side by side: front view, three-quarter view, back view, neutral standing pose, evenly spaced, nothing cropped. Character: adult man, rank three hero, noticeably larger and wider blocky build, shaved sides with short dark brown hair, thick beard, friendly tough face; gunmetal gray heavy plate armor on shoulders and forearms with burnt orange accents, black undersuit, huge steel gauntlets"
+  },
+  {
+   "id": "JILPUNG",
+   "prompt": "Character model sheet on a plain light gray background, the SAME single character shown three times full body side by side: front view, three-quarter view, back view, neutral standing pose, evenly spaced, nothing cropped. Character: young adult woman, rank four wind hero, short bouncy emerald-green bob hair, confident smirk; teal-green and black sleeveless racing-style suit, long light scarf flowing behind her, sturdy black boots, a slender black-and-green spear"
+  },
+  {
+   "id": "VOID",
+   "prompt": "Character model sheet on a plain light gray background, the SAME single character shown three times full body side by side: front view, three-quarter view, back view, neutral standing pose, evenly spaced, nothing cropped. Character: tall thin adult man, main villain, slicked-back long jet-black hair with one white streak, pale gray skin, narrow violet eyes, cold faint smile; long black high-collar coat with violet lining, dark gray suit, black gloves, a thin ring of dark violet distortion floating behind his back"
+  }
+ ]
+}
