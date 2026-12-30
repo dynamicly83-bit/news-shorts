@@ -278,6 +278,17 @@
    "size": "landscape",
    "quality": "high",
    "prompt": "Edit image 1: remove the white cylindrical pedestal completely and continue the clean floor and wall there. Keep everything else, including the blank dark screen, exactly identical in position."
+  },
+  {
+   "id": "xLINE",
+   "raw": [
+    "img/xGIRL.jpg",
+    "img/xBOY.jpg"
+   ],
+   "stage": 3,
+   "size": "landscape",
+   "quality": "high",
+   "prompt": "Draw THREE separate blocky students standing side by side with clear wide gaps between them (not touching or overlapping), full body, three-quarter view facing right, arms hanging at their sides, slightly nervous. Left: the exact girl of image 1. Middle: the exact boy of image 2. Right: a NEW cheerful girl with short curly orange-brown hair and freckles in the same school uniform. All same height. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character."
   }
  ]
 }
