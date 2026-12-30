@@ -134,6 +134,20 @@
     "img/SECHAN5_final.jpg"
    ],
    "prompt": "Image 1 is the approved character model sheet. Redraw the same model sheet, same layout (front, three-quarter, back view, plain light gray background, nothing cropped), same rendering style, same proportions. KEEP UNCHANGED: face, expression, coral-pink spiky hair with golden inner strands exactly as is with NO popcorn or puffs in the hair, goggles, lemon-yellow hooded jacket shape, white trousers, coral sneakers, right arm fully bandaged with exactly three glowing orange ring bands in every view. CHANGE ONLY THE CLOTHING GRAPHICS, making them cleaner and simpler than before: remove the chevrons, zigzag white lines and coral patches. On the center of the plain white shirt put ONE small, neat, well-designed popcorn icon: a single popped kernel in cream and butter-yellow with a thin clean outline, instantly recognizable as popcorn, about one third of the shirt width. No other icons, no text. Trousers plain white with one thin coral-red side stripe. Keep large areas of plain solid color; minimal, stylish, premium streetwear feel. Popcorn-tub hint: the lower half of the yellow jacket body is evenly spaced crisp red-and-white vertical stripes like a classic popcorn tub, separated from the plain lemon-yellow upper half by a thin white scalloped edge, continuing around the back. Sleeve and hood stay plain lemon yellow with a coral-red hood lining. "
+  },
+  {
+   "id": "CLEAN5",
+   "raw": [
+    "img/POPCORN_final.jpg"
+   ],
+   "prompt": "Image 1 is an approved character model sheet. Reproduce it identically: same layout, same three views, same face, hair, goggles, bandaged right arm with exactly three glowing orange rings in every view, same rendering style. CHANGE ONLY: remove the popcorn icon so the white shirt is completely plain, and remove all red-and-white stripes from the jacket hem and the sleeve cuff, replacing them with a single thin solid coral-red trim line at the hem and cuff. Jacket is otherwise plain lemon yellow. Clean, minimal, cool. "
+  },
+  {
+   "id": "burst5",
+   "raw": [
+    "img/CLEAN5.jpg"
+   ],
+   "prompt": "Image 1 is the model sheet of the hero. Create one single cinematic 16:9 film frame with him appearing exactly once, same design and same blocky rendering style, plain white shirt, no icon, no stripes. The moment he releases his stored power: he thrusts HIS OWN RIGHT bandaged arm, three rings blazing orange, toward the camera at a low heroic angle, and the energy bursts outward with a huge POP: rounded puffy cream-white and golden blast clouds shaped subtly like popping corn, with bright orange sparks and a circular shockwave, flying concrete chips, hair and hood blown back, fierce grin. The puffs are energy and smoke, not food. Bright daytime modern Korean seaside city with high-rise buildings, blue sky, vivid and bright. "
   }
  ]
 }
