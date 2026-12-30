@@ -75,16 +75,12 @@
    "prompt": "Single cinematic 16:9 film frame, each character appears exactly once, keep the exact blocky avatar bodies, faces, hair and outfits of the reference sheets. Bright readable lighting, not dark. Bright daylight. The black haired boy flies like a cannonball at tremendous speed through a shattering violet dome, right fist forward, landing a punch toward the black-coated villain whose cold smile turns to shock for the first time. The glow of the boy's bandaged arm has gone out inside the dome, plain white bandages, only sheer speed: speed lines, white air shock cone, flying concrete debris, sunlight flare, extreme foreshortening"
   },
   {
-   "id": "SECHAN2",
-   "prompt": "Character model sheet on a plain light gray background, the SAME single character shown three times full body side by side: front view, three-quarter view, back view, neutral standing pose, evenly spaced, nothing cropped. Character: teenage boy hero with an oversized fluffy spiky hairstyle, black at the roots fading into vivid bright orange tips, one big tuft sticking up; light warm skin, thick confident brows, stubborn cheerful lopsided grin, white band-aid across the nose. Outfit: bright scarlet red and clean white short hooded varsity-style jacket (red body, white sleeves on the left arm only), a small round silver badge on the chest, plain white trousers with a red side stripe, chunky red sneakers. No black clothing. Signature feature: his right arm is noticeably bigger, fully wrapped in thick white bandages with exactly three wide ring bands around it, the three rings glowing bright orange like a gauge"
+   "id": "SECHAN_RED",
+   "prompt": "Character model sheet on a plain light gray background, the SAME single character shown three times full body side by side: front view, three-quarter view, back view, neutral standing pose, evenly spaced, nothing cropped. Character: teenage boy hero with oversized fluffy spiky bright golden-yellow hair, one big tuft sticking up; light warm skin, thick confident brows, stubborn cheerful lopsided grin, white band-aid across the nose. Outfit: bright scarlet red short hooded rescue-team jacket with clean white panels, small round silver badge on the chest, white trousers with a red side stripe, chunky red sneakers. No black clothing. Signature feature: his right arm is noticeably bigger, fully wrapped in thick white bandages with exactly three wide ring bands around it, the three rings glowing bright orange like a gauge"
   },
   {
-   "id": "thumbtest2",
-   "edit": "img/SECHAN2.jpg",
-   "chars": [
-    "VOID"
-   ],
-   "prompt": "Do not edit the sheet itself; create a brand new single 16:9 YouTube thumbnail style close-up frame using the boy from image 1 exactly as designed. The boy fills the left half in the foreground, waist up, grinning defiantly while sweating, raising his huge white bandaged right arm with three glowing orange rings toward the camera. On the right behind him, the villain leans in, much larger and dark, violet glow. Bright blue daytime sky background, strong warm orange rim light on the boy, violet rim light on the villain, extremely readable at small size"
+   "id": "SECHAN_YELLOW",
+   "prompt": "Character model sheet on a plain light gray background, the SAME single character shown three times full body side by side: front view, three-quarter view, back view, neutral standing pose, evenly spaced, nothing cropped. Character: teenage boy hero with oversized fluffy spiky bright golden-yellow hair, one big tuft sticking up; light warm skin, thick confident brows, stubborn cheerful lopsided grin, white band-aid across the nose. Outfit: bright sunny yellow short hooded rescue-team jacket with clean white panels, small round silver badge on the chest, white trousers with a yellow side stripe, chunky yellow sneakers. No black clothing. Signature feature: his right arm is noticeably bigger, fully wrapped in thick white bandages with exactly three wide ring bands around it, the three rings glowing bright orange like a gauge"
   }
  ]
 }
