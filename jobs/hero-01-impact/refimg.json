@@ -186,6 +186,14 @@
     "img/RAY_sheet.jpg"
    ],
    "prompt": "Image 1 is the hero's normal form, image 2 his awakened golden form. Create one single cinematic 16:9 key-art frame, he appears exactly once, in the same blocky rendering style. Low heroic angle, he stands on a cracked rooftop of a modern Korean seaside city in bright golden late-afternoon light with blue sky, a huge brilliant sun directly behind him. He is caught mid-transformation: the right half of the picture side of his body is still the dark normal form as a strong backlit silhouette with black hair and black-crimson jacket, and from his raised bandaged arm on the left side of the picture the blazing white-gold cracks spread and turn hair and clothes radiant gold. Long dramatic sun rays, sharp light shards, fine embers, jacket blown by wind, intense calm stare at the camera. No popcorn, no puffy clouds, no flame aura. Epic, stylish, bright. "
+  },
+  {
+   "id": "RAY_steps",
+   "raw": [
+    "refs/SECHAN.png",
+    "img/RAY_sheet.jpg"
+   ],
+   "prompt": "Image 1 is the hero's normal form, image 2 his awakened golden form. Create one 16:9 transformation chart on a plain light gray background: the SAME hero standing full body, front view, four times in a row from left to right, evenly spaced, same size, same pose, same rendering style. HIS OWN RIGHT ARM is the bandaged one, on the left side of each figure in the picture; ONLY that arm ever has glowing cracks, the other arm is always a normal sleeve with no cracks. 1: normal form exactly as image 1, bandage with no glow at all. 2: normal form, golden-orange cracks glowing only on the lower half of the bandaged forearm. 3: normal black form, cracks glowing over the whole bandaged arm, only the very tips of his hair and thin edges of the jacket starting to glow gold. 4: the full awakened golden form exactly as image 2 with a few sharp light shards. No popcorn, no puffy clouds, no arrows, no text. "
   }
  ]
 }
