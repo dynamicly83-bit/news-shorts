@@ -24,8 +24,8 @@ def one(x, pct):
         dbg[0] = 1; print("시전 예", json.dumps({k: v for k, v in ([z for z in ev("c") if z.get("classResources")] or [{}])[0].items() if "ID" not in k}), flush=True); print("피해 예", json.dumps({k: v for k, v in (ev("d") or [{}])[0].items() if "ID" not in k}), flush=True); print("대상", tg[:4], f.get("size"), flush=True)
     res_ = lambda z: next(([q.get("amount"), q.get("max"), q.get("cost")] for q in z.get("classResources") or [] if q.get("type") == 0 and q.get("max")), None)
     return {"pct": pct, "start": x.get("startTime"), "dps": x["amount"], "sec": (t1 - t0) / 1000, "size": f.get("size"), "ilvl": x.get("bracketData"), "targets": tg[:6], "buffs": bf,
-            "casts": [[tm(z), z["type"], ab(z), z.get("abilityGameID"), res_(z), z.get("x"), z.get("y")] for z in ev("c")],
-            "dmg": [[tm(z), ab(z), z.get("amount", 0) + (z.get("absorbed") or 0), z.get("hitType"), 1 if z.get("tick") else 0, z.get("hitPoints"), z.get("maxHitPoints"), z.get("resourceActor")] for z in ev("d") if z.get("type") == "damage"],
+            "casts": [[tm(z), z["type"], ab(z), z.get("abilityGameID"), res_(z), z.get("x"), z.get("y"), z.get("spellPower")] for z in ev("c")],
+            "dmg": [[tm(z), ab(z), z.get("amount", 0) + (z.get("absorbed") or 0), z.get("hitType"), 1 if z.get("tick") else 0, z.get("hitPoints"), z.get("maxHitPoints"), z.get("resourceActor"), z.get("buffs")] for z in ev("d") if z.get("type") == "damage"],
             "buf": [[tm(z), ab(z), z["type"], z.get("stack")] for z in ev("u") if z.get("targetID") == me[0]],
             "gain": {z["name"]: [z.get("gains"), z.get("wasted")] for z in ((d.get("t") or {}).get("data") or {}).get("resources") or []}}
 def rk(g, p): return ((gql(REG if g else RANK, "순위", **(dict(e=B, c=C, s=SP, g=g, p=p) if g else dict(e=B, c=C, s=SP))).get("worldData") or {}).get("encounter") or {})
