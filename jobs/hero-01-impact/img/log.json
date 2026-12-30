@@ -11,7 +11,8 @@
   "scene3_charge": "gpt-image-2",
   "scene4_punch": "gpt-image-2",
   "SECHAN5": "gpt-image-2",
-  "team5": "gpt-image-2"
+  "team5": "gpt-image-2",
+  "SECHAN5_final": "gpt-image-2"
  },
  "errors": {
   "SECHAN_RED": "GEMINI_API_KEY 없음",
