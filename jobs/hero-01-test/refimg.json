@@ -204,6 +204,80 @@
    "stage": 1,
    "size": "landscape",
    "quality": "high"
+  },
+  {
+   "id": "pBLANK2",
+   "raw": [
+    "img/pBLANK.jpg"
+   ],
+   "prompt": "Edit image 1: keep everything exactly the same, but replace the bandage and rolled cuff on the arm on the RIGHT side of the picture with a normal long navy blue blazer sleeve. CRITICAL: the white bandage exists ONLY on the arm on the LEFT side of the picture (his own right arm). The arm on the RIGHT side of the picture has a completely normal long navy blue blazer sleeve down to the wrist with no bandage and no white. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character.",
+   "stage": 2,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "pHOPE2",
+   "raw": [
+    "img/pHOPE.jpg",
+    "img/sPOP.jpg"
+   ],
+   "prompt": "Edit image 1: keep the pose, face and everything exactly the same, but the forearm on the RIGHT side of the picture becomes a normal long navy blue blazer sleeve instead of a bandage. CRITICAL: the white bandage exists ONLY on the arm on the LEFT side of the picture (his own right arm). The arm on the RIGHT side of the picture has a completely normal long navy blue blazer sleeve down to the wrist with no bandage and no white. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character.",
+   "stage": 2,
+   "size": "portrait",
+   "quality": "high"
+  },
+  {
+   "id": "pJOY2",
+   "raw": [
+    "img/pJOY.jpg",
+    "img/sPOP.jpg"
+   ],
+   "prompt": "Edit image 1: keep pose, face and everything the same, but the raised arm on the RIGHT side of the picture becomes a normal full navy blue blazer sleeve with no bandage. The raised arm on the left side of the picture is bandaged from elbow to hand with a tan block hand. CRITICAL: the white bandage exists ONLY on the arm on the LEFT side of the picture (his own right arm). The arm on the RIGHT side of the picture has a completely normal long navy blue blazer sleeve down to the wrist with no bandage and no white. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character.",
+   "stage": 2,
+   "size": "portrait",
+   "quality": "high"
+  },
+  {
+   "id": "pTOUCH2",
+   "raw": [
+    "img/sPOP.jpg",
+    "img/pTOUCH.jpg"
+   ],
+   "prompt": "Image 1 is the model sheet, image 2 shows the mood. Draw this exact boy once, full body, three-quarter view facing LEFT, leaning toward the left, the arm on the LEFT side of the picture stretched out horizontally to the LEFT, bandaged from elbow to wrist, tan block hand flat palm down as if pressing a touch plate (do not draw the plate). Eyes squeezed shut, teeth clenched, wishing hard. CRITICAL: the white bandage exists ONLY on the arm on the LEFT side of the picture (his own right arm). The arm on the RIGHT side of the picture has a completely normal long navy blue blazer sleeve down to the wrist with no bandage and no white. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character.",
+   "stage": 2,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "pPOSE2",
+   "raw": [
+    "img/sPOP.jpg",
+    "img/pPOSE.jpg"
+   ],
+   "prompt": "Image 1 is the model sheet, image 2 shows the mood. Draw this exact boy once, full body, three-quarter view facing LEFT, exaggerated superhero blast pose: legs wide apart, the arm on the LEFT side of the picture thrust forward to the LEFT, bandaged from elbow to wrist, open flat tan block palm; the other arm pulled back. Shouting face, open mouth. No energy effects. CRITICAL: the white bandage exists ONLY on the arm on the LEFT side of the picture (his own right arm). The arm on the RIGHT side of the picture has a completely normal long navy blue blazer sleeve down to the wrist with no bandage and no white. Isolated on a perfectly flat, uniform pure green #00FF00 chroma-key background: no floor, no shadow on the background, no gradient, no green anywhere on the character. Entire figure visible with margin, nothing cropped. Clean thin black outline around the character.",
+   "stage": 2,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "xPED",
+   "raw": [
+    "img/bgWIDE.jpg"
+   ],
+   "stage": 2,
+   "size": "portrait",
+   "quality": "high",
+   "prompt": "Image 1 shows a testing pedestal in a room. Draw ONLY that device, redesigned as a tall slim white column with pale blue trim, about twice as tall as wide, with a round flat glowing cyan touch plate on top seen from slightly above. Same clean rendering style with thin black outline. Isolated on a perfectly flat uniform pure green #00FF00 chroma-key background, no shadow, no character, nothing cropped."
+  },
+  {
+   "id": "bgWIDE2",
+   "raw": [
+    "img/bgWIDE.jpg"
+   ],
+   "stage": 2,
+   "size": "landscape",
+   "quality": "high",
+   "prompt": "Edit image 1: remove the white cylindrical pedestal completely and continue the clean floor and wall there. Keep everything else, including the blank dark screen, exactly identical in position."
   }
  ]
 }
