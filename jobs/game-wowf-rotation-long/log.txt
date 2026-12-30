@@ -1,9 +1,7 @@
-Traceback (most recent call last):
-  File "/home/runner/work/news-shorts/news-shorts/pipeline/wcl_magelow.py", line 40, in <module>
-    last = a; tot = (last - 1) * 100 + len(pg(last).get("rankings") or []); print("전 세계", last, "쪽", tot, "명", flush=True)
-                                           ~~^^^^^^
-  File "/home/runner/work/news-shorts/news-shorts/pipeline/wcl_magelow.py", line 33, in pg
-    def pg(p): return (((gql(WP, "순위", e=B, c=C, s=SP, p=p).get("worldData") or {}).get("encounter") or {}).get("characterRankings") or {})
-                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<string>", line 30, in gql
-TypeError: 'int' object is not subscriptable
+전 세계 20 쪽 2000 명
+시전 예 {"timestamp": 9163261, "type": "cast", "fight": 45, "resourceActor": 1, "classResources": [{"amount": 7563, "max": 7563, "type": 0, "cost": 440}], "hitPoints": 5345, "maxHitPoints": 5345, "attackPower": 523, "spellPower": 618, "armor": 1858, "absorb": 0, "x": -532178, "y": -557032, "facing": -310, "versatility": 0, "avoidance": 0, "itemLevel": 62}
+피해 예 {"timestamp": 9164329, "type": "damage", "fight": 45, "buffs": "17539.17628.22783.23028.25782.400624.1249520.", "hitType": 1, "amount": 1316, "unmitigatedAmount": 1195, "isAoE": false, "resourceActor": 2, "classResources": [{"amount": 0, "max": 0, "type": 1}], "hitPoints": 1590271, "maxHitPoints": 1613704, "attackPower": 337, "spellPower": 0, "armor": 1876, "absorb": 0, "x": -534553, "y": -555830, "facing": -780, "versatility": 0, "avoidance": 0, "itemLevel": 63}
+대상 [('Tracker Stillwind', 1613076)] 20
+low 30
+mid 24
+{'순위': 1.4, '정보': 1.7, '버프': 3.0, '사건': 1.0}
