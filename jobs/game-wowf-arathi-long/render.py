@@ -210,22 +210,6 @@ def bars(L,ttl,tag,items,us,mx=100,line=None,note=None):
         for j,p in enumerate(nm.split('|')): tx(d,x,yb+44+j*48,p,fit(p,42,st-10),INK)
     if note: tx(d,L.cx,yb+(150 if L.v else 105) if not any('|' in i[0] for i in items) else yb+(180 if L.v else 125),note,fit(note,54,880 if L.v else 1700),GOLD)
     return im
-CN=('사제','드루이드','성기사','흑마법사','사냥꾼','주술사','마법사','도적','전사')
-ABA=(34.2,31.4,31.0,29.4,32.0,29.7,29.0,28.8,26.5);ABH=(75.2,71.8,73.4,71.7,70.6,70.5,70.6,70.6,69.5);WSA=(65.8,63.6,60.6,59.6,58.7,60.4,57.9,58.4,58.3);WSH=(45.2,43.2,42.0,39.2,40.2,40.7,38.8,36.3,35.7)
-def classes(L,g,w,hi=False,dim=1):
-    """g=등장 0~1, w=0 아라시 → 1 전쟁노래"""
-    im=L.cv();d=ImageDraw.Draw(im);head(L,d,('아라시 분지' if w<.5 else '전쟁노래 협곡')+(', 직업별 승률' if not L.v else ''),'미국·유럽, 60레벨, 12월 29일');e=ease(w)
-    for i,c in enumerate(CN):
-        u=ease(g*2.2-i*.13);a=ABA[i]+(WSA[i]-ABA[i])*e;h=ABH[i]+(WSH[i]-ABH[i])*e
-        if L.v:
-            y=468+i*95;X=lambda v:300+(v-20)*10.4;tx(d,270,y,c,44,INK,'rm');d.line((X(20),y,X(80),y),fill='#DCE2EB',width=6);p=((X(20+(a-20)*u),y),(X(20+(h-20)*u),y));r=30;f=32
-        else:
-            x=235+i*182;Y=lambda v:790-(v-20)*9.6;tx(d,x,832,c,42);d.line((x,Y(20),x,Y(80)),fill='#DCE2EB',width=6);p=((x,Y(20+(a-20)*u)),(x,Y(20+(h-20)*u)));r=40;f=42
-        if u<=0: continue
-        d.line(p,fill='#B4BFD0',width=10)
-        for (x,y),v,c2 in((p[0],a,B),(p[1],h,H)):
-            on=hi and((i==0 and c2==B)or(i==8 and c2==H));q=r+(14 if on else 0);d.ellipse((x-q,y-q,x+q,y+q),fill=c2,outline=INK if on else 'white',width=5 if on else 3);tx(d,x,y,f'{v:.0f}' if v!=69.5 else '70',f+(12 if on else 0),'white')
-    y=1345 if L.v else 903;o=170;tx(d,L.cx-o,y,'● 얼라이언스' if not L.v else '● 얼라',42,B);tx(d,L.cx+o,y,'● 호드',42,H);return im
 RC=(('전사',34.0,37.1),('성기사',58.4,65.3),('도적',44.1,48.4),('사제',55.2,59.3),('마법사',29.4,32.6),('흑마법사',50.0,56.3))
 def races(L,us,note=None,sel=None):
     im=L.cv();d=ImageDraw.Draw(im);head(L,d,'1대1 결투 승률','60레벨, 같은 직업끼리 비교, 10월 30일~12월 28일');R=[RC[i] for i in sel] if sel else RC;n=len(R);x0,x1=(60,960) if L.v else (190,1730);yb=1200 if L.v else 770;yt=460 if L.v else 210;st=(x1-x0)/n;bw=min(104,st*.3);d.line((x0-20,yb,x1+20,yb),fill='#C3CBD8',width=3)
@@ -268,7 +252,7 @@ def scene(L,k,t,D,w,vt,clip):
     if k=='c1b': im=clip.get();big78(L,im,t);return im
     if k=='c1c':
         im=clip.get()
-        for x,s,q in((430,'실력','실력'),(960,'직업','직업'),(1490,'종족','종족')):
+        for x,s,q in((640,'실력','실력'),(1280,'종족','종족')):
             u=g(q,.35)
             if u>0: card(im,x,690,430,330,s+'?',u=u)
         return im
@@ -290,14 +274,7 @@ def scene(L,k,t,D,w,vt,clip):
         q=I+J2;u=[g('얼라이언스',.8,.2),g('50')]+[0,0] if k=='s3' else [1,1,g('56',.4,-.3),g('65',.4,-.3)];im=bars(L,'같은 사람들의 승률',TG+', 성적 상위 3분의 1',q,u,85);d=ImageDraw.Draw(im);tx(d,610,900,'얼라이언스 상위권',46,B);k=='s4' and tx(d,1310,900,'호드 상위권',46,H);return im
     if k=='s5': return bars(L,'아라시 승률','미국, 60레벨, 12월 2~6일',[('얼라이언스|상위 3분의 1',50,B,'50%'),('호드|하위 3분의 1',57,H,'약 57%')],[g('얼라이언스 상위',.5),g('호드 하위',.5)],75)
     if k=='s6': return suspect(L,'실력',1,g('설명이',.5))
-    if k=='j1': return suspect(L,'직업',2,0,t/.6,'60레벨 캐릭터 약 2만 9천 개' if t>w('60레벨') else None)
-    if k=='j2': return classes(L,min(1,t/2.2),0,t>w('사제'))
-    if k=='j3': return bars(L,'아라시 승률','미국·유럽, 60레벨, 12월 29일',[('얼라이언스 1등 직업|사제',34,B,'34%'),('호드 꼴찌 직업|전사',70,H,'70%')],[g('얼라이언스',.5),g('호드',.5,-.2)],90)
-    if k=='j4': return classes(L,1,g('아홉',1.1))
-    if k=='j5': return suspect(L,'직업',2,g('어렵',.5,-.3))
-    if k=='k2':
-        im=classes(L,min(1,t/1.2+.2),g('전쟁노래',.9));g('전부 얼라',.1)>=1 and pill(ImageDraw.Draw(im),510,262,'전쟁노래에선 전부 얼라 우세',56,B,'white');return im
-    if k=='r1': return suspect(L,'종족',3,0,t/.6,'대신, 1대1 결투 약 13만 6천 판' if t>w('대신') else None)
+    if k=='r1': return suspect(L,'종족',2,0,t/.6,'대신, 1대1 결투 약 13만 6천 판' if t>w('대신') else None)
     if k=='r2' and t<w('같은 도적'):
         im=L.cv();d=ImageDraw.Draw(im);tx(d,960,130,'진영마다 가장 많은 종족',84)
         for x,q,c,a in((560,'인간',B,'얼라이언스'),(1360,'언데드',H,'호드')): card(im,x,510,620,440,q,a,c,u=g(q,.4))
@@ -310,8 +287,8 @@ def scene(L,k,t,D,w,vt,clip):
         if t>w('전쟁노래'): tx(d,960,350,'전쟁노래 협곡',64,'white',**STK);tx(d,960,500,'얼라이언스 승률 61%',128,'white',**STK);pill(d,960,650,'미국·유럽, 60레벨, 12월 29일',42)
         return im
     if k=='r5':
-        im=L.cv();tx(ImageDraw.Draw(im),960,110,'셋 다 아니라면?',84)
-        for i,s in enumerate(('실력','직업','종족')): card(im,430+530*i,500,440,440,s,out=1 if i<2 else g('종족만',.5,.5))
+        im=L.cv();tx(ImageDraw.Draw(im),960,110,'둘 다 아니라면?',84)
+        for i,s in enumerate(('실력','종족')): card(im,650+620*i,500,480,440,s,out=1 if i<1 else g('종족만',.5,.5))
         return im
     if k=='b1' and t<w('한국'):
         im=L.cv();tx(ImageDraw.Draw(im),960,110,'남은 용의자',76,SUB);card(im,960,480,760,430,'전장',None,GOLD,0,t/.6);return im
