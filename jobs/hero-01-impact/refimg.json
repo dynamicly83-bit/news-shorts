@@ -73,6 +73,25 @@
     "VOID"
    ],
    "prompt": "Single cinematic 16:9 film frame, each character appears exactly once, keep the exact blocky avatar bodies, faces, hair and outfits of the reference sheets. Bright readable lighting, not dark. Bright daylight. The black haired boy flies like a cannonball at tremendous speed through a shattering violet dome, right fist forward, landing a punch toward the black-coated villain whose cold smile turns to shock for the first time. The glow of the boy's bandaged arm has gone out inside the dome, plain white bandages, only sheer speed: speed lines, white air shock cone, flying concrete debris, sunlight flare, extreme foreshortening"
+  },
+  {
+   "id": "SECHAN5",
+   "raw": [
+    "../hero-01-cast/img/CAND5.jpg",
+    "refs/STYLE.png"
+   ],
+   "prompt": "Image 1 is the approved design of the lead character. Image 2 is a style board of his teammates, used only for rendering style, never copy those people. Redraw the character of image 1 as a character model sheet: the SAME single character three times full body side by side on a plain light gray background, front view, three-quarter view, back view, neutral standing pose, evenly spaced, nothing cropped. Keep his identity: oversized fluffy coral-pink hair with golden-yellow inner strands, round goggles with orange lenses resting on top of the head, warm skin, thick dark brows, confident half-smile; lemon-yellow hooded jacket with white and coral panels over a white top with a coral chevron, white trousers with coral stripes, coral and white sneakers. HIS OWN RIGHT ARM (the arm on the LEFT side of the picture in a front view) is slightly larger, fully wrapped in white bandages, with EXACTLY THREE identical ring bands evenly spaced on the forearm, each glowing orange. His other arm is a normal yellow jacket sleeve with no bandage and no rings. Match the rendering of the style board exactly: same simple boxy proportions, wide tapered wedge arms with flat ends, same flat printed small face features, same matte low-detail painted clothing texture, same thin black outline, same soft even lighting, same head size. Remove the glossy key-art shading, cloth wrinkles and realistic folds. Keep his colors bright and vivid so he stays the most eye-catching. "
+  },
+  {
+   "id": "team5",
+   "raw": [
+    "img/SECHAN5.jpg",
+    "refs/BAEKYA.png",
+    "refs/SEORI.png",
+    "refs/GANGCHEOL.png",
+    "refs/JILPUNG.png"
+   ],
+   "prompt": "Images 1 to 5 are model sheets of five teammates. Create one single 16:9 frame where each of the five appears exactly once, standing side by side facing the camera, full body, all in the identical rendering style of the sheets, keeping every face, hair and outfit. The coral-pink haired boy of image 1 stands in the center slightly in front; ice man of image 3 far left, silver-haired woman of image 2 left, wind woman of image 5 right, large armored man of image 4 far right. HIS OWN RIGHT ARM (the arm on the LEFT side of the picture in a front view) is slightly larger, fully wrapped in white bandages, with EXACTLY THREE identical ring bands evenly spaced on the forearm, each glowing orange. His other arm is a normal yellow jacket sleeve with no bandage and no rings. Bright midday Korean seaside city plaza with white buildings, blue sky and sea. Bright, not dark. "
   }
  ]
 }

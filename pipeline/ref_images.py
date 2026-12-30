@@ -119,7 +119,10 @@ for s in cfg["shots"]:
     SHOT_SIZE[0] = s.get("size")
     refs = [f"{job}/refs/{c}.png" for c in s.get("chars", []) if os.path.exists(f"{job}/refs/{c}.png")]
     who = ""
-    if s.get("edit"):   # 원본 사진(1번)을 고치는 컷: 사람 얼굴 기준은 2번부터
+    if s.get("raw"):   # 참고 그림 목록과 지시문을 그대로 보내는 컷 (그림체 맞추기 등)
+        refs = [f"{job}/{r}" for r in s["raw"]]
+        prompt = f"{s['prompt']} {style}"
+    elif s.get("edit"):   # 원본 사진(1번)을 고치는 컷: 사람 얼굴 기준은 2번부터
         refs = [f"{job}/{s['edit']}"] + refs
         who = "Image 1 is the original product photo to edit. " + " ".join(
             f"Image {i+2} shows {c} ({chars.get(c, '')}): use exactly this face, hairstyle and age." for i, c in enumerate(s.get("chars", [])))
