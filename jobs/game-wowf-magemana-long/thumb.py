@@ -1,15 +1,7 @@
-import os
-__file__ = os.path.abspath("render.py"); exec(open("render.py").read().split("if __name__")[0])
-from PIL import Image, ImageEnhance, ImageFilter
-def bg(f, ss, crop, w, h):
-    p = "/tmp/mg/t.png"; subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(ss), "-i", C + f, "-frames:v", "1", p]); i = Image.open(p).convert("RGB"); W, H = i.size; x, y, c = crop; ch = c * W * h / w; i = i.crop((int(x * W), int(y * H), int(x * W + c * W), int(y * H + ch))).resize((w, h), Image.LANCZOS); a = np.array(i) / 255.
-    g = 1.0
-    while g < 3 and (a ** (1 / g)).mean() < .5: g += .05
-    i = Image.fromarray((np.clip(a ** (1 / g), 0, 1) * 255).astype(np.uint8)); return ImageEnhance.Color(i).enhance(1.35).convert("RGBA")
-im = bg("O5vzOHxUlOQ_00210_00755.mp4", 24, (.26, .1, .47), 1280, 720); im = im.filter(ImageFilter.GaussianBlur(5)); d = ImageDraw.Draw(im)
-R.pill(d, 640, 78, "비전 법사 전투 기록 분석", font("Black", 52), (25, 110, 215))
-T_(d, 640, 225, "딜사이클은 비슷한데", 128, WHT, sw=14, mw=1220); T_(d, 640, 385, "왜 나만 딜이 낮지?", 146, GOLD, sw=15, mw=1240)
-for i, (n, v, c) in enumerate((("상위", 958, GRN), ("하위", 780, RED))):
-    y = 520 + i * 98; T_(d, 175, y, n, 66, c, sw=8); bar(d, 270, y - 38, 790 * v / 958, 76, 1, c); T_(d, 270 + 790 * v / 958 + 105, y, str(v), 80, WHT, sw=9)
-im.convert("RGB").save(J + "/thumb.jpg", quality=93)
-subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", "0.5", "-i", OUT + "/S00.mp4", "-frames:v", "1", "-q:v", "2", J + "/thumb_short.jpg"])
+"""썸네일: 영상과 같은 깔끔한 디자인. 쇼츠 썸네일은 쇼츠 첫 화면"""
+import render as m
+from render import *
+p = P(1280, 720); p.t(56, 92, "비전 법사 전투 기록 분석", 38, BLU); p.t(56, 205, "딜사이클은", 118, w="ExtraBold"); p.t(56, 330, "비슷한데", 118, w="ExtraBold"); p.t(56, 462, "왜 딜이 낮지?", 124, COR, w="ExtraBold", mw=700)
+for i, (n, v, c) in enumerate((("상위", 958, BLU), ("하위", 780, COR))): y = 580 + i * 72; p.t(56, y, n, 40, c); p.bar(150, y - 17, 440, 34, v / 958, c); p.t(610, y, str(v), 58, w="ExtraBold")
+raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", "576", "-i", C + H1, "-vf", "crop=500:667:360:0,scale=516:688:flags=lanczos,unsharp=5:5:0.7,eq=gamma=1.35:saturation=1.2", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+a = np.asarray(p.im.resize((1280, 720), Image.LANCZOS)).copy(); fr = np.frombuffer(raw, np.uint8).reshape(688, 516, 3).astype(np.uint16); k = mask(516, 688); a[16:704, 748:1264] = (fr * k + np.array(BGC, np.uint16) * (255 - k)) // 255; Image.fromarray(a).save(J + "/thumb.jpg", quality=95); still(True, 0, .5).save(J + "/thumb_short.jpg", quality=95)

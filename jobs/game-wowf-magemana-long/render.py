@@ -1,311 +1,250 @@
 #!/usr/bin/env python3
-"""비전 법사 마나·딜사이클·무빙 롱폼(30문장)과 쇼츠(9문장).
-사용: render.py long out.mp4 | short out.mp4 | pv long|short (미리보기) | thumb
-화면 = 게임 영상(배경) 위에 매 프레임 직접 그리는 움직이는 그림."""
-import functools, importlib.util, json, os, re, subprocess, sys
+"""비전 법사 롱폼(30문장)·쇼츠(9문장) — 깔끔한 분할 화면판.
+왼쪽(쇼츠는 위) = 원본 게임 화면, 오른쪽(쇼츠는 아래) = 밝은 바탕의 그래프와 자막. 외곽선·그림자 글씨를 쓰지 않는다.
+사용: render.py long|short out.mp4 · render.py pv long|short [번호...]"""
+import functools, json, os, re, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
-from PIL import Image, ImageDraw
-J = os.path.dirname(os.path.abspath(__file__)); sp = importlib.util.spec_from_file_location("rr", J + "/../game-wowf-rotation-long/render.py"); R = importlib.util.module_from_spec(sp); sys.modules["rr"] = R; sp.loader.exec_module(R)
-from rr import GOLD, WHT, RED, GRN, BLU, Lay, cv, tx, panel, icon, K, C
-_f, _s = R.font, R.serif; font = functools.lru_cache(None)(_f); serif = functools.lru_cache(None)(_s); R.font, R.serif = font, serif; R.r.font = font; R.r.serif = serif
-K.update(blink=("점멸", "spell_arcane_blink"), cc=("정신 집중", "spell_shadow_manaburn"), evo=("환기", "spell_nature_purge")); K["manap"] = ("마나 물약", "inv_potion_76")
-CY, MAN, PUR, GRY, ORG = (105, 204, 240), (60, 135, 255), (190, 120, 255), (150, 155, 170), (255, 160, 60); OUT = "/tmp/mg"; os.makedirs(OUT, exist_ok=True); R.r.MUS = J + "/../../music/strength_of_the_titans.mp3"
-H1, H2, MG = ("O5vzOHxUlOQ_00751_01828.mp4", .26, .1, .47), ("O5vzOHxUlOQ_00210_00755.mp4", .26, .1, .47), ("23DdPYi_Ydk.mp4", .14, .04, .62)
-BG = [(H1, 28), (H2, 138), (H1, 540), (H2, 147), (H2, 155), (H1, 328), (H1, 364), (H2, 164), (H1, 52), (MG, 13), (MG, 26), (H2, 174), (H2, 181), (H2, 186), (MG, 18), (H1, 374), (H1, 381), (H1, 240), (H2, 195), (H1, 556), (H2, 233), (H2, 240), (H2, 245), (H1, 505), (H1, 514), (H1, 560), (H1, 570), (H2, 252), (H2, 258), (MG, 22)]
-BGS = [(H1, 556), (H2, 138), (H2, 148), (H2, 233), (H1, 362), (H2, 245), (H1, 570), (H2, 165), (H1, 374)]
-SUB = [("일 분 동안", "1분 동안"), ("서른여섯 명", "36명"), ("구천이백", "9,200"), ("삼천칠백", "3,700"), ("이천육백", "2,600"), ("천이백", "1,200"), ("오천백", "5,100"), ("이천칠백", "2,700"), ("천오백", "1,500"), ("사천백", "4,100"), ("일 분마다", "1분마다"), ("일 분에", "1분에"), ("일 분으로", "1분으로"), ("마나통은 팔천", "마나통은 8,000"), ("이 분을 못", "2분을 못"), ("이 분 삼십칠 초", "2분 37초"), ("약 사 퍼센트", "약 4%"), ("십팔 초", "18초"), ("구백십이와 구백십구", "912와 919"), ("딱 칠 차이", "딱 7 차이"), ("구백칠십", "970"), ("약 천을", "약 1,000을"), ("사백오십", "450"), ("삼중첩", "3중첩"), ("구백오십팔 대 칠백팔십", "958 대 780"), ("열한 번과 열 번", "11번과 10번"), ("사십육 퍼센트", "46%"), ("십삼 퍼센트", "13%"), ("이십일 퍼센트", "21%"), ("팔 퍼센트", "8%"), ("이 퍼센트", "2%"), ("영점 육 초", "0.6초"), ("일점 일 초", "1.1초"), ("영점 오 초", "0.5초"), ("여섯 번쯤", "6번쯤")]
-def capt(s):
-    for a, b in SUB: s = s.replace(a, b)
-    return s
+from PIL import Image, ImageDraw, ImageFont
+J = os.path.dirname(os.path.abspath(__file__)); RT = J + "/../.."; C = "/mnt/user-data/uploads/뉴스쇼츠/클립/"; IC = "/tmp/rt/ic/ri_"; OUT = "/tmp/mg2"; os.makedirs(OUT, exist_ok=True); MUS = RT + "/music/strength_of_the_titans.mp3"
+SS = 2; BGC = (246, 247, 251); INK, SUB_, LINE, TRK = (22, 27, 46), (122, 131, 152), (222, 226, 236), (230, 233, 242); BLU, COR, GRN, PUR, ORG, YEL, SKY = (61, 99, 255), (255, 92, 92), (18, 178, 128), (128, 94, 250), (255, 145, 64), (245, 184, 40), (56, 170, 245)
+ICN = dict(ab="spell_arcane_blast", fb="spell_fire_fireball", pyro="spell_fire_fireball02", wrath="ability_mage_netherwindpresence", am="spell_nature_starfall", jow="spell_holy_righteousnessaura", ruby="inv_misc_gem_ruby_01", blink="spell_arcane_blink", cc="spell_shadow_manaburn", evo="spell_nature_purge", manap="inv_potion_76")
+NM = dict(ab="비전 작렬", fb="화염 작렬", pyro="불덩이 작렬", wrath="비전 격노", am="신비한 화살", blink="점멸", ruby="마나 루비", manap="마나 물약")
+H1, H2, MG = "O5vzOHxUlOQ_00751_01828.mp4", "O5vzOHxUlOQ_00210_00755.mp4", "23DdPYi_Ydk.mp4"
+SEC = [(0, "비전 법사", H1, 26), (3, "마나 계산", H2, 138), (9, "비전 작렬", H1, 48), (13, "비전 작렬", H1, 571), (15, "누르는 순서", H1, 324), (18, "딜 차이", H2, 180), (20, "딜 차이", H2, 233), (23, "움직임", H1, 240), (27, "핵심", MG, 0)]; SECS = [(0, "비전 법사", H2, 138)]
+SUBS = [("일 분 동안", "1분 동안"), ("서른여섯 명", "36명"), ("구천이백", "9,200"), ("삼천칠백", "3,700"), ("이천육백", "2,600"), ("천이백", "1,200"), ("오천백", "5,100"), ("이천칠백", "2,700"), ("천오백", "1,500"), ("사천백", "4,100"), ("일 분마다", "1분마다"), ("일 분에", "1분에"), ("일 분으로", "1분으로"), ("마나통은 팔천", "마나통은 8,000"), ("이 분을 못", "2분을 못"), ("이 분 삼십칠 초", "2분 37초"), ("약 사 퍼센트", "약 4%"), ("십팔 초", "18초"), ("구백십이와 구백십구", "912와 919"), ("딱 칠 차이", "딱 7 차이"), ("구백칠십", "970"), ("약 천을", "약 1,000을"), ("사백오십", "450"), ("삼중첩", "3중첩"), ("구백오십팔 대 칠백팔십", "958 대 780"), ("열한 번과 열 번", "11번과 10번"), ("사십육 퍼센트", "46%"), ("십삼 퍼센트", "13%"), ("이십일 퍼센트", "21%"), ("팔 퍼센트", "8%"), ("이 퍼센트", "2%"), ("영점 육 초", "0.6초"), ("일점 일 초", "1.1초"), ("영점 오 초", "0.5초"), ("여섯 번쯤", "6번쯤")]
 LN = json.load(open(J + "/voice.json"))["lines"]
-ez = lambda t: 0 if t <= 0 else 1 if t >= 1 else 1 - (1 - t) ** 3
-class S:   # 한 문장: 말이 나오는 때를 글자 비율로 어림
-    def __init__(s, n, le, vd, v): s.t = LN[n]; s.le, s.vd, s.L = le, vd, Lay(1080, 1920) if v else Lay(1920, 1080); s.v = v
-    def at(s, w, k=0):
-        i = s.t.index(w, k); f = lambda q: sum(3 if c in ".?" else 2 if c == "," else 0 if c == " " else 1 for c in q); return s.le + s.vd * f(s.t[:i]) / f(s.t)
 @functools.lru_cache(None)
-def plate(w, h):   # 밝은 남보라 판 (어둡지 않게)
-    g = np.linspace(0, 1, h)[:, None]; a = np.zeros((h, w, 4), np.uint8); c0, c1 = np.array([74, 84, 168]), np.array([44, 50, 118]); a[..., :3] = (c0 + (c1 - c0) * g)[:, None, :].reshape(h, 1, 3); a[..., 3] = 196; m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), 30, fill=196); q = Image.fromarray(a, "RGBA"); q.putalpha(m); ImageDraw.Draw(q).rounded_rectangle((2, 2, w - 3, h - 3), 30, outline=(150, 175, 255, 235), width=4); return q
-def box(L, w=None, h=None, a=205, o=None, cy=None):
-    im = cv(L); w = w or (920 if L.v else 1420); h = h or (640 if L.v else 640); cy = cy or L.cy; x, y = L.cx - w // 2, cy - h // 2; im.alpha_composite(plate(w, h), (x, y)); return im, ImageDraw.Draw(im), x, y, w, h
-def T_(d, x, y, s, size, c=WHT, a="mm", sw=6, mw=None, fam=None):
-    fam = fam or font; f = fam("Black", size)
-    while mw and d.textlength(s, font=f) > mw and size > 24: size -= 2; f = fam("Black", size)
-    d.text((x, y), s, font=f, fill=c, anchor=a, stroke_width=sw, stroke_fill=(0, 0, 0))
-def bar(d, x, y, w, h, f, c, bg=(24, 28, 66)):
-    d.rounded_rectangle((x, y, x + w, y + h), h // 3, fill=bg, outline=(0, 0, 0), width=4)
-    if f * w > 8: d.rounded_rectangle((x + 4, y + 4, x + max(12, w * f) - 4, y + h - 4), h // 3, fill=c)
-def ic(im, k, x, y, s, a=1.0, on=True, c=GOLD):
-    if a <= 0: return
-    q = Image.new("RGBA", (s + 40, s + 40), (0, 0, 0, 0)); icon(q, k, s // 2 + 20, s // 2 + 20, s, on, c)
-    if a < 1: z = max(8, int((s + 40) * (.6 + .4 * a))); q = q.resize((z, z)); q.putalpha(q.getchannel("A").point(lambda v: int(v * a)))
-    im.alpha_composite(q, (int(x - q.width / 2), int(y - q.height / 2)))
-def mana(im, d, x, y, w, h, f, lab=None):
-    bar(d, x, y, w, h, f, MAN if f > .2 else (235, 70, 70))
-    if lab: T_(d, x + w / 2, y + h / 2, lab, int(h * .62), WHT, sw=5)
-def clock(d, x, y, r, f, c=GOLD):
-    d.ellipse((x - r, y - r, x + r, y + r), fill=(20, 24, 44), outline=(0, 0, 0), width=6); d.pieslice((x - r + 10, y - r + 10, x + r - 10, y + r - 10), -90, -90 + 360 * max(.001, f), fill=c); d.ellipse((x - r * .55, y - r * .55, x + r * .55, y + r * .55), fill=(20, 24, 44))
-def ms(t): return f"{int(t) // 60}분 {int(t) % 60:02d}초"
-def cnt(v, f): return f"{int(round(v * f)):,}"
-# ---------- 장면 ----------
+def F(w, s): return ImageFont.truetype(f"{RT}/assets/fonts/Pretendard-{w}.otf", int(s * SS))
+@functools.lru_cache(None)
+def IM(k, s, g=False):
+    n = int(s * SS); i = Image.open(IC + ICN[k] + ".jpg").convert("RGB"); w = i.width; i = i.crop((3, 3, w - 3, w - 3)).resize((n, n), Image.LANCZOS)
+    if g: i = Image.blend(i.convert("L").convert("RGB"), Image.new("RGB", i.size, BGC), .62)
+    m = Image.new("L", (n * 2, n * 2), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, n * 2 - 1, n * 2 - 1), int(n * .44), fill=255); i.putalpha(m.resize((n, n), Image.LANCZOS)); return i
+ez = lambda t: 0. if t <= 0 else 1. if t >= 1 else 1 - (1 - t) ** 4
+def mix(c, f, b=BGC): return tuple(int(b[i] + (c[i] - b[i]) * f) for i in range(3))
+class P:   # 오른쪽(아래) 그림판. 좌표는 실제 픽셀, 안에서는 두 배로 그려 매끈하게 줄인다
+    def __init__(s, W, H): s.W, s.H = W, H; s.im = Image.new("RGB", (W * SS, H * SS), BGC); s.d = ImageDraw.Draw(s.im)
+    def t(s, x, y, q, z, c=INK, a="lm", w="Bold", f=1., mw=None, b=BGC):
+        if f <= 0: return
+        while mw and s.d.textlength(q, font=F(w, z)) > mw * SS and z > 18: z -= 1
+        s.d.text((x * SS, (y + 14 * (1 - f)) * SS), q, font=F(w, z), fill=mix(c, f, b), anchor=a)
+    def tw(s, q, z, w="Bold"): return s.d.textlength(q, font=F(w, z)) / SS
+    def r(s, x0, y0, x1, y1, k, c): 
+        if x1 - x0 > 1: s.d.rounded_rectangle((x0 * SS, y0 * SS, x1 * SS, y1 * SS), min(k, (x1 - x0) / 2) * SS, fill=c)
+    def bar(s, x, y, w, h, f, c, bg=TRK): s.r(x, y, x + w, y + h, h / 2, bg); f > .004 and s.r(x, y, x + max(h, w * f), y + h, h / 2, c)
+    def ic(s, k, x, y, z, f=1., g=False):
+        if f <= 0: return
+        i = IM(k, z, g)
+        if f < 1: i = i.copy(); i.putalpha(i.getchannel("A").point(lambda v: int(v * f)))
+        s.im.paste(i, (int((x - z / 2) * SS), int((y - z / 2 + 14 * (1 - f)) * SS)), i)
+    def ring(s, x, y, r, f, c, w=14): b = ((x - r) * SS, (y - r) * SS, (x + r) * SS, (y + r) * SS); s.d.ellipse(b, outline=TRK, width=w * SS); f > 0 and s.d.arc(b, -90, -90 + 360 * min(1, f), fill=c, width=w * SS)
+    def ln(s, y, x0=0, x1=None): s.d.line((x0 * SS, y * SS, (x1 or s.W) * SS, y * SS), fill=LINE, width=2 * SS)
+class S:
+    def __init__(s, n, le, vd, v): s.t = LN[n]; s.le, s.vd, s.v = le, vd, v; s.W, s.H = (860, 545) if v else (800, 620)
+    def at(s, w):
+        i = s.t.index(w); f = lambda q: sum(3 if c in ".?" else 2 if c == "," else 0 if c == " " else 1 for c in q); return s.le + s.vd * f(s.t[:i]) / f(s.t)
+    def p(s): return P(s.W, s.H)
+nf = lambda v: f"{int(round(v)):,}"
+ms = lambda t: f"{int(t + .5) // 60}분 {int(t + .5) % 60:02d}초"
+def head(p, q, f=1., sub=None): p.t(0, 26, q, 46, INK, f=f, mw=p.W); sub and p.t(0, 80, sub, 29, SUB_, w="Medium", f=f, mw=p.W)
+# ---------- 롱폼 ----------
 def s1(s, u):
-    im, d, x, y, w, h = box(s.L, h=560); k = ez((u - .2) / .5); T_(d, s.L.cx, y + 85, "딜사이클대로 치면", 74); f = max(.04, 1 - max(0, u - .5) / (s.vd * .82)); mana(im, d, x + 60, y + 390, w - 120, 110, f, f"마나 {round(f * 100)}%")
-    for i, q in enumerate(("ab", "fb", "ab", "pyro", "ab", "am", "ab")): on = u > .5 + i * .42; ic(im, q, x + w / 2 + (i - 3) * (w - 160) / 7, y + 255, 130 if not s.v else 100, 1 if on else .35, on)
-    return im
-def s2(s, u):
-    im, d, x, y, w, h = box(s.L, h=600); T_(d, s.L.cx, y + 85, "마나로 버틸 수 있는 시간", 74, mw=w - 60); clock(d, x + (w * .2 if not s.v else w / 2), y + (355 if not s.v else 270), 150 if not s.v else 100, (u * .35) % 1, CY); T_(d, x + (w * .62 if not s.v else w / 2), y + (345 if not s.v else 470), "?분 ??초", 200 if not s.v else 150, GOLD, sw=10, fam=serif); return im
+    p = s.p(); head(p, "딜사이클대로 치면", ez(u / .4)); f = max(.03, 1 - max(0, u - .4) / (s.vd * .85)); p.t(0, 260, "마나", 30, SUB_); p.t(p.W, 250, f"{round(f * 100)}%", 84, INK if f > .2 else COR, "rm", "ExtraBold"); p.bar(0, 320, p.W, 34, f, BLU if f > .2 else COR)
+    for i, q in enumerate(("ab", "fb", "ab", "pyro", "ab", "am", "ab")): p.ic(q, 40 + i * 120, 470, 80, 1, u < .5 + i * .38)
+    return p
+def s2(s, u): p = s.p(); m = p.H * .5; head(p, "마나로 버틸 수 있는 시간", ez(u / .4)); p.ring(110, m + 20, 88, (u * .3) % 1, BLU, 18); p.t(250, m + 20, "?분 ??초", 118, w="ExtraBold", f=ez((u - .2) / .5)); return p
 def s3(s, u):
-    im, d, x, y, w, h = box(s.L, h=600); a, b = s.at("상위와"), s.at("전혀 다른")
-    if u < a: T_(d, s.L.cx, y + 230, "계산하다 보니", 110, WHT, sw=9, fam=serif, mw=w - 60); T_(d, s.L.cx, y + 390, "이상한 게 나왔다", 110, GOLD, sw=9, fam=serif, mw=w - 60) if u > a * .5 else None; return im
-    for i, (n, c, v) in enumerate((("상위 법사", GRN, 1), ("하위 법사", RED, .81))):
-        X = x + w * (.25 + .5 * i)
-        if u > a + i * .35: T_(d, X, y + 100, n, 80, c, mw=w * .42); ic(im, "classicon_mage", X, y + 270, 190, ez((u - a - i * .35) / .4), True, c)
-    if u > b: k = ez((u - b) / .4); T_(d, s.L.cx, y + 480, "진짜 차이는 ???", int(60 + 60 * k), GOLD, sw=9, fam=serif)
-    return im
+    p = s.p(); a, b = s.at("상위와"), s.at("전혀 다른"); f = ez((u - a) / .5); p.t(0, 60, "계산하다 보니", 40, SUB_, w="SemiBold", f=ez(u / .4)); x = 0; [(p.t(x, 230, q, z, k, w="ExtraBold", f=f), x := x + p.tw(q, z, "ExtraBold") + g) for q, z, k, g in (("상위", 92, BLU, 4), ("와", 60, SUB_, 24), ("하위", 92, COR, 4), ("를 가르는 건", 60, SUB_, 0))]; p.t(0, 390, "전혀 다른 곳", 124, w="ExtraBold", f=ez((u - b) / .5)); return p
 def s4(s, u):
-    im, d, x, y, w, h = box(s.L, h=600); T_(d, s.L.cx, y + 80, "상위 법사 36명 평균 · 보스 하나 · 1분", 62, WHT, mw=w - 70); b = s.at("구천이백"); f = ez((u - b + .5) / 1.1); T_(d, s.L.cx, y + 270, "쓰는 마나", 72, RED)
-    if f > 0: T_(d, s.L.cx, y + 430, cnt(9200, f), 210, RED, sw=11)
-    return im
-SPD = [("ab", 3700, "삼천칠백", PUR), ("fb", 2600, "이천육백", ORG), ("wrath", 1200, "천이백씩", (120, 160, 255)), ("pyro", 1200, "천이백씩", RED), ("blink", 500, "나머지는", CY)]
-def rows(s, u, D, tot, head, mx, hc):
-    n = len(D); rh = 112 if not s.v else 128; im, d, x, y, w, h = box(s.L, h=130 + rh * n + 30); T_(d, x + 50, y + 72, head, 62, hc, "lm", mw=w * .6); run = 0
+    p = s.p(); b = s.at("구천이백"); head(p, "1분 동안 쓰는 마나", ez(u / .4), "상위 법사 36명 평균 · 보스 하나"); f = ez((u - b + .4) / 1.2); p.t(0, 330, nf(9200 * f), 230, COR if f > 0 else TRK, w="ExtraBold"); return p
+SPD = [("ab", 3700, "삼천칠백", PUR), ("fb", 2600, "이천육백", ORG), ("wrath", 1200, "천이백씩", BLU), ("pyro", 1200, "천이백씩", COR), ("blink", 500, "나머지는", SKY)]
+def rows(s, u, D, ttl, mx, hc, nm=None):
+    p = s.p(); run = 0; n = len(D); g = (p.H - 130) / n
     for i, (k, v, wd, c) in enumerate(D):
-        f = ez((u - s.at(wd) + .15 - (.35 if k == "pyro" else 0)) / .7); Y = y + 130 + rh * i + rh // 2; run += v * f
-        if f <= 0: continue
-        ks = k.split("|")
-        if len(ks) == 1: ic(im, k, x + 95, Y, rh - 34, f); nm = K[k][0] if k != "blink" else "점멸 등"
-        else: nm = ks[1]
-        X = x + (165 if len(ks) == 1 else 50); T_(d, X, Y, nm, 54, WHT, "lm", 5, mw=(330 if not s.v else 270)); bx = X + (360 if not s.v else 290); bw = x + w - 262 - bx; bar(d, bx, Y - 34, bw, 68, v / mx * f, c); T_(d, x + w - 40, Y, cnt(v, f), 70, WHT, "rm")
-    T_(d, x + w - 40, y + 72, cnt(1, run), 82, hc, "rm"); return im
-def s5(s, u): return rows(s, u, SPD, 9200, "1분에 쓰는 마나", 3900, RED)
-def drop(d, x, y, c, r=13): d.ellipse((x - r, y - r, x + r, y + r), fill=c); d.polygon(((x - r * .85, y - r * .4), (x, y - r * 2.1), (x + r * .85, y - r * .4)), fill=c)
-def tank(d, X, y, w, h, lv, u, inn, out):
-    d.rounded_rectangle((X - w / 2, y, X + w / 2, y + h), 30, fill=(24, 28, 48), outline=(210, 215, 230), width=8); L = h * lv
-    if L > 26: d.rounded_rectangle((X - w / 2 + 10, y + h - L, X + w / 2 - 10, y + h - 10), 20, fill=MAN)
-    for q in range(5):
-        p = (u * 1.4 + q / 5) % 1
-        if inn: drop(d, X - w * .27 + (q % 2) * 24, y - 90 + p * (90 + h - L), (120, 230, 160))
-        if out: drop(d, X + w / 2 + 25 + p * 120, y + h - 40 + p * p * 110, (255, 120, 110))
+        f = ez((u - s.at(wd) + .15 - (.3 if k == "pyro" else 0)) / .7); y = 130 + g * i + g * .42; run += v * f; x = 84 if k in ICN else 0; k in ICN and p.ic(k, 32, y + 8, 64, 1, f <= 0); p.t(x, y - 14, (nm or {}).get(k) or NM.get(k, k), 32, INK if f > 0 else SUB_, w="SemiBold"); f > 0 and p.t(p.W, y - 16, nf(v * f), 42, INK, "rm", "ExtraBold"); p.bar(x, y + 20, p.W - x, 16, v / mx * f, c)
+    p.t(0, 40, ttl, 38, INK); p.t(p.W, 38, nf(run), 74, hc, "rm", "ExtraBold"); return p
+def s5(s, u): return rows(s, u, SPD, "1분에 쓰는 마나", 3700, COR, {"blink": "점멸 등"})
 def s6(s, u):
-    im, d, x, y, w, h = box(s.L, h=640); b = s.at("오천백"); on = u > s.at("일 분마다"); X = s.L.cx; tank(d, X, y + 170, 330, 340, .55 + .05 * np.sin(u * 2), u, on, True); T_(d, x + w - 50, y + 480 if not s.v else y + 580, "쓰는 마나 9,200", 64 if not s.v else 52, RED, "rm")
-    if u > b - .3: T_(d, x + 50, y + 90, "돌아오는 마나 " + cnt(5100, ez((u - b + .3) / .8)), 78 if not s.v else 66, GRN, "lm")
-    return im
-def s7(s, u): return rows(s, u, [("_|자연 회복", 2700, "가만히", CY), ("jow", 1500, "성기사가", GOLD), ("_|축복·토템 등", 900, "나머지는", (150, 220, 150))], 5100, "1분에 돌아오는 마나", 2900, GRN)
+    p = s.p(); b = s.at("오천백"); a = s.at("일 분마다"); head(p, "마나는 돌아오기도 한다", ez(u / .4)); p.t(0, 190, "쓰는 마나", 32, SUB_, w="SemiBold"); p.t(p.W, 186, "9,200", 64, COR, "rm", "ExtraBold"); p.bar(0, 230, p.W, 34, 1, COR); f = ez((u - b + .3) / .9); g = ez((u - a) / .4); p.t(0, 390, "돌아오는 마나", 32, SUB_, w="SemiBold", f=g); f > 0 and p.t(p.W, 386, nf(5100 * f), 64, GRN, "rm", "ExtraBold"); g > 0 and p.bar(0, 430, p.W, 34, 5100 / 9200 * f, GRN); return p
+def s7(s, u): return rows(s, u, [("자연 회복", 2700, "가만히", SKY), ("jow", 1500, "성기사가", YEL), ("축복 · 토템 등", 900, "나머지는", GRN)], "1분에 돌아오는 마나", 2700, GRN, {"jow": "지혜의 심판"})
 def s8(s, u):
-    im, d, x, y, w, h = box(s.L, h=660); a, b, c, e, g = s.at("구천이백"), s.at("오천백"), s.at("일 분에"), s.at("마나통"), s.at("이 분을"); z = (110 if not s.v else 82); P = [(.17, "9,200", RED, a), (.335, "−", WHT, b), (.49, "5,100", GRN, b), (.655, "=", WHT, c), (.83, "4,100", GOLD, c)]
-    for q, t, k, tt in P:
-        if u > tt: T_(d, x + w * q, y + 110, t, int(z * (1.25 - .25 * ez((u - tt) / .3))), k, sw=8)
-    if u > c: T_(d, s.L.cx, y + 225, "1분마다 4,100씩 줄어든다", 58, GOLD, mw=w - 60)
+    p = s.p(); a, b, c, e = s.at("구천이백"), s.at("오천백"), s.at("일 분에"), s.at("마나통"); head(p, "1분마다 줄어드는 마나", ez(u / .4))
+    for x, q, z, k, tt, an in ((0, "9,200", 72, COR, a, "lm"), (240, "−", 56, SUB_, b, "mm"), (276, "5,100", 72, GRN, b, "lm"), (506, "=", 56, SUB_, c, "mm"), (p.W, "4,100", 84, INK, c, "rm")): p.t(x, 160, q, z, k, an, "ExtraBold", ez((u - tt) / .4))
     if u > e:
-        f = 1 - min(1, max(0, (u - e - .5) / 1.6)); mana(im, d, x + 60, y + 330, w - 120, 110, f, f"마나 {int(8000 * f):,}"); T_(d, s.L.cx, y + 550, ms(117 * (1 - f)), 130, RED if f < .05 else WHT, sw=9, fam=serif)
-    return im
+        g = ez((u - e) / .4); f = max(0, 1 - max(0, u - e - .5) / 1.6); p.ln(260); p.t(0, 330, "마나", 30, SUB_, f=g); p.t(p.W, 330, nf(8000 * f), 52, INK, "rm", "ExtraBold", g); p.bar(0, 370, p.W, 30, f, BLU); p.t(0, 520, ms(117 * (1 - f)), 120, COR if f <= 0 else INK, w="ExtraBold", f=g)
+    return p
 def s9(s, u):
-    im, d, x, y, w, h = box(s.L, h=620); a, b, c = s.at("루비와"), s.at("마나 물약"), s.at("이 분 삼십칠"); t = 117 + 16 * ez((u - a - .2) / .6) + 24 * ez((u - b - .2) / .8); st = u > c; T_(d, s.L.cx, y + 80, "비전 법사의 한계 시간" if u > s.at("이게") else "회복 아이템까지 다 쓰면", 70, GOLD, mw=w - 60)
-    for i, (k, tt) in enumerate((("ruby", a), ("manap", b))):
-        X = x + w * (.32 + .36 * i); q = ez((u - tt) / .4); ic(im, k, X, y + 230, 150, q)
-        if q > 0: T_(d, X, y + 345, K[k][0], 46, WHT, sw=5)
-    T_(d, s.L.cx, y + 485, ms(t), 190 if not s.v else 150, RED if st else WHT, sw=11, fam=serif); return im
-def s10(s, u):
-    im, d, x, y, w, h = box(s.L, h=560); ic(im, "ab", s.L.cx, y + 190, 230, ez(u / .4)); T_(d, s.L.cx, y + 355, "비전 작렬", 72)
-    if u > s.at("몇 번"): T_(d, s.L.cx, y + 470, "몇 번 쏴야 할까?", 100, GOLD, sw=9, fam=serif, mw=w - 60)
-    return im
+    p = s.p(); a, b, c = s.at("루비와"), s.at("마나 물약"), s.at("이 분 삼십칠"); t = 117 + 16 * ez((u - a - .2) / .6) + 24 * ez((u - b - .2) / .8); head(p, "비전 법사의 한계 시간", ez(u / .4))
+    for i, (k, tt, q) in enumerate((("ruby", a, "+16초"), ("manap", b, "+24초"))): x = 44 + i * 410; f = ez((u - tt) / .4); p.ic(k, x, 190, 88, f); p.t(x + 66, 170, NM[k], 32, w="SemiBold", f=f); p.t(x + 66, 214, q, 34, GRN, w="ExtraBold", f=f)
+    p.t(0, 420, ms(t), 160, COR if u > c else INK, w="ExtraBold", mw=p.W); return p
+def s10(s, u): p = s.p(); p.ic("ab", 90, 180, 180, ez(u / .4)); p.t(220, 180, "비전 작렬", 72, w="ExtraBold", f=ez((u - .15) / .4)); p.t(0, 420, "몇 번 쏴야 할까?", 108, BLU, w="ExtraBold", f=ez((u - s.at("몇 번")) / .5), mw=p.W); return p
 def s11(s, u):
-    im, d, x, y, w, h = box(s.L, h=680); T_(d, x + 50, y + 70, "비전 작렬 한 발의 마나", 60, WHT, "lm", mw=w * .6); b = s.at("비용은"); tt = [s.at("한 번 쏠"), b + .5, b + 1.1, b + 1.7]; bw = w / 4 - 50
+    p = s.p(); b = s.at("비용은"); tt = [s.at("한 번 쏠"), b + .5, b + 1.1, b + 1.7]; f = ez((u - s.at("약 사")) / .4); head(p, "비전 작렬 한 발의 마나", ez(u / .4)); p.t(0, 86, "대신 다른 주문이 4%씩 세진다", 28, GRN, w="SemiBold", f=f); g = p.W / 4
     for i, v in enumerate((182, 364, 546, 728)):
-        f = ez((u - tt[i]) / .5)
-        if f <= 0: continue
-        X = x + 25 + (w - 50) * (i + .5) / 4; H = 370 * v / 728 * f; d.rounded_rectangle((X - bw / 2, y + 580 - H, X + bw / 2, y + 580), 14, fill=(PUR, (205, 105, 230), (235, 95, 170), RED)[i]); T_(d, X, y + 580 - H - 42, str(v), 74 if not s.v else 60); T_(d, X, y + 630, f"{i + 1}번째", 48, GOLD, sw=5)
-    f = ez((u - s.at("약 사")) / .4)
-    if f > 0: T_(d, x + w - 40, y + (70 if not s.v else 135), "다른 주문 +4%씩", 56, GRN, "rm")
-    return im
-def vs(s, u, ttl, A, B, mx, ta, tb, fmt="{:,}", ex=None):
-    im, d, x, y, w, h = box(s.L, h=560 if not ex else 640); T_(d, s.L.cx, y + 78, ttl, 64, GOLD, mw=w - 60)
-    for i, ((n, v, c), t0) in enumerate(((A, ta), (B, tb))):
-        f = ez((u - t0) / .8); Y = y + 220 + i * 170; T_(d, x + 45, Y, n, 62, c, "lm", mw=230)
-        if f > 0: bx = x + 290; bw = w - 290 - (270 if not s.v else 230); bar(d, bx, Y - 52, bw, 104, v / mx * f, c); T_(d, x + w - 35, Y, fmt.format(int(round(v * f))), 104 if not s.v else 84, WHT, "rm", 8)
-    if ex and u > ex[1]: T_(d, s.L.cx, y + 565, ex[0], 82, ex[2], sw=8, mw=w - 60)
-    return im
-def s12(s, u): return vs(s, u, "18초 동안 디피에스", ("3번", 912, CY), ("4번", 919, PUR), 1000, s.at("구백십이"), s.at("구백십구"), ex=("차이는 딱 7", s.at("딱 칠"), RED))
-def scale(s, u, l, r, tl=None):
-    im, d, x, y, w, h = box(s.L, h=660); X, Y = s.L.cx, y + 190; ang = (-9 * l + 9.5 * r) * (1 + .12 * np.sin(u * 5) * np.exp(-max(0, u - 1))); a = np.radians(ang); R_ = w * .3; d.polygon(((X, Y), (X - 70, y + 600), (X + 70, y + 600)), fill=(95, 100, 125)); q = []
-    for g in (-1, 1): px, py = X + g * R_ * np.cos(a), Y + g * R_ * np.sin(a); q.append((px, py))
-    d.line((*q[0], *q[1]), fill=(225, 228, 240), width=18); d.ellipse((X - 26, Y - 26, X + 26, Y + 26), fill=GOLD)
-    for px, py in q: d.line((px, py, px, py + 80), fill=(200, 205, 220), width=6); d.rounded_rectangle((px - 170, py + 80, px + 170, py + 96), 8, fill=(200, 205, 220))
-    if l > 0: px, py = q[0]; ic(im, "ab", px, py + 175, 110, l); T_(d, px, py + 275, "+970", int(100 * (.7 + .3 * l)), GRN, sw=8)
-    if r > 0: px, py = q[1]; ic(im, "wrath", px - 62, py + 175, 100, r); ic(im, "pyro", px + 62, py + 175, 100, r); T_(d, px, py + 275, "−1,000", int(100 * (.7 + .3 * r)), RED, sw=8)
-    T_(d, X, y + 65, "네 번째 비전 작렬, 번 딜과 잃은 딜", 58, GOLD, mw=w - 60); return im, d, x, y, w
-def s13(s, u): return scale(s, u, ez((u - s.at("네 번째")) / .7), 0)[0]
-def s14(s, u):
-    im, d, x, y, w = scale(s, u, 1, ez((u - s.at("비전 격노와")) / .7))
-    if u > s.at("마나는"): T_(d, s.L.cx, y + 595, "마나는 450 더 썼다", 74, (130, 190, 255), sw=8, mw=w - 60)
-    return im
+        f = ez((u - tt[i]) / .55); x = g * i; h = 340 * v / 728 * f; p.t(x + g / 2 - 8, 595, f"{i + 1}번째", 28, SUB_, "mm", "SemiBold")
+        if f > 0: p.r(x, 560 - h, x + g - 16, 560, 16, mix(COR, .35 + .65 * i / 3) if i else mix(COR, .35)); p.t(x + g / 2 - 8, 560 - h - 34, str(v), 46, INK, "mm", "ExtraBold")
+    return p
+def vs(s, u, ttl, A, B, ta, tb, mx, un="", note=None, sub=None):
+    p = s.p(); head(p, ttl, ez(u / .4), sub); y0 = 150 if not s.v else 130; g = 170 if not s.v else 130
+    for i, ((n, v, c), tt) in enumerate(((A, ta), (B, tb))): f = ez((u - tt) / .9); y = y0 + i * g; p.t(0, y + 24, n, 36, c, w="Bold"); f > 0 and p.t(p.W, y + 20, nf(v * f) + un, 80 if not s.v else 72, INK, "rm", "ExtraBold"); p.bar(0, y + 70, p.W, 28, v / mx * f, c)
+    if note: p.t(0, p.H - 60, note[0], 60 if not s.v else 54, INK, w="ExtraBold", f=ez((u - note[1]) / .4), mw=p.W)
+    return p
+def s12(s, u): return vs(s, u, "18초 동안의 디피에스", ("세 번 쏠 때", 912, SKY), ("네 번 쏠 때", 919, PUR), s.at("구백십이") - .3, s.at("구백십구") - .3, 1000, note=("차이는 단 7", s.at("딱 칠")))
+def bal(s, u, l, r, m=0):
+    p = s.p(); head(p, "네 번째 비전 작렬의 손익", 1); x = p.W * .5; p.d.line((x * SS, 130 * SS, x * SS, 470 * SS), fill=LINE, width=2 * SS); p.t(0, 150, "번 딜", 32, SUB_, w="SemiBold"); p.t(x + 40, 150, "잃은 딜", 32, SUB_, w="SemiBold"); p.ic("ab", 44, 240, 84, l); p.ic("wrath", x + 84, 240, 84, r); p.ic("pyro", x + 184, 240, 84, r); l > 0 and p.t(0, 370, "+" + nf(970 * l), 100, GRN, w="ExtraBold"); r > 0 and p.t(x + 40, 370, "−" + nf(1000 * r), 100, COR, w="ExtraBold"); m > 0 and (p.ln(480), p.t(0, 550, "마나는 450 더 썼다", 46, BLU, w="ExtraBold", f=m)); return p
+def s13(s, u): return bal(s, u, ez((u - s.at("네 번째")) / 1.), 0)
+def s14(s, u): return bal(s, u, 1, ez((u - s.at("비전 격노와")) / 1.), ez((u - s.at("마나는")) / .4))
 def s15(s, u):
-    im, d, x, y, w, h = box(s.L, h=600); a, b, c = s.at("세 번까지"), s.at("금방"), s.at("정신 집중"); op = ez((u - b) / .4); t = "마나가 빠듯한 긴 전투" if u < b else "금방 잡을 보스라면" if u < c else "정신 집중으로 공짜라면"; T_(d, s.L.cx, y + 80, t, 74, GOLD, mw=w - 60); g = (w - 100) / 4; sz = min(210, int(g - 40))
-    for i in range(4):
-        X = x + 50 + g * (i + .5); on = i < 3 or op > 0; f = ez((u - .2 - i * .2) / .4) if i < 3 else 1; ic(im, "ab", X, y + 270, sz, max(.05, f), on, GOLD if i < 3 else GRN if on else GRY); T_(d, X, y + 430, f"{i + 1}번째", 52, WHT if on else GRY, sw=5)
-        if i == 3 and op <= 0 and u > a: d.arc((X - 34, y + 205, X + 34, y + 285), 180, 360, fill=(235, 235, 245), width=14); d.rounded_rectangle((X - 52, y + 250, X + 52, y + 330), 14, fill=RED, outline=(0, 0, 0), width=5)
-    if u > c: ic(im, "cc", s.L.cx - 210, y + 525, 90, ez((u - c) / .3)); T_(d, s.L.cx - 140, y + 525, "마나 0으로 발사", 62, GRN, "lm")
-    elif u > a: T_(d, s.L.cx, y + 525, "네 번째도 OK" if u > b else "세 번까지만", 70, GRN if u > b else RED)
-    return im
-PRI = [("pyro", "열기 3중첩이면"), ("fb", "쿨마다"), ("am", "화살 탄막이 뜨면"), ("ab", "셋 다 없으면, 중첩 쌓기"), ("wrath", "되도록 3중첩 뒤에")]
-def prio(s, u, tm, ttl="먼저 누를 순서"):
-    rh = 118 if not s.v else 138; im, d, x, y, w, h = box(s.L, w=1240 if not s.v else 920, h=120 + rh * 5 + 20); T_(d, s.L.cx, y + 62, ttl, 62, GOLD); cur = max([i for i, t in enumerate(tm) if u > t] or [-1])
-    for i, (k, t) in enumerate(PRI):
-        f = ez((u - tm[i]) / .35); Y = y + 120 + rh * i + rh // 2
-        if f <= 0: T_(d, x + 70, Y, str(i + 1), 60, (110, 115, 130), sw=4); continue
-        if i == cur: d.rounded_rectangle((x + 20, Y - rh // 2 + 4, x + w - 20, Y + rh // 2 - 4), 20, fill=(70, 60, 20, 235), outline=GOLD, width=4)
-        T_(d, x + 70, Y, str(i + 1), 66, GOLD, sw=5); ic(im, k, x + 170, Y, rh - 32, f); T_(d, x + 250, Y, K[k][0], 58, WHT, "lm", 5); T_(d, x + w - 45, Y, t, 50, GOLD if i == cur else (215, 218, 228), "rm", 5, mw=w - 250 - (290 if not s.v else 250) - 60)
-    return im
+    p = s.p(); a, b, c = s.at("세 번까지"), s.at("금방"), s.at("정신 집중"); q, tt = ("마나가 빠듯한 긴 전투", 0) if u < b else ("금방 잡을 보스", b) if u < c else ("정신 집중이 떴을 때", c); head(p, q, ez((u - tt) / .4)); g = p.W / 4
+    for i in range(4): on = i < 3 or u > b; p.ic("ab", g * i + 76, 230, 152, ez((u - .15 - i * .12) / .4), not on); p.t(g * i + 76, 345, str(i + 1), 40, INK if on else SUB_, "mm", "Bold")
+    if u > a and u < b: p.t(0, 500, "세 번까지", 108, BLU, w="ExtraBold", f=ez((u - a) / .4))
+    elif u > b: p.t(0, 500, "네 번째도 쏜다", 108, GRN, w="ExtraBold", f=ez((u - b) / .4) if u < c else 1)
+    return p
+PRI = [("pyro", "열기 3중첩일 때"), ("fb", "쿨마다"), ("am", "화살 탄막이 떴을 때"), ("ab", "셋 다 없으면 중첩 쌓기"), ("wrath", "되도록 3중첩 뒤에")]
+def prio(s, u, tm):
+    p = s.p(); head(p, "먼저 누를 순서", ez(u / .4)); g = 106; cur = max([i for i, t in enumerate(tm) if u > t] or [-1])
+    for i, (k, q) in enumerate(PRI):
+        f = ez((u - tm[i]) / .4); y = 140 + g * i; cc = (226, 233, 255)
+        if i == cur and f > 0: p.r(0, y - 47, p.W, y + 47, 24, mix((226, 233, 255), f))
+        p.t(24, y, str(i + 1), 36, BLU if f > 0 else (196, 202, 216), w="ExtraBold"); p.ic(k, 104, y, 68, 1, f <= 0); b = cc if i == cur else BGC; f > 0 and (p.t(158, y, NM[k], 40, INK, f=1, b=b), p.t(p.W - 24, y, q, 32, BLU if i == cur else SUB_, "rm", "SemiBold", b=b))
+    return p
 def s16(s, u): return prio(s, u, [s.at("열기가"), s.at("화염 작렬"), 99, 99, 99])
 def s17(s, u): return prio(s, u, [-9, -9, s.at("화살 탄막"), s.at("셋 다"), s.at("비전 격노")])
 def s18(s, u):
-    im, d, x, y, w, h = box(s.L, h=620); b, c, e = s.at("다 퍼붓고"), s.at("바닥났을"), s.at("보스가"); q = u > c + .7; f = .42 if u < b else max(.03, .42 - .4 * (u - b) / max(.3, c - b + .3)); f = f if not q else .03 + .75 * ez((u - c - .7) / 1.2)
-    if u < e:
-        T_(d, s.L.cx, y + 80, "미리 쓰지 말고" if u < b else "다 퍼붓고" if not q else "바닥났을 때 환기", 80, GOLD, mw=w - 60); ic(im, "evo", s.L.cx, y + 260, 210, 1, q or u < b)
-        if u < b and u > .5: k = 95; d.line((s.L.cx - k, y + 260 - k, s.L.cx + k, y + 260 + k), fill=RED, width=22); d.line((s.L.cx + k, y + 260 - k, s.L.cx - k, y + 260 + k), fill=RED, width=22)
-        mana(im, d, x + 60, y + 440, w - 120, 110, f, f"마나 {round(f * 100)}%")
-    else:
-        g = max(.01, .08 * (1 - (u - e) / 3.4)); T_(d, s.L.cx, y + 100, "보스가 곧 죽는다면", 80, GOLD, mw=w - 60); bar(d, x + 60, y + 220, w - 120, 110, g, RED); T_(d, s.L.cx, y + 275, f"보스 체력 {round(g * 100)}%", 66, sw=5); T_(d, s.L.cx, y + 460, "환기 말고 끝까지!", 110, WHT, sw=9, fam=serif, mw=w - 60)
-    return im
+    p = s.p(); b, c, e = s.at("다 퍼붓고"), s.at("바닥났을"), s.at("보스가"); q = u > c + .6; f = .42 if u < b else max(.03, .42 - .4 * (u - b) / max(.3, c - b + .2)) if not q else .03 + .75 * ez((u - c - .6) / 1.3)
+    if u < e: p.ic("evo", 60, 70, 120, 1, not q); t, tt, k = ("미리 쓰지 않는다", 0, COR) if u < b else ("다 퍼붓고", b, INK) if not q else ("바닥났을 때 환기", c + .6, GRN); p.t(150, 70, t, 60, k, w="ExtraBold", f=ez((u - tt) / .35), mw=p.W - 150); p.t(0, 290, "마나", 30, SUB_); p.t(p.W, 280, f"{round(f * 100)}%", 84, INK if f > .2 else COR, "rm", "ExtraBold"); p.bar(0, 350, p.W, 34, f, BLU if f > .2 else COR)
+    else: g = max(.01, .08 * (1 - (u - e) / 3.4)); h = ez((u - e) / .4); p.t(0, 60, "보스가 곧 죽는다면", 48, INK, f=h); p.t(0, 210, "보스 체력", 30, SUB_, f=h); p.t(p.W, 200, f"{round(g * 100)}%", 84, COR, "rm", "ExtraBold", h); p.bar(0, 270, p.W, 34, g, COR); p.t(0, 470, "끝까지 딜", 124, w="ExtraBold", f=ez((u - s.at("그냥")) / .4))
+    return p
 def s19(s, u):
-    if u < s.at("쉬지"):
-        im, d, x, y, w, h = box(s.L, h=560); T_(d, s.L.cx, y + 100, "여기까지는", 80, GOLD); [ic(im, k, x + w * (i + 1) / 6, y + 270, 150, ez((u - .3 - i * .15) / .3)) for i, k in enumerate(("pyro", "fb", "am", "ab", "wrath"))]
-        if u > s.at("하위"): T_(d, s.L.cx, y + 460, "하위 법사도 비슷하다", 92, WHT, sw=8, mw=w - 60)
-        return im
-    return vs(s, u, "비전 작렬 횟수 · 쉬지 않고 친 1분 기준", ("상위", 11, GRN), ("하위", 10, RED), 13, s.at("열한") - .3, s.at("열한") + .4, "{}번", ex=("거의 같다", s.at("열 번") + .5, WHT))
-def s20(s, u): return vs(s, u, "그런데 디피에스는", ("상위", 958, GRN), ("하위", 780, RED), 1000, s.at("구백오십팔"), s.at("칠백팔십"))
-PC = [("멈춘 시간", 46, RED), ("장비 주문력", 21, ORG), ("치명타", 13, GOLD), ("스킬 횟수", 8, CY), ("중첩 활용", 8, PUR), ("도핑 물약", 2, GRN), ("기타", 2, GRY)]
+    b = s.at("쉬지")
+    if u < b:
+        p = s.p(); p.t(0, 60, "여기까지는", 40, SUB_, w="SemiBold", f=ez(u / .4)); [p.ic(k, 58 + i * 145, 220, 116, ez((u - .2 - i * .12) / .4)) for i, k in enumerate(("pyro", "fb", "am", "ab", "wrath"))]; p.t(0, 420, "하위 법사도 비슷하다", 104, w="ExtraBold", f=ez((u - s.at("하위")) / .4), mw=p.W); return p
+    return vs(s, u, "비전 작렬 횟수", ("상위", 11, BLU), ("하위", 10, COR), s.at("열한") - .4, s.at("열한") + .1, 13, "번", ("거의 같다", s.at("열 번") + .4), "쉬지 않고 친 1분 기준")
+def s20(s, u): return vs(s, u, "디피에스", ("상위", 958, BLU), ("하위", 780, COR), s.at("구백오십팔") - .2, s.at("칠백팔십") - .2, 1000)
+PC = [("시전을 멈춘 시간", 46, COR), ("장비 주문력", 21, ORG), ("치명타", 13, YEL), ("스킬 횟수", 8, SKY), ("중첩 활용", 8, PUR), ("도핑 물약", 2, GRN)]
 def split(s, u, tm):
-    im, d, x, y, w, h = box(s.L, h=640 if not s.v else 780); T_(d, s.L.cx, y + 72, "디피에스 178 차이, 어디서 왔나", 62, GOLD, mw=w - 60); X = x + 50; W_ = w - 100
+    p = s.p(); head(p, "디피에스 178 차이의 원인", 1); y0 = 115 if not s.v else 92; g = (p.H - y0) / 6
     for i, (n, v, c) in enumerate(PC):
-        f = ez((u - tm[i]) / .5); ww = W_ * v / 100; hi = i == 0 and f > 0; col = c if f > 0 else (62, 66, 86); d.rectangle((X, y + 140 - (14 if hi else 0), X + ww - 4, y + 290 + (14 if hi else 0)), fill=col, outline=(0, 0, 0), width=3)
-        if f <= 0 and v > 5: T_(d, X + ww / 2, y + 215, "?", 70, GRY, sw=4)
-        elif f > 0 and v > 5: T_(d, X + ww / 2, y + 215, f"{v}%", 92 if i == 0 else 56 if v > 10 else 34, WHT, sw=5)
-        X += ww
-        if n == "기타": continue
-        g = i if not s.v else i; cx = x + 60 + (g % 3) * (w - 90) / 3 if not s.v else x + 60 + (g % 2) * (w - 90) / 2; cy = y + (400 + (g // 3) * 120 if not s.v else 400 + (g // 2) * 120)
-        if f > 0: d.rounded_rectangle((cx, cy - 22, cx + 44, cy + 22), 8, fill=c); T_(d, cx + 58, cy, f"{n} {v}%", 47 if not s.v else 44, WHT if i else RED, "lm", 5)
-    return im
-def s21(s, u): return split(s, u, [99, 99, 99, s.at("스킬 횟수"), s.at("중첩 활용"), s.at("도핑"), 0])
-def s22(s, u): return split(s, u, [99, s.at("장비에서"), s.at("치명타"), -9, -9, -9, -9])
-def s23(s, u): return split(s, u, [s.at("사십육"), -9, -9, -9, -9, -9, -9])
+        f = ez((u - tm[i]) / .6); y = y0 + g * i + g * .4; big = i == 0 and f > 0
+        p.t(0, y - 8, n if f > 0 else "?", 38 if big else 32, (COR if big else INK) if f > 0 else (190, 196, 212), w="ExtraBold" if big else "SemiBold"); f > 0 and p.t(p.W, y - 9, f"{round(v * f)}%", 60 if big else 40, COR if big else INK, "rm", "ExtraBold"); p.bar(0, y + 22, p.W, 14, v / 46 * f, c)
+    return p
+def s21(s, u): return split(s, u, [99, 99, 99, s.at("스킬 횟수"), s.at("중첩 활용"), s.at("도핑")])
+def s22(s, u): return split(s, u, [99, s.at("장비에서"), s.at("치명타"), -9, -9, -9])
+def s23(s, u): return split(s, u, [s.at("사십육") - .3, -9, -9, -9, -9, -9])
 def steps(s, u):
-    im, d, x, y, w, h = box(s.L, h=640); a, b, c = s.at("움직인"), s.at("상위는"), s.at("하위는"); T_(d, s.L.cx, y + 75, "움직인 횟수와 거리는 똑같다" if u < b - .6 else "한 번 움직일 때 놓친 시간", 66, GOLD, mw=w - 60)
-    for i, (n, col, v, t0) in enumerate((("상위", GRN, .6, b), ("하위", RED, 1.1, c))):
-        Y = y + 235 + i * 215; T_(d, x + 45, Y, n, 72, col, "lm")
-        for j in range(8 if not s.v else 6):
-            if u > a + j * .16: X = x + 260 + j * (62 if not s.v else 52); yy = Y + (-18 if j % 2 else 18); d.ellipse((X - 19, yy - 13, X + 13, yy + 13), fill=col); d.ellipse((X + 15, yy - 9, X + 27, yy + 9), fill=col)
-        if u > t0: g = min(v, (u - t0) * 1.1); X = x + w - (430 if not s.v else 330); clock(d, X, Y, 78 if not s.v else 56, g / 1.2, col); T_(d, x + w - 35, Y, f"{g:.1f}초", 120 if not s.v else 88, WHT, "rm", 8)
-    return im
-def s24(s, u): return steps(s, u)
+    p = s.p(); a, b, c = s.at("움직인"), s.at("상위는"), s.at("하위는"); t2 = u > b - .7; head(p, "한 번 움직일 때 놓친 시간" if t2 else "움직인 횟수와 거리", ez((u - (b - .7 if t2 else 0)) / .4)); y0 = 150 if not s.v else 130; g = 230 if not s.v else 190
+    for i, (n, k, v, tt) in enumerate((("상위", BLU, .6, b), ("하위", COR, 1.1, c))):
+        y = y0 + g * i; p.t(0, y + 20, n, 38, k)
+        if not t2:
+            m = 12; f = min(m, max(0, (u - a) * 8)); [p.r(q * p.W / m + 6, y + 74 - (8 if q % 2 else -8), q * p.W / m + 40, y + 92 - (8 if q % 2 else -8), 9, k if q < f else TRK) for q in range(m)]; u > a + 1.2 and p.t(p.W, y + 20, "똑같다", 38, SUB_, "rm")
+        else: w = min(v, max(0, u - tt) * 1.3); p.t(p.W, y + 14, f"{w:.1f}초", 92, INK if w > 0 else (200, 205, 218), "rm", "ExtraBold"); p.bar(0, y + 76, p.W, 28, w / 1.3, k)
+    return p
 def s25(s, u):
-    im, d, x, y, w, h = box(s.L, h=640); a, b = s.at("영점 오" if "영점 오" in s.t else "이 영점"), s.at("딜 차이"); a = min(a, .9) if s.v else .3; T_(d, s.L.cx, y + 72, "움직일 때마다 0.5초씩", 68, GOLD, mw=w - 60); n = 6; g = (w - 100) / n; p = (b - a) / n
-    for i in range(n):
-        f = ez((u - a - i * p) / .35)
-        if f > 0: X = x + 50 + g * (i + .5); Y = y + 200 - 60 * (1 - f); d.rounded_rectangle((X - g / 2 + 8, Y - 48, X + g / 2 - 8, Y + 48), 16, fill=RED, outline=(0, 0, 0), width=4); T_(d, X, Y, "+0.5초", 52 if not s.v else 36, sw=4)
-    k = sum(ez((u - a - i * p) / .35) for i in range(n)) / n
-    for i, (nm, v, c) in enumerate((("상위", 958, GRN), ("하위", 958 - 178 * k, RED))): Y = y + 365 + i * 145; T_(d, x + 45, Y, nm, 62, c, "lm"); bx = x + 230; bar(d, bx, Y - 46, w - 230 - 250, 92, v / 1000, c); T_(d, x + w - 35, Y, f"{int(v)}", 88, WHT, "rm", 7)
-    return im
-def run(s, u, a, b, ab=("ab", "pyro")):
-    im, d, x, y, w, h = box(s.L, h=640); mv = u < b; p = min(1, max(0, (u - .1) / max(.5, b - .1))); X = x + 110 + (w - 260) * .62 * p; Y = y + 330; T_(d, s.L.cx, y + 75, "움직이는 동안" if mv else "발이 멈추면 곧바로", 74, GOLD if mv else GRN); d.line((x + 60, Y + 85, x + w - 60, Y + 85), fill=(150, 155, 175), width=8)
-    for j in range(10):
-        q = x + 100 + (w - 260) * .62 * j / 9
-        if q < X - 60: d.ellipse((q - 13, Y + 98, q + 13, Y + 114), fill=(200, 205, 220))
-    ic(im, "classicon_mage", X, Y + (6 * np.sin(u * 16) if mv else 0), 130, 1, True, CY); f = ez((u - a) / .3)
-    if f > 0: ic(im, "fb", X, Y - 145, 100, f if mv else .5); q = (u - a) * 1.6
-    if f > 0 and mv: g = min(1, ((u - a) % 1.1) / .55); ex = X + 80 + (x + w - 90 - X - 80) * g; d.ellipse((ex - 26, Y - 26, ex + 26, Y + 26), fill=ORG, outline=(255, 235, 150), width=6)
-    T_(d, x + w - 75, Y, "보스", 54, RED)
-    if not mv:
-        g = min(1, (u - b) / 1.5); bar(d, x + 60, y + 520, w - 120, 84, g, PUR); T_(d, s.L.cx, y + 562, f"{K[ab[0]][0]} 시전 {g * 1.5:.1f}초", 54, sw=5); ic(im, ab[0], x + w * .74, y + 200, 104, ez((u - b) / .3))
-        if len(ab) > 1: ic(im, ab[1], x + w * .74 + 130, y + 200, 104, ez((u - s.at("불덩이")) / .3) if "불덩이" in s.t else 0)
-    else: T_(d, s.L.cx, y + 562, "즉시 시전: 화염 작렬", 60, ORG)
-    return im
+    p = s.p(); b = s.at("딜 차이"); a = .3 if not s.v else .2; n = 6; st = (b - a) / n; head(p, "움직일 때마다 0.5초씩", ez(u / .4)); g = p.W / n; k = sum(ez((u - a - i * st) / .4) for i in range(n)) / n; y = 140 if not s.v else 118
+    for i in range(n): f = ez((u - a - i * st) / .35); p.r(g * i, y - 34, g * i + g - 10, y + 34, 16, mix(COR, f, TRK)); p.t(g * i + g / 2 - 5, y, "0.5초", 30, (255, 255, 255) if f > .4 else (190, 196, 212), "mm", "Bold")
+    y0 = 260 if not s.v else 210; h = 170 if not s.v else 140
+    for i, (q, v, c) in enumerate((("상위", 958, BLU), ("하위", 958 - 178 * k, COR))): y = y0 + h * i; p.t(0, y + 24, q, 36, c); p.t(p.W, y + 20, nf(v), 76, INK, "rm", "ExtraBold"); p.bar(0, y + 68, p.W, 28, v / 1000, c)
+    return p
+def run(s, u, a, b, two=True):
+    p = s.p(); mv = u < b; head(p, "움직이는 동안" if mv else "발이 멈추면 곧바로", ez((u - (0 if mv else b)) / .35)); q = min(1, max(0, (u - .1) / max(.5, b - .1))); y = 210 if not s.v else 180; x = 40 + (p.W * .62) * q; p.d.line((0, (y + 70) * SS, p.W * SS, (y + 70) * SS), fill=LINE, width=4 * SS); p.d.line((0, (y + 70) * SS, x * SS, (y + 70) * SS), fill=BLU, width=6 * SS); R_ = 16; p.d.ellipse(((x - R_) * SS, (y + 70 - R_) * SS, (x + R_) * SS, (y + 70 + R_) * SS), fill=BLU); p.t(x, y + 116, "나", 28, BLU, "mm"); p.t(p.W, y + 116, "보스", 28, SUB_, "rm", "SemiBold")
+    if mv and u > a: g = min(1, ((u - a) % 1.) / .6); p.ic("fb", x + (p.W - 30 - x) * g, y + 20, 64)
+    y2 = 430 if not s.v else 390
+    if mv: f = ez((u - a) / .4); p.ic("fb", 46, y2 + 40, 92, f); p.t(116, y2 + 22, "화염 작렬", 46, w="ExtraBold", f=f); p.t(116, y2 + 68, "움직이면서 즉시 시전", 28, SUB_, w="SemiBold", f=f)
+    else: g = min(1, (u - b) / 1.5); p.ic("ab", 46, y2 + 40, 92, ez((u - b) / .3)); two and p.ic("pyro", 150, y2 + 40, 92, ez((u - s.at("불덩이")) / .3)); x0 = 222 if two else 116; p.t(x0, y2 + 18, "1.5초 시전", 40, w="ExtraBold"); p.bar(x0, y2 + 54, p.W - x0, 24, g, PUR)
+    return p
 def s26(s, u): return run(s, u, s.at("화염 작렬"), s.at("발이 멈추면"))
 def s27(s, u):
-    im, d, x, y, w, h = box(s.L, h=600); a, b, c = s.at("시전이 긴"), s.at("줄이고"), s.at("점멸은"); T_(d, s.L.cx, y + 72, "움직임이 많을 때", 68, GOLD)
-    if u > a: ic(im, "wrath", x + 130, y + 215, 140, ez((u - a) / .3)); g = min(1, (u - a) / 3.5); bar(d, x + 240, y + 165, w - 300, 100, g, (120, 160, 255)); T_(d, x + 240 + (w - 300) / 2, y + 215, "비전 격노 시전 3.5초", 56, sw=5, mw=w - 330)
-    if u > b: d.line((x + 75, y + 160, x + 185, y + 270), fill=RED, width=20); d.line((x + 185, y + 160, x + 75, y + 270), fill=RED, width=20)
-    if u > c: ic(im, "blink", x + 130, y + 430, 140, ez((u - c) / .3), True, CY); T_(d, x + 240, y + 400, "점멸", 72, WHT, "lm"); T_(d, x + 240, y + 480, "이럴 때 쓰려고 아껴 두기", 56, CY, "lm", mw=w - 290)
-    return im
-def s28(s, u):
-    im, d, x, y, w, h = box(s.L, h=600); b = s.at("얼마나"); f = ez((u - b) / .6); T_(d, s.L.cx, y + 130, "딜사이클", int(120 - 40 * f), WHT if f < .5 else GRY, sw=7, fam=serif)
-    if f > 0: T_(d, s.L.cx, y + 250, "보다 중요한 건", 58, GRY, sw=5); T_(d, s.L.cx, y + 420, "움직이면서 넣는 딜", int(70 + 70 * f), GOLD, sw=11, fam=serif, mw=w - 60)
-    return im
-def s29(s, u):
-    im, d, x, y, w, h = box(s.L, h=560); b = s.at("이동하면서도") if "이동하면서도" in s.t else s.at("손을"); T_(d, s.L.cx, y + 185, "손을 멈추지 마세요", int(150 * (1.15 - .15 * ez(u / .4))) if not s.v else 104, GOLD, sw=12, fam=serif, mw=w - 50)
-    if u > b: T_(d, s.L.cx, y + 390, "이동하면서도 사이클 안에", 84, WHT, sw=8, mw=w - 60)
-    return im
-def s30(s, u):
-    im, d, x, y, w, h = box(s.L, h=560)
-    for i, k in enumerate(("fb", "blink", "am", "ab")): ic(im, k, x + w * (i + 1) / 5, y + 170 + 10 * np.sin(u * 3 + i), 130, ez((u - .2 - i * .2) / .3))
-    T_(d, s.L.cx, y + 330, "피할 때 무엇을 누르시나요?", 86, WHT, sw=8, mw=w - 60)
-    if u > s.at("댓글로"): R.pill(d, s.L.cx, y + 460, "댓글로 알려 주세요", font("Black", 64), (205, 35, 35))
-    return im
-def q31(s, u):
-    im = cv(s.L); return R.thumb_like(im) if u < 1.0 else R.opencard(s.L, R.CL[6])
-def q32(s, u): return vs(s, u, "비전 작렬 횟수 (1분)", ("상위", 11, GRN), ("하위", 10, RED), 13, .2, s.at("하위 법사"), "{}번", ex=("거의 같다", s.at("거의"), WHT))
-def q33(s, u): return s20(s, u)
-def q34(s, u): b = s.at("가장 큰"); return split(s, u, [s.at("사십육"), s.at("장비"), b - .6, b - .4, b - .2, s.at("도핑"), b])
-def q36(s, u): return s25(s, u)
-def q37(s, u):
+    p = s.p(); a, b, c = s.at("시전이 긴"), s.at("줄이고"), s.at("점멸은"); head(p, "움직임이 많을 때", ez(u / .4)); f = ez((u - a) / .4); p.ic("wrath", 60, 220, 120, f, u > b); p.t(150, 190, "비전 격노", 46, INK if u < b else SUB_, w="ExtraBold", f=f); p.t(p.W, 190, "줄이기", 40, COR, "rm", "ExtraBold", ez((u - b) / .3)); f > 0 and p.bar(150, 236, p.W - 150, 24, min(1, (u - a) / 3.5), (170, 178, 198) if u > b else BLU); p.t(150, 290, "3.5초 시전", 28, SUB_, w="SemiBold", f=f); f = ez((u - c) / .4); p.ic("blink", 60, 470, 120, f); p.t(150, 440, "점멸", 46, w="ExtraBold", f=f); p.t(p.W, 440, "아껴 두기", 40, GRN, "rm", "ExtraBold", f); p.t(150, 495, "움직여야 하는 순간에 쓴다", 28, SUB_, w="SemiBold", f=f); return p
+def s28(s, u): p = s.p(); m = p.H / 2; b = s.at("얼마나"); f = ez((u - b) / .5); p.t(0, m - 160, "딜사이클보다 중요한 건", 46, SUB_, w="SemiBold", f=ez(u / .4)); p.t(0, m - 20, "움직이면서", 128, BLU, w="ExtraBold", f=f); p.t(0, m + 130, "넣는 딜", 128, BLU, w="ExtraBold", f=ez((u - b - .15) / .5)); return p
+def s29(s, u): p = s.p(); m = p.H / 2; b = s.at("이동하면서도" if "이동하면서도" in s.t else "손을"); p.t(0, m - 130, "손을", 128, w="ExtraBold", f=ez((u - .1) / .4)); p.t(0, m + 20, "멈추지 마세요", 128, w="ExtraBold", f=ez((u - .2) / .4), mw=p.W); p.t(0, m + 160, "이동하면서도 사이클 안에 딜을", 42, BLU, f=ez((u - b) / .4), mw=p.W); return p
+def s30(s, u): p = s.p(); [p.ic(k, 62 + i * 170, 130, 124, ez((u - .1 - i * .12) / .4)) for i, k in enumerate(("fb", "blink", "am", "ab"))]; p.t(0, 300, "피할 때", 92, w="ExtraBold", f=ez(u / .4)); p.t(0, 410, "무엇을 누르시나요?", 92, w="ExtraBold", f=ez((u - .1) / .4), mw=p.W); p.t(0, 530, "댓글로 알려 주세요", 42, BLU, f=ez((u - s.at("댓글로")) / .4)); return p
+# ---------- 쇼츠 ----------
+def q1(s, u): p = s.p(); p.t(0, 90, "비전 작렬 횟수는 비슷한데", 62, INK, w="ExtraBold", mw=p.W); p.t(0, 220, "왜 딜이 낮을까?", 118, BLU, w="ExtraBold", mw=p.W); p.t(0, 370, "차이는 딱 한 가지", 46, SUB_, w="SemiBold"); return p
+def q2(s, u): return vs(s, u, "비전 작렬 횟수", ("상위", 11, BLU), ("하위", 10, COR), .2, s.at("하위 법사"), 13, "번", ("거의 같다", s.at("거의")))
+def q4(s, u): b = s.at("가장 큰"); return split(s, u, [s.at("사십육") - .3, s.at("장비"), b - .6, b - .4, b - .2, s.at("도핑")])
+def q7(s, u):
     c = s.at("점멸은")
-    if u < c: return run(s, u, s.at("화염 작렬"), s.at("발이 멈추면"), ("ab",))
-    im, d, x, y, w, h = box(s.L, h=520); ic(im, "blink", s.L.cx, y + 220, 240, ez((u - c) / .3), True, CY); T_(d, s.L.cx, y + 420, "점멸은 이럴 때", 96, WHT, sw=8); return im
-def q38(s, u):
-    b = s.at("움직이면서도")
-    if u < b: im, d, x, y, w, h = box(s.L, h=480); T_(d, s.L.cx, y + 160, "딜사이클보다", 110, WHT, sw=9, fam=serif, mw=w - 60); T_(d, s.L.cx, y + 320, "중요한 건", 110, GOLD, sw=9, fam=serif); return im
-    return s29(s, u)
-def q39(s, u): im = s2(s, u); R.pill(ImageDraw.Draw(im), s.L.cx, s.L.cy + 365, "전체 계산은 채널 영상에", font("Black", 58), (25, 110, 215)); return im
-def thumb_like(im):
-    d = ImageDraw.Draw(im); X = 510; icon(im, "classicon_mage", X, 430, 210, True, CY); d = ImageDraw.Draw(im); T_(d, X, 660, "비전 작렬 횟수는", 116, WHT, sw=13, mw=960); T_(d, X, 800, "비슷한데", 150, WHT, sw=14); T_(d, X, 985, "왜 딜이 낮지?", 150, GOLD, sw=15, mw=960); R.pill(d, X, 1160, "차이는 딱 한 가지", font("Black", 78), (205, 35, 35)); return im
-R.thumb_like = thumb_like
-LONG = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, s29, s30]; SHORT = [q31, q32, q33, q34, steps, q36, q37, q38, q39]
-def chrome(L):
-    im = cv(L)
-    if L.v: icon(im, "classicon_mage", 510, 236, 108, True, CY); d = ImageDraw.Draw(im); d.rounded_rectangle((190, 304, 830, 414), 30, fill=(8, 10, 20, 205), outline=CY + (255,), width=5); T_(d, 510, 359, "비전 마법사 편", 74); return im
-    a = Image.new("L", (1, L.h), 0); [a.putpixel((0, y), int(max(0, (y - 860) * .4))) for y in range(L.h)]; im.paste((5, 6, 14, 255), (0, 0), a.resize((L.w, L.h))); d = ImageDraw.Draw(im); d.rounded_rectangle((40, 36, 410, 128), 20, fill=(8, 10, 20, 220), outline=CY, width=4); icon(im, "classicon_mage", 90, 82, 60, True, CY); T_(ImageDraw.Draw(im), 134, 82, "비전 마법사", 46, a="lm", sw=0); return im
+    if u < c: return run(s, u, s.at("화염 작렬"), s.at("발이 멈추면"), False)
+    p = s.p(); p.ic("blink", 100, 200, 200, ez((u - c) / .3)); p.t(240, 165, "점멸", 84, w="ExtraBold", f=ez((u - c) / .4)); p.t(240, 250, "이럴 때 쓴다", 50, BLU, f=ez((u - c - .1) / .4)); return p
+def q8(s, u): b = s.at("움직이면서도"); return s29(s, u) if u > b else s28b(s, u)
+def s28b(s, u): p = s.p(); p.t(0, p.H / 2 - 80, "딜사이클보다", 110, w="ExtraBold", f=ez(u / .4)); p.t(0, p.H / 2 + 60, "중요한 건", 110, w="ExtraBold", f=ez((u - .15) / .4)); return p
+LONG = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, steps, s25, s26, s27, s28, s29, s30]; SHORT = [q1, q2, s20, q4, steps, s25, q7, q8, s2]
+# ---------- 배치 ----------
+WH = lambda v: (1080, 1920) if v else (1920, 1080)
+VB = lambda v: (40, 40, 1000, 740) if v else (40, 40, 980, 1000)   # 게임 화면 자리 (x, y, w, h)
+PB = lambda v: (60, 850) if v else (1072, 150)
+def capt(q):
+    for a, b in SUBS: q = q.replace(a, b)
+    return q
+def caps(text, vd, le, mw, z):   # 자막: 한 번에 최대 두 줄
+    f = F("SemiBold", z); d = ImageDraw.Draw(Image.new("L", (4, 4))); W = lambda q: d.textlength(q, font=f) / SS; out = []
+    for ph in re.split(r"(?<=[.,?])\s+", capt(text)):
+        ls = [""]
+        for w in ph.split():
+            if W(ls[-1] + " " + w) > mw and ls[-1]: ls.append("")
+            ls[-1] = (ls[-1] + " " + w).strip()
+        if len(ls) == 2 and len(ls[1]) < len(ls[0]) * .45:   # 외톨이 줄 고르게
+            w = ph.split(); k = min(range(1, len(w)), key=lambda i: abs(len(" ".join(w[:i])) - len(" ".join(w[i:])))); ls = [" ".join(w[:k]), " ".join(w[k:])]
+        out += [ls[i:i + 2] for i in range(0, len(ls), 2)]
+    m = []
+    for c in out:
+        if m and len(m[-1]) == 1 and len(c) == 1 and W(m[-1][0] + " " + c[0]) < mw: m[-1] = [m[-1][0] + " " + c[0]]
+        else: m.append(c)
+    k = [len("".join(c).replace(" ", "")) + 3 for c in m]; t = le; o = []
+    for c, q in zip(m, k): e = t + (vd + .12) * q / sum(k); o.append((t, e, c)); t = e
+    return o
+def dur(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
+def voice(n):
+    q = f"{OUT}/v{n:02d}.wav"; src = f"{J}/voice/voice_{n + 1:02d}.wav"
+    if not os.path.exists(q): subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", src, "-af", "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse", "-ar", "48000", "-ac", "1", q], check=True)
+    return q, dur(q)
 def plan(v):
     t = 0; o = []
     for i, n in enumerate(range(30, 39) if v else range(30)):
-        vf = R.trim(f"{J}/voice/voice_{n + 1:02d}.wav"); q = f"/tmp/rt/v/mg_{n + 1:02d}.wav"
-        if vf != q: os.replace(vf, q) if not os.path.exists(q) or os.path.getmtime(q) < os.path.getmtime(f"{J}/voice/voice_{n + 1:02d}.wav") else os.remove(vf)
-        vd = R.dur(q); le = .1 if v or i == 0 else .4 if i in (3, 9, 15, 18, 23, 27) else .14; pad = (1.0 if v else 2.6) if n in (29, 38) else .18 if v else .3; k = round((le + vd + pad) * 30); o.append(dict(i=i, n=n, vf=q, vd=vd, le=le, k=k, t=t)); t += k / 30
+        q, vd = voice(n); le = .1 if v or i == 0 else .4 if i in (3, 9, 15, 18, 23, 27) else .14; pad = (1. if v else 2.4) if n in (29, 38) else .18 if v else .3; k = round((le + vd + pad) * 30); o.append(dict(i=i, n=n, vf=q, vd=vd, le=le, k=k, t=t)); t += k / 30
     return o, t
-def bgcmd(L, b, n):
-    (f, x, y, w), ss = b; iw, ih = R.r.size(C + f)
-    if L.v: ch = min(int(iw * w * 9 / 16 * 1.25), int(ih * .8)) // 2 * 2; cw = int(ch * 9 / 16) // 2 * 2; cx = int(iw * (x + w / 2) - cw / 2)
-    else: cw = int(iw * w) // 2 * 2; ch = int(cw * 9 / 16) // 2 * 2; cx = int(iw * x)
-    cy = min(int(ih * y), ih - ch); g = R.lift(C + f, ss, n, f"{cw}:{ch}:{cx}:{cy}"); g = min(2.8, g * 1.22)
-    return ["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{ss:.2f}", "-t", f"{n / 30 + .4:.3f}", "-i", C + f, "-vf", f"crop={cw}:{ch}:{cx}:{cy},fps=30,tpad=stop_mode=clone:stop_duration=30,scale={L.w // 2}:{L.h // 2}:flags=bicubic,gblur=sigma=0.8,eq=gamma={g:.2f}:saturation={1.12 + (g - 1) * .3:.2f}:contrast={1.03 + (g - 1) * .15:.2f},scale={int(L.w * 1.06) // 2 * 2}:{int(L.h * 1.06) // 2 * 2}:flags=bilinear,crop={L.w}:{L.h}:'{L.w * .06:.0f}*min(t/8,1)':'{L.h * .03:.0f}'", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
-def over(a, im):
-    q = np.asarray(im); al = q[..., 3:4].astype(np.uint16); return ((a.astype(np.uint16) * (255 - al) + q[..., :3].astype(np.uint16) * al) // 255).astype(np.uint8)
-def seg(a):
-    v, p, only = a; s = S(p["n"], p["le"], p["vd"], v); L = s.L; fn = (SHORT if v else LONG)[p["i"]]; b = (BGS if v else BG)[p["i"]]; ch = chrome(L)
-    if only is not None: raw = subprocess.run(bgcmd(L, (b[0], b[1] + only), 1), capture_output=True).stdout; fr = np.frombuffer(raw, np.uint8).reshape(L.h, L.w, 3); im = Image.new("RGBA", (L.w, L.h), (0, 0, 0, 0)); (v and p["i"] == 0 and only < 1) or im.alpha_composite(ch); im.alpha_composite(fn(s, only)); return Image.fromarray(over(fr, im))
-    o = f"{OUT}/{'S' if v else 'L'}{p['i']:02d}.mp4"; r = subprocess.Popen(bgcmd(L, b, p["k"]), stdout=subprocess.PIPE, bufsize=1 << 24); w = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L.w}x{L.h}", "-r", "30", "-i", "-", *R.ENC, o], stdin=subprocess.PIPE); last = None
-    for j in range(p["k"]):
-        q = r.stdout.read(L.w * L.h * 3); last = q if len(q) == L.w * L.h * 3 else last; fr = np.frombuffer(last, np.uint8).reshape(L.h, L.w, 3); im = Image.new("RGBA", (L.w, L.h), (0, 0, 0, 0)); u = j / 30
-        if not (v and p["i"] == 0 and u < 1): im.alpha_composite(ch)
-        g = fn(s, u); f = min(1, (j + 1) / 6)
-        if f < 1 and not (v and p["i"] == 0): g.putalpha(g.getchannel("A").point(lambda z: int(z * f)))
-        im.alpha_composite(g); w.stdin.write(over(fr, im).tobytes())
-    w.stdin.close(); w.wait(); r.kill(); return o
+def bgcmd(v, f, ss, n):   # 원본 화면을 잘라 그대로 키운다. 흐림 없음
+    x, y, w, h = VB(v); ih = 720; ch = 668 if not v else 646; cw = round(ch * w / h) // 2 * 2; cx = (1280 - cw) // 2 - (30 if f != MG else 0); cx = max(204, min(cx, 948 - cw)) if v is False else max(120, (1280 - cw) // 2 - 60)
+    if v: ch = 500; cw = round(ch * w / h) // 2 * 2; cx = 640 - cw // 2 - 30
+    return ["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{ss:.2f}", "-t", f"{n / 30 + 1:.3f}", "-i", C + f, "-vf", f"crop={cw}:{ch}:{cx}:{0 if not v else 24},fps=30,tpad=stop_mode=clone:stop_duration=30,scale={w}:{h}:flags=lanczos,unsharp=5:5:0.7:3:3:0.0,eq=gamma=1.28:contrast=1.06:saturation=1.08", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
+@functools.lru_cache(None)
+def mask(w, h, r=30): m = Image.new("L", (w * 2, h * 2), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w * 2 - 1, h * 2 - 1), r * 2, fill=255); return np.asarray(m.resize((w, h), Image.LANCZOS)).astype(np.uint16)[..., None]
+def base(v, name):
+    W, H = WH(v); p = P(W, H); x, y = PB(v)
+    if not v: p.t(x, 84, name, 32, BLU, w="Bold"); p.ln(838, x, W - 48)
+    else: p.ln(1418, 60, 920)
+    return p.im.resize((W, H), Image.LANCZOS)
+def paint(v, p, cs, cv_, u, fr):
+    s = S(p["n"], p["le"], p["vd"], v); q = (SHORT if v else LONG)[p["i"]](s, u); b = cv_.copy(); b.paste(q.im.resize((q.W, q.H), Image.LANCZOS), PB(v)); x = PB(v)[0]; z = 54 if v else 45
+    for a, e, ls in cs:
+        if a <= u < e or (u < cs[0][0] and a == cs[0][0]): r = P(860 if v else 800, 150); [r.t(0, 34 + i * (z * 1.4), l, z, INK, w="SemiBold") for i, l in enumerate(ls)]; b.paste(r.im.resize((r.W, r.H), Image.LANCZOS), (x, 1432 if v else 872)); break
+    a = np.asarray(b).copy(); X, Y, w, h = VB(v); m = mask(w, h); a[Y:Y + h, X:X + w] = ((fr.astype(np.uint16) * m + np.array(BGC, np.uint16) * (255 - m)) // 255).astype(np.uint8); return a
+def section(a):
+    v, k, Ps, (_, name, f, ss), out = a; n = sum(p["k"] for p in Ps); W, H = WH(v); X, Y, w, h = VB(v); r = subprocess.Popen(bgcmd(v, f, ss, n), stdout=subprocess.PIPE, bufsize=1 << 24); e = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-vf", "scale=out_color_matrix=bt709", out], stdin=subprocess.PIPE); b = base(v, name); last = None
+    for p in Ps:
+        cs = caps(LN[p["n"]], p["vd"], p["le"], 840 if v else 780, 54 if v else 45)
+        for j in range(p["k"]):
+            q = r.stdout.read(w * h * 3); last = q if len(q) == w * h * 3 else last; e.stdin.write(paint(v, p, cs, b, j / 30, np.frombuffer(last, np.uint8).reshape(h, w, 3)).tobytes())
+    e.stdin.close(); e.wait(); r.kill(); return out
+def groups(v, Ps):
+    sc = SECS if v else SEC; o = []
+    for i, c in enumerate(sc): e = sc[i + 1][0] if i + 1 < len(sc) else 99; o.append((v, i, [p for p in Ps if c[0] <= p["i"] < e], c, f"{OUT}/{'S' if v else 'L'}{i}.mp4"))
+    if v: Q = o[0][2]; h1 = sum(p["k"] for p in Q[:5]) / 30; o = [(v, 0, Q[:5], SECS[0], f"{OUT}/S0.mp4"), (v, 1, Q[5:], (5, "", H2, SECS[0][3] + h1), f"{OUT}/S1.mp4")]
+    return o
 def make(v, out):
-    P, t = plan(v); print("길이", round(t, 1)); 
-    with ProcessPoolExecutor(2) as ex: segs = list(ex.map(seg, [(v, p, None) for p in P]))
-    ev = []
-    for p in P: R.subs(ev, capt(LN[p["n"]]), p["t"] + p["le"], p["vd"], v)
-    R.finish(Lay(1080, 1920) if v else Lay(1920, 1080), segs, [(p["vf"], p["t"] + p["le"]) for p in P], ev, t, out, "70,&HFFFFFF,&HFFFFFF,&H000000,&H80000000,0,0,0,0,100,100,0,0,1,6,2,8,40,100,1290" if v else "62,&HFFFFFF,&HFFFFFF,&H000000,&H80000000,0,0,0,0,100,100,0,0,1,5,2,2,60,60,52", 12 if v else 0)
-def pv(v, sel=None):
-    P, t = plan(v); print(round(t, 1), [round(p["vd"], 1) for p in P]); ims = []
-    for p in P:
-        if sel and p["i"] + 1 not in sel: continue
-        for q in (.55, .97): ims.append(seg((v, p, (p["le"] + p["vd"]) * q)).resize((270, 480) if v else (480, 270)))
-    c = 6 if v else 4; w, h = ims[0].size; o = Image.new("RGB", (w * c, h * -(-len(ims) // c)))
+    Ps, t = plan(v); G = groups(v, Ps); print("길이", round(t, 1), flush=True)
+    with ProcessPoolExecutor(2) as ex: segs = list(ex.map(section, sorted(G, key=lambda g: -sum(p["k"] for p in g[2]))))
+    q = out[:-4]; open(q + ".txt", "w").write("".join(f"file '{g[4]}'\n" for g in G)); m = np.zeros(int((t + .1) * 48000), np.float32)
+    for p in Ps: a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", p["vf"], "-f", "f32le", "-ac", "1", "-ar", "48000", "-"], capture_output=True).stdout, np.float32); i = int((p["t"] + p["le"]) * 48000); a = a[:len(m) - i]; m[i:i + len(a)] += a
+    m.tofile(q + ".f32"); subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", q + ".txt", "-f", "f32le", "-ar", "48000", "-ac", "1", "-i", q + ".f32", "-ss", "12" if v else "0", "-i", MUS, "-filter_complex", f"[1:a]loudnorm=I=-15:TP=-1.5,aresample=48000[a];[2:a]loudnorm=I=-29:TP=-6,aresample=48000,afade=t=in:d=0.6,afade=t=out:st={t - 2:.2f}:d=2[m];[a][m]amix=inputs=2:duration=first:normalize=0[x]", "-map", "0:v", "-map", "[x]", "-t", f"{t:.3f}", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
+    os.remove(q + ".f32"); os.remove(q + ".txt")
+def still(v, i, r):
+    Ps, t = plan(v); p = Ps[i]; g = [g for g in groups(v, Ps) if p in g[2]][0]; u = (p["le"] + p["vd"]) * r; _, name, f, ss = g[3]; X, Y, w, h = VB(v); raw = subprocess.run(bgcmd(v, f, ss + p["t"] - g[2][0]["t"] + u, 1), capture_output=True).stdout; return Image.fromarray(paint(v, p, caps(LN[p["n"]], p["vd"], p["le"], 840 if v else 780, 54 if v else 45), base(v, SECS[0][1] if v else name), u, np.frombuffer(raw, np.uint8).reshape(h, w, 3)))
+def pv(v, sel):
+    ims = [still(v, i, r).resize((270, 480) if v else (640, 360), Image.LANCZOS) for i in ([q - 1 for q in sel] or range(9 if v else 30)) for r in (.5, .98)]; c = 6 if v else 4; w, h = ims[0].size; o = Image.new("RGB", (w * c, h * -(-len(ims) // c)))
     for i, m in enumerate(ims): o.paste(m, (i % c * w, i // c * h))
-    o.save(f"{OUT}/pv.jpg", quality=88)
+    o.save(f"{OUT}/pv_{'s' if v else 'l'}.jpg", quality=90)
 if __name__ == "__main__":
-    m = sys.argv[1]
-    if m == "pv": pv(sys.argv[2] == "short", [int(q) for q in sys.argv[3:]])
-    elif m in ("long", "short"): make(m == "short", sys.argv[2])
+    if sys.argv[1] == "pv": pv(sys.argv[2] == "short", [int(q) for q in sys.argv[3:]])
+    else: make(sys.argv[1] == "short", sys.argv[2])
