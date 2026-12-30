@@ -99,6 +99,27 @@
     "img/SECHAN5.jpg"
    ],
    "prompt": "Image 1 is a finished character model sheet. Reproduce it identically, same layout, front and three-quarter views unchanged. Fix ONLY the back view on the right: his bandaged arm (on the right side of the picture in the back view) must match the front view: no yellow sleeve on it, white bandages all the way up to the shoulder, and exactly three evenly spaced ring bands glowing orange on the forearm, same as in the front view. "
+  },
+  {
+   "id": "POP1",
+   "raw": [
+    "img/SECHAN5_final.jpg"
+   ],
+   "prompt": "Image 1 is the current model sheet of the lead hero of an animated series; keep its exact rendering style, boxy proportions, wide wedge arms with flat ends, simple flat face, matte texture, thin black outline, soft even light, and the confident half-smile with thick brows. His hero name is POPCORN and his power is storing hits then bursting. Redesign him so the name is readable at a glance while still looking cool, stylish and heroic, not silly, not a mascot, not wearing a food costume. Layout: plain light gray background, the SAME character twice: LEFT a large waist-up close-up at a slight three-quarter angle, RIGHT full body front view, nothing cropped, no other figures. HIS OWN RIGHT ARM (on the left side of the picture in a front view) is fully wrapped in white bandages with EXACTLY THREE ring bands glowing orange on the forearm; the other arm is a normal jacket sleeve without bandage or rings. No printed words. New design: big voluminous hair sculpted from rounded, irregular popped-corn-like puffs, creamy white at the crown melting into warm butter-yellow and a few caramel-gold tips, clearly hair with spiky bangs but popcorn silhouette; goggles with orange lenses on the head; bright red zip hoodie jacket with crisp white vertical stripes on the lower half and hood lining, like a classic popcorn tub, butter-yellow top underneath, white trousers with a red side stripe, red and white sneakers. "
+  },
+  {
+   "id": "POP2",
+   "raw": [
+    "img/SECHAN5_final.jpg"
+   ],
+   "prompt": "Image 1 is the current model sheet of the lead hero of an animated series; keep its exact rendering style, boxy proportions, wide wedge arms with flat ends, simple flat face, matte texture, thin black outline, soft even light, and the confident half-smile with thick brows. His hero name is POPCORN and his power is storing hits then bursting. Redesign him so the name is readable at a glance while still looking cool, stylish and heroic, not silly, not a mascot, not wearing a food costume. Layout: plain light gray background, the SAME character twice: LEFT a large waist-up close-up at a slight three-quarter angle, RIGHT full body front view, nothing cropped, no other figures. HIS OWN RIGHT ARM (on the left side of the picture in a front view) is fully wrapped in white bandages with EXACTLY THREE ring bands glowing orange on the forearm; the other arm is a normal jacket sleeve without bandage or rings. No printed words. New design: keep the coral-pink hair color of image 1 but reshape it into bouncy rounded popped-corn-like puffs with creamy butter-yellow popped tips, spiky bangs; goggles with orange lenses on the head; lemon-yellow hooded jacket like image 1 whose sleeve and lower hem panels have crisp red-and-white vertical popcorn-tub stripes, white top with a simple popped-corn-cloud emblem, white trousers with coral stripe, coral sneakers. "
+  },
+  {
+   "id": "POP3",
+   "raw": [
+    "img/SECHAN5_final.jpg"
+   ],
+   "prompt": "Image 1 is the current model sheet of the lead hero of an animated series; keep its exact rendering style, boxy proportions, wide wedge arms with flat ends, simple flat face, matte texture, thin black outline, soft even light, and the confident half-smile with thick brows. His hero name is POPCORN and his power is storing hits then bursting. Redesign him so the name is readable at a glance while still looking cool, stylish and heroic, not silly, not a mascot, not wearing a food costume. Layout: plain light gray background, the SAME character twice: LEFT a large waist-up close-up at a slight three-quarter angle, RIGHT full body front view, nothing cropped, no other figures. HIS OWN RIGHT ARM (on the left side of the picture in a front view) is fully wrapped in white bandages with EXACTLY THREE ring bands glowing orange on the forearm; the other arm is a normal jacket sleeve without bandage or rings. No printed words. New design: windswept cool hair in vivid butter-yellow with creamy white popped-corn-like puff clusters bursting upward at the ends, as if mid-pop; goggles with red lenses on the head; short white hero jacket with bold red vertical stripes on the body, solid red high collar and red shoulders, golden-yellow scarf, dark-free outfit with cream trousers and red-yellow sneakers, small golden kernel-shaped badge. "
   }
  ]
 }
