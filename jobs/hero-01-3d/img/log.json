@@ -1,0 +1,12 @@
+{
+ "shots": {
+  "paint_pop_L": "gpt-image-2",
+  "paint_pop_R": "gpt-image-2",
+  "paint_pop_B": "gpt-image-2",
+  "paint_pop_F": "gpt-image-2",
+  "paint_tae_F": "gpt-image-2",
+  "paint_tae_R": "gpt-image-2",
+  "paint_tae_B": "gpt-image-2",
+  "paint_tae_L": "gpt-image-2"
+ }
+}
