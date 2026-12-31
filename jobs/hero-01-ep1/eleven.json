@@ -1,0 +1,41 @@
+{
+ "voice_id": "IAETYMYM3nJvjnlkVTKI",
+ "model": "eleven_v4",
+ "lines": [
+  {
+   "text": "저것도 결국, 한 대임.",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.45,
+   "style": 0.5,
+   "speed": 1.05
+  },
+  {
+   "text": "[shouting] 으아아아!",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.3,
+   "style": 0.8,
+   "speed": 1.0
+  },
+  {
+   "text": "[confident, straining] 셋.",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.35,
+   "style": 0.7,
+   "speed": 0.95
+  },
+  {
+   "text": "[calm] 팔 하나에, 다 안 들어감.",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.5,
+   "style": 0.4,
+   "speed": 1.0
+  },
+  {
+   "text": "[confident] 그래서, 넘쳤음.",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.45,
+   "style": 0.6,
+   "speed": 0.98
+  }
+ ]
+}
