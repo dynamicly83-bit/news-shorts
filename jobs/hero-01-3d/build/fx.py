@@ -93,7 +93,7 @@ class Frame:
 ON=lambda c,a,r:c+np.array([math.cos(a),math.sin(a)])*r
 def body(s,rd,out=1.0):
     """몸 둘레의 점 하나"""
-    P=[s.pj(s.X[i]) for i in(0,1,2,3,4,5,6,7,8,9,10)]; p,k=P[rd.randrange(len(P))]; return p+np.array([rd.gauss(0,1),rd.gauss(0,1)])*k*.75*out,k
+    P=[s.pj(s.X[i]) for i in(0,1,2,4,5,6,7,8,9,10,0,1)]; p,k=P[rd.randrange(len(P))]; return p+np.array([rd.gauss(0,1),rd.gauss(0,1)])*k*.75*out,k
 def crackle(s,n,col='C',seed=0,I=1,wd=4,size=1.0,duty=.62,front=.65):
     """몸 둘레에서 파지직"""
     for i in range(n):
@@ -147,11 +147,11 @@ def draw(s):
         k=t-POP
         if k<0: q=cl(1+k/.42); s.glow(C,kc*(16+10*q),.5+.5*q,GOLD if q>.4 else PURP,rays=.9*q,seed=9,spin=2,front=False); sphere(s,t,int(6+12*q),'P',1.2,8,duty=.85,wd=5,out=3); sphere(s,t,int(12*q),'G',1.0,9,duty=.8,wd=5,out=6)
         else:
-            b=math.exp(-k*2.6); r=samp(NP,XX*1.1+k*120,YY*1.1); d=np.hypot(XX-C[0]/2,YY-C[1]/2); R=kc*(12+52*eo(k/1.1))/2; s.over(np.clip((r-.36)*2.6,0,1)*np.exp(-((d-R*.8)/(R*.42))**2)*.85*(1-cl(k/1.25)),PURP); s.glow(C,kc*(14+44*eo(k/.7)),1.25*math.exp(-k*1.7),GOLD,rays=1.5,seed=11,spin=.8,front=False)
+            b=math.exp(-k*1.15); r=samp(NP,XX*1.1+k*120,YY*1.1); d=np.hypot(XX-C[0]/2,YY-C[1]/2); R=kc*(12+52*eo(k/1.1))/2; s.over(np.clip((r-.36)*2.6,0,1)*np.exp(-((d-R*.8)/(R*.42))**2)*1.25*(1-cl(k/1.3)),((.93,.78,1),(.72,.42,1),(.55,.22,.95))); s.glow(C,kc*(16+58*eo(k/.6)),1.35*math.exp(-k*.95),GOLD,rays=1.9,seed=11,spin=.8,front=False)
             for q0,RR,c in((0,72,GOLD),(.10,52,CYAN)):
                 q=cl((k-q0)/1.15); s.wave(C,kc*(8+RR*eo(q)),kc*7,.85*(1-q)**1.2,c,False,sq=.62)
-            for i in range(int(17*b)+1): rd=random.Random(i*67+int(t*8+i*.3)); a=i/17*6.28+rd.uniform(-.25,.25); s.bolt(ON(C,a,kc*1.2),ON(C,a,kc*rd.uniform(22,64)),'C' if i%2 else 'P',7,1.05,150+i,br=5,front=False,duty=.85)
-            s.sweep=(C,1.1*math.exp(-k*2.0))
+            for i in range(int(18*b)+3): rd=random.Random(i*67+int(t*8+i*.3)); a=i/17*6.28+rd.uniform(-.25,.25); s.bolt(ON(C,a,kc*1.2),ON(C,a,kc*rd.uniform(22,64)),'C' if i%2 else 'P',7,1.05,150+i,br=5,front=False,duty=.85)
+            s.sweep=(C,1.2*math.exp(-k*1.2))
     else:
         k=t-TD; ft,kk=s.pj((0,0,.15))
         if k<0: g0=s.pj((0,0,0))[0]; q=cl((t-T0['land'])/.45); s.capsule([g0,ON(g0,-math.pi/2,1600)],120+90*q,.35+.4*q,GOLD,False); s.glow(g0,120+420*q,.3+.5*q,GOLD,rays=.6,seed=12); s.aura(.9,1.6,fr=.12,spread=1.2); crackle(s,4,'C',9)
