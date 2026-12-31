@@ -7,7 +7,7 @@ import hero,town; from hero import N,mk; from people2 import *; from faces impor
 FPS=30; sc=bpy.context.scene; sc.render.engine='CYCLES'; C=sc.cycles; C.samples=14; C.use_denoising=True; C.max_bounces=5; C.diffuse_bounces=2; C.glossy_bounces=2; C.transparent_max_bounces=16; C.caustics_reflective=C.caustics_refractive=False; C.sample_clamp_indirect=4; C.use_adaptive_sampling=False
 sc.render.resolution_x,sc.render.resolution_y=1920,1080; sc.render.use_persistent_data=True; sc.view_settings.view_transform='Standard'; sc.render.image_settings.file_format='JPEG'; sc.render.image_settings.quality=95
 # 하늘과 빛 (노을 하늘 ↔ 금빛 공간)
-w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; n=N(w); bg=w.node_tree.nodes['Background']; e=n.new('TexEnvironment'); e.image=mk('sky',town.sky(),'sRGB'); tc=n.new('TexCoord'); xy=n.new('SeparateXYZ'); n.L(tc.outputs['Generated'],xy.inputs[0]); WV=[]; k=n.val(WV); g=n.mix(n.ss(xy.outputs[2],-.9,.9),lin('#ffcf6e'),lin('#fffbe6')); n.L(n.mix(k,e.outputs[0],g),bg.inputs[0]); WS=[]; WL_=[]; lp=n.new('LightPath'); a_=n.val(WS); n.L(n.m('MULTIPLY',a_,n.m('ADD',n.val(WL_),n.m('MULTIPLY',lp.outputs[0],n.m('SUBTRACT',1,n.val(WL_))))),bg.inputs[1])
+w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; n=N(w); bg=w.node_tree.nodes['Background']; e=n.new('TexEnvironment'); e.image=mk('sky',town.sky(),'sRGB'); tc=n.new('TexCoord'); xy=n.new('SeparateXYZ'); n.L(tc.outputs['Generated'],xy.inputs[0]); WV=[]; k=n.val(WV); nw=n.new('TexNoise'); nw.inputs['Scale'].default_value=2.3; nw.inputs['Detail'].default_value=5; nw.inputs['Distortion'].default_value=1.4; TVW=[]; av=n.new('VectorMath'); cv=n.new('CombineXYZ'); n.L(n.val(TVW),cv.inputs[2]); n.L(tc.outputs['Generated'],av.inputs[0]); n.L(cv.outputs[0],av.inputs[1]); n.L(av.outputs[0],nw.inputs['Vector']); g=n.mix(n.ss(nw.outputs[0],.34,.68),lin('#5527d6'),lin('#c49bff')); n.L(n.mix(k,e.outputs[0],g),bg.inputs[0]); WS=[]; WL_=[]; lp=n.new('LightPath'); a_=n.val(WS); n.L(n.m('MULTIPLY',a_,n.m('ADD',n.val(WL_),n.m('MULTIPLY',lp.outputs[0],n.m('SUBTRACT',1,n.val(WL_))))),bg.inputs[1])
 def light(kind,loc,rot,e,size=1,col=(1,1,1),ang=.05):
     L=bpy.data.lights.new(kind,kind); L.energy=e; L.color=col
     if kind=='SUN': L.angle=ang
@@ -19,7 +19,7 @@ CAM=bpy.data.cameras.new('c'); CO=bpy.data.objects.new('c',CAM); sc.collection.o
 def cam(pos,tgt,lens=35,roll=0,sh=0,t=0,f=None,fst=.12):
     pos,tgt=Vector(pos),Vector(tgt); tgt+=Vector((math.sin(t*67)*sh,0,math.cos(t*53)*sh)); CO.location=pos; CO.rotation_euler=(tgt-pos).to_track_quat('-Z','Y').to_euler(); CO.rotation_euler.rotate_axis('Z',math.radians(roll)); CAM.lens=lens; CAM.dof.use_dof=f is not None
     if f is not None: CAM.dof.focus_distance=(Vector(f)-pos).length; CAM.dof.aperture_fstop=fst
-P=hero.make(HERE+'/../paint'); POP=[P.root]+list(P.root.children_recursive); G=P.gold; town.build()
+P=hero.make(HERE+'/../paint'); POP=[P.root]+list(P.root.children_recursive); G=P.gold; _gs=G.set; G.set=lambda g=0,h=0,c=0,a=0,k=1: _gs(g,h,-.3,a,k); town.build()
 for o in bpy.context.scene.objects: o.select_set(False)
 ALL_=[o for o in town.OB if o.type=='MESH']; KEEP=[o for o in ALL_ if o.name.split('.')[0] in('roof','sea','Plane') and len(o.data.polygons)<=5]; _t=[o for o in ALL_ if o not in KEEP]; [o.select_set(True) for o in _t]; bpy.context.view_layer.objects.active=_t[0]; bpy.ops.object.convert(target='MESH')
 for o in _t:   # 옷감 좌표 이름을 하나로
@@ -36,7 +36,7 @@ def orb():
     bpy.ops.mesh.primitive_uv_sphere_add(radius=1,segments=128,ring_count=64); o=bpy.context.object; bpy.ops.object.shade_smooth(); m=bpy.data.materials.new('orb'); m.use_nodes=True; t=m.node_tree; t.nodes.clear(); n=N(m); out=n.new('OutputMaterial'); em=n.new('Emission'); n.L(em.outputs[0],out.inputs[0]); tc=n.new('TexCoord'); TV=[]; tv=n.val(TV); CP=n.new('CombineXYZ'); cb=n.new('CombineXYZ'); n.L(n.m('MULTIPLY',tv,.12),cb.inputs[2]); ad=n.new('VectorMath'); n.L(tc.outputs['Object'],ad.inputs[0]); n.L(cb.outputs[0],ad.inputs[1])
     nz=n.new('TexNoise'); nz.inputs['Scale'].default_value=2.1; nz.inputs['Detail'].default_value=6; nz.inputs['Distortion'].default_value=1.7; n.L(ad.outputs[0],nz.inputs['Vector']); lw=n.new('LayerWeight'); lw.inputs[0].default_value=.35; fr=lw.outputs[1]; a=n.ss(nz.outputs[0],.34,.66); vein=n.ss(n.m('ABSOLUTE',n.m('SUBTRACT',nz.outputs[0],.5)),.0,.022,1,0)
     c=n.mix(a,lin('#1b0838'),lin('#6a25d0')); c=n.mix(vein,c,lin('#d9a8ff')); c=n.mix(n.ss(fr,.45,.95),c,lin('#c98cff')); di=n.new('VectorMath'); di.operation='DISTANCE'; n.L(tc.outputs['Object'],di.inputs[0]); n.L(CP.outputs[0],di.inputs[1]); GV=[]; gv=n.val(GV); vo=n.new('TexVoronoi'); vo.feature='DISTANCE_TO_EDGE'; vo.inputs['Scale'].default_value=2.6; n.L(tc.outputs['Object'],vo.inputs['Vector']); wv=n.ss(n.m('ADD',di.outputs['Value'],n.m('MULTIPLY',nz.outputs[0],.25)),n.m('SUBTRACT',gv,.25),gv,1,0); ck=n.m('MULTIPLY',n.ss(vo.outputs['Distance'],.006,.030,1,0),wv); ha=n.m('MULTIPLY',n.ss(vo.outputs['Distance'],0,.22,1,0),wv); near=n.m('MULTIPLY',n.ss(di.outputs['Value'],0,n.m('MAXIMUM',n.m('MULTIPLY',gv,.07),.02),1,0),n.ss(gv,.05,.2))
-    c=n.mix(n.m('MULTIPLY',ha,.75),c,lin('#ff9a2a')); c=n.mix(n.m('MAXIMUM',ck,near),c,lin('#fff0b0')); n.L(c,em.inputs[0]); n.L(n.m('ADD',n.m('ADD',.95,n.m('MULTIPLY',vein,1.2)),n.m('ADD',n.m('MULTIPLY',ck,4),n.m('ADD',n.m('MULTIPLY',near,3),n.m('MULTIPLY',n.ss(fr,.5,1),.9)))),em.inputs[1]); o.data.materials.append(m); o.visible_shadow=False; return o,TV,GV,CP
+    fr_=n.m('ADD',di.outputs['Value'],n.m('MULTIPLY',n.m('SUBTRACT',nz.outputs[0],.5),1.1)); ha=n.ss(fr_,n.m('MULTIPLY',gv,.25),n.m('ADD',gv,.05),1,0); ck=n.ss(fr_,n.m('MULTIPLY',gv,.05),n.m('MULTIPLY',gv,.55),1,0); c=n.mix(n.m('MULTIPLY',ha,.85),c,lin('#ff9b3a')); c=n.mix(n.m('MAXIMUM',ck,near),c,lin('#ffe9a0')); n.L(c,em.inputs[0]); n.L(n.m('ADD',n.m('ADD',.95,n.m('MULTIPLY',vein,1.2)),n.m('ADD',n.m('MULTIPLY',ck,1.0),n.m('ADD',n.m('MULTIPLY',near,3),n.m('MULTIPLY',n.ss(fr,.5,1),.9)))),em.inputs[1]); o.data.materials.append(m); o.visible_shadow=False; return o,TV,GV,CP
 ORB,OT,OG,OC=orb(); RNG=[]
 for i in range(3):
     bpy.ops.mesh.primitive_torus_add(major_radius=1.22+.13*i,minor_radius=.010-.002*i,major_segments=128,minor_segments=8); o=bpy.context.object; o.data.materials.append((PU,PL,PU)[i]); RNG.append(o)
@@ -52,6 +52,9 @@ def clearfx():
     FX.clear()
 OCT=np.array([(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)],float); OF=[(0,2,4),(2,1,4),(1,3,4),(3,0,4),(2,0,5),(1,2,5),(3,1,5),(0,3,5)]
 def shards(L,m):
+    if m is not DM: return
+    _shards(L,m)
+def _shards(L,m):
     """L=[(위치, 굵기, 방향, 길이)] 를 한 덩어리로"""
     if not L: return
     v=[];f=[]
@@ -65,7 +68,7 @@ def raw(v,f,m,smooth=True,shadow=True):
 def _tor(n=96,k=8): a=np.arange(n)*2*np.pi/n; b=np.arange(k)*2*np.pi/k; A,B=np.meshgrid(a,b,indexing='ij'); q=np.arange(n*k).reshape(n,k); F=np.stack([q,np.roll(q,-1,0),np.roll(np.roll(q,-1,0),-1,1),np.roll(q,-1,1)],2).reshape(-1,4); return A.ravel(),B.ravel(),F
 TA,TB,TF=_tor()
 def torus(c,R,th,m,nrm=(0,0,1)):
-    if R<=0 or th<=.002: return
+    if m is not DM or R<=0 or th<=.002: return
     v=np.stack([(R+th*np.cos(TB))*np.cos(TA),(R+th*np.cos(TB))*np.sin(TA),th*np.sin(TB)],1); M=np.array(Vector(nrm).to_track_quat('Z','Y').to_matrix()); raw(v@M.T+np.array(c),TF,m,shadow=False)
 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3,radius=1); _o=bpy.context.object; IV=np.array([tuple(q.co) for q in _o.data.vertices]); IF=np.array([tuple(q.vertices) for q in _o.data.polygons]); bpy.data.objects.remove(_o)
 DM=mat('#f3e6cf',.95,.05); PF=DM.copy(); _n=N(PF); _b=PF.node_tree.nodes['Principled BSDF']; _l=_n.new('LayerWeight'); _l.inputs[0].default_value=.5; _n.L(_n.m('MULTIPLY',_n.ss(_l.outputs[1],.05,.85,1,0),.42),_b.inputs['Alpha']); _b.inputs['Emission Color'].default_value=lin('#ffe9c4'); _b.inputs['Emission Strength'].default_value=.25
@@ -106,6 +109,9 @@ JP={'body':(-6,0,8),'chest':(-14,0,26),'head':(-24,0,-22),'RA':(46,24,0),'RE':(-
 HT={'body':(-4,0,-10),'chest':(-10,0,-22),'head':(-14,0,24),'RA':(-160,4,0),'RE':(-2,0,0),'LA':(44,-26,0),'LE':(-78,0,0),'RL':(-26,8,0),'RK':(76,0,0),'LL':(30,-6,0),'LK':(34,0,0),'RF':(30,0,0),'LF':(38,0,0)}
 FL={'body':(0,0,0),'chest':(-12,0,0),'head':(-20,0,0),'RA':(-6,30,0),'RE':(-26,0,0),'LA':(8,-30,0),'LE':(-24,0,0),'RL':(8,8,0),'RK':(22,0,0),'LL':(-8,-6,0),'LK':(30,0,0),'RF':(30,0,0),'LF':(34,0,0)}
 FI=mix(FL,{'body':(0,0,0),'chest':(4,0,0),'head':(6,0,0),'RA':(-4,16,0),'RE':(-34,0,0),'LA':(-2,-16,0),'LE':(-34,0,0),'RL':(4,7,0),'RK':(10,0,0),'LL':(-4,-7,0),'LK':(12,0,0),'RF':(20,0,0),'LF':(20,0,0)},1)
+CU={'body':(16,0,0),'chest':(26,0,6),'head':(6,0,-26),'RA':(-74,4,0),'RE':(-62,0,0),'LA':(-78,20,-38),'LE':(-44,0,-34),'RL':(-104,10,0),'RK':(122,0,0),'LL':(-92,-10,0),'LK':(128,0,0),'RF':(24,0,0),'LF':(28,0,0)}
+BX={'body':(-8,0,0),'chest':(-22,0,4),'head':(-26,0,0),'RA':(-8,66,0),'RE':(-14,0,0),'LA':(10,-58,0),'LE':(-22,0,0),'RL':(14,17,0),'RK':(14,0,0),'LL':(-16,-15,0),'LK':(40,0,0),'RF':(34,0,0),'LF':(34,0,0)}
+PW={'body':(0,0,0),'chest':(2,0,0),'head':(8,0,0),'RA':(6,30,0),'RE':(-46,0,0),'LA':(6,-30,0),'LE':(-46,0,0),'RL':(-6,13,0),'RK':(20,0,0),'LL':(6,-13,0),'LK':(16,0,0),'RF':(22,0,0),'LF':(22,0,0)}
 LD={'body':(10,0,0),'chest':(10,0,0),'head':(8,0,0),'RA':(16,26,0),'RE':(-30,0,0),'LA':(16,-26,0),'LE':(-30,0,0),'RL':(-46,10,0),'RK':(74,0,0),'LL':(-26,-10,0),'LK':(56,0,0),'RF':(-38,0,0),'LF':(-40,0,0)}
 ST={'body':(0,0,-6),'chest':(-3,0,-4),'head':(6,0,8),'RA':(-2,15,0),'RE':(-16,0,0),'LA':(4,-15,0),'LE':(-16,0,0),'RL':(-3,8,0),'RK':(4,0,0),'LL':(3,-8,0),'LK':(3,0,0),'RF':(-1,-8,0),'LF':(-6,8,0)}
 def ground(po,flr=0):
@@ -113,23 +119,19 @@ def ground(po,flr=0):
 def put(po,loc,rz=0,hair=(0,0,0),coat=(0,0),tail=(0,0)):
     P.pose(po,loc,rz); P.swing(*hair); P.drape(po,coat); P.tail.rotation_euler=(math.radians(tail[0]),math.radians(tail[1]),0); bpy.context.view_layer.update()
 fist=lambda:P.J['RH'].matrix_world@Vector((0,0,-.38)); headp=lambda:P.head.matrix_world@Vector((0,-.55,.62))
-SH=[('jump',3.4),('hit',5.6),('white',.35),('hand',1.75),('coat',2.1),('hair',1.8),('eye',1.7),('burst',1.7),('land',4.6)]; TS=[];q_=0
+SH=[('jump',3.4),('hit',5.6),('white',.35),('charge',3.45),('boom',1.7),('power',1.4),('eye',1.5),('burst',1.6),('land',4.6)]; TS=[];q_=0
 for a,b in SH: TS.append((a,q_,b)); q_+=b
 TOTAL=q_; NF=round(TOTAL*FPS); T0={a:b for a,b,_ in TS}
 AP=Vector((10,20,58)); TX,TY,TZ=town.TW
 DIR=Vector((0,-.22,.975)).normalized()
 def path(s): a=Vector((TX,TY-3.6,TZ)); k=cl(s); return a.lerp(AP,k)+Vector((0,0,5.0*math.sin(k*math.pi/2)*(1-k)))
-def gold(t,n,c,r=(1,3),up=6,sd=1,m=GY,s=.030,clear=1.5):
-    q=random.Random(sd); L=[]
-    for i in range(n):
-        a=q.uniform(0,6.28); d=q.uniform(*r); v=up*q.uniform(.6,1.4); H=q.uniform(5,9); z=(q.random()*H+t*v)%H; f=math.sin(z/H*math.pi); pp=Vector(c)+Vector((math.cos(a+.3*z)*d,math.sin(a+.3*z)*d,z-H*.45)); s1,s2=s*q.uniform(.4,1.5)*f,s*q.uniform(5,16)*f*(up/6); near=0 if clear and pp.y<c[1]-.2 and abs(pp.x-c[0])<clear else cl(((pp-CO.location).length-2.6)/2.2); L.append((pp,s1*near,(0,0,1),s2*near)) if near>.05 else None
-    shards(L,m)
+def gold(*a,**k): pass
 def warm(k,s=1,l=1):
     WV[0].outputs[0].default_value=k; WS[0].outputs[0].default_value=s
     for q in WL_: q.outputs[0].default_value=l
 def setup(f):
     T=f/FPS; n,t0,d=[x for x in TS if x[1]<=T+1e-6][-1]; t=T-t0; p=t/d; clearfx(); P.fwho='pop'; warm(0,1.05); SUN.data.energy=3.0; FILL.data.energy=.7; GLD.data.energy=0; RIM.data.energy=0; debris((0,0,0),0,False); G.set(0,0,0,.66,1)
-    fl=math.sin(T*19)*.5+math.sin(T*31)*.5
+    fl=math.sin(T*19)*.5+math.sin(T*31)*.5; hero.hairup(P,1.0 if n=='land' else 0)
     if n=='jump':
         show(True); po=keys(t,[(0,CR,1,eo),(1.15,CD,.34,eio),(1.52,JP,.30,eo),(2.75,HT,.55,eio)])
         if t<1.55: g=ground(po); loc=Vector((TX,TY-3.6,TZ)); put(g,loc,0,(.05*fl,.10,.02),(.05*fl,.05),(20+8*fl,0))
@@ -142,20 +144,22 @@ def setup(f):
             u=t-1.55; q=random.Random(4); shards([(Vector((TX,TY-3.6,TZ))+Vector((q.gauss(0,3),q.gauss(0,3),q.uniform(1,5)*2.2*u-6*u*u+.2)),.10*q.uniform(.5,1.6),(q.random(),q.random(),1),.12) for _ in range(46)],DM); torus((TX,TY-3.6,TZ+.2),1+9*eo(u/.5),.16*(1-cl(u/.5)),DM)
     elif n=='hit':
         show(True); hk=1-math.exp(-t*1.2); po=mix(HT,{**HT,'body':(-6,0,2),'chest':(-6,0,-4),'head':(-14,0,8),'RE':(-14,0,0)},eio((t-1.2)/3)); sh=.05*math.exp(-t*2); loc=AP+Vector((math.sin(T*70)*sh,0,math.cos(T*61)*sh)); put(po,loc,0,(.06*math.sin(t*1.4),.16+.05*math.sin(t*1.1),-.16),(.10*math.sin(t*1.2),.16),(60+10*math.sin(t*1.5),12))
-        F=fist(); c0=F+DIR*(R0-.18); orbset(c0,T*2-t*1.8,.15+1.15*eio(t/5.2),tuple(-DIR)); GLD.location=F-DIR*.8; GLD.data.energy=(700+300*math.sin(t*9))*(1-.75*eio((t-2)/2.5))+2600*math.exp(-t*3); PUR.data.energy=10000; G.set(0,0,.50*eio((t-1.6)/3.4),.66+.34*eio((t-.6)/2.2),1+.3*math.sin(t*8))
+        F=fist(); c0=F+DIR*(R0-.18); orbset(c0,T*2-t*1.8,.10+.46*eio(t/5.2),tuple(-DIR)); GLD.location=F-DIR*.8; GLD.data.energy=(700+300*math.sin(t*9))*(1-.75*eio((t-2)/2.5))+2600*math.exp(-t*3); PUR.data.energy=10000; G.set(0,0,.50*eio((t-1.6)/3.4),.66+.34*eio((t-.6)/2.2),1+.3*math.sin(t*8))
         for i in range(3): torus(F-DIR*(.2+i*.7),(1.0+i*1.1)+5.5*(1-math.exp(-t*(1.5-.3*i))),.10*math.exp(-t*1.0),(GW,GY,PL)[i],DIR)
         q=random.Random(9); shards([(F+(v:=Vector((q.gauss(0,1),q.gauss(0,1),q.gauss(0,1))).normalized()-DIR*.4)*q.uniform(1,9)*(1-math.exp(-t*1.1))+Vector((0,0,-.1*t)),.04*q.uniform(.4,1.7),v,.16+.7*math.exp(-t*2)) for _ in range(190)],GY)
         e=mixf(ex('shout'),ex('grit'),eio((t-1.0)/.8)); e=mixf(e,ex('smirk',o=.95,l=.25),eio((t-3.3)/.7)); P.setexp(e); h=headp(); kk=eio(t/5.0); az=math.radians(172-167*kk); el=math.radians(-15+3*kk); r=lerp((16.5,),(5.6,),eio((t-1.5)/3.4))[0]; cc=c0; m=lerp(tuple(AP+Vector((0,-.6,7.0))),tuple(h+Vector((-.1,0,.35))),eio((t-1.2)/3.4)); c=Vector(m)+Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)))*r; setup.dbg=((c-cc).length,(c-Vector(h)).length); cam(c,m,lerp((23,),(34,),eio((t-1.4)/3.4))[0],roll=9-6*kk,sh=.25*math.exp(-t*4),t=T); RIM.location=c+Vector((2,0,3)); RIM.rotation_euler=(Vector(h)-RIM.location).to_track_quat('-Z','Y').to_euler(); RIM.data.energy=70; debris(AP+Vector((0,0,3)),t)
-    elif n in('white','hand','coat','hair','eye'):
-        show(False); orbset((0,0,900),0,vis=False); warm(1,1.12,.34 if n=='hand' else .62); SUN.data.energy=.9 if n=='hand' else 1.9; FILL.data.energy=.35; u=T-T0['white']; bob=.12*math.sin(u*1.7); up=.10+.05*math.sin(u*9)
-        po=mix(FL,FI,eio((T-T0['hair'])/1.6)); put(po,(0,0,bob),0,(.05*fl,.05,.24+.05*fl),(.10*fl,.10+.05*fl),(140+14*fl,12*fl)); F=fist(); h=headp(); A=[T-T0[k] for k in('hand','coat','hair','eye')]; c_=eio(A[0]/1.5)*.42+.75*eio((A[1]+.1)/1.3); g_=1.02*eio((A[1]-.25)/1.75); h_=1.04*eio((A[2]-.15)/1.45); G.set(g_,h_,c_,1,(2.6 if n=='hand' else 1.15)+.3*math.sin(u*11)); GLD.location=(-1.5,-2.5,5+bob); GLD.data.energy=(110 if n=='hand' else 260)+110*math.sin(u*10)
+    elif n in('white','charge','boom','power','eye'):
+        show(False); orbset((0,0,900),0,vis=False); warm(1,1.0,.75); TVW[0].outputs[0].default_value=T*.22; SUN.data.energy=2.3; FILL.data.energy=.9; u=T-T0['charge']; B_=T-T0['boom']; q_=eio(u/2.7); trem=.012+.05*eio((u-1.6)/1.6); hu=0 if B_<0 else 1+.16*math.exp(-B_*4)*math.cos(B_*17); hero.hairup(P,cl(B_/.10)*hu if B_>0 else 0)
+        if B_<0: po=mix(FL,CU,eio(u/1.9)); po=mix(po,{**CU,'body':(22,0,0),'chest':(34,0,8),'head':(12,0,-26),'RE':(-80,0,0),'z':-.12},eio((u-2.55)/.7)); loc=(math.sin(T*73)*trem,0,math.cos(T*61)*trem)
+        else: po=keys(B_,[(-9,CU,1,eo),(0,BX,.16,eo),(1.25,PW,.75,eio)]); r_=.05*math.exp(-B_*2); loc=(math.sin(T*73)*r_,0,.25*eo(B_/.3)+.10*math.sin(B_*2))
+        w_=0 if B_<0 else 1; put(po,loc,0,(.03*fl,.03,(.05-.10*q_) if not w_ else .05+.045*math.sin(T*23)),(.10*fl,.10+.10*w_*abs(fl)),(150 if w_ else 40+20*fl,14*fl)); g_=0 if B_<0 else 1.06*eo((B_-.02)/.42); G.set(g_,1.06*eo((B_-.02)/.26) if w_ else 0,0,1,(.5+3.0*eio(u/2.6)+.5*math.sin(T*31)*q_) if B_<0 else 1.9); F=fist(); GLD.location=F+Vector((0,-.9,.3)); GLD.data.energy=(40+520*q_*(.75+.25*math.sin(T*37))) if B_<0 else 420+2600*math.exp(-B_*5)
+        e=mixf(ex('grit'),ex('squeeze',o=0,q=0,ba=-1),eio((u-.5)/.6)) if B_<0 else ex('shout',l=.1); P.fwho='gold' if B_>.05 else 'pop'
         if n=='white': warm(1,2.5); show(False,False); cam((0,-12,5),(0,0,5),35)
-        elif n=='hand': P.setexp('grit'); m=P.J['RE'].matrix_world@Vector((0,0,-.55)); k=eio(p); c=m+Vector((-3.6+1.1*k,-5.0+.7*k,-1.6+2.0*k)); cam(c,m+Vector((.25*k,0,.4*k)),42,roll=-14+8*k,t=T,sh=.02); gold(u,260,m-Vector((0,0,.5)),(.8,4.4),5,3)
-        elif n=='coat': P.setexp('grit'); m=Vector(lerp((-1.35,-.3,5.6),(.35,-.3,4.6),eio(p)))+Vector((0,0,bob)); c=m+Vector((-3.4+4.6*eio(p),-6.6,.9-1.6*eio(p))); cam(c,m,38,roll=8-10*p,t=T,sh=.025); gold(u,300,(0,.2,4.4),(1.8,5.6),7,5)
-        elif n=='hair': e=ex('calm'); e['o']=0; e['k']=0; e['ba']=-.5; P.setexp(e); m=P.head.matrix_world@Vector((0,-.1,1.0)); k=eio(p); az=math.radians(-46+40*k); r=6.6-1.3*k; c=m+Vector((math.sin(az)*r,-math.cos(az)*r,2.4-1.7*k)); cam(c,m,44,roll=-6+4*k,t=T,sh=.02); gold(u,280,m,(1.7,5.0),8,7)
+        elif n=='charge': P.setexp(e); k=eio(t/3.2); m=(-.1,-.9,4.7-.1*k); cam(lerp((-11.5,-10.5,2.2),(-8.2,-6.6,2.9),k),m,lerp((30,),(37,),k)[0],roll=-8+6*k,sh=.01+.05*eio((t-1.8)/1.4),t=T)
+        elif n=='boom': P.setexp(e); k=eo(t/.35); cam(lerp((-6.2,-8.6,3.2),(-2.6,-15.8,4.9),k),lerp((-.1,-.9,4.6),(0,0,5.0),k),lerp((37,),(31,),k)[0],roll=4*math.exp(-t*3),sh=.6*math.exp(-t*4.5),t=T)
+        elif n=='power': e=ex('angry',ba=-.9); P.setexp(e); k=eio(p); az=math.radians(52-74*k); m=(0,0,5.95); cam((math.sin(az)*12.5,-math.cos(az)*12.5,3.2+.8*k),m,30,roll=6-9*k,sh=.03,t=T)
         else:
-            P.fwho='gold'; e=ex('angry',ba=-.8); k=eo((t-.62)/.22); e['o']=.95*k; e['l']=.42-.20*k; e['i']=1.0; P.setexp(e); m=P.head.matrix_world@Vector((0,-.58,.50)); r=3.5-.85*eio(p); cam(m+Vector((.35-.35*p,-r,.10)),m,58,roll=2-2*p,t=T,sh=.012+(.05*math.exp(-(t-.62)*9) if t>.62 else 0)); gold(u,240,m+Vector((0,1,0)),(1.6,4.4),10,9)
-            if .62<t<1.15: s=(t-.62)/.53; torus(m+Vector((0,.9,0)),1.2+3.2*eo(s),.05*(1-s),GW,(0,1,0))
+            e=ex('angry',ba=-.8); k=eo((t-.42)/.18); e['o']=.95*k; e['l']=.42-.20*k; P.setexp(e); m=P.head.matrix_world@Vector((0,-.58,.62)); r=4.3-.8*eio(p); cam(m+Vector((.35-.35*p,-r,-.10)),m,58,roll=2-2*p,t=T,sh=.012+(.06*math.exp(-(t-.42)*9) if t>.42 else 0))
     elif n=='burst':
         show(True,False); c=setup.C; k=t-.42; SUN.data.energy=3.0; cam(lerp((-46,-84,40),(-50,-92,41),eo(t/1.6)),(6,14,50),25,roll=-3,sh=.5*math.exp(-max(0,k)*4) if k>0 else .03,t=T); orbset(c,T*2,1.6+t*3.5,tuple(-DIR),1+.05*math.sin(t*60)*cl(t/.4)-.10*cl(t/.42),vis=k<0)
         if k>=0:
@@ -164,10 +168,10 @@ def setup(f):
                 v=Vector((q.gauss(0,1),q.gauss(0,1),q.gauss(0,1))).normalized(); s=q.uniform(14,95); s0=R0*q.uniform(.3,1); L[i%4].append((c+v*s0+D(v,s)+Vector((0,0,-3.5*k*k)),q.uniform(.12,.62)*(1-cl(k/1.7))**.5,v if i%4<3 else Vector((q.random(),q.random(),q.random())),q.uniform(.5,3.4)*math.exp(-k*1.6)+.3))
             for l,m in zip(L,(GY,GW,PU,PL)): shards(l,m)
             for i,(R,d_,th) in enumerate(((78,0,.55),(120,.06,.38),(50,.12,.4))): s=cl((k-d_)/1.3); torus(c,R0+R*eo(s),th*(1-s),(GY,GW,PL)[i],(0,.25 if i<2 else -.5,1))
-            if k<.35: bpy.ops.mesh.primitive_uv_sphere_add(radius=R0*(1.05+1.0*eo(k/.35)),location=c,segments=64,ring_count=32); o=bpy.context.object; o.data.materials.append(setup.fm); setup.fa.inputs[0].default_value=.95*(1-k/.35); FX.append(o)
+            if 0: bpy.ops.mesh.primitive_uv_sphere_add(radius=R0*(1.05+1.0*eo(k/.35)),location=c,segments=64,ring_count=32); o=bpy.context.object; o.data.materials.append(setup.fm); setup.fa.inputs[0].default_value=.95*(1-k/.35); FX.append(o)
     else:
-        show(True); orbset((0,0,900),0,vis=False); P.fwho='gold'; G.set(1.05,1.05,1.2,1,1.0+.15*math.sin(T*9)); td=.62; z=34*(1-t/td)**1.35 if t<td else 0; po=keys(t,[(0,mix(FL,LD,.25),1,eo),(td-.10,LD,.13,eo),(td+.62,ST,.95,eio)]); g=ground(po) if t>td-.05 else po; k=t-td; w=math.exp(-max(0,k)*1.6); br=math.sin(T*2.4); put(g,(0,0,z),16*eio((k-.4)/1.2),(.035*fl,.02,(.34 if t<td else .30*w)+.07+.02*fl),(.05*fl,.06+.10*w),(40+90*w+10*fl,8*fl)); e=ex('angry',ba=-.75); e['o']*=1-.95*max(0,1-abs(((k+1.4)%3.1)-.08)/.08); P.setexp(e)
-        a=eio((k-.55)/2.0); c=lerp((1.9,-7.2,.75),(4.2,-17.2,1.9),a); m=lerp((0,0,1.0),(1.0,0,4.45),a); c=Vector(c)+Vector((-1.0*eio((k-2.0)/2.2),.9*eio((k-2.0)/2.2),0)); cam(c,m,lerp((25,),(33,),a)[0],roll=-5+5*a,sh=.55*math.exp(-k*6) if k>0 else .04,t=T); GLD.location=(0,-2.6,3.4); GLD.data.energy=260+80*math.sin(T*10)+3500*math.exp(-max(0,k)*5)*(k>0)
+        show(True); orbset((0,0,900),0,vis=False); P.fwho='gold'; G.set(1.06,1.06,0,1,1.8+.3*math.sin(T*9)); td=.62; z=34*(1-t/td)**1.35 if t<td else 0; po=keys(t,[(0,mix(FL,LD,.25),1,eo),(td-.10,LD,.13,eo),(td+.62,ST,.95,eio)]); g=ground(po) if t>td-.05 else po; k=t-td; w=math.exp(-max(0,k)*1.6); br=math.sin(T*2.4); put(g,(0,0,z),16*eio((k-.4)/1.2),(.035*fl,.02,(.16 if t<td else .10*w)+.02+.035*math.sin(T*23)),(.05*fl,.06+.10*w),(40+90*w+10*fl,8*fl)); e=ex('angry',ba=-.75); e['o']*=1-.95*max(0,1-abs(((k+1.4)%3.1)-.08)/.08); P.setexp(e)
+        a=eio((k-.55)/2.0); c=lerp((1.9,-7.2,.75),(4.3,-18.6,1.9),a); m=lerp((0,0,1.0),(1.0,0,4.85),a); c=Vector(c)+Vector((-1.0*eio((k-2.0)/2.2),.9*eio((k-2.0)/2.2),0)); cam(c,m,lerp((25,),(33,),a)[0],roll=-5+5*a,sh=.55*math.exp(-k*6) if k>0 else .04,t=T); GLD.location=(0,-2.6,3.4); GLD.data.energy=260+80*math.sin(T*10)+3500*math.exp(-max(0,k)*5)*(k>0)
         if k>0:
             q=random.Random(6); torus((0,0,.15),1+24*eo(k/.8),.20*(1-cl(k/.8)),GY); torus((0,0,.3),1+34*eo((k-.06)/1.0),.12*(1-cl((k-.06)/1.0)),GW); L=[]
             for i in range(210):
@@ -189,6 +193,17 @@ if __name__=='__main__':
     elif A[1] in('frames','mid'):
         if A[1]=='mid': sc.render.resolution_x,sc.render.resolution_y=960,540; C.samples=8
         for q in A[2:]: setup(round(float(q)*FPS)); sc.render.filepath=f'/home/claude/w/y_{float(q):05.2f}.jpg'; bpy.ops.render.render(write_still=True)
+    elif A[1]=='meta':   # 효과를 올릴 때 쓸 카메라와 몸의 위치
+        M=[];K=[];X=[]
+        for f in range(NF):
+            setup(f); bpy.context.view_layer.update(); M.append(np.array(CO.matrix_world.inverted())); K.append(CAM.lens); X.append([tuple(v) for v in (fist(),P.J['RE'].matrix_world.translation,P.J['RA'].matrix_world.translation,P.head.matrix_world@Vector((0,0,.8)),P.chest.matrix_world@Vector((0,0,1.4)),P.J['LH'].matrix_world.translation,P.J['LE'].matrix_world.translation,P.J['RF'].matrix_world.translation,P.J['LF'].matrix_world.translation,P.J['RK'].matrix_world.translation,P.J['LK'].matrix_world.translation,ORB.location)])
+        np.savez(A[2],M=np.array(M),K=np.array(K),X=np.array(X)); print('META',NF)
+    elif A[1]=='mask':   # 주인공 윤곽만
+        sc.render.resolution_x,sc.render.resolution_y=960,540; C.samples=2; C.use_denoising=False; sc.render.film_transparent=True; sc.render.image_settings.file_format='PNG'; sc.render.image_settings.color_mode='RGBA'; bpy.context.view_layer.material_override=GY; C.max_bounces=0; os.makedirs(A[2],exist_ok=True)
+        for f in range(int(A[3]),NF,int(A[4])):
+            n=setup(f)
+            for o in TOWN+[ORB]+RNG+FX+[q[0] for q in DB]: o.hide_render=True
+            sc.render.filepath=f'{A[2]}/{f:05d}.png'; bpy.ops.render.render(write_still=True)
     elif A[1]=='chunk':
         k,m,d=int(A[2]),int(A[3]),A[4]; os.makedirs(d,exist_ok=True)
         for f in range(k,NF,m): setup(f); sc.render.filepath=f'{d}/{f:05d}.jpg'; bpy.ops.render.render(write_still=True); print('OK',f,flush=True)

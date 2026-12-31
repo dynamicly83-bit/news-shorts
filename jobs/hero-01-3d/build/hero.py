@@ -152,5 +152,24 @@ class Gold:
             vo=n.new('TexVoronoi'); vo.feature='DISTANCE_TO_EDGE'; vo.inputs['Scale'].default_value=1.25; wv=n.new('VectorMath'); wv.operation='ADD'; n.L(n.attr('rp','Vector'),wv.inputs[0]); q=n.new('VectorMath'); q.operation='SCALE'; q.inputs[3].default_value=.35; n.L(nz.outputs[1],q.inputs[0]); n.L(q.outputs[0],wv.inputs[1]); n.L(wv.outputs[0],vo.inputs['Vector']); C=n.val(s.V['c']); on=n.m('MULTIPLY',n.ss(w,n.m('SUBTRACT',C,.10),C,1,0),n.m('SUBTRACT',1,mk_))
             crk=n.m('MULTIPLY',n.ss(vo.outputs['Distance'],.008,.030,1,0),on); hal=n.m('MULTIPLY',n.ss(vo.outputs['Distance'],.0,.16,1,0),on); glow=n.m('ADD',n.m('MULTIPLY',mk_,.0 if kind=='skin' else .07),n.m('ADD',n.m('MULTIPLY',edge,0 if kind=='skin' else 3.0),n.m('ADD',n.m('MULTIPLY',crk,6.0),n.m('MULTIPLY',hal,.45))))
         n.L(col,bc); n.L(n.mix(n.m('MAXIMUM',edge,crk),n.mix(mk_,lin('#ff7a18'),lin('#ffb52e')),lin('#ffd976')),b.inputs['Emission Color']); n.L(n.m('MULTIPLY',glow,K),b.inputs['Emission Strength']); return m
+# ───────── 곤두선 머리: 가닥마다 뿌리를 두피에 두고 위로 뻗은 모양을 따로 만들어 이어 준다
+import people2 as _p2
+REC=[]
+class Rec(Hair2):
+    def __init__(s): Hair2.__init__(s); s.calls=[]; REC.append(s)
+    def lock(s,P,w,th,*a,**k): s.calls.append(([Vector(p) for p in P],w,th,a,k)); Hair2.lock(s,P,w,th,*a,**k)
+def spiky(H):
+    G=Hair2(); r=random.Random(8); c=Vector((0,.06,.80)); up=Vector((0,0,1)); keep=0
+    for P,w,th,a,k in H.calls:
+        t=P[3]; nape=t.z<.44 and t.y>.12; ear=t.z<.44 and abs(t.x)>.66; bang=t.y<-.55 and t.z<.80 and abs(t.x)<.16 and keep<2
+        if nape or ear or bang:
+            keep+=bang; Q=[p.copy() for p in P]
+            if nape: Q[3]+=Vector((t.x*.12,.16,.10))
+            G.lock(Q,w*(.85 if bang else 1),th,*a,**k); continue
+        q=(bez(P,.62)-c).normalized(); a0=c+Vector((q.x*.74,q.y*.72,max(q.z*.80,.22 if q.y<-.35 else .02))); d=(Vector((q.x*.80,q.y*.45+.10,0))+up*(1.05+.35*max(0,q.z))).normalized(); L=(.92+.62*max(0,q.z))*r.uniform(.86,1.22); sd=Vector((r.uniform(-.12,.12),r.uniform(-.10,.10),0)); o=Vector((q.x,q.y,0))
+        G.lock([a0-d*.10,a0+d*L*.34+o*.16,a0+d*L*.70+o*.10+sd*.4,a0+d*L+sd+up*.06],w*1.22,th*1.25,*a,**k)
+    return np.array([(p[0]*.90,p[1]*.90,.70+(p[2]-.70)*.95) for p in G.v],np.float32)
 def make(paintdir):
-    p=Person('pop',1,'hero'); p.fwho='pop'; paint2.apply(p,'pop_hero',paintdir); p.gold=Gold(p); p.setexp('calm'); return p
+    _p2.Hair2=Rec; REC.clear(); p=Person('pop',1,'hero'); _p2.Hair2=Hair2; p.fwho='pop'; paint2.apply(p,'pop_hero',paintdir); p.gold=Gold(p); p.setexp('calm'); p.h0=p.hair2; p.h1=spiky(REC[0]); assert p.h1.shape==p.h0[1].shape; return p
+def hairup(p,k):
+    o,a,w,ph=p.h0; p.hair2=(o,a*(1-k)+p.h1*k,w*(1-.45*min(1,max(0,k))),ph)
