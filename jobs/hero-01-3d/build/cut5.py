@@ -24,7 +24,7 @@ def _arm(s,n,col='G',I=1,front=True,key=None):
             r=random.Random(i*71+j*13); sg=r.choice((-1,1)); p=F+d*r.uniform(-.2,.8)+nn*sg*kk*r.uniform(.55,1.1); s.bt.append((p,math.atan2(*(nn*sg)[::-1])+r.uniform(-1.1,1.1),kk*r.uniform(.9,1.7),kk*r.uniform(.08,.13),g,i*3+j,front)); s.dots(p,i*5+j,g,kk*.8,5)
 fx.Frame.bolt=_bolt; fx.crackle_arm=_arm; fx.crackle=lambda *a,**k:None
 _i=fx.Frame.__init__
-def init(s,*a): _i(s,*a); s.bt=[]
+def init(s,*a): _i(s,*a); s.bt=[]; s.avoid=False
 fx.Frame.__init__=init
 EVB=fx.sched(26.45,28.65,15,.9); EVF=fx.sched(11.6,13.4,17,1.0); EVP=fx.sched(14.6,18.5,18,.75)
 def around(s,L,c,U,rx=(1.5,2.5),sz=1.0,fr=.6):
@@ -43,7 +43,7 @@ def one(a):
     if im.shape[0]!=H: im=cv2.resize(im,(W,H),interpolation=cv2.INTER_CUBIC)
     x=im[...,::-1].astype(np.float32)/255; M=cv2.resize(m,(W,H),interpolation=cv2.INTER_LINEAR); M3=M[...,None]; lm=x@BB((.3,.59,.11)); T=t; white=0; zb=0; add=0
     if kind=='o' and (f<477 or 522<=f<570):   # 예전 장면
-        fx.draw(s); fx.look(s)
+        fx.draw(s); fx.look(s); s.avoid=f>280
         if s.sweep: (C,I)=s.sweep; d=np.hypot(XX*2-C[0],YY*2-C[1])/900; g=cv2.resize(I*np.exp(-d*d*.8),(W,H))[...,None]; im=np.clip(im.astype(np.float32)*(1+g*BB((.25,.55,.75))),0,255)
         y=s.compose(im); y=bolt_out(y,s); o=f/30
         for t0,d,z,fl in((1.55,.22,.05,0),(3.40,.26,.12,90),(17.82,.34,.14,110)):
@@ -53,7 +53,7 @@ def one(a):
         if 9.0<=o<9.35: y=y*0+255
         if 9.35<=o<9.75: y=y+255*(1-(o-9.35)/.4)**1.5
         return fin(k,t,y)
-    n='eye' if kind=='o' and f<522 else 'land' if kind=='l' else 'face' if f<60 else 'boom' if f<87 else 'pan' if f<213 else 'back'
+    s.avoid=True; n='eye' if kind=='o' and f<522 else 'land' if kind=='l' else 'face' if f<60 else 'boom' if f<87 else 'pan' if f<213 else 'back'
     if n in('land','back'):
         c,U=shellpos(s); o=f/30; kk=o-fx.TD if n=='land' else 9; I=1; g=1
         if n=='land': g=.55+.45*eo((kk+.62)/.3) if kk<0 else 1+.9*math.exp(-kk*4)+.05*sum(math.sin(math.pi*cl((kk-q)/.6))*1.2 for q in(1.75,2.9)); 
@@ -73,7 +73,7 @@ def one(a):
         im2=y; s.lt={}; keep=s.ink
         if keep is not None: r,lc,fc,a1,fk=keep; bgk=y*(1-fk)+BB(fc)*fk; r=(r*a1)[...,None]; bgk=bgk*(1-r)+BB(lc)*r; y=bgk*(1-M3)+y*M3; s.ink=None
     elif n=='face':
-        q=t-TF_; fl=flashes(q,(.10,.55,1.02,1.45)); hd,kh=s.pj(s.X[3]); l=np.clip(blur(1-M,9)*1.9,0,1)*.9+.50*np.exp(-((XF-250)/520)**2-((YF-1000)/700)**2)+(lm-.52)*.62+fl*.85; hero=twotone(x,M,l,((.95,.46,.40),(.085,0,.025)),((1.12,1.02,.62),(.20,.13,.02)),(1,.985,.70)); g=lm[...,None]; bg=np.clip((x-g)*1.2+g,0,1)*BB((.60,.36,.72)); bg=lay(bg,(1,.72,.12),np.clip(fl*.95+wide(M,60)*.35,0,.95)); r=s.streaks(-1.45,3,46,4200); bg=lay(bg,(1,.93,.55),r*(.25+.6*fl)); y=bg*(1-M3)+hero*M3
+        q=t-TF_; fl=flashes(q,(.10,.55,1.02,1.45)); hd,kh=s.pj(s.X[3]); l=np.clip(blur(1-M,9)*1.9,0,1)*.9+.50*np.exp(-((XF-250)/520)**2-((YF-1000)/700)**2)+(lm-.52)*.62+fl*.85; hero=twotone(x,M,l,((.95,.46,.40),(.085,0,.025)),((1.12,1.02,.62),(.20,.13,.02)),(1,.985,.70)); g=lm[...,None]; bg=np.clip((x-g)*1.2+g,0,1)*BB((.60,.36,.72)); bg=scr(bg*(1-.55*fl),(1,.70,.10),np.clip(fl*1.0+wide(M,60)*.55,0,1)); r=s.streaks(-1.45,3,46,4200); bg=lay(bg,(1,.93,.55),r*(.25+.6*fl)); y=bg*(1-M3)+hero*M3
         for g_,i,kd in ages(s,EVF):
             for j in range(2): r=random.Random(i*41+j); sd=(-1,1)[(i+j)%2]; p=np.array([960+sd*r.uniform(560,860),r.uniform(120,900)]); s.bt.append((p,r.uniform(0,6.28),r.uniform(240,470),r.uniform(20,32),g_,i*3+j,r.random()<.6)); s.dots(p,i+j*7,g_,200,6)
         u=(q-1.74)/.26
@@ -85,14 +85,14 @@ def one(a):
         zb=.18*math.exp(-q*9); add=80*math.exp(-q*8)+255*cl((q-.66)/.22)**2
     elif n=='pan':
         q=t-TP_; hp=q-3.02; ch,kc=s.pj(s.X[4]); mm=cv2.moments(m); cx=(mm['m10']/max(1,mm['m00'])*2,mm['m01']/max(1,mm['m00'])*2) if mm['m00']>10 else (960,540); fl=flashes(q,(.75,1.55,2.3,3.02)); e=math.exp(-max(0,hp)*2.2) if hp>0 else 0
-        bg=inferno(s,(cx[0]*.7+960*.3,cx[1]*.6+620*.4),1050+500*e+160*fl); bg=lay(bg,(1,.985,.72),np.clip(wide(M,46)*1.15,0,.92)); l=np.clip(blur(1-M,30)*1.75,0,1.15)+np.clip(blur(1-M,8)*1.3,0,.6)+(lm-.62)*.70+fl*.38+(samp(NF,XF*.8,YF*.8+t*900)-.5)*.35; 
-        hero=twotone(x,M,l,((.98,.45,.36),(.09,0,.02)),((1.10,1.0,.55),(.20,.13,.01)),(1,.98,.60)); y=bg*(1-M3)+hero*M3; y=scr(y,(1,.70,.10),np.clip(wide(1-M,60)*.30,0,.4)*M); y=embers(s,y,70,3)
+        bg=inferno(s,(cx[0]*.7+960*.3,cx[1]*.6+620*.4),900+520*e+150*fl); bg=lay(bg,(1,.99,.76),np.clip(wide(M,58)*1.35,0,.95)); hx=cl(hp/.12); Mo=cv2.warpAffine(M,np.float32([[1,0,-26],[0,1,30]]),(W,H),borderMode=cv2.BORDER_REPLICATE); l=np.clip(blur(1-M,34)*1.95,0,1.2)+np.clip(blur(1-Mo,20)*1.35,0,.9)*M+(np.clip(lm,0,.8)-.62)*.34+fl*.42
+        hero=twotone(x,M,l,((.86+.12*hx,.34+.24*hx,.27+.18*hx),(.085,0,.02)),((1.10,1.0,.50),(.20,.14,.01)),(1,.98,.62),1,(.98+.06*hx,.47+.36*hx,.16+.14*hx)); y=bg*(1-M3)+hero*M3; y=scr(y,(1,.60,.08),np.clip(wide(1-M,60)*.34,0,.42)*M); y=embers(s,y,70,3)
         if .25<q<2.7: s.arcs(np.array(cx),520,3,1.5,5,1.15,.35)
         for g_,i,kd in ages(s,EVP): r=random.Random(i*43); p=np.array([r.choice((r.uniform(120,560),r.uniform(1360,1800))),r.uniform(120,960)]); s.bt.append((p,r.uniform(0,6.28),r.uniform(260,520),r.uniform(20,32),g_,i*3,r.random()<.6))
         if q<.30: add=255*(1-q/.30)**1.4
         if 0<=hp<.4: zb=.13*(1-hp/.4)**1.6; add=120*(1-hp/.4)**2.5; s.wave(s.pj(s.X[3])[0],100+1900*eo(hp/.4),240,.9*(1-hp/.4),GOLD,True)
     else:   # 눈
-        o=f/30; q=o-16.32; bg=inferno(s,(960,620),1150); bg=lay(bg,(1,.985,.72),np.clip(wide(M,40)*1.0,0,.9)); fl=math.exp(-q*4) if q>=0 else 0; l=np.clip(blur(1-M,16)*2.1,0,1.15)+(lm-.50)*.75+fl*.6; hero=twotone(x,M,l,((1.0,.60,.47),(.06,0,.02)),((1.08,1.02,.72),(.12,.08,.01)),(1,.98,.66)); y=bg*(1-M3)+hero*M3; y=embers(s,y,46,8); 
+        o=f/30; q=o-16.32; bg=inferno(s,(960,600),980); bg=lay(bg,(1,.985,.72),np.clip(wide(M,40)*1.0,0,.9)); fl=math.exp(-q*4) if q>=0 else 0; l=np.clip(blur(1-M,16)*2.1,0,1.15)+(lm-.50)*.75+fl*.6; hero=twotone(x,M,l,((1.0,.60,.47),(.06,0,.02)),((1.08,1.02,.72),(.12,.08,.01)),(1,.98,.66),1,(1.04,.82,.32)); y=bg*(1-M3)+hero*M3; y=embers(s,y,46,8); 
         if 0<=q<.16: zb=.05*(1-q/.16); add=60*(1-q/.16)**2
         for g_,i,kd in ages(s,fx.sched(16.0,17.35,21,.8)): r=random.Random(i*47); p=np.array([r.choice((r.uniform(80,380),r.uniform(1540,1840))),r.uniform(120,900)]); s.bt.append((p,r.uniform(0,6.28),r.uniform(240,460),r.uniform(18,30),g_,i*3,True))
     s.lt={}; s.fl=None; s.ink=None; y=s.compose(np.clip(y,0,1.0)[...,::-1]*255); y=bolt_out(y,s); 
@@ -100,7 +100,8 @@ def one(a):
     return fin(k,t,y+add)
 def bolt_out(y,s):
     if not s.bt: return y
-    a=bolts(s,[(p,an,l,wd,g,sd,True if fr else False) for p,an,l,wd,g,sd,fr in s.bt]); M=cv2.resize(s.m,(W,H)); x=y[...,::-1]/250.; 
+    if s.avoid: s.bt=[(p,an,l,wd,g,sd,False if s.m[int(np.clip(p[1]/2,0,h-1)),int(np.clip(p[0]/2,0,w-1))]>.3 else fr) for p,an,l,wd,g,sd,fr in s.bt]
+    a=bolts(s,s.bt); M=cv2.resize(s.m,(W,H)); x=y[...,::-1]/250.; 
     if a[2].max()>0: b=bolt_draw(x,a[2],a[3]); x=b*(1-M[...,None])+x*M[...,None]
     return bolt_draw(x,a[0],a[1])[...,::-1]*250
 def ZB(im,k,cx=960,cy=540):
@@ -113,7 +114,7 @@ def fin(k,t,x):
     o=np.clip(x,0,255).astype(np.uint8)
     for i,(a,l,tx,sz,wt) in enumerate(V):
         nx=V[i+1][0]-.04 if i+1<len(V) else 99
-        if a-.03<=t<min(a+l+.22,nx): p=Image.fromarray(o[...,::-1]); d=ImageDraw.Draw(p); d.text((960,960),tx,font=F(sz),fill=(255,255,255) if wt else (255,240,176),anchor='mm',stroke_width=11,stroke_fill=(18,16,26)); o=np.asarray(p)[...,::-1].copy()
+        if a-.03<=t<min(a+l+.22,nx): p=Image.fromarray(o[...,::-1]); d=ImageDraw.Draw(p); d.text((960,130 if i==4 else 960),tx,font=F(sz),fill=(255,255,255) if wt else (255,240,176),anchor='mm',stroke_width=11,stroke_fill=(18,16,26)); o=np.asarray(p)[...,::-1].copy()
     return k,cv2.imencode('.jpg',o,[1,97])[1]
 # ───────── 소리
 def trim(i,at=1.0,ptc=1.0):
