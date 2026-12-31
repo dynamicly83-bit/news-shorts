@@ -177,7 +177,7 @@ def setup(f):
             for i in range(210):
                 an=q.uniform(0,6.28); s=q.uniform(3,19)*(1-math.exp(-k*1.9)); y_=math.sin(an)*(1.4+s); pp=(math.cos(an)*(1.4+s),y_,.15+q.uniform(.0,1.3)*(1-math.exp(-k*2))); 
                 if y_>-3.2: L.append((pp,q.uniform(.45,1.15)*min(1,k*6)*(1-cl(k/2.6))**.7*(.7+.5*k)))
-            puffs(L); shards([((q.gauss(0,1)*(1+7*k),q.gauss(0,1)*(1+7*k),q.uniform(3,10)*k-6*k*k+.2),.10*q.uniform(.5,1.6),(q.random(),q.random(),1),.12) for _ in range(60)],DM)
+            puffs(L)
         gold(T,190 if k>0 else 60,(0,.4,4+z),(1.9,5.2),7,11,clear=2.6); gold(T,60,(0,.4,4+z),(1.8,3.6),10,12,GW,.034,2.6)
     return n
 put(HT,AP); setup.C=fist()+DIR*(R0-.18)
@@ -204,6 +204,9 @@ if __name__=='__main__':
             n=setup(f)
             for o in TOWN+[ORB]+RNG+FX+[q[0] for q in DB]: o.hide_render=True
             sc.render.filepath=f'{A[2]}/{f:05d}.png'; bpy.ops.render.render(write_still=True)
+    elif A[1]=='range':
+        os.makedirs(A[4],exist_ok=True)
+        for f in range(int(A[2]),int(A[3])): setup(f); sc.render.filepath=f'{A[4]}/{f:05d}.jpg'; bpy.ops.render.render(write_still=True)
     elif A[1]=='chunk':
         k,m,d=int(A[2]),int(A[3]),A[4]; os.makedirs(d,exist_ok=True)
         for f in range(k,NF,m): setup(f); sc.render.filepath=f'{d}/{f:05d}.jpg'; bpy.ops.render.render(write_still=True); print('OK',f,flush=True)
