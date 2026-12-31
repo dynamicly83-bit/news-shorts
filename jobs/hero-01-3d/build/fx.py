@@ -24,7 +24,7 @@ EV=dict(arm=sched(1.6,3.35,1),hit=sched(3.45,8.95,2),charge=sched(9.5,12.35,3,1.
 def live(s,k): return [(s.f-a,n,i,q) for a,n,i,q in EV[k] if 0<=s.f-a<n+7]
 class Frame:
     def __init__(s,f,M,K,X,mask):
-        s.f=f; s.t=f/FPS; s.M=M; s.k=K/36*W; s.X=X; s.m=mask; s.back=np.zeros((h,w,4),np.float32); s.front=np.zeros((h,w,4),np.float32); s.add=np.zeros((h,w,3),np.float32); s.B={}; s.pops=[]
+        s.f=f; s.t=f/FPS; s.M=M; s.k=K/36*W; s.X=X; s.m=mask; s.back=np.zeros((h,w,4),np.float32); s.front=np.zeros((h,w,4),np.float32); s.add=np.zeros((h,w,3),np.float32); s.B={}; s.pops=[]; s.fl=None; s.ink=None; s.lt={}
     def pj(s,p):
         q=s.M[:3,:3]@np.array(p)+s.M[:3,3]; z=max(.05,-q[2]); return np.array([W/2+s.k*q[0]/z,H/2-s.k*q[1]/z]),s.k/z
     def over(s,a,col,front=False):
@@ -103,28 +103,30 @@ class Frame:
         s.x=x
     def lay(s,rgb,a,front=False):
         L=s.front if front else s.back; a=np.clip(a,0,1)[...,None]; L[...,:3]=L[...,:3]*(1-a)+rgb*a; L[...,3:]=L[...,3:]*(1-a)+a
-    # 몸을 감싸 타오르는 기운
-    def aura(s,I=1,up=1,org=None,rad=9e9,col=GOLD,fr=.16,spread=1,U=None):
-        """불꽃 혀가 발끝부터 머리 위까지 온몸을 감싸고 치솟는다"""
-        t=s.t; U=(U or s.pj(s.X[4])[1])/2; k_=min(1,150/max(U,1)); m=(s.m>.4).astype(np.uint8)
+    # 몸을 감싸 타오르는 기운: 가장자리가 또렷한 만화 불꽃
+    def aura(s,I=1,up=1,org=None,rad=9e9,col=None,fr=.16,spread=1,U=None):
+        t=s.t; U=float(np.clip((U or s.pj(s.X[4])[1])/2,14,150)); m=(s.m>.4).astype(np.uint8)
         if m.sum()<50: return
-        pad=int(min(260,U*2.2))+10; r0=max(3,int(U*.42*spread*(1+.10*math.sin(t*41)))); q=cv2.copyMakeBorder(m,pad,pad,pad,pad,cv2.BORDER_REPLICATE); dt=cv2.distanceTransform(1-q,cv2.DIST_L2,5); base=(dt<r0).astype(np.uint8); cs,_=cv2.findContours(base,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); ct=max(cs,key=len)[:,0,:].astype(float); n=len(ct); y0,y1=ct[:,1].min(),ct[:,1].max(); cx=ct[:,0].mean(); outr=base*255; mid=(dt<r0*.62).astype(np.uint8)*255
-        N=int(np.clip(n/(U*.30),30,110))
+        pad=int(min(330,U*3))+10; q=cv2.copyMakeBorder(m,pad,pad,pad,pad,cv2.BORDER_REPLICATE); dt=cv2.distanceTransform(1-q,cv2.DIST_L2,5)/U; r=.40*spread*(1+.10*math.sin(t*37)); base=(dt<r).astype(np.uint8); cs,_=cv2.findContours(base,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); ct=max(cs,key=len)[:,0,:].astype(float); n=len(ct); y0,y1=ct[:,1].min(),ct[:,1].max(); cx=ct[:,0].mean(); KL=(1,.74,.50,.26); ims=[(dt<r*k).astype(np.uint8)*255 for k in(1,.72,.46,.24)]
+        N=int(np.clip(n/(U*.26),34,120))
         for i in range(N):
-            rd=random.Random(i*7+3); rate=rd.uniform(2.6,4.4); T=t*rate+rd.random(); c=int(T); ph=T-c; rq=random.Random(i*911+c*13); p=ct[int((i+rq.uniform(-.6,.6))/N*n)%n]; v=(p[1]-y0)/max(1,y1-y0); sd=np.clip((p[0]-cx)/(U*2.2),-1,1); d=np.array([sd*(.55 if v<.75 else .95),-1.0+.35*(v>.88)]); d/=np.linalg.norm(d); g=math.sin(math.pi*ph**.75)**.8; L=U*rq.uniform(1.0,2.0)*g*up*(1.35 if v<.25 else 1.0)*spread; wd=U*rq.uniform(.42,.78)*g**.6; nn=np.array([-d[1],d[0]]); b=p-d*U*.25+np.array([0,-U*.9*ph]); cv_=rq.uniform(-.30,.30); 
-            for im,kl,kw in((outr,1,1),(mid,.62,.60)):
+            r1=random.Random(i*7+3); T=t*r1.uniform(2.4,4.0)+r1.random(); c=int(T); ph=T-c; rq=random.Random(i*911+c*13); p=ct[int((i+rq.uniform(-.7,.7))/N*n)%n]; v=(p[1]-y0)/max(1,y1-y0)
+            if v>.93 and rq.random()<.75: continue
+            sd=np.clip((p[0]-cx)/(U*2.2),-1,1); d=np.array([sd*(.62 if v<.75 else .9),-1.0]); d/=np.linalg.norm(d); g=math.sin(math.pi*min(1,ph*1.05)**.7)**.75; big=rq.random()<.30; L=U*(rq.uniform(1.7,2.7) if big else rq.uniform(.7,1.4))*g*up*(1.5 if v<.22 else 1)*spread**.5; wd=U*(rq.uniform(.75,1.05) if big else rq.uniform(.38,.62))*g**.5; nn=np.array([-d[1],d[0]]); b=p-d*U*.30+np.array([0,-U*1.1*ph]); hook=rq.choice((-1,1))*rq.uniform(.25,.62); gone=ph>.72 and rq.random()<.6
+            for im,kl in zip(ims,KL):
                 P0=[];P1=[]
-                for u in np.linspace(0,1,9): a=b+d*L*kl*u*1.35+nn*L*kl*cv_*math.sin(u*2.4)*.55; ww=wd*kw*.5*(1-u)**.85*(1+.5*math.sin(u*3.1)); P0.append(a+nn*ww); P1.append(a-nn*ww)
+                for j,u in enumerate(np.linspace(0,1,13)): q_=b+d*L*kl*u*1.3+nn*L*kl*hook*(.42*math.sin(u*3.3)-.55*max(0,u-.55)**1.4*2.2)+(d*U*.55*(ph-.72)*3 if gone else 0); ww=wd*kl**.8*.5*((1-u)**.8*(1+.55*math.sin(u*3.1)) if not gone else math.sin(math.pi*min(1,u*1.0+.02))**.8*.62); P0.append(q_+nn*ww); P1.append(q_-nn*ww)
                 cv2.fillPoly(im,[np.int32(np.array(P0+P1[::-1])*8)],255,cv2.LINE_AA,3)
-        for im in(outr,mid):   # 불꽃 사이 작은 구멍 메우기
+        for im in ims[:2]:
             cs,hi=cv2.findContours((im>127).astype(np.uint8),cv2.RETR_CCOMP,cv2.CHAIN_APPROX_SIMPLE)
             for c,q_ in zip(cs,hi[0]):
-                if q_[3]>=0 and cv2.contourArea(c)<(U*1.1)**2: cv2.drawContours(im,[c],-1,255,-1); cv2.drawContours(im,[c],-1,255,3)
-        cut=lambda a:a[pad:-pad,pad:-pad].astype(np.float32)/255; o=cv2.GaussianBlur(cut(outr),(0,0),max(1.2,U*.035)); md=cv2.GaussianBlur(cut(mid),(0,0),max(2,U*.10)); D=dt[pad:-pad,pad:-pad]/U; ed=np.clip(cv2.GaussianBlur(o,(0,0),max(1.5,U*.05))*(1.05-cv2.GaussianBlur(o,(0,0),max(2.5,U*.10)))*4.2,0,1)*np.clip(o*1.6,0,1); gl=cv2.GaussianBlur(cv2.resize(o,(240,135),interpolation=cv2.INTER_AREA),(0,0),max(3,U*.16)); gl=cv2.resize(gl,(w,h)); z=26/max(8,U); st=np.clip((samp(NS,XX*z*5,YY*z*1.3+t*1500)-.42)*2.4,0,1); G=1
-        if org is not None: d_=np.hypot(XX-org[0]/2,YY-org[1]/2); G=np.clip((rad/2-d_)/60,0,1)
-        s.lay(np.float32((1,.60,.04)),np.clip(gl*(1-o)*.85,0,.8)*I*G); al=np.clip(o*(.66+.20*st)+md*.22,0,.96); k1=np.clip(md*.42+ed*.85+np.exp(-D/.16)*.6,0,1)[...,None]; rgb=np.float32((1,.72,.03))*(1-k1)+np.float32((1,.95,.52))*k1; s.lay(rgb,np.maximum(al,ed*.9)*I*G)
-        s.lay(np.float32((1,.90,.40)),np.clip(np.clip((samp(NS,XX*z*4.5+500,YY*z*1.2+t*1700)-.55)*3.4,0,1)*md*.42+fr*.4*md,0,.5)*I*G,True)
-        rim=np.clip(cv2.GaussianBlur(1-s.m,(0,0),max(3,U*.09))*s.m*1.9,0,1)*I*.55*G; s.add+=rim[...,None]*np.float32((1,.80,.28))
+                if q_[3]>=0 and cv2.contourArea(c)<(U*.7)**2: cv2.drawContours(im,[c],-1,255,-1)
+        z=9/U; dx=(samp(NF,XX*z*2.2,YY*z*1.6+t*560)-.5)*U*.55; o=[]
+        for im,sg in zip(ims,(.030,.035,.05,.10)):
+            a=cv2.GaussianBlur(im[pad:-pad,pad:-pad].astype(np.float32)/255,(0,0),max(.9,U*sg)); a=cv2.remap(a,XX+dx,YY+dx*.35,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); a=cv2.resize(a,(W,H),interpolation=cv2.INTER_CUBIC); o.append(np.clip((a-.5)*(4.2 if sg<.09 else 1.6)+.5,0,1))
+        G=1
+        if org is not None: yy2,xx2=np.mgrid[0:H,0:W].astype(np.float32); G=np.clip((rad-np.hypot(xx2-org[0],yy2-org[1]))/90,0,1)
+        s.fl=(*[k*G for k in o],I,fr,U)
     def capsule(s,P,r,I,col,front=True):
         """팔을 감싸는 빛"""
         a=np.zeros((h,w),np.uint8); cv2.polylines(a,[np.int32(np.array(P)*4)],False,255,max(1,int(r)),cv2.LINE_AA,3); g=a.astype(np.float32)/255; g=cv2.GaussianBlur(g,(0,0),r*.28+1)*.55+cv2.GaussianBlur(g,(0,0),r*.8+1)*.8; g*=.7+.7*samp(NF,XX*2+s.t*300,YY*2-s.t*420); s.over(g*I,col,front)
@@ -145,11 +147,48 @@ class Frame:
         for (p,k0),(q,k1) in zip(P,P[1:]):
             if k0<900 and max(abs(p).max(),abs(q).max())<20000: cv2.line(a,tuple(int(v*4) for v in p),tuple(int(v*4) for v in q),255,int(np.clip(k0*.0035*th,1,40)),cv2.LINE_AA,3)
         g=a.astype(np.float32)/255; s.over((cv2.GaussianBlur(g,(0,0),3)*.9+cv2.GaussianBlur(g,(0,0),14)*1.5)*I,col)
+    def arcs(s,c,R,n,I,seed=0,sp=1.0,tilt=.30,front=None):
+        """몸 둘레를 휙 도는 가는 빛 고리"""
+        for i in range(n):
+            rd=random.Random(seed*17+i); ph=(s.t*sp*rd.uniform(.9,1.3)+rd.random())%1; a0=rd.uniform(0,6.28)+ph*7; ln=2.6*math.sin(ph*math.pi); r=R*(rd.uniform(.7,1.0)+.35*ph); ti=rd.uniform(-.5,.5); cy=rd.uniform(-.7,.9)*R; P=[]
+            for j in range(26): a=a0-ln*j/25; x,y=r*math.cos(a),r*tilt*math.sin(a); P.append((np.array([c[0]+x*math.cos(ti)-y*math.sin(ti),c[1]+cy+x*math.sin(ti)+y*math.cos(ti)]),math.sin(a)>0))
+            for j in range(25):
+                w_=7*I*(1-j/25)**.8*math.sin(ph*math.pi)
+                if w_>.6: s.B.setdefault(P[j][1],[]).append((P[j][0],P[j+1][0],w_,w_,1))
+    def rays_ink(s,c,r0,dens,seed,th=1.0):
+        """가운데로 몰리는 속도선: 끝으로 갈수록 굵어지는 쐐기"""
+        im=np.zeros((H,W),np.uint8); rd=random.Random(seed); n=int(90*dens)
+        for i in range(n):
+            a=(i+rd.random())/n*6.283; q=r0*rd.uniform(.85,2.1); d=np.array([math.cos(a),math.sin(a)]); nn=np.array([-d[1],d[0]]); w_=rd.choice((3,5,8,14,26))*th*rd.uniform(.6,1.3); p=np.array(c)+d*q*np.array([1.25,.85]); e=np.array(c)+d*2300; cv2.fillConvexPoly(im,np.int32(np.array([p,e+nn*w_,e-nn*w_])*8),255,cv2.LINE_AA,3)
+        return cv2.GaussianBlur(im,(0,0),.9).astype(np.float32)/255
+    def streaks(s,ang,seed,n=60,sp=3200):
+        """비스듬히 스쳐 가는 긴 빛줄기"""
+        im=np.zeros((H,W),np.uint8); rd=random.Random(seed); d=np.array([math.cos(ang),math.sin(ang)]); nn=np.array([-d[1],d[0]])
+        for i in range(n):
+            o=nn*rd.uniform(-1150,1150); L=rd.uniform(500,1700); v=((s.t*sp*rd.uniform(.7,1.4)+rd.uniform(0,4400))%4400)-2200; p=np.array([W/2,H/2])+o+d*v; w_=rd.choice((2,3,5,9,20)); cv2.fillConvexPoly(im,np.int32(np.array([p-d*L/2,p+nn*w_/2,p+d*L/2,p-nn*w_/2])*8),255,cv2.LINE_AA,3)
+        return cv2.GaussianBlur(im,(0,0),1.0).astype(np.float32)/255
+    def light(s,m):
+        """몸에 드는 빛: 가장자리 역광 + 주먹 쪽 빛"""
+        U=max(20,min(300,s.pj(s.X[4])[1])); mm=s.m; e=cv2.GaussianBlur(1-mm,(0,0),max(1.2,U*(.10 if s.t>12.95 else .030))); l=np.clip(e*(2.5 if s.t>12.95 else 2.0),0,1.1)*s.lt.get('rim',0)
+        if 'pt' in s.lt: c,R,k=s.lt['pt']; l=l+k*np.exp(-(np.hypot(XX-c[0]/2,YY-c[1]/2)/(R/2))**2)
+        return cv2.resize(l+ (samp(NF,XX*1.6,YY*1.6+s.t*600)-.5)*.10,(W,H))
     def compose(s,im):
         """im: BGR 0~255 (1920x1080)"""
-        x=im[...,::-1].astype(np.float32)/255; up=lambda a:cv2.resize(a,(W,H),interpolation=cv2.INTER_LINEAR); m=cv2.resize(s.m,(W,H),interpolation=cv2.INTER_LINEAR)[...,None]
-        b=up(s.back); a=b[...,3:]; hero=x; bg=x*(1-a**2.4*.93)+b[...,:3]*a*(1-np.minimum(x,1)*(1-a)*.80); bg+=up(cv2.GaussianBlur(s.back[...,:3]*s.back[...,3:],(0,0),26))*.42; x=bg*(1-m)+(hero+up(s.add)+up(cv2.GaussianBlur(s.back[...,:3]*s.back[...,3:],(0,0),30))*.22)*m
-        f=up(s.front); a=f[...,3:]; x=x*(1-a**2.0*.88)+f[...,:3]*a*(1-np.minimum(x,1)*(1-a)*.80); x+=up(cv2.GaussianBlur(s.front[...,:3]*s.front[...,3:],(0,0),24))*.40
+        x=im[...,::-1].astype(np.float32)/255; up=lambda a:cv2.resize(a,(W,H),interpolation=cv2.INTER_LINEAR); m=up(s.m)[...,None]; L=s.lt
+        hero=x; bg=x
+        if L.get('a',0)>0:   # 두 톤: 붉은 그늘 / 노란 역광
+            a=L['a']; fl=L.get('flash',0); lm=x@np.float32((.3,.59,.11)); l=s.light(m)+(lm-.55)*.45+fl*.75; q=np.clip((l-.44)/.10,0,1); q=(q*q*(3-2*q))[...,None]; q2=np.clip((l-.95)/.25,0,1)[...,None]
+            yl=np.clip((x[...,1]-x[...,2])*1.6*np.clip(x[...,0]*1.5-.4,0,1)-.15,0,1)[...,None]; sh=x*(np.float32((1.0,.67,.54))*(1-yl)+np.float32((1.02,.87,.52))*yl)+np.float32((.07,.0,.02))*(1-yl); li=x*np.float32((1.14,1.12,.85))+np.float32((.26,.17,.0))*(.22+.78*np.clip(lm*2.0,0,1))[...,None]*(1 if s.t>12.95 else .8); e_=np.clip(l-fl*.75-.55,0,1)[...,None]; q2=q2*np.clip(lm[...,None]*.9+e_*1.6,0,1); hi=np.float32((1,.94,.64)); tn=sh*(1-q)+li*q; tn=tn*(1-q2*.85)+hi*q2*.85; hero=x*(1-a)+tn*a
+        if L.get('bg',0)>0: k=L['bg']; c=np.float32(L.get('bgc',(.70,.50,.86))); g=bg@np.float32((.3,.59,.11)); g=g[...,None]; bb=np.clip((bg-g)*1.25+g,0,1)*c; bg=bg*(1-k)+bb*k
+        if s.ink is not None: r,lc,fc,k,fk=s.ink; bg=bg*(1-fk)+np.float32(fc)*fk; r=(r*k)[...,None]; bg=bg*(1-r)+np.float32(lc)*r
+        b=up(s.back); a=b[...,3:]; bg=bg*(1-a**2.4*.93)+b[...,:3]*a*(1-np.minimum(bg,1)*(1-a)*.80); bg+=up(cv2.GaussianBlur(s.back[...,:3]*s.back[...,3:],(0,0),26))*.36
+        if s.fl is not None:
+            o,c1,c2,c3,I,fr,U=s.fl; sm=cv2.resize(o,(480,270),interpolation=cv2.INTER_AREA); gl=cv2.resize(cv2.GaussianBlur(sm,(0,0),max(5,U*.22)),(W,H)); gl2=cv2.resize(cv2.GaussianBlur(sm,(0,0),max(12,U*.7)),(W,H)); g=np.clip(gl*.75+gl2*.55,0,.92)[...,None]*I; bg=bg*(1-g*.75)+np.float32((1,.52,.03))*g*.80
+            fc=np.float32((1,.56,.04)); 
+            for k_,c in((o,(1,.60,.05)),(c1,(1,.83,.16)),(c2,(1,.95,.50)),(c3,(1,1,.86))): k_=(k_*I)[...,None]; bg=bg*(1-k_)+np.float32(c)*k_
+            hz=np.clip(gl*1.0,0,1)[...,None]*fr*I; hero=hero*(1-hz)+np.float32((1,.86,.35))*hz
+        x=bg*(1-m)+(hero+up(s.add)*.5)*m
+        f=up(s.front); a=f[...,3:]; x=x*(1-a**2.0*.88)+f[...,:3]*a*(1-np.minimum(x,1)*(1-a)*.80); x+=up(cv2.GaussianBlur(s.front[...,:3]*s.front[...,3:],(0,0),24))*.36
         s.x=x; s.flush(); x=s.x
         x=np.where(x>.85,.85+.17*np.tanh((x-.85)/.17),x); return np.clip(x,0,1.02)[...,::-1]*250
 ON=lambda c,a,r:c+np.array([math.cos(a),math.sin(a)])*r
@@ -213,13 +252,13 @@ def draw(s):
     elif t<T0['burst']:
         u=t-T0['boom']; b=math.exp(-u*3.2); bc=(hd+ch)/2
         if t<T0['eye']:
-            s.glow(ch,430+500*b,.62+.38*b,GOLD,rays=1.1,front=False,seed=6,spin=1.0); s.aura(1.0,1.25+.9*b,F,120+2600*eo(u/.42),fr=.13+.25*b,spread=1.2+1.2*b)
+            s.glow(ch,430+500*b,.25+.45*b,GOLD,rays=1.1,front=False,seed=6,spin=1.0); s.aura(1.0,1.25+.9*b,F,120+2600*eo(u/.42),fr=.05+.2*b,spread=1.0+.7*b)
             if u<1.1:
                 s.wave(F,60+2500*eo(u/.6),200,.85*(1-cl(u/.6))**1.3,GOLD,True); s.wave(F,30+1700*eo((u-.10)/.8),190,.9*(1-cl((u-.1)/.85)),CYAN,False); s.glow(F,110+520*math.exp(-u*9),.9*math.exp(-u*5),GOLD,rays=1.2,front=True,seed=8,spin=2)
                 for i in range(int(18*b)+2): rd=random.Random(i*71+int(t*9+i*.3)); a=i/18*6.28+rd.uniform(-.3,.3); s.bolt(F,ON(F,a,rd.uniform(420,1500)*eo(u/.2+.2)),'G',8,1.1,90+i,br=5,front=i%2==0,duty=.85)
             crackle(s,'power',3,12,1.45,.8)
         else:
-            v=t-T0['eye']; s.glow(np.array([960.,560.]),760,.72,GOLD,rays=1.0,front=False,seed=6,spin=1.0); s.aura(.95,.85,fr=.10,spread=.6); o=v-.42
+            v=t-T0['eye']; s.aura(1,.8,fr=.05,spread=.42); o=v-.42
             for i in range(5): rd=random.Random(i*41+int(t*7+i*.3)); y0=rd.uniform(80,900); x0=rd.choice((rd.uniform(40,460),rd.uniform(1460,1880))); s.bolt((x0,y0),(x0+rd.uniform(-240,240),y0+rd.uniform(220,520)),'G',5,1,120+i,br=3,front=rd.random()<.5,duty=.55 if o<0 else .8)
             if 0<=o<.5: s.wave((960,500),200+1500*eo(o/.5),200,.55*(1-o/.5),GOLD,False)
     elif t<T0['land']:
@@ -233,9 +272,9 @@ def draw(s):
             s.sweep=(C,1.2*math.exp(-k*1.2))
     else:
         k=t-TD; ft,kk=s.pj((0,0,.15))
-        if k<0: g0=s.pj((0,0,0))[0]; q=cl((t-T0['land'])/.45); s.capsule([g0,ON(g0,-math.pi/2,1600)],120+90*q,.35+.4*q,GOLD,False); s.glow(g0,120+420*q,.3+.5*q,GOLD,rays=.6,seed=12); s.aura(.9,1.6,fr=.12,spread=1.2); None
+        if k<0: g0=s.pj((0,0,0))[0]; q=cl((t-T0['land'])/.45); s.capsule([g0,ON(g0,-math.pi/2,1600)],120+90*q,.35+.4*q,GOLD,False); s.glow(g0,120+420*q,.3+.5*q,GOLD,rays=.6,seed=12); s.aura(1,1.5,fr=.06,spread=1.1)
         else:
-            b=math.exp(-k*3); s.glow(ch,min(520,kch*(4.2+6*b)),.40+.5*b,GOLD,rays=.55+.6*b,seed=12,spin=.6); s.aura(.86+.14*b,1.05+1.0*b+.12*math.sin(t*9),fr=.09+.2*b,spread=1.0+b)
+            b=math.exp(-k*3); s.glow(ch,min(520,kch*(4.2+6*b)),.10+.5*b,GOLD,rays=.55+.6*b,seed=12,spin=.6); s.aura(1,1.05+.8*b+.12*math.sin(t*9),fr=.04+.18*b,spread=.95+.7*b)
             for q0,RR in((0,26),(.12,38)):
                 q=(k-q0)/.95
                 if 0<q<1: s.ringfloor(1+RR*eo(q),1.1*(1-q)**1.2,GOLD if q0==0 else CYAN)
@@ -253,8 +292,29 @@ def crackle_arm(s,n,col='G',I=1,front=True,key=None):
             r0=random.Random(i*71+j*13); sg=r0.choice((-1,1)); p=F+d*r0.uniform(-.15,.7)+nn*sg*kk*r0.uniform(.3,.6); q=p+d/L*kk*r0.uniform(.6,1.5)*r0.choice((-1,1))+nn*sg*kk*r0.uniform(.1,.9); s.dots(p,i*5+j,age,kk*.55,6)
             if age<life: rd=random.Random(i*337+j*7+age); s.spark(s.zig(p,q,rd,.26,[(p+q)/2+nn*sg*kk*.35]),8*(1.2-.7*age/life),1,front,0 if age<life*.6 else .4,rd)
             if age==0: s.pops.append((p,kk*.26,1,front))
+FLASH=(1.60,2.35,3.05,4.3,5.2,6.1,7.0,7.9,9.95,10.55,11.10,11.62,12.10,12.45,13.75,14.35,15.35,16.32,20.9,22.0,22.9)   # 빛이 확 뒤집히는 순간(1초에 3번 이하)
+HIT=((3.40,(.33,.08,.72),(1,.97,.80)),(12.80,(1,.80,.10),(1,1,.92)),(17.82,(.33,.08,.72),(1,.95,.55)),(19.62,(1,.62,.05),(1,1,.85)))
+def look(s):
+    """빛과 배경: 어두워졌다 확 뒤집히고, 때리는 순간엔 배경이 속도선으로 바뀐다"""
+    t=s.t; T=T0; F,kf=s.pj(s.X[0]); ch,kch=s.pj(s.X[4]); hd,kh=s.pj(s.X[3]); fl=max([math.exp(-(t-q)*5.5) for q in FLASH if q<=t+1e-3] or [0]); L=s.lt; L['flash']=fl; CTR=(ch*.6+hd*.4)
+    if t<T['hit']: g=cl((t-1.5)/.5); L.update(a=.75*g,rim=.75,pt=(F,min(900,kf*4),.9),bg=.5*g)
+    elif t<T['white']: L.update(a=.85,rim=.75,pt=(F,min(900,kf*(4+3*fl)),1.0),bg=.55)
+    elif T['charge']<=t<T['boom']: u=eio((t-T['charge'])/2.6); L.update(a=.9,rim=.70+.2*u,pt=(F,min(900,kf*(2.6+1.6*u+2*fl)),1.05),bg=.55+.30*u,bgc=(.66,.44,.84)); s.arcs(CTR,kch*2.6,2+int(3*u),.8,3,1.3)
+    elif T['boom']<=t<T['eye']: L.update(a=.9,rim=1.0,bg=.75,bgc=(.62,.40,.80)); s.arcs(CTR,kch*3.0,4,1.0,7,1.5)
+    elif T['eye']<=t<T['burst']:
+        L.update(a=.55,rim=1.1,bg=1); r=s.streaks(-1.15,5,70); o=t-T['eye']-.42; s.ink=(r,(1,.97,.66),(1,.70,.07),.95,.94)
+        s.lt['flash']=fl*.45
+    elif T['burst']<=t<T['land']: L.update(a=.6,rim=.9)
+    elif t>=T['land']:
+        k=t-TD; L.update(a=.68,rim=1.1,bg=.34 if k>0 else .2,bgc=(.86,.62,.74))
+        if k<0: s.ink=(s.rays_ink(CTR,300,1.0,s.f//2),(1,1,.90),(1,.66,.08),.85,.55)
+        elif k>.1: s.arcs(CTR,kch*2.7,3,.9,11,1.2)
+    for a,fc,lc in HIT:
+        n=s.f-round(a*30)
+        if 0<=n<4: s.ink=(s.rays_ink(CTR if a!=3.40 else F,(250,300,360,440)[n],1.25,s.f+int(a*10),1.25),lc,fc,1,(1,1,.9,.6)[n]); s.lt.update(a=1,rim=1.15,bg=0); s.lt['flash']=(.55,.15,0,0)[n]; s.back*=(0,.15,.45,.75)[n]; s.front*=(.1,.25,.5,.8)[n]
+        elif 4<=n<16: k=1-(n-4)/12; s.ink=(s.rays_ink(CTR if a!=3.40 else F,470+n*16,.9,s.f//2+int(a*10)),lc,fc,.85*k,.25*k) if s.ink is None else s.ink
 def run(f,im,mask,Z):
-    s=Frame(f,Z['M'][f],float(Z['K'][f]),Z['X'][f],mask); s.sweep=None; draw(s)
+    s=Frame(f,Z['M'][f],float(Z['K'][f]),Z['X'][f],mask); s.sweep=None; draw(s); look(s)
     if s.sweep: (C,I)=s.sweep; d=np.hypot(XX*2-C[0],YY*2-C[1])/900; g=cv2.resize(I*np.exp(-d*d*.8),(W,H))[...,None]; im=np.clip(im.astype(np.float32)*(1+g*np.float32((.25,.55,.75))),0,255)
     return s.compose(im)
 if __name__=='__main__':

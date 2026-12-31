@@ -48,6 +48,7 @@ for key,L in fx.EV.items():
         t0,pn=f0/30,rng.uniform(-.65,.65)
         for q in {'P':(0,.048),'T':(0,),'Z':(0,.035,.075,.120,.150,.205)}[kd]: put(snap(G_[key]*rng.uniform(.65,1.2)*(1.15 if kd=='T' else 1)),t0+q+rng.uniform(-.006,.006),1,pn)
         if kd=='Z': put(zap(.22),t0,.42*G_[key],pn)
+for t in fx.FLASH: put(boom(.45,120,46,.35),t,.34); put(whoosh(.35,300,3000,.12),t,.22)
 for a_,b_ in((12.9,17.4),(19.7,23.5)): aura=T(b_-a_); put((band(rng.randn(len(aura)),120,900)*(.7+.3*np.sin(aura*27)*np.sin(aura*5.3))+low(rng.randn(len(aura)),160)*1.2)*.20*np.clip(aura*4,0,1)*np.clip((b_-a_-aura)*3,0,1),a_)
 # 울림
 ir=rng.randn(int(1.4*SR),2)*np.exp(-T(1.4)*4.5)[:,None]; ir/=np.sqrt((ir**2).sum(0)); wet=np.stack([fftconvolve(mix[:,c],ir[:,c])[:NS] for c in(0,1)],1); mix=mix+wet*.22
@@ -64,7 +65,7 @@ print('목소리',[(TX[i],round(a,2),round(a+b,2)) for i,(a,b) in enumerate(V)])
 m=load(R+'/music/heroic_age.mp3',2); e=np.sqrt(np.convolve((m**2).mean(1),np.ones(2400)/2400,'same')); s0,s1=int(51.0*SR),int(55.0*SR); g=np.array([e[k:k+9600].mean()/(e[k-24000:k].mean()+1e-4) for k in range(s0,s1,480)]); on=(s0+int(g.argmax())*480)/SR; print('터지는 지점',on); st=int((on-12.82)*SR); mu=m[st:st+NS].copy(); ti=np.arange(NS)/SR
 le=np.sqrt(low((mu**2).mean(1),.6,1)+1e-6); gain=np.where(ti<12.78,np.clip(.085/np.maximum(le,.02),.5,2.6),1.0); gain=low(gain-gain[0],3,1)+gain[0]; gain=np.where(ti<12.78,gain,1.0); env=np.interp(ti,[0,.4,3.35,3.6,7.6,7.9,9.0,9.4,12.2,12.4,12.78,12.84,D-.9,D],[.4,1,1,.8,.75,.4,.4,.8,.9,.42,.42,1.15,1.15,0]); vd=np.convolve(np.abs(vo),np.ones(4800)/4800,'same'); duck=1-.42*np.clip(vd/.05,0,1); mu*=(gain*env*duck)[:,None]*.75
 out=mix*.42*(1-.35*np.clip(vd/.05,0,1))[:,None]+mu+vo[:,None]*1.0; out=np.tanh(out*1.05); out[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR))[:,None]
-W='/home/claude/w/ep1.wav'; subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','loudnorm=I=-14:TP=-2:LRA=11,alimiter=limit=0.80:level=false,aresample=48000',W],input=out.astype(np.float32).tobytes()); print('소리 크기(1초마다)',[round(20*np.log10(np.sqrt((out[i*SR:(i+1)*SR]**2).mean())+1e-6)) for i in range(23)])
+W='/home/claude/w/ep1.wav'; subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','loudnorm=I=-14:TP=-2:LRA=11,volume=-1.3dB,alimiter=limit=0.74:level=false,aresample=48000',W],input=out.astype(np.float32).tobytes()); print('소리 크기(1초마다)',[round(20*np.log10(np.sqrt((out[i*SR:(i+1)*SR]**2).mean())+1e-6)) for i in range(23)])
 if sys.argv[1]=='sound': sys.exit()
 # ───────── 화면
 import fx; from multiprocessing import Pool
