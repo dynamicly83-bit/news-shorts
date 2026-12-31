@@ -1,0 +1,88 @@
+{
+ "style": "",
+ "size": "landscape",
+ "quality": "high",
+ "parallel": 5,
+ "shots": [
+  {
+   "id": "paint_pop_F",
+   "raw": [
+    "refs/pop_F.png"
+   ],
+   "prompt": "Image 1 is an exact orthographic front view render of a blocky 3D game character with flat unpainted clothes. Paint over it. KEEP every outline, every piece, its size and its pixel position EXACTLY where it is, same crop, same plain white background. Add only hand-painted anime cel surface detail inside the existing shapes: clear crisp cloth folds and creases as darker flat shapes with thin ink lines (at the elbows, armpits, waist, crotch, knees and trouser hems), seam lines and small stitches along the blazer edges, lapels, pocket flaps, cuffs and trouser side seams, centre crease on the trousers, woven bandage edges, shirt placket and wrinkles, tie knot folds, sneaker panels, laces and sole line, and long flowing strand lines with flat darker and lighter planes in the hair. Matte paint, three flat tones per colour. NO directional light, NO shine, NO cast shadows, NO gradients, no text, no logo. Keep face features and the colours the same.",
+   "stage": 0,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "paint_pop_B",
+   "raw": [
+    "refs/pop_B.png"
+   ],
+   "prompt": "Image 1 is an exact orthographic back view render of a blocky 3D game character with flat unpainted clothes. Paint over it. KEEP every outline, every piece, its size and its pixel position EXACTLY where it is, same crop, same plain white background. Add only hand-painted anime cel surface detail inside the existing shapes: clear crisp cloth folds and creases as darker flat shapes with thin ink lines (at the elbows, armpits, waist, crotch, knees and trouser hems), seam lines and small stitches along the blazer edges, lapels, pocket flaps, cuffs and trouser side seams, centre crease on the trousers, woven bandage edges, shirt placket and wrinkles, tie knot folds, sneaker panels, laces and sole line, and long flowing strand lines with flat darker and lighter planes in the hair. Matte paint, three flat tones per colour. NO directional light, NO shine, NO cast shadows, NO gradients, no text, no logo. Keep face features and the colours the same.",
+   "stage": 0,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "paint_pop_L",
+   "raw": [
+    "refs/pop_L.png"
+   ],
+   "prompt": "Image 1 is an exact orthographic left side view render of a blocky 3D game character with flat unpainted clothes. Paint over it. KEEP every outline, every piece, its size and its pixel position EXACTLY where it is, same crop, same plain white background. Add only hand-painted anime cel surface detail inside the existing shapes: clear crisp cloth folds and creases as darker flat shapes with thin ink lines (at the elbows, armpits, waist, crotch, knees and trouser hems), seam lines and small stitches along the blazer edges, lapels, pocket flaps, cuffs and trouser side seams, centre crease on the trousers, woven bandage edges, shirt placket and wrinkles, tie knot folds, sneaker panels, laces and sole line, and long flowing strand lines with flat darker and lighter planes in the hair. Matte paint, three flat tones per colour. NO directional light, NO shine, NO cast shadows, NO gradients, no text, no logo. Keep face features and the colours the same.",
+   "stage": 0,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "paint_pop_R",
+   "raw": [
+    "refs/pop_R.png"
+   ],
+   "prompt": "Image 1 is an exact orthographic right side view render of a blocky 3D game character with flat unpainted clothes. Paint over it. KEEP every outline, every piece, its size and its pixel position EXACTLY where it is, same crop, same plain white background. Add only hand-painted anime cel surface detail inside the existing shapes: clear crisp cloth folds and creases as darker flat shapes with thin ink lines (at the elbows, armpits, waist, crotch, knees and trouser hems), seam lines and small stitches along the blazer edges, lapels, pocket flaps, cuffs and trouser side seams, centre crease on the trousers, woven bandage edges, shirt placket and wrinkles, tie knot folds, sneaker panels, laces and sole line, and long flowing strand lines with flat darker and lighter planes in the hair. Matte paint, three flat tones per colour. NO directional light, NO shine, NO cast shadows, NO gradients, no text, no logo. Keep face features and the colours the same.",
+   "stage": 0,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "paint_tae_F",
+   "raw": [
+    "refs/tae_F.png"
+   ],
+   "prompt": "Image 1 is an exact orthographic front view render of a blocky 3D game character with flat unpainted clothes. Paint over it. KEEP every outline, every piece, its size and its pixel position EXACTLY where it is, same crop, same plain white background. Add only hand-painted anime cel surface detail inside the existing shapes: clear crisp cloth folds and creases as darker flat shapes with thin ink lines (at the elbows, armpits, waist, crotch, knees and trouser hems), seam lines and small stitches along the blazer edges, lapels, pocket flaps, cuffs and trouser side seams, centre crease on the trousers, woven bandage edges, shirt placket and wrinkles, tie knot folds, sneaker panels, laces and sole line, and long flowing strand lines with flat darker and lighter planes in the hair. Matte paint, three flat tones per colour. NO directional light, NO shine, NO cast shadows, NO gradients, no text, no logo. Keep face features and the colours the same.",
+   "stage": 0,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "paint_tae_B",
+   "raw": [
+    "refs/tae_B.png"
+   ],
+   "prompt": "Image 1 is an exact orthographic back view render of a blocky 3D game character with flat unpainted clothes. Paint over it. KEEP every outline, every piece, its size and its pixel position EXACTLY where it is, same crop, same plain white background. Add only hand-painted anime cel surface detail inside the existing shapes: clear crisp cloth folds and creases as darker flat shapes with thin ink lines (at the elbows, armpits, waist, crotch, knees and trouser hems), seam lines and small stitches along the blazer edges, lapels, pocket flaps, cuffs and trouser side seams, centre crease on the trousers, woven bandage edges, shirt placket and wrinkles, tie knot folds, sneaker panels, laces and sole line, and long flowing strand lines with flat darker and lighter planes in the hair. Matte paint, three flat tones per colour. NO directional light, NO shine, NO cast shadows, NO gradients, no text, no logo. Keep face features and the colours the same.",
+   "stage": 0,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "paint_tae_L",
+   "raw": [
+    "refs/tae_L.png"
+   ],
+   "prompt": "Image 1 is an exact orthographic left side view render of a blocky 3D game character with flat unpainted clothes. Paint over it. KEEP every outline, every piece, its size and its pixel position EXACTLY where it is, same crop, same plain white background. Add only hand-painted anime cel surface detail inside the existing shapes: clear crisp cloth folds and creases as darker flat shapes with thin ink lines (at the elbows, armpits, waist, crotch, knees and trouser hems), seam lines and small stitches along the blazer edges, lapels, pocket flaps, cuffs and trouser side seams, centre crease on the trousers, woven bandage edges, shirt placket and wrinkles, tie knot folds, sneaker panels, laces and sole line, and long flowing strand lines with flat darker and lighter planes in the hair. Matte paint, three flat tones per colour. NO directional light, NO shine, NO cast shadows, NO gradients, no text, no logo. Keep face features and the colours the same.",
+   "stage": 0,
+   "size": "square",
+   "quality": "high"
+  },
+  {
+   "id": "paint_tae_R",
+   "raw": [
+    "refs/tae_R.png"
+   ],
+   "prompt": "Image 1 is an exact orthographic right side view render of a blocky 3D game character with flat unpainted clothes. Paint over it. KEEP every outline, every piece, its size and its pixel position EXACTLY where it is, same crop, same plain white background. Add only hand-painted anime cel surface detail inside the existing shapes: clear crisp cloth folds and creases as darker flat shapes with thin ink lines (at the elbows, armpits, waist, crotch, knees and trouser hems), seam lines and small stitches along the blazer edges, lapels, pocket flaps, cuffs and trouser side seams, centre crease on the trousers, woven bandage edges, shirt placket and wrinkles, tie knot folds, sneaker panels, laces and sole line, and long flowing strand lines with flat darker and lighter planes in the hair. Matte paint, three flat tones per colour. NO directional light, NO shine, NO cast shadows, NO gradients, no text, no logo. Keep face features and the colours the same.",
+   "stage": 0,
+   "size": "square",
+   "quality": "high"
+  }
+ ]
+}
