@@ -4,9 +4,22 @@ from people import *
 import faces
 S2=lambda x,p:math.copysign(abs(x)**p,x)
 # ───────── 머리
+def strands(n,src,dst):
+    """머릿결: 뿌리는 어둡고, 한쪽 면은 진하고, 능선은 밝고, 가는 선 두 줄"""
+    A=lambda k:(lambda q:(setattr(q,'attribute_name',k),q.outputs['Fac'])[1])(n.nodes.new('ShaderNodeAttribute')); hx,ht=A('hx'),A('ht')
+    def MR(v,a,b,c,d):
+        m=n.nodes.new('ShaderNodeMapRange'); m.interpolation_type='SMOOTHSTEP'; n.links.new(v,m.inputs[0]); [setattr(m.inputs[i+1],'default_value',q) for i,q in enumerate((a,b,c,d))]; return m.outputs[0]
+    def MU(a,b,op='MULTIPLY'):
+        m=n.nodes.new('ShaderNodeMath'); m.operation=op
+        for i,q in enumerate((a,b)):
+            if isinstance(q,(int,float)): m.inputs[i].default_value=q
+            else: n.links.new(q,m.inputs[i])
+        return m.outputs[0]
+    def line(c,w): d=MU(MU(hx,c,'SUBTRACT'),0,'ADD'); m=n.nodes.new('ShaderNodeMath'); m.operation='ABSOLUTE'; n.links.new(d,m.inputs[0]); return MR(m.outputs[0],w*.6,w,.52,1)
+    k=MU(MR(ht,.10,.34,.55,1),MR(hx,-.34,-.28,.66,1)); hi=MU(MR(hx,.02,.08,0,1),MU(MR(hx,.34,.40,1,0),MU(MR(ht,.30,.36,0,1),MR(ht,.72,.80,1,0)))); k=MU(k,MU(1,MU(hi,.95),'ADD')); k=MU(k,MU(line(-.62,.05),line(.62,.045))); v=n.nodes.new('ShaderNodeVectorMath'); v.operation='SCALE'; n.links.new(src,v.inputs[0]); n.links.new(k,v.inputs[3]); n.links.new(v.outputs[0],dst)
 class Hair2:
-    def __init__(s): s.v=[];s.f=[];s.c=[];s.w=[];s.ph=[];s.n=0
-    def lock(s,P,w,th,cen=(0,.05,.8),tip=0,n=16,t0=.60,groove=.10,root=.62,flat=.42):
+    def __init__(s): s.v=[];s.f=[];s.c=[];s.w=[];s.ph=[];s.a=[];s.t=[];s.n=0
+    def lock(s,P,w,th,cen=(0,.05,.8),tip=0,n=20,t0=.60,groove=.10,root=.62,flat=.42):
         P=[Vector(p) for p in P]; b=len(s.v); K=16; cen=Vector(cen); N0=None; ph=random.Random(s.n*7+3).uniform(.55,1.35); s.n+=1
         for i in range(n+1):
             t=i/n; p=bez(P,t); T=(bez(P,min(1,t+.02))-bez(P,max(0,t-.02))).normalized(); N=p-cen; N=N-T*N.dot(T); q_=N.length/max(1e-6,(p-cen).length); N=N.normalized() if N.length>1e-4 else Vector((0,-1,0))
@@ -17,13 +30,15 @@ class Hair2:
                 a=2*math.pi*k/K; x=math.cos(a); y=math.sin(a); r=1
                 if y>0: y=y*(1-.42*abs(x)**1.2)*(1-groove*(1-math.cos(4*math.pi*x))*.9*min(1,t*4))
                 else: y*=flat
-                s.v.append(p+B*x*w/2*pr+N*y*th*(pr**.8)); s.c.append(max(0,min(1,(t-t0)/(1-t0)*1.5))*tip); s.w.append(max(0,t-.18)**1.6); s.ph.append(ph)
+                s.v.append(p+B*x*w/2*pr+N*y*th*(pr**.8)); s.c.append(max(0,min(1,(t-t0)/(1-t0)*1.5))*tip); s.w.append(max(0,t-.18)**1.6); s.ph.append(ph); s.a.append(x if math.sin(a)>-.2 else 0); s.t.append(t)
         for i in range(n):
             for k in range(K): s.f.append((b+i*K+k,b+i*K+(k+1)%K,b+(i+1)*K+(k+1)%K,b+(i+1)*K+k))
         s.f+=[tuple(b+k for k in range(K))[::-1],tuple(b+n*K+k for k in range(K))]
     def build(s,parent,c0,c1,line=.02):
-        m=mat(c0,.60,.22).copy(); n=m.node_tree; b=n.nodes['Principled BSDF']; a=n.nodes.new('ShaderNodeAttribute'); a.attribute_name='tip'; x=n.nodes.new('ShaderNodeMix'); x.data_type='RGBA'; x.inputs[6].default_value=lin(c0); x.inputs[7].default_value=lin(c1); n.links.new(a.outputs['Fac'],x.inputs[0]); n.links.new(x.outputs[2],b.inputs['Base Color'])
-        o=obj('hair2',s.v,s.f,m,parent,line=line); at=o.data.attributes.new('tip','FLOAT','POINT'); at.data.foreach_set('value',s.c); o['rest']=1; return o,np.array([tuple(v) for v in s.v],np.float32),np.array(s.w,np.float32),np.array(s.ph,np.float32)
+        m=mat(c0,.60,.22).copy(); n=m.node_tree; b=n.nodes['Principled BSDF']; a=n.nodes.new('ShaderNodeAttribute'); a.attribute_name='tip'; x=n.nodes.new('ShaderNodeMix'); x.data_type='RGBA'; x.inputs[6].default_value=lin(c0); x.inputs[7].default_value=lin(c1); n.links.new(a.outputs['Fac'],x.inputs[0]); strands(n,x.outputs[2],b.inputs['Base Color'])
+        o=obj('hair2',s.v,s.f,m,parent,line=line); at=o.data.attributes.new('tip','FLOAT','POINT'); at.data.foreach_set('value',s.c)
+        for q_,w_ in(('hx',s.a),('ht',s.t)): at=o.data.attributes.new(q_,'FLOAT','POINT'); at.data.foreach_set('value',w_)
+        return o,np.array([tuple(v) for v in s.v],np.float32),np.array(s.w,np.float32),np.array(s.ph,np.float32)
 def surf(az,th,k=1,R=(.90,.88,.92),c=(0,.06,.80)):
     a,t=math.radians(az),math.radians(th); return Vector((c[0]+R[0]*k*math.sin(t)*math.sin(a),c[1]-R[1]*k*math.sin(t)*math.cos(a),c[2]+R[2]*k*math.cos(t)))
 def fall(H,rnd,az,th0,th1,w,thk,k0=.93,k1=1.0,bulge=1.10,out=0,up=0,tip=0,twist=0,**kw):
@@ -35,7 +50,7 @@ def pt(H,root,tip,w,th,bul=.12,tipc=0,curl=0,**kw):
 def hair2(kind,parent):
     H=Hair2(); r=random.Random(11)
     if kind=='pop':
-        c=('#1b1b22','#a01c28')
+        c=('#212129','#b0202c')
         for az in range(95,266,17): fall(H,r,az+r.uniform(-4,4),62,150-6*math.cos(math.radians(az*2)),.34,.12,bulge=1.05,k1=.86,out=r.uniform(-.02,.05))     # 목덜미
         for az in range(88,273,16): fall(H,r,az+r.uniform(-4,4),44,121+r.uniform(-9,9),.38,.14,bulge=1.09,k1=1.03,out=r.uniform(.0,.09),up=r.uniform(-.02,.05))
         for sg in(-1,1):   # 옆: 끝이 바깥으로 꺾여 올라간다 (붉은 끝)
