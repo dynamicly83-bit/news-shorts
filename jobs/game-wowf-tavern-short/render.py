@@ -184,6 +184,9 @@ def put(l,x,y,s,kind,z,c=WHT,al=255,sp=0,mx=900):
     q=tile(s,kind,z,c,sp)
     if al<255: q=q.copy(); q.putalpha(q.getchannel('A').point(lambda v:v*al//255))
     l.alpha_composite(q,(max(0,int(x-q.width/2)),max(0,int(y-q.height/2))))
+@functools.lru_cache(1)
+def hook():
+    import thumb as T; return T.text(Image.new('RGBA',(W,H),(0,0,0,0)),T.HOOK)
 def card(im,f,box,cx,cy,w,g,t0,rim=GOLD):
     x0,y0,x1,y1=box; c=cv2.resize(f[y0:y1,x0:x1],None,fx=w/(x1-x0),fy=w/(x1-x0),interpolation=cv2.INTER_LANCZOS4); c=cv2.addWeighted(c,1.5,cv2.GaussianBlur(c,(0,0),2.5),-.5,0); c=cv2.convertScaleAbs(c,alpha=1.15,beta=10); k=ease((g-t0)/.3); k=.96+.04*k; q=Image.fromarray(cv2.cvtColor(c,cv2.COLOR_BGR2RGB)).resize((int(c.shape[1]*k),int(c.shape[0]*k)),Image.LANCZOS); d=ImageDraw.Draw(im); a,b=int(cx-q.width/2),int(cy-q.height/2); m=Image.new('L',q.size,0); ImageDraw.Draw(m).rounded_rectangle((0,0,q.width-1,q.height-1),18,fill=255); sh=Image.new('L',im.size,0); ImageDraw.Draw(sh).rounded_rectangle((a,b+10,a+q.width,b+10+q.height),18,fill=130); im.paste((16,8,26),(0,0),sh.filter(ImageFilter.GaussianBlur(22))); im.paste(q,(a,b),m)
 def over(im,g,M):
@@ -203,7 +206,8 @@ def over(im,g,M):
         if al>0:
             k=1-ease((g-a)/.9); put(l,540,y+22*k,x,'t',z,WHT,al,6,920)
             if sub: put(l,540,y+104+22*k,sub,'p',40,CREAM,al,5)
-    ttl(-.7,3.6,'최고의 풍경은?',104); ttl(4.1,6.7,'지도에 없는 곳'); ttl(7.1,10.4,'두 번째 터널',80); ttl(10.8,13.4,'왼쪽 언덕',80,290); ttl(13.8,16.8,'능선 끝까지',80)
+    if g<3.6: HK=hook(); HK=HK if g<3.2 else Image.merge('RGBA',(*HK.split()[:3],HK.getchannel('A').point(lambda v:int(v*(3.6-g)/.4)))); l.alpha_composite(HK)
+    ttl(4.1,6.7,'지도에 없는 곳'); ttl(7.1,10.4,'두 번째 터널',80); ttl(10.8,13.4,'왼쪽 언덕',80,290); ttl(13.8,16.8,'능선 끝까지',80)
     ttl(20.15,24.8,'술 취한 드워프',112,400,'저습지 53, 79'); ttl(24.95,P[6][1][0],'메뉴판에는',84); ttl(P[6][1][0]+.6,28.3,'배추김치',104); ttl(28.35,31.1,'진짜 여관입니다',84); ttl(31.4,35.9,'진짜는 나무 위')
     ttl(43.4,60,'최애 풍경은?',108,430)
     al=fade(43.4,60); put(l,540,330,'여러분의','p',46,CREAM,al,8)
@@ -238,8 +242,6 @@ def fx():
     q=np.arange(int(.35*48000))/48000; i=int((P[6][1][0]+.75)*48000); x[i:i+len(q)]+=np.sin(6.283*1320*q)*np.exp(-9*q)*.14+np.sin(6.283*1980*q)*np.exp(-11*q)*.08
     return x
 def wr(p,a,c=1): w=wave.open(p,'wb'); w.setnchannels(c); w.setsampwidth(2); w.setframerate(48000); w.writeframes((np.clip(a,-1,1)*32767).astype('<i2').tobytes()); w.close()
-def thumb():
-    q=cv2.VideoCapture(D2+'m_133.4.mp4'); q.set(cv2.CAP_PROP_POS_MSEC,9900); f=clean2(q.read()[1]); o=f[0:1800,1130:2142]; o=cv2.resize(o,(W,H),interpolation=cv2.INTER_CUBIC); grade.full=o; LG.pop(99,None); im=Image.fromarray(cv2.cvtColor(grade(o,99,.44),cv2.COLOR_BGR2RGB)).convert('RGBA'); put(im,540,340,'지도에 없는','t',92,CREAM,255,10); put(im,540,500,'최고의 풍경','t',170,WHT,255,4,980); im.convert('RGB').save(J+'/thumb.jpg',quality=94)
 def main(o):
     n=int(END*48000); vo=np.zeros(n)
     for a,v in zip(AT,V): k=int(a*48000); vo[k:k+len(v)]+=v[:n-k]
@@ -261,6 +263,6 @@ if __name__=='__main__':
     if sys.argv[1]=='pv':
         q=[1.2,3.4,5.5,8.5,12,22.4,26,27.8,29.8,34.2,38.5,41.5,45,50.4]; im=Image.new('RGB',(5*360,3*640))
         for k,g in enumerate(q): im.paste(frame(g).resize((360,640)),(k%5*360,k//5*640))
-        thumb(); im.paste(Image.open(J+'/thumb.jpg').resize((360,640)),(4*360,2*640)); im.save('/tmp/tv/pv.jpg',quality=88)
+        __import__('thumb') and None; im.paste(Image.open(J+'/thumb.jpg').resize((360,640)),(4*360,2*640)); im.save('/tmp/tv/pv.jpg',quality=88)
     elif sys.argv[1]=='seg': seg(int(sys.argv[2]),int(sys.argv[3]),sys.argv[4])
-    else: thumb(); main(sys.argv[2])
+    else: __import__('thumb') and None; main(sys.argv[2])
