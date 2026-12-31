@@ -1,9 +1,9 @@
 """표정 그리기: 숫자로 움직이는 눈·눈썹·입 (0~1 사이를 자연스럽게 오간다)"""
 import math, numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-SK={'pop':'#d59a68','hero':'#d59a68','tae':'#dba06c','ins':'#efbf98','girl':'#e8b48a','boy':'#e0aa7c','curl':'#edb890'}
-IR={'pop':('#26222a','#7b5148'),'hero':('#26222a','#7b5148'),'tae':('#1d2f55','#5b9ae6'),'ins':('#4a2a1c','#b47a4c'),'girl':('#2b2140','#7c68b4'),'boy':('#33301c','#93894a'),'curl':('#1d4233','#5fb58c')}
-BR={'pop':('#17151a',.050),'hero':('#17151a',.050),'tae':('#3a271a',.054),'ins':('#33231c',.024),'girl':('#17161c',.024),'boy':('#38251a',.036),'curl':('#8a3a18',.026)}
+SK={'pop':'#d59a68','gold':'#d59a68','hero':'#d59a68','tae':'#dba06c','ins':'#efbf98','girl':'#e8b48a','boy':'#e0aa7c','curl':'#edb890'}
+IR={'pop':('#26222a','#7b5148'),'gold':('#c24a06','#ffb01e'),'hero':('#26222a','#7b5148'),'tae':('#1d2f55','#5b9ae6'),'ins':('#4a2a1c','#b47a4c'),'girl':('#2b2140','#7c68b4'),'boy':('#33301c','#93894a'),'curl':('#1d4233','#5fb58c')}
+BR={'pop':('#17151a',.050),'gold':('#5a3516',.050),'hero':('#17151a',.050),'tae':('#3a271a',.054),'ins':('#33231c',.024),'girl':('#17161c',.024),'boy':('#38251a',.036),'curl':('#8a3a18',.026)}
 # o 눈 뜬 정도, s 눈꼬리(+ 올라감), gx gy 시선, i 눈동자 크기, l 윗꺼풀 덮임, c 아랫꺼풀 올라옴(웃는 눈), q 질끈, by 눈썹 높이, ba 눈썹 각도(- 화남), bc 눈썹 휨
 # m 입 벌림, w 입 너비, k 입꼬리, t 윗니, u 비뚤어짐, r 둥글게, z 이 악묾, b 홍조, sw 땀, tr 눈물
 D=dict(o=1,s=.0,gx=0,gy=0,i=1,l=.0,c=0,q=0,by=0,ba=0,bc=.4,m=0,w=1,k=.25,t=.5,u=0,r=0,z=0,b=0,sw=0,tr=0)
@@ -60,7 +60,7 @@ def draw(who,p,N=1024,Z=2):
         if p['ba']<-.5: stroke([(X(-1.10),yb[0]-.004),(X(-1.18),yb[0]+.032)],.006,mul(sk,.6),(.3,.4))
         if p['tr']>.1: poly([(cx-.03,ey+.09),(cx+.03,ey+.09),(cx+.024,ey+.09+.22*p['tr']),(cx,ey+.09+.25*p['tr']),(cx-.024,ey+.09+.22*p['tr'])],(196,228,252)); 
     # 입
-    mx=.485 if who in('pop','hero') else .5; my=.838; w=.098*p['w']; v=np.linspace(-1,1,33); cn=p['k']*.030; uu=p['u']*.026; R=p['r']; m=p['m']; x=mx+w*v; base=my-cn*v**2+cn*.45-uu*v
+    mx=.485 if who in('pop','hero','gold') else .5; my=.838; w=.098*p['w']; v=np.linspace(-1,1,33); cn=p['k']*.030; uu=p['u']*.026; R=p['r']; m=p['m']; x=mx+w*v; base=my-cn*v**2+cn*.45-uu*v
     if p['z']>.5:
         up=base-.030*np.clip(1-v**6,0,1); lo=base+.030*np.clip(1-v**6,0,1); P=list(zip(x,up))+list(zip(x,lo))[::-1]; poly(P,(248,248,246)); stroke(list(zip(x,(up+lo)/2)),.005,(120,116,124),(.02,.02))
         for a in(-.6,-.2,.2,.6): stroke([(mx+w*a,np.interp(a,v,up)),(mx+w*a,np.interp(a,v,lo))],.0035,(160,156,164),(.02,.02))
@@ -70,7 +70,7 @@ def draw(who,p,N=1024,Z=2):
         up=base-(.012+.045*R)*m*np.power(1-v**2,.6); lo=base+(.010+.115*m*(1-.25*R))*np.power(np.clip(1-np.abs(v)**2.6,0,1),.62); P=list(zip(x,up))+list(zip(x,lo))[::-1]; M=Image.new('L',(W,W),0); ImageDraw.Draw(M).polygon(PX(P),fill=255); L=Image.new('RGB',(W,W),(104,24,34)); e=ImageDraw.Draw(L); yb=lo.max(); e.ellipse([(mx-w*.62)*W,(yb-.045*m-.012)*W,(mx+w*.62)*W,(yb+.07)*W],fill=(226,98,100))
         if p['t']>.05: th=.010+.026*p['t']*min(1,m*1.6); poly(list(zip(x,up-.02))+list(zip(x,up+th))[::-1],(250,250,248),L)
         im.paste(L,(0,0),M); d=ImageDraw.Draw(im); stroke(P+[P[0]],.0115,BL,(.01,.01))
-    if who in('pop','hero'):
+    if who in('pop','hero','gold'):
         c=(.775,.772); a=math.radians(-28); f=lambda x,y:(c[0]+x*math.cos(a)-y*math.sin(a),c[1]+x*math.sin(a)+y*math.cos(a)); poly([f(-.105,-.042),f(.105,-.042),f(.105,.042),f(-.105,.042)],(238,234,227)); Q=[f(-.105,-.042),f(.105,-.042),f(.105,.042),f(-.105,.042),f(-.105,-.042)]
         for a_,b_ in zip(Q,Q[1:]): stroke([a_,b_],.0055,(96,84,78),(.01,.01))
         poly([f(-.034,-.040),f(.034,-.040),f(.034,.040),f(-.034,.040)],(222,214,203)); [d.ellipse([(q[0]-.0035)*W,(q[1]-.0035)*W,(q[0]+.0035)*W,(q[1]+.0035)*W],fill=(168,156,146)) for q in[f(i*.02-.02,j*.02) for i in range(3) for j in(-1,0,1)]]

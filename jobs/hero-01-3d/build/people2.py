@@ -278,9 +278,9 @@ class Person(p1.Person):
     # 표정
     def setexp(s,d,e=0):
         if isinstance(d,str): d=faces.ex(d)
-        d=faces.talk(d,e); k=tuple(round(d[q]*50) for q in faces.D); K=(s.who,)+k
+        d=faces.talk(d,e); k=tuple(round(d[q]*50) for q in faces.D); fw=getattr(s,'fwho',s.who); K=(fw,)+k
         if K not in FT:
-            a=np.asarray(faces.draw(s.who,d).convert('RGBA')).astype(np.float32)[::-1]/255; I=bpy.data.images.new('face',1024,1024); I.pixels.foreach_set(a.ravel()); I.update(); I.pack(); FT[K]=I
+            a=np.asarray(faces.draw(fw,d).convert('RGBA')).astype(np.float32)[::-1]/255; I=bpy.data.images.new('face',1024,1024); I.pixels.foreach_set(a.ravel()); I.update(); I.pack(); FT[K]=I
             if len(FT)>60: q=next(iter(FT)); old=FT.pop(q); (bpy.data.images.remove(old) if old.users==0 else None)
         s.tex.image=FT[K]; s.exp=d
     def setface(s,**k): s.setexp(faces.old(**k))
