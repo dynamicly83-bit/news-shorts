@@ -25,7 +25,7 @@ def follow(p,seq):
     HP,CP=np.array(HP),np.array(CP); ac=lambda A:np.concatenate([[np.zeros(3)]*1,A[2:]-2*A[1:-1]+A[:-2],[np.zeros(3)]])*FPS*FPS if len(A)>2 else np.zeros_like(A); vel=lambda A:np.gradient(A,axis=0)*FPS
     ah,vh,ac_,vc=ac(HP),vel(HP),ac(CP),vel(CP); h=Spring(230,11); ti=Spring(85,6.5); co_=Spring(120,8); out=[]; g=np.array([0,0,-1.])
     for i in range(len(seq)):
-        lim=lambda v,m:v*min(1,m/(np.linalg.norm(v)+1e-9)); d=HR[i].T@(lim(-ah[i],60)*.0052-lim(vh[i],14)*.012+(g-HR[i]@np.array([0,0,-1.]))*.10); a=h.step(d); d=CR[i].T@(lim(-ac_[i],70)*.55-lim(vc[i],14)*1.2+g*60); ang=np.array([math.degrees(math.atan2(d[1],-d[2])),math.degrees(math.atan2(d[0],-d[2])),0]); b=ti.step(ang); d=CR[i].T@(lim(-ac_[i],60)*.0040-lim(vc[i],14)*.012); c=co_.step(d); lm=.15 if p.who=='tae' else .30; out.append((np.clip(a*(lm/.30),-lm,lm),np.clip(b,-75,40),np.clip(c,-.22,.22)))
+        lim=lambda v,m:v*min(1,m/(np.linalg.norm(v)+1e-9)); d=HR[i].T@(lim(-ah[i],60)*.0052-lim(vh[i],14)*.012+(g-HR[i]@np.array([0,0,-1.]))*.10); a=h.step(d); d=CR[i].T@(lim(-ac_[i],70)*.55-lim(vc[i],14)*1.2+g*60); ang=np.array([math.degrees(math.atan2(d[1],-d[2])),math.degrees(math.atan2(d[0],-d[2])),0]); b=ti.step(ang); d=CR[i].T@(lim(-ac_[i],60)*.0040-lim(vc[i],14)*.012); c=co_.step(d); lm=.09 if p.who=='tae' else .30; out.append((np.clip(a*(lm/.30),-lm,lm),np.clip(b,-75,40),np.clip(c,-.22,.22)))
     return out
 import people as p1m; p1_pose=lambda p,po,loc,rz: p1m.Person.pose(p,po,loc,rz)
 def dress(p,po,loc,rz,fw):
@@ -111,11 +111,11 @@ def setup(f):
             for j,(dl,R) in enumerate(((0,2.6),(.05,4.4),(.12,6.4))):
                 u=(k-dl)/.42
                 if 0<u<1:
-                    r_=R*(1-(1-u)**3); bpy.ops.mesh.primitive_torus_add(major_radius=r_,minor_radius=max(.004,.10*(1-u)),major_segments=72,minor_segments=8,location=c2+fw_*(j*.8+k*2),rotation=fw_.to_track_quat('Z','Y').to_euler()); o=bpy.context.object; o.data.materials.append(GY); FXO.append(o)
+                    r_=R*(1-(1-u)**3); bpy.ops.mesh.primitive_torus_add(major_radius=r_,minor_radius=max(.003,.034*(1-u)**1.5),major_segments=72,minor_segments=8,location=c2+fw_*(j*.8+k*2),rotation=fw_.to_track_quat('Z','Y').to_euler()); o=bpy.context.object; o.data.materials.append(GY); FXO.append(o)
             r_=random.Random(8)
-            for i in range(46):
-                v_=fw_*r_.uniform(4,15)+Vector((r_.gauss(0,3.4),r_.gauss(0,3.4),r_.gauss(1.2,3.2))); q_=c2+v_*(1-math.exp(-k*3.2))/3.2+Vector((0,0,-2.5*k*k)); sz=.075*r_.uniform(.5,1.6)*max(0,1-k/1.3)
-                if sz>.004: bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=sz,location=q_); o=bpy.context.object; o.data.materials.append(CMi if i%3 else CM); FXO.append(o)
+            for i in range(70):
+                v_=fw_*r_.uniform(4,15)+Vector((r_.gauss(0,3.4),r_.gauss(0,3.4),r_.gauss(1.2,3.2))); q_=c2+v_*(1-math.exp(-k*3.2))/3.2+Vector((0,0,-2.5*k*k)); sz=.045*r_.uniform(.4,1.7)*max(0,1-k/1.1)
+                if sz>.004: bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=sz,location=q_,rotation=v_.to_track_quat('Z','Y').to_euler()); o=bpy.context.object; o.scale=(1,1,1+5*max(0,1-k*3)); o.data.materials.append(CMi if i%3 else CM); FXO.append(o)
         zz=eo((k+.05)/.12); cam(lerp((-5.2+1.2*eio(t/1.4),-10.5,4.2),(-5.6,-11.8,3.4),zz),lerp((.1,.2,5.2),(-.5,-2.2,4.9),zz),lerp((31,),(25,),zz)[0],t=t,roll=2-6*zz,sh=.42*max(0,1-k/.35) if k>0 else 0)
     return n
 if ARGS[1]=='dry':
