@@ -1,0 +1,53 @@
+{
+ "model": "eleven_v4",
+ "voice_id": "IAETYMYM3nJvjnlkVTKI",
+ "voice_name": "Deoksu",
+ "lines": [
+  {
+   "text": "짜쓰! 짜쓰! 짜아쓰!",
+   "stability": 0.3,
+   "style": 0.7,
+   "speed": 1.05
+  },
+  {
+   "text": "짜쓰, 짜쓰, 짜아아쓰!",
+   "stability": 0.4,
+   "style": 0.5,
+   "speed": 1.0
+  },
+  {
+   "text": "짯쓰! 짯쓰! 짜아아쓰!",
+   "stability": 0.25,
+   "style": 0.85,
+   "speed": 1.1
+  },
+  {
+   "text": "[breathing heavily] 짜쓰, 짜쓰, 짜아쓰.",
+   "stability": 0.3,
+   "style": 0.7,
+   "speed": 1.0
+  },
+  {
+   "text": "[whispers] 짜쓰. 짜쓰. 짜아쓰.",
+   "stability": 0.4,
+   "style": 0.5,
+   "speed": 1.0
+  },
+  {
+   "text": "[shouting] 짜쓰!! 짜쓰!! 짜아아쓰!!",
+   "stability": 0.22,
+   "style": 0.9,
+   "speed": 1.05
+  },
+  {
+   "text": "짜쓰!",
+   "stability": 0.3,
+   "style": 0.7
+  },
+  {
+   "text": "짜아아쓰!",
+   "stability": 0.3,
+   "style": 0.8
+  }
+ ]
+}

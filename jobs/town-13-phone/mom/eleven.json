@@ -1,0 +1,13 @@
+{
+ "model": "eleven_v4",
+ "voice_id": "xyE2KXhy5mfTGV7xRXpD",
+ "voice_name": "Sara Kim",
+ "lines": [
+  {
+   "text": "짜쓰! 짜쓰! 짜아쓰!",
+   "stability": 0.3,
+   "style": 0.7,
+   "speed": 1.05
+  }
+ ]
+}

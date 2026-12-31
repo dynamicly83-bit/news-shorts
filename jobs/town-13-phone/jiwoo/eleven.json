@@ -1,0 +1,27 @@
+{
+ "model": "eleven_v4",
+ "stability": 0.35,
+ "style": 0.65,
+ "speed": 1.08,
+ "pick": {
+  "gender": "male",
+  "age": "young",
+  "words": [
+   "boy",
+   "cute",
+   "young",
+   "teen",
+   "bright",
+   "playful"
+  ]
+ },
+ "lines": [
+  "너, 언제 이렇게 잘하게 됐어?",
+  {
+   "text": "짜쓰! 짜쓰! 짜아쓰!",
+   "stability": 0.3,
+   "style": 0.7,
+   "speed": 1.05
+  }
+ ]
+}
