@@ -251,7 +251,7 @@ class Person:
         else:
             tbox('belt',(1.80*w,1.10),(1.80*w,1.10),-.10,.10,mat('#16161a',.5),C,bev=.03,line=0); 
         # 머리
-        s.head=empty('head',C,(0,0,2.80)); s.head.scale=(1.26,)*3; s._head(skin)
+        s.head=empty('head',C,(0,0,2.80)); s.head.scale=(1.18,)*3; s._head(skin)
         # 팔
         for sd,sg in(('R',-1),('L',1)):
             sx=sg*(W1/2+.47*w+.03); a=s.J[sd+'A']=empty(sd+'A',C,(sx,0,2.42)); e=s.J[sd+'E']=empty(sd+'E',a,(0,0,-1.22)); aw=w*.98; roll=(who=='pop' and sd=='R') or who=='tae'
@@ -282,17 +282,17 @@ class Person:
         if who=='ins': s.tab=tbox('tablet',(1.05,.07),(1.05,.07),-.72,.72,mat('#20242e',.25,.6),C,(.38,-.98,1.30),bev=.03,rot=(-8,0,-6)); 
         s.pose({}); s.setface()
     def _head(s,skin):
-        a,b,c=.57,.54,.70; n=4.2; NU,NV=56,40; v=[];f=[]; sg=lambda x,p:math.copysign(abs(x)**p,x)
+        a,b,c=.58,.58,.66; n=2.6; q=5.0; NU,NV=72,48; v=[];f=[]; sg=lambda x,p:math.copysign(abs(x)**p,x)
         for i in range(NV+1):
             t=math.pi*i/NV-math.pi/2
-            for j in range(NU): p=2*math.pi*j/NU; v.append((a*sg(math.cos(t),2/n)*sg(math.cos(p),2/n),b*sg(math.cos(t),2/n)*sg(math.sin(p),2/n)*1.0,c*sg(math.sin(t),2/3.4)+c))
+            for j in range(NU): p=2*math.pi*j/NU; v.append((a*sg(math.cos(t),2/q)*sg(math.cos(p),2/n),b*sg(math.cos(t),2/q)*sg(math.sin(p),2/n),c*sg(math.sin(t),2/q)+c))
         for i in range(NV):
             for j in range(NU): f.append((i*NU+j,i*NU+(j+1)%NU,(i+1)*NU+(j+1)%NU,(i+1)*NU+j))
         o=obj('skull0',v,f,skin,s.head,line=.022); o.location=(0,0,.02); me=o.data; m=mat(SK[s.who],.55,.3).copy(); nt=m.node_tree; s.tex=nt.nodes.new('ShaderNodeTexImage'); s.tex.extension='EXTEND'; s.tex.interpolation='Cubic'; nt.links.new(s.tex.outputs[0],nt.nodes['Principled BSDF'].inputs['Base Color']); me.materials.append(m)
         uv=me.uv_layers.new()
         for p in me.polygons:
-            if p.normal.y<-.12: p.material_index=2
-            for li in p.loop_indices: q=me.vertices[me.loops[li].vertex_index].co; uv.data[li].uv=((q.x/a+1)/2,q.z/(2*c))
+            p.material_index=2; fr=p.normal.y<-.12
+            for li in p.loop_indices: q=me.vertices[me.loops[li].vertex_index].co; uv.data[li].uv=((q.x/a+1)/2,q.z/(2*c)) if fr else (.5,.06)
         for sg_ in(-1,1):
             bpy.ops.mesh.primitive_uv_sphere_add(radius=1,segments=16,ring_count=10,location=(sg_*.60,.05,.58)); e=bpy.context.object; e.scale=(.10,.13,.17); e.parent=s.head; e.data.materials.append(skin); bpy.ops.object.shade_smooth()
         hair({'pop':'pop','tae':'tae','ins':'bob','girl':'tail','boy':'bowl','curl':'curl'}[s.who],s.head)
@@ -307,6 +307,6 @@ class Person:
     def pose(s,P,loc=None,rz=None):
         """P: 관절 이름 → (rx,ry,rz) 도. body/chest/head/RA/RE/RH/LA/LE/LH/RL/RK/RF/LL/LK/LF, 'z': 몸 높이 변화"""
         for n,o in list(s.J.items())+[('body',s.body),('chest',s.chest),('head',s.head)]: o.rotation_euler=[math.radians(a) for a in P.get(n,(0,0,0))]
-        s.body.location=(P.get('x',0),P.get('y',0),2.62+P.get('z',0))
+        s.body.location=(P.get('x',0),P.get('y',0),3.22+P.get('z',0))
         if loc is not None: s.root.location=loc
         if rz is not None: s.root.rotation_euler=(0,0,math.radians(rz))

@@ -50,18 +50,18 @@ def pt(H,root,tip,w,th,bul=.12,tipc=0,curl=0,**kw):
 def hair2(kind,parent):
     H=Hair2(); r=random.Random(11)
     if kind=='pop':
-        c=('#212129','#b0202c')
+        c=('#1d1d24','#97202c')
         for az in range(95,266,17): fall(H,r,az+r.uniform(-4,4),62,150-6*math.cos(math.radians(az*2)),.34,.12,bulge=1.05,k1=.86,out=r.uniform(-.02,.05))     # 목덜미
         for az in range(88,273,16): fall(H,r,az+r.uniform(-4,4),44,121+r.uniform(-9,9),.38,.14,bulge=1.09,k1=1.03,out=r.uniform(.0,.09),up=r.uniform(-.02,.05))
         for sg in(-1,1):   # 옆: 끝이 바깥으로 꺾여 올라간다 (붉은 끝)
             J=lambda q:r.uniform(-q,q)
             for (rz,mx_,mz,tx,tz,ty,w,red) in ((1.62,.98,1.02,1.30,1.27,-.06,.46,1),(1.40,.99,.62,1.24,.83,-.16,.46,1),(1.10,.90,.40,1.04,.52,-.28,.36,1),(1.50,1.00,.86,1.20,1.05,.32,.46,1),(1.25,.96,.52,1.12,.66,.26,.42,1),(1.68,.72,1.44,.92,1.70,.02,.40,.45),(1.66,.80,1.24,1.06,1.46,.44,.42,.6)):
-                k=1 if sg<0 else .92; a_=(sg*.14,ty*.4+.05,rz-.02); H.lock([a_,(sg*(mx_*.62+.10),ty*.8-.02,rz+.10),(sg*mx_*1.05*k,ty,mz-.06),(sg*(tx*k+J(.02)),ty+J(.04),tz+J(.02))],w,.17,tip=red,t0=.62)
+                k=1 if sg<0 else .92; a_=(sg*.14,ty*.4+.05,rz-.02); H.lock([a_,(sg*(mx_*.66+.10),ty*.8-.02,rz+.02),(sg*(mx_*.98)*k,ty,mz+.10),(sg*(tx*1.04*k+J(.02)),ty+J(.04),tz-.13+J(.02))],w*1.22,.19,tip=red*.9,t0=.58)
             for (tx,tz,ty,w) in ((.80,.28,-.34,.24),(.86,.36,-.10,.26),(.80,.22,.16,.28),(.74,.40,-.50,.22)): pt(H,(sg*.40,ty*.6,1.30),(sg*tx,ty,tz+J(.03)),w,.11,bul=.15)   # 귀 앞뒤
         for az in range(-180,180,24): fall(H,r,az+r.uniform(-6,6),4,104+r.uniform(-10,10) if abs(az)>50 else 62,.50,.13,bulge=1.10,k0=.98,k1=1.04,out=r.uniform(.0,.04),up=r.uniform(-.01,.03),twist=r.uniform(-10,10))          # 정수리 덮개
-        for (rx,tx,tz,w,b) in ((-.50,-.68,.50,.30,.20),(-.36,-.50,.62,.32,.22),(-.22,-.38,.74,.30,.23),(-.14,-.12,.60,.36,.25),(.02,.05,.74,.28,.24),(.10,.26,.92,.26,.22),(.24,.38,.76,.28,.23),(.36,.52,.66,.34,.22),(.50,.64,.46,.28,.20)): pt(H,(rx*.55+.03,-.22,1.62),(tx,-.70+.10*abs(tx),tz),w,.13,bul=b+.10)   # 앞머리
-        for (rx,tx,tz,w) in ((-.10,-.28,1.02,.34),(.10,.16,1.10,.32),(-.34,-.62,.98,.34),(.34,.58,1.00,.34)): pt(H,(rx,-.05,1.70),(tx,-.80,tz),w,.12,bul=.20)
-        H.lock([(.22,.02,1.60),(.26,-.02,1.86),(.02,-.02,1.98),(-.13,-.02,2.12)],.34,.17,(0,.7,1.4),root=1.0,groove=.03); H.lock([(.50,.05,1.52),(.62,.05,1.64),(.60,.05,1.80),(.53,.05,1.90)],.16,.09,(0,.7,1.4),root=1.0,groove=0)
+        for (rx,tx,tz,w,b) in ((-.50,-.68,.50,.30,.20),(-.36,-.50,.62,.32,.22),(-.22,-.38,.74,.30,.23),(-.14,-.12,.60,.36,.25),(.02,.05,.74,.28,.24),(.10,.26,.92,.26,.22),(.24,.38,.76,.28,.23),(.36,.52,.66,.34,.22),(.50,.64,.46,.28,.20)): pt(H,(rx*.55+.03,-.22,1.62),(tx,-.72+.22*tx*tx,tz+.02),w*1.42,.15,bul=b+.08)   # 앞머리
+        for (rx,tx,tz,w) in ((-.10,-.28,1.02,.34),(.10,.16,1.10,.32),(-.34,-.62,.98,.34),(.34,.58,1.00,.34)): pt(H,(rx,-.05,1.70),(tx,-.80,tz+.06),w*1.35,.14,bul=.20)
+        H.lock([(.13,.0,1.56),(.24,-.04,1.96),(.04,-.04,2.06),(-.20,-.04,2.26)],.29,.15,(0,.7,1.4),root=1.0,groove=.03); H.lock([(.40,.05,1.52),(.56,.05,1.72),(.58,.05,1.86),(.50,.05,2.06)],.15,.09,(0,.7,1.4),root=1.0,groove=0)
         for (rx,ry,tx,ty,tz) in ((.45,.1,.92,.05,1.50),(-.3,.3,-.72,.62,1.62),(.2,.45,.42,.86,1.55)): pt(H,(rx,ry,1.60),(tx,ty,tz),.24,.10,bul=.10,curl=.05)
         core=('#131318',1.02,.42,.12); 
     elif kind=='tae':
@@ -75,14 +75,15 @@ def hair2(kind,parent):
         H.lock([(-.12,-.50,1.20),(-.40,-1.04,1.42),(-.70,-.98,.98),(-.50,-.74,.60)],.32,.14,(0,.05,.9)); H.lock([(-.02,-.52,1.18),(-.20,-1.0,1.30),(-.44,-.96,1.02),(-.30,-.74,.80)],.22,.10,(0,.05,.9))
         for (x,y,tx,ty,tz) in ((.05,-.1,-.28,.05,2.16),(-.3,.0,-.78,.05,1.98),(.3,.3,.52,.55,1.98),(-.1,.5,-.30,.95,1.86)): H.lock([(x,y,1.80),(x*.9,y,2.06),(tx*.7,ty,tz+.05),(tx,ty,tz)],.20,.10,(0,.6,1.3),root=1,groove=0)
         core=('#3a291d',1.26,.42,.16)
+    kx,ky,kz=(.86,.90,.85) if kind=='pop' else (.87,.90,.93); H.v=[(p[0]*kx,p[1]*ky+(.0),.70+(p[2]-.70)*kz) for p in H.v]   # 원본에서 잰 머리카락 부피
     o,rest,w,ph=H.build(parent,*c); skull2(parent,*core); return o,rest,w,ph
 def skull2(parent,col,front,side,back,k=1.05):
     """머리카락 밑 바탕: 이마에서 옆, 뒤로 부드럽게 이어지는 경계"""
-    v=[];f=[];n,m=72,22; a,b,c=.57*k,.54*k,.70*k; ss=lambda x:max(0,min(1,x))**2*(3-2*max(0,min(1,x)))
+    v=[];f=[];n,m=72,22; a,b,c=.58*k,.58*k,.66*k; ss=lambda x:max(0,min(1,x))**2*(3-2*max(0,min(1,x)))
     for i in range(m+1):
         for j in range(n):
-            p=2*math.pi*j/n; y=S2(math.sin(p),2/4.2); lo=front+(side-front)*ss((y+.92)/.42)+(back-side)*ss((y+.05)/.75); lo+=.05*math.sin(p*17)*(1 if abs(y)<.9 else .5); q=max(-.97,min(.95,(lo-.70)/c)); t0=math.asin(math.copysign(abs(q)**(3.4/2),q)); t=math.pi/2-(math.pi/2-t0)*i/m
-            v.append((a*S2(math.cos(t),2/4.2)*S2(math.cos(p),2/4.2),b*S2(math.cos(t),2/4.2)*S2(math.sin(p),2/4.2),c*S2(math.sin(t),2/3.4)+.72))
+            p=2*math.pi*j/n; y=S2(math.sin(p),2/2.6); lo=front+(side-front)*ss((y+.92)/.42)+(back-side)*ss((y+.05)/.75); lo+=.05*math.sin(p*17)*(1 if abs(y)<.9 else .5); q=max(-.97,min(.95,(lo-.68)/c)); t0=math.asin(math.copysign(abs(q)**(5.0/2),q)); t=math.pi/2-(math.pi/2-t0)*i/m
+            v.append((a*S2(math.cos(t),2/5.0)*S2(math.cos(p),2/2.6),b*S2(math.cos(t),2/5.0)*S2(math.sin(p),2/2.6),c*S2(math.sin(t),2/5.0)+.68))
     for i in range(m):
         for j in range(n): f.append((i*n+j,i*n+(j+1)%n,i*n+n+(j+1)%n,i*n+n+j))
     return obj('skull',v,f,mat(col,.65,.2),parent,line=0)
@@ -137,9 +138,9 @@ def ribbon(name,path,w,th,m,parent,line=.010):
     return obj(name,v,f,m,parent,line=line)
 def bandage(parent,z0,z1,hw,hd,m,rnd):
     """한 줄로 감은 붕대: 두 방향으로 엇갈려 감고 끝자락이 남는다"""
-    tube('fore',[(z0,hw,hd),(z1,hw*1.02,hd*1.02)],m,parent)
-    for q,(turn,tl,off,wd) in enumerate(((5.2,.10,.012,.24),(4.3,-.16,.030,.21))):
-        P=[]; N=int(turn*40)
+    tube('fore',[(z0,hw,hd),(z1,hw*1.02,hd*1.02)],m,parent,line=0)
+    for q,(turn,tl,off,wd) in enumerate(((5.0,.13,.008,.27),(3.4,-.20,.018,.25))):
+        turn*=min(1,abs(z1-z0)/1.25); P=[]; N=int(turn*40)
         for i in range(N+1):
             t=i/N; a=t*turn*2*math.pi*(1 if q==0 else -1)+q; k=1.0; x,y=se(a,hw*k+off,hd*k+off,5); z=z0-.09+(z1+.10-(z0-.09))*t+tl*math.sin(a+q)*.7; nx,ny=se(a,1,1,2.6); P.append(((x,y,z),(nx,ny,0)))
         ribbon('wrap',P,wd,.020,m,parent)
@@ -182,7 +183,7 @@ class Person(p1.Person):
             for z in(1.00,.66): plate('gbtn',[(-.62*w+.07*math.cos(a),z+.07*math.sin(a)) for a in np.linspace(0,2*P2,15)[:-1]],-.705,.045,gm,C,.014,.010)
         else:   # 높은 깃, 붉은 선, 지퍼
             def stand(k0,k1,z0,z1,m_,th,nm): return coat(nm,[(z0,.66*k0,.62*k0),((z0+z1)/2,.70*(k0+k1)/2*1.02,.66*(k0+k1)/2),(z1,.76*k1,.72*k1)],lambda z:.34+.10*(z-2.5),m_,C,th=th,n=4,K=60)
-            stand(1,1.06,2.48,3.12,coatm,.085,'hcol'); stand(1.075,1.09,3.02,3.13,red,.10,'hrim'); tube('neck',[(2.3,.30,.29),(3.0,.30,.29)],skin,C,line=0,n=3)
+            stand(1,1.07,2.48,3.03,coatm,.085,'hcol'); stand(1.085,1.10,2.95,3.04,red,.10,'hrim'); tube('neck',[(2.3,.30,.29),(3.0,.30,.29)],skin,C,line=0,n=3)
             zi=mat('#9a9ea8',.35,.7)
             for sg in(-1,1):
                 P=[]; 
@@ -190,20 +191,20 @@ class Person(p1.Person):
                 ribbon('zip',P,.055,.02,zi,C,.008)
             plate('tag',[(.56,1.98),(.84,1.98),(.84,2.06),(.56,2.06)],-.672,.03,zi,C,.008,.008)
         # 머리
-        s.head=empty('head',C,(0,0,2.80)); s.head.scale=(1.30,)*3; s._head2(skin)
+        s.head=empty('head',C,(0,0,2.94 if hero else 2.80)); s.head.scale=(1.20,)*3; s._head2(skin)
         # 팔
         rj=.475
         for sd,sg in(('R',-1),('L',1)):
             a=s.J[sd+'A']=empty(sd+'A',C,(sg*(W1+.45*w+.03),0,2.42)); e=s.J[sd+'E']=empty(sd+'E',a,(0,0,-1.22)); hw=.47*w; ban=(who=='pop' and sd=='R'); roll=who=='tae'
             Fu=folds(crease(-.95,.13,.05,.040,-sg*1.2),crease(-.74,-.13,.05,.034,sg*.6),crease(-.48,.10,.05,.018,0)); Ff=folds(crease(-.10,-.13,.05,.040,-sg*1.0),crease(-.32,.13,.05,.030,sg*.8),crease(-.90,.09,.05,.020,.4))
             if ban and hero:
-                tube('upper',[(.17,hw*.90,.40),(.10,hw*.99,.475),(-.30,hw,rj),(-.62,hw*1.03,rj*1.03)],coatm,a,fold=Fu); tube('rag',[(-.58,hw*1.05,rj*1.05),(-.70,hw*1.06,rj*1.06)],red,a); bd=cloth('#cfc8bb'); bandage(a,-.66,-1.18,hw*.97,rj*.97,bd,rnd); tube('bj',[(z-1.22,x_,y_) for z,x_,y_ in dome(rj*.95,hw*.96,False)],bd,a,line=.012)
+                tube('upper',[(.17,hw*.90,.40),(.10,hw*.99,.475),(-.30,hw,rj),(-.62,hw*1.03,rj*1.03)],coatm,a,fold=Fu); tube('rag',[(-.58,hw*1.05,rj*1.05),(-.70,hw*1.06,rj*1.06)],red,a); bd=cloth('#cfc8bb'); bandage(a,-.76,-1.18,hw*.97,rj*.97,bd,rnd); tube('bj',[(z-1.22,x_,y_) for z,x_,y_ in dome(rj*.98,hw*.975,False)],bd,a,line=0)
             else:
                 tube('upper',[(.17,hw*.90,.40),(.10,hw*.99,.475),(-.40,hw,rj),(-1.22 if not ban else -1.0,hw*(1.0 if not roll else 1.05),rj)]+([(z-1.22,x_,y_) for z,x_,y_ in dome(rj,hw*(1.0 if not roll else 1.05),False)[1:]] if not ban else [(-1.06,hw*.98,rj*.96)]),coatm,a,fold=Fu)
             if ban:
                 bd=cloth('#cfc8bb')
                 if not hero: tube('cuff',[(.27,hw*.98,.42),(.20,hw*1.10,.53),(-.10,hw*1.12,.54),(-.17,hw*1.05,.50)],cf,e,fold=folds(crease(.04,.05,.03,.02,.5)))
-                tube('ej',dome(rj*.93,hw*.94,True)+[(-.2,hw*.94,rj*.93)],bd,e,line=.012); bandage(e,-.02,-1.34,hw*.97,rj*.97,bd,rnd); s.tail=empty('tail',e,(sg*.20,.50,-1.16)); plate('tail',[(-.09,0),(.09,0),(.075,-.62),(.0,-.54),(-.075,-.62)],0,.018,bd,s.tail,0,.010); s.crack=empty('crack',e,(0,0,-.98)); hz=-1.34
+                tube('ej',dome(rj*.99,hw*.985,True)+[(-.2,hw*.98,rj*.98)],bd,e,line=0); bandage(e,-.02,-1.34,hw*.97,rj*.97,bd,rnd); s.tail=empty('tail',e,(sg*.20,.50,-1.16)); plate('tail',[(-.09,0),(.09,0),(.075,-.62),(.0,-.54),(-.075,-.62)],0,.018,bd,s.tail,0,.010); s.crack=empty('crack',e,(0,0,-.98)); hz=-1.34
             elif roll:
                 for i in range(3): tube('bunch',[(.20-i*.13,hw*1.0,.46),(.15-i*.13,hw*(1.10+.02*(i%2)),.535),(.05-i*.13,hw*(1.09-.01*i),.53),(.0-i*.13,hw*1.0,.47)],coatm,e,loc=(0,0,.10),rot=(rnd.uniform(-5,5),rnd.uniform(-6,6),0),line=.016)
                 tube('cuff',[(-.12,hw*1.03,.49),(-.16,hw*1.10,.53),(-.36,hw*1.10,.53),(-.41,hw*1.02,.48)],cf,e); tube('fore',dome(rj*.86,hw*.86,True)+[(-1.14,hw*.86,rj*.86)],skin,e,K=36,n=4.6); hz=-1.12
@@ -235,7 +236,37 @@ class Person(p1.Person):
             if hero:
                 for i in range(6): plate('tread',[(-.42+i*.17-.03,-.40),(-.42+i*.17+.03,-.40),(-.42+i*.17+.03,-.31),(-.42+i*.17-.03,-.31)],-1.035,.03,mat('#4d1016',.7),f,0,0)
         s.pose({}); s._post()
-    def _post(s): s.setexp('calm')
+    def _post(s): s.proportion(); s.pose({}); s.setexp('calm')
+    def proportion(s):
+        """원본 비율: 다리를 늘리고(합 .60) 앞뒤 두께를 키운다"""
+        def ed(o,fn):
+            me=o.data; n=len(me.vertices); a=np.empty(n*3,np.float32); me.vertices.foreach_get('co',a); a=a.reshape(-1,3); fn(a); me.vertices.foreach_set('co',a.ravel()); me.update()
+        def deep(o,k):
+            def f(a): a[:,1]*=k
+            if o.type=='MESH': ed(o,f)
+            o.location.y*=k
+        def longer(L,k):
+            def f(a): z=a[:,2]; a[:,2]=np.where(z>0,z,np.where(z>-L,z*k,z-L*(k-1)))
+            return f
+        for o in list(s.chest.children):
+            if o is not s.head and not any(o is j for j in s.J.values()) and not o.name.startswith(('tablet','neck')): deep(o,1.20)
+        for o in list(s.body.children):
+            if o.type=='MESH': deep(o,1.13)
+        for sd in 'RL':
+            for n in(sd+'A',sd+'E'):
+                for o in list(s.J[n].children):
+                    if o.type=='MESH' or o.name.startswith('tail'): deep(o,1.20)
+            for n,L,k in((sd+'L',1.28,1.58/1.28),(sd+'K',1.02,1.32/1.02)):
+                for o in list(s.J[n].children):
+                    if o.type=='MESH':
+                        deep(o,1.10); ed(o,longer(L,k)); fl=1 if s.outfit=='hero' else .45; k0,k1=(1,1+.05*fl) if n[1]=='L' else (1+.05*fl,1+.15*fl); LL=L*k
+                        def flare(a): u=np.clip(-a[:,2]/LL,0,1); a[:,0]=a[:,0]*(k0+(k1-k0)*u)+(-1 if sd=='R' else 1)*.035*(k1-1)/.15*u
+                        ed(o,flare)
+            for o in list(s.J[sd+'F'].children):
+                if o.type=='MESH' and not o.name.startswith(('lace','tongue')): ed(o,lambda a:np.multiply(a,(1.10,1.05,1.0),out=a))
+            s.J[sd+'K'].location.z=-1.58; s.J[sd+'F'].location.z=-1.32
+        s.root.scale=[q*.94 for q in s.root.scale]
+        if s.coat is not None: s._coat0()
     def _head2(s,skin):
         """머리 틀과 얼굴은 1판 것을 쓰고 머리카락만 새로"""
         keep=p1.hair; box=[]
@@ -264,7 +295,7 @@ class Person(p1.Person):
         if s.coat is None: return
         R=lambda n:np.array(Euler([math.radians(a) for a in P.get(n,(0,0,0))]).to_matrix()); v=s.c0.copy(); lo=np.clip((.95-v[:,2])/1.05,0,1); v[:,0]+=lo**1.5*wind[0]; v[:,1]+=lo**1.5*wind[1]; c=R('chest'); b=v@c.T
         for sd,sg in(('R',-1),('L',1)):
-            L=R(sd+'L'); loc=np.array([sg*.565*s.nar,0,.08]); q=(b-loc)@L; hx,hy=.53*s.nar+.05,.60; ins=(np.abs(q[:,0])<hx+.10)&(np.abs(q[:,1])<hy)&(q[:,2]<.32); fr=s.c0[:,1]<0
+            L=R(sd+'L'); loc=np.array([sg*.565*s.nar,0,.08]); q=(b-loc)@L; hx,hy=.53*s.nar+.05,.66; ins=(np.abs(q[:,0])<hx+.10)&(np.abs(q[:,1])<hy)&(q[:,2]<.32); fr=s.c0[:,1]<0
             f=np.clip((.32-q[:,2])/.25,0,1); m1=ins&fr; q[m1,1]=q[m1,1]*(1-f[m1])-hy*f[m1]; m2=ins&~fr; q[m2,1]=q[m2,1]*(1-f[m2])+hy*f[m2]; b=q@L.T+loc
         v=b@c; s.coat.data.vertices.foreach_set('co',v.astype(np.float32).ravel()); s.coat.data.update()
     def pose(s,P,loc=None,rz=None):

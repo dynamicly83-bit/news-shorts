@@ -9,7 +9,7 @@ def detail(d,src):
     for i,v in enumerate(VW):
         p=cv2.resize(cv2.imread(f'{d}/paint/{src}_{v}.png').astype(np.float32),(S,S),interpolation=cv2.INTER_AREA); o=cv2.imread(f'{d}/refs/{src}_{v}.png').astype(np.float32); ob=cv2.medianBlur(o.astype(np.uint8),7).astype(np.float32); lp=li(p).mean(2)+.004; lo=li(cv2.GaussianBlur(ob,(0,0),2.5)).mean(2)+.004; r=lp/lo; bg=cv2.dilate((o.min(2)>250).astype(np.uint8),np.ones((9,9)))>0; ink=cv2.dilate((li(ob).mean(2)<.0035).astype(np.uint8),np.ones((5,5)))>0; ok=(~bg)&(~ink); r=np.where(ok,r,1); r=np.clip(r/np.median(r[ok]),.30,1.40); y,x=(i//2)*S,(i%2)*S; R[y:y+S,x:x+S,:3]=(r*.5)[...,None]; O[y:y+S,x:x+S,:3]=ob[...,::-1]/255
     return R,O
-RED=(132,27,37); RD2=(106,20,30); LN=(22,12,14)
+RED=(116,27,36); RD2=(106,20,30); LN=(22,12,14)
 def heroart():
     """히어로복의 붉은 판과 선. 좌표는 (가로, 높이) 몸 단위"""
     C=Image.new('RGBA',(2*S*K,2*S*K),(0,0,0,0)); d=ImageDraw.Draw(C); P=lambda v,q:[((((VW.index(v)%2)+.5+x/8.8)*S*K),((VW.index(v)//2)+.5-(z-4.05)/8.8)*S*K) for x,z in q]
@@ -41,7 +41,7 @@ def im(n,a,cs):
     return _I[n]
 _D={}
 PANEL=('coat','upper','fore','thigh','shin','seat')
-SKIP=('skull0','Torus','Cylinder','Sphere','skull','knk','hair','hair2','hand','thumb','neck','vneck','btn','gbtn','zip','tag','tail','tablet','skirt','lace','tread','crack','wrap','collar','colS','colB','placket','pipe','stand','cuff','hemw')
+SKIP=('skull0','shirt','Torus','Cylinder','Sphere','skull','knk','hair','hair2','hand','thumb','neck','vneck','btn','gbtn','zip','tag','tail','tablet','skirt','lace','tread','crack','wrap','collar','colS','colB','placket','pipe','stand','cuff','hemw')
 def apply(p,who,d):
     d=os.path.join(d,'..'); src='tae' if who=='tae' else 'pop'; hero=who=='pop_hero'
     if src not in _D: _D[src]=detail(d,src)
@@ -50,9 +50,10 @@ def apply(p,who,d):
         base=o.name.split('.')[0]
         if o.type!='MESH' or base in SKIP or (who=='tae' and base in('fore','wrist')) or (who=='ins' and base not in('upper','fore','thigh','shin')): continue
         onarm=o.parent in(p.J['RA'],p.J['RE'],p.J['LA'],p.J['LE']); band=src=='pop' and o.parent in(p.J['RE'],p.J['RA']) and hero and base in('fore','ej','bj'); me=o.data; Mw=o.matrix_world; N=Mw.to_3x3(); uv=me.uv_layers.new(name='paint'); col=hero and base in PANEL and not band
+        up=onarm or o.parent is p.chest or o.parent is p.body; zm=(lambda z:z-.6) if up else (lambda z:z if z<.6 else .6+(z-.6)*2.0/2.6 if z<3.2 else z-.6)
         for f in me.polygons:
             nn=(N@f.normal).normalized(); v=('F' if nn.y<0 else 'B') if abs(nn.y)>=abs(nn.x)*.9 else ('L' if nn.x>0 else 'R'); i=VW.index(v)
-            for q in f.loop_indices: w=Mw@me.vertices[me.loops[q].vertex_index].co; h={'F':w.x,'B':-w.x,'L':w.y,'R':-w.y}[v]/(nar if v in 'FB' else 1); uv.data[q].uv=((.5+h/8.8+(i%2))/2,(.5+(w.z-4.05)/8.8+(1-i//2))/2)
+            for q in f.loop_indices: w=Mw@me.vertices[me.loops[q].vertex_index].co; h={'F':w.x,'B':-w.x,'L':w.y/1.12,'R':-w.y/1.12}[v]/(nar if v in 'FB' else 1); uv.data[q].uv=((.5+h/8.8+(i%2))/2,(.5+(zm(w.z)-4.05)/8.8+(1-i//2))/2)
         for si,m in enumerate(me.materials):
             if m is None or m.name.startswith('ink') or not m.use_nodes or not m.node_tree.nodes.get('Principled BSDF'): continue
             key=(m.name,col,band); chk=not hero and who!='ins'

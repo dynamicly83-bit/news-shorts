@@ -37,7 +37,7 @@ class Clip:
     def __init__(s,path,t0=0,t1=None,sm=1.0,face=None):
         J,D,f=load(path); a=max(1,int(t0*f)); b=len(D) if t1 is None else min(len(D),int(t1*f)); P=fk(J,D[a:b]); s.fps=f; T=lambda v:np.stack([v[:,0],-v[:,2],v[:,1]],1)
         s.P={k:smooth(T(v),sm*f/120*2.0) for k,v in P.items()}; N=lambda *n: next(s.P[x] for x in n if x in s.P); s.N=N
-        s.leg=np.linalg.norm(N('LeftUpLeg')-N('LeftLeg'),axis=1).mean()+np.linalg.norm(N('LeftLeg')-N('LeftFoot'),axis=1).mean(); s.k=2.52/s.leg   # 우리 다리 길이에 맞춤
+        s.leg=np.linalg.norm(N('LeftUpLeg')-N('LeftLeg'),axis=1).mean()+np.linalg.norm(N('LeftLeg')-N('LeftFoot'),axis=1).mean(); s.k=3.12/s.leg   # 우리 다리 길이에 맞춤
         h=N('Hips'); s.len=(b-a)/f
         x=N('LeftUpLeg')-N('RightUpLeg'); fw=np.cross(x,np.array([0,0,1.])); s.yaw0=math.atan2(*(lambda v:(v[0],-v[1]))(fw[:max(2,int(.2*f))].mean(0)))   # 처음 보는 방향
         s.o=h[0].copy(); fl=np.minimum(N('LeftToeBase'),N('RightToeBase'))[:,2]; s.floor=np.percentile(np.minimum(N('LeftToeBase')[:,2],N('RightToeBase')[:,2]),8)
@@ -61,4 +61,4 @@ def pose(c,t,spread=6,loc=True):
         a,b,d,to=g(S+'UpLeg'),g(S+'Leg'),g(S+'Foot'),g(S+'ToeBase'); u=(b-a).normalized(); v=(d-b).normalized(); ax=u.cross(v); w=min(1,max(0,(ax.length-.2)/.4)); hx_=(ax.normalized()*w if ax.length>1e-3 else Vector((0,0,0)))+H.col[0]*(1-w)
         if hx_.dot(H.col[0])<0: hx_=H.col[0]
         A=frame(-u,hx_); P[sd+'L']=angles(H.transposed()@A); an=math.degrees(u.angle(v)); P[sd+'K']=(an,0,0); B=A@Matrix.Rotation(math.radians(an),3,'X'); ft=(to-d); fo=frame(up if ft.length<1e-3 else (up*1.0-ft.normalized()*(up.dot(ft.normalized())+.35)).normalized(),B.col[0]); P[sd+'F']=tuple(max(-45,min(45,q)) for q in angles(B.transposed()@fo))
-    h=p['Hips']*c.k; P['z']=h.z-2.62*1.0; return P,(h.x,h.y)
+    h=p['Hips']*c.k; P['z']=h.z-3.22*1.0; return P,(h.x,h.y)
