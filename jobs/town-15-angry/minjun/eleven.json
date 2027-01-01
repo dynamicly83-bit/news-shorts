@@ -1,0 +1,13 @@
+{
+ "model": "eleven_v4",
+ "stability": 0.35,
+ "style": 0.65,
+ "speed": 1.12,
+ "voice_id": "IAETYMYM3nJvjnlkVTKI",
+ "voice_name": "Deoksu",
+ "lines": [
+  "[playful] 나 한 입만~",
+  "[smug] 잘 먹었다~ 좀 싱겁네.",
+  "[angry][shouting] 야아아아아!!!"
+ ]
+}

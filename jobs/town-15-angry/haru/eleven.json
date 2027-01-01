@@ -1,0 +1,13 @@
+{
+ "model": "eleven_v4",
+ "voice_id": "O2KReOFLpoR65nz6C9Se",
+ "voice_name": "Aria",
+ "lines": [
+  "[angry][shouting] 야아아아아아!!!",
+  "[laughing] 아, 간지러! 간지러! 아하하하하하!",
+  "[playful] 나 한 입만~",
+  "[laughing] 아하하하하하하하!"
+ ],
+ "stability": 0.3,
+ "style": 0.7
+}
