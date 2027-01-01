@@ -59,63 +59,91 @@ IC={}
 def icon(im,n,x,y,s=104):
     if n not in IC: IC[n]=Image.open(f'{J}/img/kr_{n}_jpg.jpg').convert('RGB').resize((s,s),Image.LANCZOS)
     m=Image.new('L',(s,s),0);ImageDraw.Draw(m).rounded_rectangle((0,0,s-1,s-1),18,fill=255);im.paste(IC[n],(int(x-s/2),int(y-s/2)),m)
-RK='한한한유한유유한한한'
-T=250
-def cols(d,y,its,x0=70,x1=950):
-    """[(이름,값,색,나타남 0~1)] 한 줄 비교"""
-    w=(x1-x0)/len(its)
-    for i,(n,v,c,u) in enumerate(its):
-        x=x0+w*(i+.5);i and d.line((x0+w*i,y-52,x0+w*i,y+72),fill=LINE,width=3);tx(d,x,y-28,n,38,SUB)
-        if u>0: tx(d,x,y+42+10*(1-ease(u)),v,fit(v,66,w-36),c)
-def head(im,p,t):
-    u=ease(t/.25);panel(im,T,T+170);tight(im,T+85,p,int(84+18*u),800,sh=0)
+RANK=[('한국',160100),('한국',158619),('한국',154258),('유럽',151342),('한국',144500),('유럽',141377),('유럽',140708),('한국',136543),('한국',135622),('한국',135190)]
+WH=(255,255,255);GR=(226,222,216);FD=(176,168,160)
+@__import__('functools').lru_cache(900)
+def glyph(s,f):
+    """굵은 글자 한 줄: (글자 마스크, 그림자 마스크, 너비)"""
+    ft=F2(f);k=f*.03;w=sum(ft.getlength(c)-k for c in s)+k;h=int(f*1.5);p=40;m=Image.new('L',(int(w)+2*p,h+2*p),0);d=ImageDraw.Draw(m);q=p
+    for c in s: d.text((q,m.height/2),c,font=ft,fill=255,anchor='lm');q+=ft.getlength(c)-k
+    b=np.asarray(m).astype(np.float32);z=np.maximum(cv2.GaussianBlur(b,(0,0),12)*1.25,cv2.GaussianBlur(b,(0,0),3.5)*1.1).clip(0,225);return m,Image.fromarray(z.astype(np.uint8)),w
+def t_(im,x,y,s,f,c=WH,a='m',w=880):
+    f=int(f)
+    while glyph(s,f)[2]>w: f-=2
+    m,z,n=glyph(s,f);X=x-(n/2 if a=='m' else n if a=='r' else 0)-40;Y=y-m.height/2
+    im.paste((22,13,8),(int(X),int(Y+f*.03)),z);im.paste(c,(int(X),int(Y)),m)
+def sh_(im,fn,c,al=255):
+    """부드러운 그림자가 있는 도형. fn(draw, 배율)"""
+    m=Image.new('L',(W*2,1400*2),0);fn(ImageDraw.Draw(m));m=m.resize((W,1400),Image.LANCZOS);z=m.resize((W//4,350)).filter(ImageFilter.GaussianBlur(4)).resize((W,1400)).point(lambda v:int(v*.5));im.paste((22,13,8),(0,6),z);im.paste(c,(0,0),m if al==255 else m.point(lambda v:v*al//255))
+def rr(b,r=20): return lambda d:d.rounded_rectangle([v*2 for v in b],r*2,fill=255)
+def bars(im,its,top,base,mx):
+    n=len(its);bw=190 if n==3 else 230
+    for i,(nm,v,lb,c,u) in enumerate(its):
+        x=CX+(i-(n-1)/2)*(290 if n==3 else 400);h=(base-top)*v/mx*ease(u);t_(im,x,base+66,nm,70,GR)
+        if u>0: sh_(im,rr((x-bw/2,base-max(h,24),x+bw/2,base),18),c);t_(im,x,base-h-62,lb,84,c,w=300 if n==3 else 400)
 def scene(e,t,im):
-    k=e['k'];g=lambda w,l=.3,b=0:min(1,max(0,(t-at(e,w)-b)/l));d=ImageDraw.Draw(im)
+    k=e['k'];g=lambda w,l=.3,b=0:min(1,max(0,(t-at(e,w)-b)/l))
     if k=='a1':
-        d=panel(im,T,T+226);h=g('일곱',.5);n=min(7,int(h*7.99)) if h else 3 if t>=at(e,'일 위')+.9 else 2 if t>=at(e,'일 위')+.45 else 1 if t>=at(e,'일 위') else 0
-        tx(d,112,T+56,'몬스터 처치 세계 톱10',44,INK,'lm')
-        if n: tx(d,908,T+56,f'한국 {n}',52,ACC,'rm')
-        q=0
-        for i,r in enumerate(RK):
-            x=143+i*81.6;y=T+146;kr=r=='한';q+=kr;on=kr and q<=n
-            d.ellipse((x-35,y-35,x+35,y+35),fill=ACC if on else (232,228,242));tx(d,x,y,str(i+1),38,'white' if on else SUB)
-    if k=='a2': head(im,[('왜 유독 ',INK),('한국 서버?',ACC)],t)
-    if k=='a3':
-        d=panel(im,T,T+236);tx(d,CX,T+44,'1골드 시세',40,INK);cols(d,T+136,[('유럽','76원',INK,g('유럽')),('미국','104원',INK,g('미국')),('한국','약 130원',ACC,g('한국 약'))])
+        t_(im,CX,300,'몬스터 처치 세계 톱10',82);h=g('일곱',.3)
+        for i,(r,n) in enumerate(RANK):
+            u=ease((t-i*.06)/.3)
+            if u<=0: continue
+            y=424+i*90;kr=r=='한국';on=kr and (h>0 or (i<3 and t>=at(e,'일 위')+i*.45));c=YEL if on else FD if h>0 else WH;dx=40*(1-u)
+            t_(im,150+dx,y,str(i+1),66,c);t_(im,230+dx,y,r,66,c,'l');t_(im,930+dx,y,f'{n:,}',70,c,'r')
+    if k=='a2': u=ease(t/.3);t_(im,CX,640,'왜 유독',150);t_(im,CX,850,'한국 서버?',170+30*u,YEL)
+    if k=='a3': t_(im,CX,320,'1골드 시세',96);bars(im,[('유럽',76,'76원',GR,g('유럽',.5)),('미국',104,'104원',GR,g('미국',.5)),('한국',130,'약 130원',YEL,g('한국 약',.5))],590,1200,130)
     if k=='a4':
-        if t<at(e,'일 위')-.1: head(im,[('그럼, ',INK),('골드 앵벌?',ACC)],t)
-        else: d=panel(im,T,T+150);tx(d,112,T+75,'1위가 잡은 몬스터',44,INK,'lm');tx(d,908,T+75,f"{int(160100*ease(g('일 위',.8,-.1))):,}마리",62,ACC,'rm')
+        if t<at(e,'일 위')-.1: u=ease(t/.3);t_(im,CX,640,'그럼 혹시',130);t_(im,CX,850,'골드 앵벌?',170+30*u,YEL)
+        else: t_(im,CX,560,'1위가 잡은 몬스터',84);t_(im,CX,770,f"{int(160100*ease(g('일 위',.8,-.1))):,}",250,YEL);t_(im,CX,1000,'마리',100)
     if k=='a5':
         q=at(e,'가장')
-        if t<q-.1: d=panel(im,T,T+180);cols(d,T+84,[('1위의 던전 입장',f'{int(986*ease((t-.1)/.8))}번',INK,1),('잡은 몬스터 중 언데드',f"{int(round(73.7*ease(g('열에',.6))))}%",ACC,g('열에'))])
+        if t<q-.1:
+            t_(im,CX,300,'1위의 던전 입장',76,GR);t_(im,CX,470,f'{int(986*ease((t-.1)/.8))}번',210);u=ease(g('열에',.7));b=[(CX-250)*2,700*2,(CX+250)*2,1200*2]
+            if g('열에')>0: sh_(im,lambda d:d.arc(b,0,360,fill=255,width=130),GR,90);sh_(im,lambda d:d.arc(b,-90,-90+360*.737*u,fill=255,width=130),YEL);t_(im,CX,905,'언데드',76);t_(im,CX,1010,f'{int(round(73.7*u))}%',130,YEL)
         else:
-            v=g('스트라솔름');d=panel(im,T,T+212);tx(d,CX,T+50,'가장 유력한 사냥터 (추정)',40,SUB);tight(im,T+134,[('스트라솔름' if v>0 else '?',ACC)],int(92+16*ease(v)),sh=0)
+            t_(im,CX,600,'가장 유력한 사냥터',84);v=g('스트라솔름')
+            if v>0: t_(im,CX,800,'스트라솔름',170+34*ease(v),YEL);t_(im,CX,970,'1위의 기록으로 본 추정',56,GR)
     if k=='a6':
-        a=t>=at(e,'정예')-.05;d=panel(im,T,T+226);tx(d,112,T+56,'정예 송장' if a else '해골 한 마리',44,INK,'lm')
-        if g('약 구십' if a else '십칠')>0: tx(d,908,T+56,'약 90실버' if a else '약 17실버',56,ACC,'rm')
-        its=[('essence','불사의 정수','1골드 80실버','정예'),('diamond','검은 다이아몬드','41골드','검은')] if a else [('coin','동전','3.6실버','해골'),('rune','옷감','3.4실버','해골'),('etc','기타 템','10실버','해골')]
-        w=816/len(its)
+        a=t>=at(e,'정예')-.05;t_(im,CX,320,'정예 송장' if a else '해골 한 마리',100)
+        its=[('essence','불사의 정수','1골드 80실버','정예'),('diamond','검은 다이아몬드','41골드','검은')] if a else [('coin','동전','3.6실버','해골'),('rune','룬무늬 옷감','3.4실버','해골'),('etc','녹템·물약','10실버','해골')]
         for i,(ic,n,v,c) in enumerate(its):
             if g(c,.2,0 if a else i*.2)<=0: continue
-            x=112+w*i+44;y=T+152
-            if ic=='etc': d.rounded_rectangle((x-44,y-44,x+44,y+44),16,fill=(38,160,92));tx(d,x,y,'템',46,'white')
-            else: icon(im,ic,x,y,88);d=ImageDraw.Draw(im)
-            tx(d,x+60,y-22,n,34,SUB,'lm');tx(d,x+60,y+22,v,44,INK,'lm')
+            y=520+i*(190 if a else 170)
+            if ic=='etc': sh_(im,rr((90,y-64,218,y+64),22),(38,160,92));t_(im,154,y,'템',68)
+            else: icon(im,ic,154,y,128)
+            t_(im,250,y,n,64,WH,'l',360);t_(im,940,y,v,72,WH,'r',340)
+        u=g('약 구십' if a else '십칠')
+        if u>0: t_(im,CX,1040 if not a else 960,'약 90실버' if a else '약 17실버',150+20*ease(u),YEL);a and t_(im,CX,1110,'시세와 나올 확률로 계산한 평균',48,GR)
     if k=='a7':
-        u=ease(g('최대',.35));d=panel(im,T,T+120+150*u);tx(d,290,T+60,'평균 43실버',50,INK)
-        if g('언데드')>0: tx(d,502,T+60,'×',50,SUB);tx(d,718,T+60,'147,131마리',50,INK)
-        if u>.6: tx(d,CX,T+168,f"최대 약 {int(890*ease(g('최대',.7)))}만 원",100,ACC);tx(d,CX,T+238,'아이템까지 모두 판 경우, 추정',32,SUB)
+        for y,a,b,w in((340,'한 마리 평균','43실버','평균'),(480,'잡은 언데드','147,131마리','언데드'),(620,'모은 골드','약 6만 3천 골드','칠천')):
+            if g(w)>0: t_(im,90,y,a,64,GR,'l');t_(im,935,y,b,80,WH,'r',500)
+        u=ease(g('최대',.7))
+        if u>0: t_(im,CX,860,'최대',90);t_(im,CX,1040,f'약 {int(890*u)}만 원',200,YEL);t_(im,CX,1200,'아이템까지 모두 판 경우, 추정',50,GR)
     if k=='a8':
-        d=panel(im,T,T+226);h=g('열 마리',.5);tx(d,112,T+56,'1위가 직접 막타',44,INK,'lm');h and tx(d,908,T+56,f'{int(round(28*ease(h)))}%',58,ACC,'rm')
-        for i in range(10):
-            x=143+i*81.6;y=T+146;d.ellipse((x-33,y-33,x+33,y+33),fill=(232,228,242));f=min(1,2.83-i)*min(1,h*1.5)
-            if i<3 and f>0: d.pieslice((x-33,y-33,x+33,y+33),-90,-90+360*f,fill=ACC)
+        t_(im,CX,320,'1위가 직접 막타',96);h=g('열 마리',.5)
+        for al,c in((100,GR),(255,YEL)):
+            def fn(d,al=al):
+                for i in range(10):
+                    x=CX+(i%5-2)*172;y=540+(i//5)*180;r=68;b=[(x-r)*2,(y-r)*2,(x+r)*2,(y+r)*2];f=min(1,2.83-i)*min(1,h*1.5)
+                    if al==100: d.ellipse(b,fill=255)
+                    elif i<3 and f>0: d.pieslice(b,-90,-90+360*f,fill=255)
+            if al==100 or h>0: sh_(im,fn,c,al)
+        if h>0: t_(im,CX,960,f'{int(round(28*ease(h)))}%',230,YEL);t_(im,CX,1140,'나머지 72%는 다른 사람이',68)
     if k=='a9':
-        if g('시간당')<=0: d=panel(im,T,T+150);tx(d,112,T+75,'사냥한 시간 (추정)',44,INK,'lm');tx(d,908,T+75,'약 380시간',62,ACC,'rm')
-        else: d=panel(im,T,T+236);tx(d,CX,T+44,'시간당 수입 (추정)',40,INK);cols(d,T+136,[('3인 파티 전체',f"{int(166*ease(g('시간당',.5)))}골드",INK,1),('한 사람','55골드' if g('오십오',.1,-.1) else '?',ACC,g('셋이'))])
+        q=at(e,'셋이');z=ease((t-q)/.4)
+        if g('시간당')<=0: t_(im,CX,620,'사냥한 시간',90);t_(im,CX,820,'약 380시간',190,YEL);t_(im,CX,980,'추정',60,GR)
+        else:
+            yy=int(230*(1-z));t_(im,CX,340+yy,'파티 시간당',84);t_(im,CX,510+yy,f"{int(166*ease(g('시간당',.5)))}골드",200,YEL if z<=0 else WH)
+            if z>0:
+                v=g('오십오',.2,-.15)
+                def ppl(d):
+                    for i in range(3):
+                        x=(CX+(i-1)*250*z)*2;d.ellipse((x-76,1420,x+76,1572),fill=255);d.rounded_rectangle((x-130,1600,x+130,1840),110,fill=255);d.rectangle((x-130,1760,x+130,1840),fill=255)
+                sh_(im,ppl,GR);t_(im,CX,1010,'한 사람에',70);t_(im,CX,1160,'55골드' if v>0 else '?',180,YEL)
     if k=='a10':
-        if t<at(e,'어떤가요')-.1: d=panel(im,T,T+180);cols(d,T+84,[('1위 시급 (추정)','약 7,800원',ACC,g('약 칠천')),('올해 최저임금','10,700원',INK,g('최저임금'))])
-        else: head(im,[('괜찮은 ',INK),('시급',ACC),('인가요?',INK)],t-at(e,'어떤가요'))
+        q=at(e,'어떤가요')-.1
+        if t<q: t_(im,CX,320,'시급으로 바꾸면 (추정)',80);bars(im,[('1위',7800,'약 7,800원',YEL,g('약 칠천',.5)),('최저임금',10700,'10,700원',GR,g('최저임금',.5))],590,1200,10700)
+        else: u=ease((t-q)/.3);t_(im,CX,560,'시급 약 7,800원',120);t_(im,CX,760,'괜찮은',170,YEL);t_(im,CX,960,'시급인가요?',160+20*u,YEL)
     return im
 def istext(e,t):
     k=e['k'];return k=='a2' or(k=='a4' and t<at(e,'일 위')-.1) or(k=='a5' and t>=at(e,'가장')-.1) or(k=='a10' and t>=at(e,'어떤가요')-.1)
@@ -150,6 +178,7 @@ def frames(e,only=None):
     for i in range(round(e['D']*FPS)):
         t=i/FPS;im=b.get(t)
         if only is not None and i not in only: continue
+        b_=cv2.resize(cv2.GaussianBlur(cv2.resize(np.asarray(im),(W//2,H//2),interpolation=cv2.INTER_AREA),(0,0),2.6),(W,H),interpolation=cv2.INTER_LINEAR);im=Image.fromarray((b_*.7).astype(np.uint8))
         im=scene(e,t,im);c=[x for x in e['cap'] if x[0]<=t+.06];c and not istext(e,t) and cap(im,c[-1][1]);yield i,im
     b.pr.kill()
 def seg(a):
