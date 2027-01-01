@@ -7,14 +7,14 @@ NFR=112; H1,H2,H3=15,38,47      # 한 방, 내리찍기, 땅에 박힘
 CR=Vector((17,0,0))             # 구덩이 자리
 # ── 자세 (팝콘은 +x 를 보고, 보이드는 -x 를 본다)
 CROUCH=dict(aw6.SQ); CROUCH.update({'body':(30,0,0),'chest':(24,0,0),'head':(-34,0,0),'RA':(50,30,0),'LA':(50,-30,0)})
-WIND={'body':(8,0,-26),'chest':(4,0,-34),'head':(-6,0,52),'RA':(62,30,0),'RE':(-128,0,0),'LA':(-76,-8,0),'LE':(-14,0,0),'RL':(34,10,0),'RK':(30,0,0),'LL':(-52,-8,0),'LK':(62,0,0),'RF':(-10,0,0),'LF':(-20,0,0)}
-PUNCH2={'body':(30,0,16),'chest':(14,0,26),'head':(-34,0,-36),'RA':(-102,4,0),'RE':(-2,0,0),'LA':(56,-24,0),'LE':(-110,0,0),'RL':(-58,8,0),'RK':(70,0,0),'LL':(46,-8,0),'LK':(6,0,0),'RF':(-14,0,0),'LF':(-46,0,0)}
+WIND={'body':(-12,0,-24),'chest':(-8,0,-30),'head':(8,0,50),'RA':(84,36,0),'RE':(-136,0,0),'LA':(-96,-4,0),'LE':(-6,0,0),'RL':(44,12,0),'RK':(40,0,0),'LL':(-62,-8,0),'LK':(78,0,0),'RF':(-10,0,0),'LF':(-20,0,0)}
+PUNCH2={'body':(20,0,16),'chest':(10,0,26),'head':(-24,0,-36),'RA':(-102,4,0),'RE':(-2,0,0),'LA':(56,-24,0),'LE':(-110,0,0),'RL':(-58,8,0),'RK':(70,0,0),'LL':(46,-8,0),'LK':(6,0,0),'RF':(-14,0,0),'LF':(-46,0,0)}
 HAMUP={'body':(-14,0,0),'chest':(-16,0,0),'head':(22,0,0),'RA':(-176,14,0),'RE':(-46,0,0),'LA':(-176,-14,0),'LE':(-46,0,0),'RL':(24,10,0),'RK':(80,0,0),'LL':(-20,-10,0),'LK':(60,0,0)}
 HAMDN={'body':(34,0,0),'chest':(26,0,0),'head':(-30,0,0),'RA':(-56,-14,0),'RE':(-8,0,0),'LA':(-56,14,0),'LE':(-8,0,0),'RL':(10,10,0),'RK':(70,0,0),'LL':(34,-10,0),'LK':(96,0,0)}
 HOVER={'body':(6,0,0),'chest':(-6,0,0),'head':(26,0,0),'RA':(14,30,0),'RE':(-70,0,0),'LA':(14,-30,0),'LE':(-70,0,0),'RL':(-10,10,0),'RK':(20,0,0),'LL':(6,-10,0),'LK':(34,0,0)}
 VSTAND={'body':(-4,0,0),'chest':(-6,0,0),'head':(6,0,0),'RA':(10,22,0),'RE':(-30,0,0),'LA':(10,-22,0),'LE':(-30,0,0),'RL':(-6,12,0),'RK':(8,0,0),'LL':(-6,-12,0),'LK':(8,0,0)}
 VFOLD={'body':(-34,0,0),'chest':(58,0,0),'head':(34,0,0),'RA':(-84,10,0),'RE':(-10,0,0),'LA':(-84,-10,0),'LE':(-10,0,0),'RL':(-86,8,0),'RK':(16,0,0),'LL':(-70,-8,0),'LK':(30,0,0)}
-VHIT={'body':(-16,0,0),'chest':(22,0,0),'head':(26,0,0),'RA':(-50,16,0),'RE':(-30,0,0),'LA':(-62,-16,0),'LE':(-20,0,0),'RL':(-40,8,0),'RK':(30,0,0),'LL':(-22,-8,0),'LK':(44,0,0)}
+VHIT={'body':(-22,0,0),'chest':(-14,0,0),'head':(-30,0,0),'RA':(-50,16,0),'RE':(-30,0,0),'LA':(-62,-16,0),'LE':(-20,0,0),'RL':(-40,8,0),'RK':(30,0,0),'LL':(-22,-8,0),'LK':(44,0,0)}
 VFALL={'body':(-96,0,0),'chest':(30,0,0),'head':(24,0,0),'RA':(-70,26,0),'RE':(-16,0,0),'LA':(-60,-26,0),'LE':(-16,0,0),'RL':(-64,12,0),'RK':(24,0,0),'LL':(-46,-12,0),'LK':(40,0,0)}
 def blend(a,b,k): K=set(a)|set(b); return {q:tuple(x*(1-k)+y*k for x,y in zip(a.get(q,(0,0,0)),b.get(q,(0,0,0)))) for q in K if q!='z'}
 GND={}
@@ -38,19 +38,33 @@ def dcol(q):
     if q<0 or q>2.2: fill(DCOL,[],[]); return
     n=48; th=np.arange(n)/n*2*np.pi; gr=eo(q/.45); hgt=(3+15*gr+3*q)*(1+.22*np.sin(th*3+1)+.16*np.sin(th*7+q*3)); r0=3.2+3.8*gr+1.2*q; r1=r0*(1.15+.25*gr); al=.62*(1-cl((q-.4)/1.3))**1.3
     Vv=np.concatenate([np.stack([CR.x+np.cos(th)*r,CR.y+np.sin(th)*r,z],-1) for r,z in ((r0,np.full(n,.3)),(r0*1.08,hgt*.45),(r1,hgt))]); qq=np.arange(n); F=np.concatenate([np.stack([qq+i*n,np.roll(qq,-1)+i*n,np.roll(qq,-1)+(i+1)*n,qq+(i+1)*n],-1) for i in (0,1)]); fill(DCOL,Vv,F,a=np.concatenate([np.full(n,al),np.full(n,al*.7),np.zeros(n)]))
+def _pm():
+    m=bpy.data.materials.new('puff'); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(.74,.68,.58,1); b.inputs['Roughness'].default_value=1
+    for nm in ('Emission Color','Emission'):
+        if nm in b.inputs: b.inputs[nm].default_value=(.80,.74,.64,1); break
+    b.inputs['Emission Strength'].default_value=.12; return m
+PM=_pm(); _rp=random.Random(5); PUFF=[]
+for i in range(46):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1); o=bpy.context.object; o.name='puff'; o.data.materials.append(PM); bpy.ops.object.shade_smooth(); o.visible_shadow=False
+    PUFF.append((o,_rp.uniform(0,6.283),_rp.uniform(3,13),_rp.uniform(.5,9) if i%3 else _rp.uniform(8,15),_rp.uniform(.7,1.7),_rp.uniform(0,.12),_rp.uniform(.8,1.25)))
+def puffs(q):
+    for o,th,vr,hz,sz,dl,sq in PUFF:
+        u=q-dl; o.hide_render=not (0<=u<1.9)
+        if o.hide_render: continue
+        g=eo(u/.5); life=1-cl((u-.55)/1.3); s=sz*(.35+.9*g)*life**.7; o.location=(CR.x+math.cos(th)*(2.2+vr*g+1.5*u),CR.y+math.sin(th)*(2.2+vr*g+1.5*u),.6+hz*g+1.2*u); o.scale=(s,s*sq,s*.82); o.rotation_euler=(0,0,th+u)
 def cube(name,sz):
     bpy.ops.mesh.primitive_cube_add(size=1); o=bpy.context.object; o.name=name; o.scale=sz; o.data.materials.append(sm); return o
-_r=random.Random(21); SLAB=[(cube('slab',(_r.uniform(1.6,2.6),_r.uniform(1.4,2.2),.42)),2*math.pi*i/13+_r.uniform(-.15,.15),_r.uniform(4.2,5.4),_r.uniform(24,52)) for i in range(13)]
+_r=random.Random(21); SLAB=[(cube('slab',(_r.uniform(1.2,1.9),_r.uniform(1.2,1.9),.36)),2*math.pi*i/13+_r.uniform(-.15,.15),_r.uniform(4.6,5.8),_r.uniform(28,50)) for i in range(13)]
 DEB=[(cube('deb',(s_:=_r.uniform(.22,.7),s_*_r.uniform(.7,1.3),s_*_r.uniform(.6,1.1))),_r.uniform(0,2*math.pi),_r.uniform(5,17),_r.uniform(13,31),_r.uniform(0,6.28),_r.uniform(3,9)) for i in range(30)]
 def crater(q):
     on=q>=0
     for o,th,R,tilt in SLAB:
         o.hide_render=not on
-        if on: k=eo(q/.10); o.location=(CR.x+math.cos(th)*R,CR.y+math.sin(th)*R,.25+.55*k); o.rotation_euler=(0,-math.radians(tilt*k),th)
+        if on: k=eo(q/.10); o.location=(CR.x+math.cos(th)*R,CR.y+math.sin(th)*R,.25+.6*k); o.rotation_euler=(0,-math.radians(tilt*k),th)
     for o,th,vr,vz,ph,sp in DEB:
         o.hide_render=not on
         if on: tl=2*vz/40; tq=min(q,tl); o.location=(CR.x+math.cos(th)*(3+vr*tq),CR.y+math.sin(th)*(3+vr*tq),max(.25,.3+vz*tq-20*tq*tq)); o.rotation_euler=(ph+sp*tq,ph*.7+sp*.8*tq,ph)
-    pit(4.6*eo(q/.08) if on else 0); dcol(q); cracks(eo(q/.12) if on else 0,(CR.x,CR.y)); gring(CR,2+34*eo(q/.55),2.4,.8*(1-cl(q/.6))**1.2 if on else 0); dust(3+14*eo(q/.9),3.0,.55*(1-cl(q/.9)) if on else 0,(CR.x,CR.y))
+    pit(5.6*eo(q/.08) if on else 0); fill(DCOL,[],[]); puffs(q if on else -1); cracks(eo(q/.12) if on else 0,(CR.x,CR.y)); gring(CR,2+34*eo(q/.55),2.4,.8*(1-cl(q/.6))**1.2 if on else 0); dust(3+14*eo(q/.9),3.0,.55*(1-cl(q/.9)) if on else 0,(CR.x,CR.y))
 FAR=(0,0,-400)
 def frame(F):
     t=F/30; tt=(F//2)*2/30; fl=math.sin(F*2.03)*.5+math.sin(F*3.23)*.5; rj=random.Random(F); J=lambda s: Vector((rj.uniform(-s,s),0,rj.uniform(-s,s)))
@@ -63,11 +77,11 @@ def frame(F):
     elif F<H2: k=(F-31)/7; Vp=Vector((16+.35*k,0,15.5+.5*math.sin(k*3.1))); vpo=blend(VFOLD,VFALL,eio(k)); vspin=-40*(1-k); vface=ex('grit'); vz0=False
     elif F<H2+5: Vp=Vector((16.35,0,15.2))+J(.08); vpo=VFALL; vface=ex('grit'); vz0=False
     elif F<H3: k=(F-(H2+4))/4; Vp=Vector((16.35+.65*k,0,15.2-14.4*k)); vpo=VFALL; vface=ex('grit'); vwind=1; vz0=False; va=Vp+Vector((-.1,0,8+6*k)); vb=Vp+Vector((0,0,1.5)); vw=3.2
-    else: Vp=Vector((17,0,-1.6)); vpo=VFALL; vz0=False
+    else: Vp=Vector((17,0,-2.7)); vpo=VFALL; vz0=False
     # ── 팝콘의 길
     if F<10: k=F/9; po=blend(aw6.RO,CROUCH,eo(k)); po=gnd('c%d'%F,po); Pp=Vector((-10,0,0)); aur=1+.5*k; hairk=1+.05*k
     elif F<12: Pp=None; sa=Vector((-10,0,4)); sb=Vector((1.2,0,4.2)); sw=3.4 if F==10 else 1.6          # 사라짐: 노란 잔상만
-    elif F<H1: po=gnd('wind',WIND); Pp=Vector((-.2,0,0)); wind=(-.5,.7)
+    elif F<H1: po=gnd('wind',WIND); Pp=Vector((-.6+.25*(F-12),0,0)); wind=(-.5,.7)
     elif F<H1+4: po=gnd('pun',PUNCH2); Pp=Vector((2.1,0,0))+J(.05); wind=(.6,.9); shake=.22 if F<H1+2 else .08
     elif F<26: po=gnd('pun',PUNCH2); Pp=Vector((2.1,0,0)); wind=(.4,.7)
     elif F<28: po=gnd('cr9',blend(aw6.RO,CROUCH,1)); Pp=Vector((2.1,0,0)); aur=1.5
@@ -75,7 +89,7 @@ def frame(F):
     elif F<H2: po=dict(HAMUP); Pp=Vector((14.4,0,15.6+.12*(F-34))); wind=(-.4,.9); tail=(150,0)
     elif F<H2+5: po=dict(HAMDN); Pp=Vector((14.7,0,13.4))+J(.06); wind=(.5,1.0); tail=(60,0); shake=.28 if F<H2+2 else .10
     elif F<52: po=dict(HAMDN); Pp=Vector((14.7,0,13.4)); tail=(60,0)
-    else: k=eio((F-52)/16); po=blend(HAMDN,HOVER,k); Pp=Vector((14.7-.7*k,0,13.4-6.0*k+.12*math.sin(t*2.6))); tail=(100,0)
+    else: k=eio((F-52)/16); po=blend(HAMDN,HOVER,k); Pp=Vector((14.7-.7*k,0,13.4-7.2*k+.12*math.sin(t*2.6))); tail=(100,0)
     if 28<=F<31: sa=Vector((2.1,0,4)); sb=Vector((2.1+9*(F-27)/3,0,4+13*(F-27)/3)); sw=2.6-.6*(F-28)      # 위로 솟구치는 잔상
     if F in(34,35): sa=Vector((13.2,0,24)); sb=Vector((14.4,0,19.5)); sw=1.8 if F==34 else .8
     # 팝콘 놓기
@@ -83,7 +97,7 @@ def frame(F):
     else:
         P.pose(po,tuple(Pp),90); bpy.context.view_layer.update()
         if H1<=F<26:   # 주먹이 보이드의 배에 닿도록 맞춘다
-            fp=Vector(ep1.fist()); Pp=Pp+Vector((5.6-1.9-fp.x,0,0)); P.pose(po,tuple(Pp),90)
+            fp=Vector(ep1.fist()); Pp=Pp+Vector((5.6-1.25-fp.x,0,0)); P.pose(po,tuple(Pp),90)
         hero.hairup(P,hairk+.03*fl); P.swing(.07*fl,.05,.28); P.drape(po,wind); P.tail.rotation_euler=(math.radians(tail[0]),math.radians(16*fl),0); G.set(1.06,1.06,0,1,.78); P.fwho='gold'; P.setexp(ex(face)); pa=Pp
     # 보이드 놓기
     vpo=dict(vpo); vpo['body']=(vpo.get('body',(0,0,0))[0]+vspin,0,0)
@@ -97,11 +111,12 @@ def frame(F):
     # ── 카메라
     q1=max(0,F-H1)/30; q3=(F-H3)/30; p1=math.exp(-max(0,F-H1)/3) if F>=H1 else 0; p2=math.exp(-max(0,F-H2)/3) if F>=H2 else 0; p3=math.exp(-max(0,F-H3)/5) if F>=H3 else 0; sk=shake+(.45*p3 if F>=H3 else 0); jx,jz=rj.uniform(-sk,sk),rj.uniform(-sk,sk)*.7
     if F<12: k=eo(F/11); camset((-3+1.5*k+jx,-37+5*k,1.2+jz),(-2.5,0,5.6),30,roll=7)
+    elif F<H1: camset((.4,-17.5+.5*(F-12),1.4),(1.8,0,4.6),31+1.5*(F-12),roll=-9)
     elif F<19: k=(F-12)/6; camset((2.6+jx,-16.5+1.8*p1,1.4+jz),(3.4,0,4.7),33*(1+.14*p1),roll=-11+3*k)
     elif F<31: k=eo((F-19)/11); camset((5+jx,-31,1.0),(5+Vp.x*.5-1,0,4+Vp.z*.55),24+3*k,roll=9)
     elif F<43: k=(F-31)/11; camset((15.0+.6*k+jx,-21+1.8*p2,13.5+jz),(15.6,0,17.6),30*(1+.12*p2),roll=-12+4*k)
     elif F<H3: camset((14,-27,1.5),(16.4,0,9.0),17,roll=5)
-    else: k=eio((F-62)/24); camset((9.0+3.5*k+jx,-27+12*k,1.5-.3*k+jz),(16.4-1.6*k,0,3.2+4.6*k),26-5*k,roll=-6+3*k)
+    else: k=eio((F-62)/24); camset((9.0+4.5*k+jx,-27+16*k,1.5-.4*k+jz),(16.4-1.8*k,0,3.2+4.0*k),26-2*k,roll=-6+3*k)
     bpy.context.view_layer.update(); cp=np.array(CO.location)
     # ── 잔상 띠
     streak(STK,sa,sb,sw,cp) if sa is not None else fill(STK,[],[])

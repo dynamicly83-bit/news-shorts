@@ -24,7 +24,7 @@ def invflash(x,cen,k): y=x.mean(2,keepdims=True); return radial(np.clip(1.15-y*n
 _sub={}
 def sub(txt):
     if txt not in _sub:
-        f=ImageFont.truetype(DH,84); im=Image.new('RGBA',(W,300),(0,0,0,0)); d=ImageDraw.Draw(im); d.multiline_text((W//2,150),txt,font=f,fill=(255,255,255,255),anchor='mm',align='center',spacing=14,stroke_width=10,stroke_fill=(17,17,24,255)); a=np.asarray(im).astype(np.float32)/255; _sub[txt]=(a[...,2::-1].copy(),a[...,3:])
+        f=ImageFont.truetype(DH,104); im=Image.new('RGBA',(W,340),(0,0,0,0)); d=ImageDraw.Draw(im); d.multiline_text((W//2,170),txt,font=f,fill=(255,255,255,255),anchor='mm',align='center',spacing=16,stroke_width=12,stroke_fill=(17,17,24,255)); a=np.asarray(im).astype(np.float32)/255; _sub[txt]=(a[...,2::-1].copy(),a[...,3:])
     return _sub[txt]
 def title(g):
     """제목 화면: 밝은 바탕, 노란 빛살, 큰 제목. g = 제목이 시작되고 지난 장수"""
@@ -37,12 +37,13 @@ def title(g):
     if g>=16: a=min(1,(g-16)/8); d.text((cx,cy+430),'매일, 이 마을에서.',font=ImageFont.truetype(DH,86),fill=(24,22,30,int(255*a)),anchor='mm')
     return np.asarray(im)[...,::-1].astype(np.float32)/255
 if len(sys.argv)>1 and sys.argv[1]=='title': cv2.imwrite(sys.argv[2],(title(60)*255).astype(np.uint8)); sys.exit()
-src,wav,out=sys.argv[1:4]
+src,wav,out=sys.argv[1:4]; FIX=sys.argv[4] if len(sys.argv)>4 else None; FXR=set(list(range(0,205))+list(range(1127,1349))); c2=cv2.VideoCapture(FIX) if FIX else None
 P=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-i',wav,'-map','0:v','-map','1:a','-c:a','aac','-b:a','192k','-c:v','libx264','-crf','17','-preset','fast','-pix_fmt','yuv420p','-movflags','+faststart',out],stdin=subprocess.PIPE)
 c=cv2.VideoCapture(src); k=0
 while k<NPL+NT:
     if k<NPL:
         ok,im=c.read()
+        if c2 is not None and k in FXR: ok2,im2=c2.read(); im=im2 if ok2 else im
         if not ok: print('화면이 모자람',k); break
         if im.shape[0]!=H: im=cv2.resize(im,(W,H),interpolation=cv2.INTER_CUBIC)
         x=bloom(im.astype(np.float32)/255,.8 if CL0<=k else 1.0)
@@ -86,6 +87,6 @@ while k<NPL+NT:
         g=k-NPL; x=title(g); x=x+(1-g/7)**1.5 if g<7 else x
     x=np.clip(x,0,1); t=k/30
     for a,b,tx in SUBS:
-        if a<=t<b: rgb,al=sub(tx); y0=1300; e=min(1,(t-a)/.08,(b-t)/.10+.001); x[y0:y0+300]=x[y0:y0+300]*(1-al*e)+rgb*al*e
+        if a<=t<b: rgb,al=sub(tx); y0=1270; e=min(1,(t-a)/.08,(b-t)/.10+.001); x[y0:y0+340]=x[y0:y0+340]*(1-al*e)+rgb*al*e
     P.stdin.write((x*255).astype(np.uint8).tobytes()); k+=1
 P.stdin.close(); P.wait(); print('장수',k)

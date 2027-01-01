@@ -44,9 +44,9 @@ def nset(po,fl,w=.2,face='angry',loc=(0,0,0)):
     aw7.hero_(po,loc,sw=(.05*fl,.05+.3*w,.10),wind=(.06*fl,.18+.5*w),tail=(40+50*w,10*fl),gold=(0,0,0,.66,1.2),face=face)
 # ───────── 장면들: f(j, n, F)
 def s_town(j,n,F):
-    clear(); k=j/n; camset((-7+2*k,-27+5*k,13+5*k),(8.5,36,25),24,roll=0)
+    clear(); k=eio(j/n); camset((-30+24*k,-40+22*k,34-27*k),(8.5+1*k,36,16+12*k),22+4*k,roll=-9+9*k)
 def s_vdown(j,n,F):
-    clear(); t=F/30; k=eo(j/52); z=62-22*k; vset(VSTAND if j<52 else blend(VLAND,VSTAND,eo((j-52)/14)),TWP+Vector((0,0,z-40)),0,t,1.0 if j<52 else .6); camset((5.5,13+1.5*j/n,2.0),(10,38,37),30,roll=7); bpy.context.view_layer.update(); vaura(t,(F//2)*2/30,.21,.8)
+    clear(); t=F/30; k=eo(j/52); z=62-22*k; vset(VSTAND if j<52 else blend(VLAND,VSTAND,eo((j-52)/14)),TWP+Vector((0,0,z-40)),0,t,1.0 if j<52 else .6); camset((4.6+.6*j/n,23.5+1.2*j/n,38.6),(10,38,46.5-2.8*k),34,roll=8); bpy.context.view_layer.update(); vaura(t,(F//2)*2/30,.21,.8)
 def s_vstand(j,n,F):
     clear(); t=F/30; k=j/n; vset({**VSTAND,'head':(20,0,0)},TWP,0,t,.65+.15*math.sin(t*5)); camset((6.5+.4*k,28.5+.8*k,38.2),(10,38,45.4),40,roll=-6); bpy.context.view_layer.update(); vaura(t,(F//2)*2/30)
 def s_veye(j,n,F):
@@ -82,7 +82,7 @@ def s_clash(j,n,F):
     elif j<KJ: vpo=blend(VTHRUST,{**VKICK,'RL':(40,0,0),'RK':(60,0,0)},(j-(KJ-4))/3); vloc=Vector((5,0,0))
     elif j<KJ+14: vpo=VKICK; vloc=Vector((5,0,0))+(Vector((rj.uniform(-1,1),0,rj.uniform(-1,1)))*.05 if j<KJ+4 else Vector((0,0,0)))
     else: vpo=blend(VKICK,VSTAND,eo((j-KJ-14)/8)); vloc=Vector((5,0,0))
-    vset(gnd('vk%d'%min(j,KJ+23),vpo) if False else vpo,vloc,-90,t,.7)
+    vset(vpo,vloc,-90,t,.7)
     # 팝콘
     if j<8: po=gnd('cr9',blend(aw6.RO,CROUCH,1)); pl=Vector((-10,0,0)); wind=(.1,.6)
     elif j<KJ-3: k=(j-8)/(KJ-11); po=blend(RUNA,RUNB,run); po['z']=-.5; pl=Vector((-10+11.2*k,0,.15*abs(math.sin(j*1.9)))); wind=(.7,1.0)
@@ -92,14 +92,15 @@ def s_clash(j,n,F):
     if KJ<=j<KJ+4:   # 발이 막은 두 팔에 닿게
         V.pose(vpo,tuple(vloc),-90); bpy.context.view_layer.update(); ft=V.J['RF'].matrix_world.translation; pl=Vector((ft.x-1.3,0,0))+Vector((rj.uniform(-1,1),0,0))*.05; GND['kx']=ft.x-1.3
     elif j>=KJ+4 and 'kx' in GND: pl=Vector((GND['kx']-(GND['kx']+10)*eo((j-KJ-4)/20),0,0))
-    gset(po,pl,90,fl,wind=wind,tail=(130 if 8<=j<KJ else 70,0),tt=tt)
+    gset(po,pl,90,fl,wind=wind,tail=(130 if 8<=j<KJ else 70,0),tt=tt,amt=.8 if j<KJ+20 else .10,em=1.35 if j<KJ+20 else .7)
     # 카메라
     p=math.exp(-(j-KJ)/3) if j>=KJ else 0; sk=.25*p; jx,jz=rj.uniform(-sk,sk),rj.uniform(-sk,sk)
-    if j<16: camset((9.6,-5.2+.5*j/16,6.6),(-4,0,3.4),28,roll=-7)
+    if j<16: camset((8.2,-8.5+.5*j/16,4.4),(-3,0,4.4),26,roll=-7)
     elif j<KJ-3: camset((pl.x+4.5,-15.5,1.6),(pl.x+2.2,0,4.2),30,roll=9)
     elif j<KJ+8: camset((3.0+jx,-14+1.5*p,1.3+jz),(3.3,0,4.8),32*(1+.12*p),roll=-10)
-    else: k=(j-KJ-8)/(n-KJ-8); camset((-17+1.5*k,-8.5+1*k,1.2),(pl.x+1.5,0,3.8),30+6*k,roll=-7)
-    bpy.context.view_layer.update(); cp=np.array(CO.location); vaura(t,tt)
+    elif j<KJ+20: k=(j-KJ-8)/12; camset((-17+1.5*k,-8.5+1*k,1.2),(pl.x+1.5,0,3.8),30+6*k,roll=-7)
+    else: k=(j-KJ-20)/(n-KJ-20); h=P.head.matrix_world.translation; camset((h.x+6.2-.8*k,-5.2+.4*k,h.z-.6),(h.x,0,h.z+.7),40+4*k,roll=7)
+    bpy.context.view_layer.update(); cp=np.array(CO.location); vaura(t,tt,.21,.12 if j<KJ-6 else .7); PV.hide_render=j<KJ-6
     # 보라 공격(빛줄기)
     hand=Vector((3.2,0,5.2))
     for i,(j0,y,z) in enumerate(((3,-1.0,.3),(9,1.1,-.4),(15,.2,.9),(24,-1.6,-.2))):
@@ -107,7 +108,7 @@ def s_clash(j,n,F):
         if 0<=g<16:
             hx=hand.x-3.4*g; tail=min(9,3.4*g); hitx=pl.x+1.2
             if i==3 and hx<hitx: fill(o,[],[]); q=(j-(j0+int((hand.x-hitx)/3.4)+1)); 
-            else: streak(o,(hx+tail,y,hand.z+z),(hx,y,hand.z+z),1.3,cp)
+            else: streak(o,(hx+tail,y,hand.z+z),(hx,y,hand.z+z),2.1,cp)
         else: fill(o,[],[])
     # 맞는 자리
     if KJ<=j<KJ+9:
