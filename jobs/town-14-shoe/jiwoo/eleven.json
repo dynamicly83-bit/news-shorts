@@ -1,0 +1,23 @@
+{
+ "model": "eleven_v4",
+ "stability": 0.35,
+ "style": 0.65,
+ "speed": 1.08,
+ "pick": {
+  "gender": "male",
+  "age": "young",
+  "words": [
+   "boy",
+   "cute",
+   "young",
+   "teen",
+   "bright",
+   "playful"
+  ]
+ },
+ "lines": [
+  "내 신발 어딨어?"
+ ],
+ "voice_id": "PDoCXqBQFGsvfO0hNkEs",
+ "voice_name": "Chris - Warm and Clear"
+}

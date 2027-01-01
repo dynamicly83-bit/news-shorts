@@ -1,0 +1,22 @@
+{
+ "model": "eleven_v4",
+ "stability": 0.4,
+ "style": 0.5,
+ "pick": {
+  "gender": "male",
+  "age": "old",
+  "words": [
+   "deep",
+   "low",
+   "bass",
+   "villain",
+   "gravel",
+   "monster",
+   "rough"
+  ]
+ },
+ "lines": [
+  "내 발... 어딨어?",
+  "너네는... 나 매일 밟았잖아."
+ ]
+}
