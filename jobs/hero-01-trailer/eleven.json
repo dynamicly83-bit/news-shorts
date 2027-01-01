@@ -1,0 +1,97 @@
+{
+ "voice_id": "IAETYMYM3nJvjnlkVTKI",
+ "model": "eleven_v4",
+ "lines": [
+  {
+   "text": "이 마을에는 하루에 한 번, 악당이 쳐들어옴.",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.5,
+   "style": 0.4,
+   "speed": 1.15
+  },
+  {
+   "text": "근데 오늘은 좀 다름. 바람이 먼저 멈췄음.",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.5,
+   "style": 0.4,
+   "speed": 1.15
+  },
+  {
+   "text": "종탑 위에, 처음 보는 놈이 서 있음.",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.5,
+   "style": 0.45,
+   "speed": 1.15
+  },
+  {
+   "text": "다들 문을 닫음. 그게 맞음. 나가는 건, 내 일임.",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.5,
+   "style": 0.4,
+   "speed": 1.15
+  },
+  {
+   "text": "[confident] 나는, 이 마을의 히어로임.",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.45,
+   "style": 0.55,
+   "speed": 1.15
+  },
+  {
+   "text": "인사 대신, 저게 날아옴.",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.5,
+   "style": 0.45,
+   "speed": 1.15
+  },
+  {
+   "text": "피하면 마을이 맞음. 그래서 안 피함.",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.45,
+   "style": 0.5,
+   "speed": 1.15
+  },
+  {
+   "text": "[straining] 무거움. 진짜 무거움.",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.35,
+   "style": 0.7,
+   "speed": 1.15
+  },
+  {
+   "text": "[confident] 힘이 모이면, 터짐. 팝콘처럼. 그래서 내 이름이, 팝콘임.",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.45,
+   "style": 0.6,
+   "speed": 1.15
+  },
+  {
+   "text": "[confident] 이제, 내 차례임.",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.45,
+   "style": 0.6,
+   "speed": 1.15
+  },
+  {
+   "text": "저놈도 셈. 인정함.",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.5,
+   "style": 0.45,
+   "speed": 1.15
+  },
+  {
+   "text": "[confident] 근데 여긴, 우리 마을임.",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.45,
+   "style": 0.6,
+   "speed": 1.15
+  },
+  {
+   "text": "[calm] 팝콘 히어로. 매일, 이 마을에서.",
+   "voice_id": "IAETYMYM3nJvjnlkVTKI",
+   "stability": 0.5,
+   "style": 0.45,
+   "speed": 1.15
+  }
+ ]
+}
