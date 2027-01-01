@@ -20,9 +20,9 @@ def sweep(d,f_of_k,env):
     t=T(d); k=t/d; f0=f_of_k(k); w=nz(t); return sum(bp(w,f,f*1.5)*np.exp(-((np.log(f0/f))/.5)**2) for f in (300,500,800,1300,2100,3400))*env(k)
 def zap(big): d=.11 if big else .07; t=T(d); z=hp(nz(t),2600)*(.55+.45*np.sign(np.sin(2*np.pi*rng.uniform(90,150)*t)))*np.exp(-t*(26 if big else 40)); z[:int(.003*SR)]*=3; return z
 # 1) 구체가 내려온다: 낮게 웅웅대며 다가옴
-t=T(TC); k=t/TC; hum=(np.sin(2*np.pi*55*t+2*np.sin(2*np.pi*3*t))*.8+bp(nz(t),180,520)*(1+.5*np.sin(2*np.pi*27*t))*1.2+lp(nz(t),120)*2.0)*(.12+.88*k**1.8); put(hum,0,.42); put(sweep(.6,lambda k:2600*np.exp(-k*2.4)+220,lambda k:k**1.5),TC-.6,.45)
+t=T(TC); k=t/TC; hum=(np.sin(2*np.pi*55*t+2*np.sin(2*np.pi*3*t))*.8+bp(nz(t),180,520)*(1+.5*np.sin(2*np.pi*27*t))*1.2+lp(nz(t),120)*2.0)*(.12+.88*k**1.8); put(hum,0,.42); put(sweep(2.2,lambda k:3400*np.exp(-k*2.6)+200,lambda k:(.08+.92*k**2.4)*(1+.25*np.sin(2*np.pi*13*k))),TC-2.2,.62); t=T(1.3); put(bp(nz(t),1800,5200)*(t/1.3)**3*(1+.5*np.sin(2*np.pi*23*t)),TC-1.3,.16)
 # 2) 받아냄: 둔중한 한 방 + 버티는 동안의 울림
-put(hitsnd(1.4,2.6,1.6,1.5),TC,.85); put(sweep(.6,lambda k:1800*np.exp(-k*2.2)+240,lambda k:np.sin(np.pi*k)**.7),TC+.03,.30)
+put(hitsnd(2.2,2.6,1.6,1.9),TC,1.0); t=T(1.8); put(lp(nz(t),90)*np.exp(-t*2.0)*3.0+np.sin(2*np.pi*34*t)*np.exp(-t*2.6)*1.2,TC+.02,.55); t=T(.5); put(bp(nz(t)*(rng.rand(len(t))>.93),600,3800)*np.exp(-t*5)*4,TC+.06,.35); put(hitsnd(1.2,1.6,.9,1.6),TC+1.0,.55); t=T(.35); put(bp(nz(t)*(rng.rand(len(t))>.94),500,3000)*np.exp(-t*7)*4,TC+1.03,.28); put(sweep(.6,lambda k:1800*np.exp(-k*2.2)+240,lambda k:np.sin(np.pi*k)**.7),TC+.03,.30)
 d=TCH-.25-TC; t=T(d); put(rumble(d,lambda k:.55+.25*k)+(bp(nz(t),180,520)*(1+.6*np.sin(2*np.pi*31*t)))*1.0,TC+.05,.36)
 # 3) "셋": 칸이 차는 맑은 소리
 t=T(.5); put((np.sin(2*np.pi*1318*t)+.6*np.sin(2*np.pi*1976*t)+.3*np.sin(2*np.pi*2637*t))*np.exp(-t*9),TP,.16); put(zap(1),TP,.22); put(np.sin(2*np.pi*np.cumsum(50+60*np.exp(-T(.4)*18))/SR)*np.exp(-T(.4)*10),TP,.5)
