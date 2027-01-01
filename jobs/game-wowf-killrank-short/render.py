@@ -139,7 +139,7 @@ def scene(e,t,im):
                 def ppl(d):
                     for i in range(3):
                         x=(CX+(i-1)*250*z)*2;d.ellipse((x-76,1420,x+76,1572),fill=255);d.rounded_rectangle((x-130,1600,x+130,1840),110,fill=255);d.rectangle((x-130,1760,x+130,1840),fill=255)
-                sh_(im,ppl,GR);t_(im,CX,1010,'한 사람에',70);t_(im,CX,1160,'55골드' if v>0 else '?',180,YEL)
+                z>.8 and sh_(im,ppl,GR);t_(im,CX,1010,'한 사람에',70);t_(im,CX,1160,'55골드' if v>0 else '?',180,YEL)
     if k=='a10':
         q=at(e,'어떤가요')-.1
         if t<q: t_(im,CX,320,'시급으로 바꾸면 (추정)',80);bars(im,[('1위',7800,'약 7,800원',YEL,g('약 칠천',.5)),('최저임금',10700,'10,700원',GR,g('최저임금',.5))],590,1200,10700)
@@ -159,17 +159,28 @@ def cap(im,s):
 @__import__('functools').lru_cache(64)
 def F2(f): return ar.ImageFont.truetype(A+'/fonts/Pretendard-ExtraBold.otf',int(f))
 # 배경 영상: 장면별 (파일, 시작초, 이 장면에서 쓸 길이 비율)
-V={'a1':[(D_,863,.5),(D_,901,.5)],'a2':[(D_,282,1)],'a3':[(D_,257,1)],'a4':[(D_,710,1)],'a5':[(S,698,.5),(S,1638,.5)],'a6':[(D_,841,.42),(D_,871,.58)],'a7':[(D_,886,1)],'a8':[(D_,703,1)],'a9':[(D_,790,.45),(D_,851,.55)],'a10':[(D_,240,.5),(D_,680.5,.5)]}
-FX={D_:('crop=iw*.2658:ih*.84:iw*.392:0',"eq=saturation=1.12:contrast=1.04:brightness=.02"),S:('crop=iw*.1835:ih*.58:iw*.408:0',"curves=all='0/0 0.06/0.2 0.15/0.42 0.35/0.7 1/1',eq=saturation=1.05")}
+C_='ICMpPrg77g0_hd.mp4';T1='dvueCoFTkCk_hd.mp4';T2='dg28HuLT2C0_hd.mp4';A_='aE3Ybx2I9w4_hd.mp4';G_='WtfmjucmzNk_hd.mp4'
+# (파일, 시작초, 길이 비율, 가로 중심)
+V={'a1':[(D_,863,.53,.5),(D_,901,.47,.5)],
+'a2':[(T2,252.1,.5,.55),(T2,256.3,.5,.56)],
+'a3':[(T2,203.4,.3,.7),(T2,121,.35,.35),(T1,73,.35,.5)],
+'a4':[(D_,841.5,.45,.5),(T1,189.3,.55,.5)],
+'a5':[(G_,89,.3,.5),(C_,48.2,.27,.6),(A_,97,.43,.5)],
+'a6':[(C_,53.75,.26,.5),(A_,180,.37,.5),(C_,49.6,.37,.75)],
+'a7':[(D_,886,.5,.5),(A_,145.5,.5,.5)],
+'a8':[(A_,203,.5,.5),(T1,196.7,.5,.55)],
+'a9':[(A_,190,.3,.5),(A_,238.5,.25,.5),(T2,266.4,.45,.5)],
+'a10':[(T1,185.5,.34,.5),(T2,244.7,.3,.4),(T1,26.8,.36,.4)]}
+FX={D_:('crop=iw*.2658:ih*.84:iw*.392:0',"eq=saturation=1.1",.72),C_:('',"curves=all='0/0 0.1/0.16 0.4/0.52 1/1'",.84),T1:('','null',.74),T2:('','null',.74),A_:('',"curves=all='0/0 0.06/0.16 0.15/0.34 0.35/0.62 1/1',eq=saturation=1.05",.9),G_:('','null',.74)}
 class Bg:
     def __init__(s,e): s.v=V[e['k']];s.D=e['D'];s.i=-1;s.pr=None
     def get(s,t):
         q=0
-        for i,(f,ss,r) in enumerate(s.v):
+        for i,(f,ss,r,xc) in enumerate(s.v):
             if t<q+r*s.D-1e-6 or i==len(s.v)-1: break
             q+=r*s.D
         if i!=s.i:
-            s.pr and s.pr.kill();s.i=i;c,x=FX[f];s.pr=subprocess.Popen(['ffmpeg','-loglevel','error','-ss',str(ss),'-t',str(r*s.D+1.5),'-i',CL+f,'-vf',f'{c},scale={W}:{H}:flags=lanczos,unsharp=5:5:.5,{x},fps=30','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
+            s.pr and s.pr.kill();s.i=i;c,x,s.m=FX[f];c=c or f'crop=ih*9/16:ih:iw*{xc}-ow/2:0';s.pr=subprocess.Popen(['ffmpeg','-loglevel','error','-ss',str(ss),'-t',str(r*s.D+1.5),'-i',CL+f,'-vf',f'{c},scale={W}:{H}:flags=lanczos,unsharp=5:5:.5,{x},fps=30','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
         b=s.pr.stdout.read(W*H*3)
         if len(b)==W*H*3: s.last=b
         return Image.frombytes('RGB',(W,H),s.last)
@@ -178,7 +189,7 @@ def frames(e,only=None):
     for i in range(round(e['D']*FPS)):
         t=i/FPS;im=b.get(t)
         if only is not None and i not in only: continue
-        b_=cv2.resize(cv2.GaussianBlur(cv2.resize(np.asarray(im),(W//2,H//2),interpolation=cv2.INTER_AREA),(0,0),2.6),(W,H),interpolation=cv2.INTER_LINEAR);im=Image.fromarray((b_*.7).astype(np.uint8))
+        b_=cv2.resize(cv2.GaussianBlur(cv2.resize(np.asarray(im),(W//2,H//2),interpolation=cv2.INTER_AREA),(0,0),1.3),(W,H),interpolation=cv2.INTER_LINEAR);im=Image.fromarray((b_*b.m).astype(np.uint8))
         im=scene(e,t,im);c=[x for x in e['cap'] if x[0]<=t+.06];c and not istext(e,t) and cap(im,c[-1][1]);yield i,im
     b.pr.kill()
 def seg(a):
@@ -206,7 +217,9 @@ if __name__=='__main__':
         for e in P:
             if len(sys.argv)>3 and e['k'] not in sys.argv[3].split(','): continue
             n=round(e['D']*FPS)
-            for i,im in frames(e,{int(n*.42),int(n*.93)}): ims.append(im.resize((324,576)))
+            q=0;K=set()
+            for v in V[e['k']]: K|={int((q+v[2]*.12)*n),int((q+v[2]*.9)*n)};q+=v[2]
+            for i,im in frames(e,K): ims.append(im.resize((324,576)))
         c=7;g=Image.new('RGB',(324*c,576*-(-len(ims)//c)))
         for i,im in enumerate(ims): g.paste(im,(i%c*324,i//c*576))
         g.save(sys.argv[2],quality=86);print(tot,[(e['k'],round(e['D'],1)) for e in P]);sys.exit()
