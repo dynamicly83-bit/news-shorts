@@ -1,7 +1,10 @@
 전 세계 20 쪽 2000 명
-시전 예 {"timestamp": 5740715, "type": "cast", "fight": 56, "resourceActor": 1, "classResources": [{"amount": 105, "max": 105, "type": 3}], "hitPoints": 7868, "maxHitPoints": 7868, "attackPower": 2286, "spellPower": 0, "armor": 2790, "absorb": 0, "x": -534766, "y": -555171, "facing": -429, "versatility": 0, "avoidance": 0, "itemLevel": 63, "sourceMarker": 1}
-피해 예 {"timestamp": 5741522, "type": "damage", "fight": 56, "buffs": "9910.10669.16323.16329.17538.20007.23028.25782.1248420.1293741.", "hitType": 6, "amount": 195, "mitigated": 209, "unmitigatedAmount": 404, "isAoE": false, "resourceActor": 2, "classResources": [{"amount": 0, "max": 0, "type": 1}], "hitPoints": 1603472, "maxHitPoints": 1613704, "attackPower": 337, "spellPower": 0, "armor": 2776, "absorb": 0, "x": -534822, "y": -556416, "facing": -296, "versatility": 0, "avoidance": 0, "itemLevel": 63, "sourceMarker": 1}
-대상 [('Tracker Stillwind', 1612689)] 20
+시전 예 {"timestamp": 5773065, "type": "cast", "fight": 48, "resourceActor": 1, "classResources": [{"amount": 4454, "max": 4787, "type": 0, "cost": 91}], "hitPoints": 8356, "maxHitPoints": 8356, "attackPower": 1674, "spellPower": 529, "armor": 8392, "absorb": 1201, "x": -533843, "y": -557411, "facing": -298, "versatility": 0, "avoidance": 0, "itemLevel": 64, "sourceMarker": 2}
+피해 예 {"timestamp": 5773077, "type": "damage", "fight": 48, "buffs": "9910.11350.11405.11551.17038.17538.17539.17628.20293.23028.25782.1249520.1251932.", "hitType": 2, "amount": 1006, "unmitigatedAmount": 502, "isAoE": false, "resourceActor": 2, "classResources": [{"amount": 0, "max": 0, "type": 1}], "hitPoints": 1612698, "maxHitPoints": 1613704, "attackPower": 337, "spellPower": 0, "armor": 3731, "absorb": 0, "x": -535102, "y": -557129, "facing": -603, "versatility": 0, "avoidance": 0, "itemLevel": 63, "sourceMarker": 2}
+대상 [('Tracker Stillwind', 1613285)] 20
 top 30
+사망 추정 제외
+사망 추정 제외
+사망 추정 제외
 low 30
-{'순위': 1.1, '정보': 1.1, '버프': 5.0, '사건': 1.0, '디버프': 2.0}
+{'순위': 1.1, '정보': 1.0, '버프': 5.0, '사건': 1.0, '디버프': 2.0, '받은': 1.0}
