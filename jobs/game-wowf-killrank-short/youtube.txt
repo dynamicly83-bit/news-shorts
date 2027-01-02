@@ -13,6 +13,7 @@
 - 마리당 43실버: 해골, 송장, 구울의 드롭 기록에 1월 1일 한국 경매장 시세를 곱하고, 던전 몬스터 구성 비율로 평균했습니다.
 - 시간: 한 시간에 2.6바퀴로 잡아 약 380시간. 더 빨리 돌았다면 시급은 올라갑니다.
 - 3인 파티: 직접 막타를 친 비율이 28%라서 셋이 나눈 것으로 계산했습니다. 수리비는 올파템 기준 1인 약 140골드를 뺐습니다.
+- 1인당 금액: 약 6만 3천 골드를 셋으로 나누고 수리비를 빼면 약 2만 1천 골드, 142원을 곱해 약 297만 원입니다. 이것을 380시간으로 나누면 시급 약 7,800원입니다.
 - 올해 최저임금: 10,700원 (고용노동부)
 
 ※ 1위가 실제로 골드를 팔았다는 뜻이 아닙니다. 골드 현금 거래는 계정 제재 대상입니다.
@@ -22,7 +23,6 @@
 - 워크래프트 III: 리포지드 '스트라솔름 정화' 예고편, 월드 오브 워크래프트: 포에버 공식 영상 2편 (Blizzard Entertainment)
 - 스트라솔름 내부·성문: AllThingsNerd (CC BY, 편집해서 사용) https://www.youtube.com/watch?v=aE3Ybx2I9w4 https://www.youtube.com/watch?v=WtfmjucmzNk
 - 몰이사냥 예시(줄파락): Defiler (CC BY, 편집해서 사용) https://www.youtube.com/watch?v=3bIYGQtDotk
-🎵 음악: Volatile Reaction - Kevin MacLeod (incompetech.com), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 World of Warcraft, Hearthstone 이미지 ©Blizzard Entertainment, Inc.
 
 #와우포에버 #와우 #월드오브워크래프트 #WoWForever #와우골드 #스트라솔름 #Shorts

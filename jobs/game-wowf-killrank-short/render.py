@@ -24,13 +24,14 @@ SC=[('a1',0,[("세계에서 몬스터를 가장 많이","세계에서 몬스터�
 ('a7',0,[("평균 사십삼 실버.","평균 {43실버}"),("언데드 십사만 칠천 마리면,","언데드 14만 7천 마리면"),("최대 팔백구십만 원.","최대 {890만 원}")]),
 ('a8',0,[("그런데 직접 막타를 친 건,","그런데 직접 막타를 친 건"),("열 마리 중 세 마리도 안 됩니다.","10마리 중 {3마리}도 안 됩니다"),("혼자 잡은 게 아니라는 뜻이죠.","{혼자} 잡은 게 아니라는 뜻이죠")]),
 ('a9',0,[("약 삼백팔십 시간을 잡았다면,","약 380시간을 잡았다면"),("파티가 시간당 백육십육 골드.","파티가 시간당 {166골드}"),("셋이 나누면,","셋이 나누면"),("한 사람에 오십오 골드.","한 사람에 {55골드}")]),
+('b1',0,[("그럼 한 사람이 번 돈은,","그럼 한 사람이 번 돈은"),("한화로 얼마일까요?","한화로 얼마일까요?"),("약 이백구십칠만 원.","1인당 약 {297만 원}")]),
 ('a10',0,[("시급으로 약 칠천팔백 원.","시급으로 약 {7,800원}"),("최저임금보다 삼천 원쯤 적습니다.","최저임금보다 {3천 원}쯤 적습니다"),("어떤가요, 괜찮은 시급인가요?","어떤가요, 괜찮은 시급인가요?")])]
-PRE={'a1':.35};POST={'a2':.35,'a5':.4,'a7':.6,'a8':.3,'a9':.6,'a10':1.8}
+PRE={'a1':.35};POST={'a2':.35,'a5':.4,'a7':.6,'a8':.3,'a9':.5,'b1':1.0,'a10':1.8}
 wt=lambda s:sum(3 if c==',' else 7 if c in'.?' else .4 if c==' ' else 1 for c in s)
 def plan():
     o=[];t=0
     for i,(k,bg,p) in enumerate(SC):
-        a=voice(J+f'/voice/voice_{i+1:02d}.wav');v=len(a)/48000;pre=PRE.get(k,.1);n=sum(wt(x[0]) for x in p)-6.5;c=[];q=0
+        a=voice(J+('/voice/voice_b1.wav' if k=='b1' else f'/voice/voice_{int(k[1:]):02d}.wav'));v=len(a)/48000;pre=PRE.get(k,.1);n=sum(wt(x[0]) for x in p)-6.5;c=[];q=0
         for s,cap in p: c.append((pre+v*q/n,cap,s,v*wt(s)/n));q+=wt(s)
         D=round((pre+v+.15+POST.get(k,.08))*FPS)/FPS;o.append(dict(k=k,bg=bg,cap=c,a=a,pre=pre,v=v,D=D,t=t));t+=D
     return o
@@ -140,6 +141,11 @@ def scene(e,t,im):
                     for i in range(3):
                         x=(CX+(i-1)*250*z)*2;d.ellipse((x-76,1420,x+76,1572),fill=255);d.rounded_rectangle((x-130,1600,x+130,1840),110,fill=255);d.rectangle((x-130,1760,x+130,1840),fill=255)
                 z>.8 and sh_(im,ppl,GR);t_(im,CX,1010,'한 사람에',70);t_(im,CX,1160,'55골드' if v>0 else '?',180,YEL)
+    if k=='b1':
+        v=g('약 이백',.6);t_(im,CX,420,'한 사람이 번 골드',80,GR);t_(im,CX,560,'약 2만 1천 골드',120)
+        t_(im,CX,790,'한화로',96)
+        if v<=0: t_(im,CX,990,'?',230,YEL)
+        else: t_(im,CX,990,f'약 {int(round(297*ease(v)))}만 원',210,YEL);t_(im,CX,1160,'1인당, 수리비 제외 (추정)',56,GR)
     if k=='a10':
         q=at(e,'어떤가요')-.1
         if t<q: t_(im,CX,320,'시급으로 바꾸면 (추정)',80);bars(im,[('1위',7800,'약 7,800원',YEL,g('약 칠천',.5)),('최저임금',10700,'10,700원',GR,g('최저임금',.5))],590,1200,10700)
@@ -170,6 +176,7 @@ V={'a1':[(D_,863,.53,.5),(D_,901,.47,.5)],
 'a7':[(D_,886,.5,.5),(A_,145.5,.5,.5)],
 'a8':[(A_,203,.5,.5),(T1,196.7,.5,.55)],
 'a9':[(A_,190,.3,.5),(A_,238.5,.25,.5),(T2,266.4,.45,.5)],
+'b1':[(G_,60,.57,.5),(T2,26.1,.43,.5)],
 'a10':[(T1,185.5,.34,.5),(T2,244.7,.3,.4),(T1,26.8,.36,.4)]}
 FX={D_:('crop=iw*.2658:ih*.84:iw*.392:0',"eq=saturation=1.1",.72),C_:('',"curves=all='0/0 0.1/0.16 0.4/0.52 1/1'",.84),T1:('','null',.74),T2:('','null',.74),A_:('',"curves=all='0/0 0.06/0.16 0.15/0.34 0.35/0.62 1/1',eq=saturation=1.05",.9),G_:('','null',.74)}
 class Bg:
@@ -228,4 +235,4 @@ if __name__=='__main__':
     a=np.zeros(int(tot*48000)+10,np.float32)
     for e in P: q=int((e['t']+e['pre'])*48000);a[q:q+len(e['a'])]+=e['a']
     a.tofile('/tmp/kr/v.f32');open('/tmp/kr/l.txt','w').write(''.join(f"file '/tmp/kr/{i:02d}.mp4'\n" for i in range(len(P))))
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i','/tmp/kr/l.txt','-f','f32le','-ar','48000','-ac','1','-i','/tmp/kr/v.f32','-stream_loop','-1','-i',J+'/../../music/volatile_reaction.mp3','-filter_complex',f'[1:a]loudnorm=I=-15:TP=-1.5,aresample=48000[a];[2:a]loudnorm=I=-29:TP=-6,aresample=48000,afade=t=in:d=0.6,afade=t=out:st={tot-2:.2f}:d=2[m];[a][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.8:level=false[x]','-map','0:v','-map','[x]','-t',f'{tot:.3f}','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',sys.argv[1]],check=True);print(sys.argv[1],tot)
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i','/tmp/kr/l.txt','-f','f32le','-ar','48000','-ac','1','-i','/tmp/kr/v.f32','-filter_complex','[1:a]loudnorm=I=-15:TP=-1.5,aresample=48000,alimiter=limit=0.84:level=false[x]','-map','0:v','-map','[x]','-t',f'{tot:.3f}','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',sys.argv[1]],check=True);print(sys.argv[1],tot)
